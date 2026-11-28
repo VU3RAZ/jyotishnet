@@ -4,7 +4,6 @@
 export const HI: Record<string, string> = {
   // Workbench
   "The events could not be saved with the chart: {why}": "घटनाएँ कुंडली के साथ सहेजी नहीं जा सकीं: {why}",
-  "JyotishNet workbench": "ज्योतिषनेट वर्कबेंच",
   "Language": "भाषा",
   "Born {when} local time": "जन्म {when} स्थानीय समय",
   "N": "उ",
@@ -438,4 +437,6 @@ export const HI: Record<string, string> = {
   "{n} min": "{n} मि",
   "{n} s": "{n} से",
   "Book titles in source citations and the checks' technical details stay in English.": "स्रोत उद्धरणों में ग्रंथों के नाम और जाँचों के तकनीकी विवरण अंग्रेज़ी में रहते हैं।",
+  "Jyotisha workbench": "ज्योतिष कार्यशाला",
+  "Birth chart": "जन्म कुंडली",
 };

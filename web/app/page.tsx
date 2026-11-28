@@ -24,12 +24,12 @@ import { AshtakavargaView } from "@/components/AshtakavargaView";
 import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
 import { IndicativePanel } from "@/components/IndicativePanel";
-import { GRAHA_ORDER, placements } from "@/lib/jyotish";
+import { dms, GRAHA_ORDER, placements } from "@/lib/jyotish";
 import { PRESETS } from "@/lib/presets";
 import { formatLocal, parseLocal, prettyDate, prettyLocal, toUtcIso } from "@/lib/time";
 import { useLive } from "@/lib/useLive";
 import { isLang, Lang, LANG_KEY, LANGS, setLang, t } from "@/lib/i18n";
-import { eventName } from "@/lib/vocab";
+import { eventName, grahaName, signName, term } from "@/lib/vocab";
 import type { ChartStyle } from "@/components/ChartFigure";
 
 type Mode = "rectify" | "transit";
@@ -204,19 +204,33 @@ export default function Workbench() {
     ? [-600, -60, -10, 10, 60, 600]
     : range.id === "12y" ? [-30 * 86400, -86400, 86400, 30 * 86400] : [-86400, -3600, 3600, 86400];
 
+  const shown = mode === "rectify" ? chart : natal.data;
+  const running = dasha.data?.running ?? [];
+
   return (
+    <>
+    <header className="app-bar">
+      <div className="brand">
+        {/* The 27 nakshatras around the Moon's path, with the bindu at the centre. */}
+        <svg className="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <circle cx="15" cy="15" r="12" fill="none" stroke="var(--haldi)" strokeWidth="3" strokeDasharray="0.9 1.893" />
+          <circle cx="15" cy="15" r="5.5" fill="none" stroke="var(--ink)" strokeWidth="1.2" />
+          <circle cx="15" cy="15" r="1.6" fill="var(--sindoor)" />
+        </svg>
+        <span className="brand-name">JyotishNet</span>
+        <span className="brand-tag">{t("Jyotisha workbench")}</span>
+      </div>
+      <div role="group" aria-label={t("Language")} className="lang-switch">
+        {LANGS.map((l) => (
+          <button key={l.id} type="button" lang={l.id} aria-pressed={lang === l.id}
+            onClick={() => setLangState(l.id)}>{l.label}</button>
+        ))}
+      </div>
+    </header>
     <main className="bench">
       <header className="bench-head">
         <div className="title-block">
-          <div className="product-row">
-            <p className="product">{t("JyotishNet workbench")}</p>
-            <div role="group" aria-label={t("Language")} className="segmented quiet lang-switch">
-              {LANGS.map((l) => (
-                <button key={l.id} type="button" lang={l.id} aria-pressed={lang === l.id}
-                  onClick={() => setLangState(l.id)}>{l.label}</button>
-              ))}
-            </div>
-          </div>
+          <p className="eyebrow">{t("Birth chart")}</p>
           <h1>{name}</h1>
           <p className="birth-line">
             {t("Born {when} local time", { when: prettyLocal(parseLocal(birth.local_datetime)) })},
@@ -233,6 +247,27 @@ export default function Workbench() {
               </span>
             )}
           </p>
+          {shown && (
+            <dl className="key-facts">
+              <div>
+                <dt>{grahaName("La")}</dt>
+                <dd className="kf-main">{signName(shown.lagna.sign)} {dms(shown.lagna.degree)}</dd>
+                <dd>{term(shown.lagna.nakshatra)}</dd>
+              </div>
+              <div>
+                <dt>{grahaName("Mo")}</dt>
+                <dd className="kf-main">{signName(shown.grahas.Mo.sign)} {dms(shown.grahas.Mo.degree)}</dd>
+                <dd>{term(shown.grahas.Mo.nakshatra)} {shown.grahas.Mo.pada}</dd>
+              </div>
+              {running.length > 1 && (
+                <div>
+                  <dt>{t("Mahadasha")}</dt>
+                  <dd className="kf-main">{grahaName(running[0].lord)}</dd>
+                  <dd>{t("Antardasha")}: {grahaName(running[1].lord)}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           {lang !== "en" && (
             <p className="muted small lang-note">
               {t("Book titles in source citations and the checks' technical details stay in English.")}
@@ -366,5 +401,6 @@ export default function Workbench() {
       {rectify && <IndicativePanel periods={indicative.data?.periods ?? null} loading={indicative.loading}
         ruleSet={ruleSet} />}
     </main>
+    </>
   );
 }

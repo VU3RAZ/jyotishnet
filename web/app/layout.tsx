@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { Metadata } from "next";
-import "@fontsource/hind/400.css";
-import "@fontsource/hind/500.css";
-import "@fontsource/hind/600.css";
-import "@fontsource/martel/400.css";
-import "@fontsource/martel/700.css";
+// Tiro Devanagari Hindi (headings, drafts) and Mukta (text), both in Latin and
+// Devanagari, bundled so the desktop app needs no network. SIL Open Font License.
+import "@fontsource/tiro-devanagari-hindi/400.css";
+import "@fontsource/tiro-devanagari-hindi/400-italic.css";
+import "@fontsource/mukta/400.css";
+import "@fontsource/mukta/500.css";
+import "@fontsource/mukta/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

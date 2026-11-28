@@ -61,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ImportError
         import webview
         webview.create_window(TITLE, url, width=1360, height=900, min_size=(420, 600),
-                              background_color="#eef0ea", text_select=True)
+                              background_color="#f3ebdc", text_select=True)
         webview.start(private_mode=False)     # keeps localStorage (language, events) between runs
     except Exception:                          # no pywebview or no WebView2: the browser instead
         webbrowser.open(url)

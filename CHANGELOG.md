@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **The Pothi look (prototype).** The workbench is restyled after the design direction
+  of 28 November: handmade-paper ground and lamp-black ink, turmeric gold for what is
+  chosen, sindoor for the Lagna and what goes against the native, tulsi green for what
+  favours, double rules as in a manuscript, and the time ribbon as the night sky over
+  the birth moment. Type is Tiro Devanagari Hindi for headings, names and reading
+  drafts and Mukta for text, both drawn for Latin and Devanagari and bundled (SIL Open
+  Font License), so Hindi and Marathi set as well as English and the desktop app needs
+  no network. A window bar carries the nakshatra-ring mark and the language choice;
+  the native's Lagna, Moon and running mahadasha sit under the name.
+
 - **Engine text in Hindi and Marathi.** Reading drafts, the "Why" reasons, the fact
   list, notes and disclaimers, yoga summaries and evidence, rectification reasons and
   the birth-record warnings now come in the chosen language (API: `?lang=hi|mr` on

@@ -4,7 +4,6 @@
 export const MR: Record<string, string> = {
   // Workbench
   "The events could not be saved with the chart: {why}": "घटना कुंडलीसोबत जतन करता आल्या नाहीत: {why}",
-  "JyotishNet workbench": "ज्योतिषनेट वर्कबेंच",
   "Language": "भाषा",
   "Born {when} local time": "जन्म {when} स्थानिक वेळ",
   "N": "उ",
@@ -438,4 +437,6 @@ export const MR: Record<string, string> = {
   "{n} min": "{n} मि",
   "{n} s": "{n} से",
   "Book titles in source citations and the checks' technical details stay in English.": "स्रोत संदर्भांतील ग्रंथांची नावे आणि तपासण्यांचे तांत्रिक तपशील इंग्रजीत राहतात.",
+  "Jyotisha workbench": "ज्योतिष कार्यशाळा",
+  "Birth chart": "जन्म कुंडली",
 };
