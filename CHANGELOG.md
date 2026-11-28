@@ -11,6 +11,17 @@
   Font License), so Hindi and Marathi set as well as English and the desktop app needs
   no network. A window bar carries the nakshatra-ring mark and the language choice;
   the native's Lagna, Moon and running mahadasha sit under the name.
+- **Two columns, as in the design.** The native on the left (name, key facts, the
+  birth form folded under "Change birth details", a graha table with houses); the
+  ribbon and the two charts on the right. One column below 1100 px.
+- **About box** with the version, the AGPL licence in plain words, the link to the
+  source, and the Swiss Ephemeris and font credits. `/health` now reports the version.
+- **Desktop program:** the window fits the screen it opens on (maximized where the full
+  1360 x 900 does not fit); the nakshatra-ring icon (`packaging/make_icon.py`); a
+  Windows installer (`packaging/jyotishnet.iss`, Inno Setup) that installs per user
+  without an administrator prompt, adds Start-menu and optional desktop shortcuts, and
+  whose uninstaller keeps the saved charts in `%APPDATA%\JyotishNet`. CI builds the
+  installer, installs it, checks the program answers and uninstalls it.
 
 - **Engine text in Hindi and Marathi.** Reading drafts, the "Why" reasons, the fact
   list, notes and disclaimers, yoga summaries and evidence, rectification reasons and

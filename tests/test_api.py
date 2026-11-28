@@ -3,13 +3,14 @@
 from fastapi.testclient import TestClient
 
 from jyotishnet_api.main import app
+from jyotishnet_engine import __version__
 
 client = TestClient(app)
 BIRTH = {"local_datetime": "1990-01-15T06:30:00", "latitude": 28.61, "longitude": 77.21}
 
 
 def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/health").json() == {"status": "ok", "version": __version__}
 
 
 def test_chart():

@@ -819,3 +819,33 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
   .native { grid-template-rows: none; }
   .native .graha-list { grid-column: auto; grid-row: auto; overflow-x: auto; }
 }
+
+/* About: the licence and the source, a page of the pothi. */
+.bar-end { display: flex; align-items: center; gap: 1.1rem; }
+.bar-sep { color: var(--rule-strong); }
+.about-open {
+  background: none; border: 1px solid var(--rule-strong); color: var(--ink); border-radius: 2px;
+  padding: 0.3rem 0.9rem; min-height: 2.25rem; cursor: pointer;
+}
+.about-open:hover { border-color: var(--haldi); }
+.about {
+  max-width: min(34rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--rule-strong);
+  background: var(--paper); color: var(--ink); border-radius: 2px;
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--rule-strong), 0 18px 50px rgba(43, 33, 24, 0.3);
+}
+.about::backdrop { background: rgba(29, 33, 64, 0.45); }
+.about-body { padding: 1.6rem 2rem 1.5rem; display: grid; gap: 0.6rem; }
+.about-body p { margin: 0; }
+.about-mark { justify-self: center; }
+.about h2 { text-align: center; font-weight: 400; font-size: 1.7rem; }
+.about-version { font-family: var(--sans); font-size: 1rem; color: var(--muted); }
+.about h3 {
+  font-family: var(--serif); font-weight: 400; font-size: 1.1rem; margin: 0.6rem 0 0;
+  padding-top: 0.6rem; border-top: 3px double var(--rule-strong);
+}
+.about-caution { color: var(--muted); font-size: var(--step--1); text-align: center; }
+.about ul { margin: 0; padding-left: 1.1rem; }
+.about a { color: var(--haldi-ink); }
+.about form { justify-self: end; margin-top: 0.5rem; }
+.about .primary { background: var(--ink); color: var(--surface); border: 0; border-radius: 2px; padding: 0.5rem 1.2rem; cursor: pointer; }
+@media (max-width: 820px) { .bar-sep { display: none; } }

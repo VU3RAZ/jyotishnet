@@ -441,4 +441,13 @@ export const MR: Record<string, string> = {
   "Birth chart": "जन्म कुंडली",
   "Change birth details": "जन्म तपशील बदला",
   "Grahas": "ग्रह",
+  "About": "परिचय",
+  "A workbench for Jyotisha: charts and vargas, birth-time rectification, yogas, strengths, dashas and readings, each drawn from the classical texts it cites.": "ज्योतिषाची कार्यशाळा: कुंडली आणि वर्ग, जन्मवेळ शोधन, योग, बल, दशा आणि फलादेश, प्रत्येक ज्या शास्त्रीय ग्रंथांचा उल्लेख करतो त्यांतून घेतलेले.",
+  "Yoga and event rules are drafts awaiting review by a Jyotish scholar. A reading shows what the texts weigh for a topic, not what will happen.": "योग आणि घटनांचे नियम हे प्रारूप आहेत, ज्योतिष विद्वानाच्या पुनरावलोकनाच्या प्रतीक्षेत. फलादेश सांगतो की ग्रंथ एखाद्या विषयात काय तोलतात, काय घडेल ते नव्हे.",
+  "Licence and source": "परवाना आणि स्रोत कोड",
+  "JyotishNet is free software under the GNU Affero General Public License, version 3 or later. You may use, study, share and change it; whoever passes it on, or lets others use it over a network, must offer them its source code.": "JyotishNet हे GNU Affero General Public License, आवृत्ती 3 किंवा नंतरच्या अंतर्गत मुक्त सॉफ्टवेअर आहे. तुम्ही ते वापरू, अभ्यासू, वाटू आणि बदलू शकता; जो ते पुढे देतो, किंवा इतरांना नेटवर्कवर वापरू देतो, त्याने त्यांना त्याचा स्रोत कोड दिला पाहिजे.",
+  "Made with": "यांनी बनवले",
+  "Swiss Ephemeris by Astrodienst, under the AGPL": "Astrodienst चे स्विस एफेमेरिस, AGPL अंतर्गत",
+  "Tiro Devanagari Hindi and Mukta type, under the SIL Open Font License": "Tiro Devanagari Hindi आणि Mukta अक्षरे, SIL Open Font License अंतर्गत",
+  "Close": "बंद करा",
 };

@@ -119,7 +119,7 @@ def _iso(jd: float) -> str:
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok"}
+    return {"status": "ok", "version": __version__}
 
 
 @app.post("/v1/chart")

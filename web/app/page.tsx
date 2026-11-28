@@ -25,6 +25,7 @@ import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
 import { IndicativePanel } from "@/components/IndicativePanel";
 import { GrahaList } from "@/components/GrahaList";
+import { AboutBox } from "@/components/AboutBox";
 import { dms, GRAHA_ORDER, placements } from "@/lib/jyotish";
 import { PRESETS } from "@/lib/presets";
 import { formatLocal, parseLocal, prettyDate, prettyLocal, toUtcIso } from "@/lib/time";
@@ -221,11 +222,15 @@ export default function Workbench() {
         <span className="brand-name">JyotishNet</span>
         <span className="brand-tag">{t("Jyotisha workbench")}</span>
       </div>
-      <div role="group" aria-label={t("Language")} className="lang-switch">
-        {LANGS.map((l) => (
-          <button key={l.id} type="button" lang={l.id} aria-pressed={lang === l.id}
-            onClick={() => setLangState(l.id)}>{l.label}</button>
-        ))}
+      <div className="bar-end">
+        <div role="group" aria-label={t("Language")} className="lang-switch">
+          {LANGS.map((l) => (
+            <button key={l.id} type="button" lang={l.id} aria-pressed={lang === l.id}
+              onClick={() => setLangState(l.id)}>{l.label}</button>
+          ))}
+        </div>
+        <span className="bar-sep" aria-hidden="true">॥</span>
+        <AboutBox />
       </div>
     </header>
     <main className="bench">

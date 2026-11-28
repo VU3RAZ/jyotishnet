@@ -42,6 +42,13 @@ async def main() -> int:
         await page.goto(URL)
         await page.wait_for_selector(".chart-svg")
         await step("load", 1500)
+        # About: the version, the licence and a link to the source (AGPL).
+        await page.click("button.about-open")
+        await page.wait_for_selector("dialog.about[open] a[href='https://github.com/VU3RAZ/jyotishnet']")
+        await page.wait_for_selector("dialog.about .about-version")
+        await page.click("dialog.about button:has-text('Close')")
+        await page.wait_for_selector("dialog.about:not([open])", state="attached")
+        await step("about box")
 
         for style in ["South Indian", "North Indian"]:
             for v in VARGAS:
