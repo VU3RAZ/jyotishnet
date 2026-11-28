@@ -772,3 +772,50 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
   .brand-tag { display: none; }
   .key-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Two columns, as in the design: the native on the left, the sky on the right. */
+.bench-body {
+  display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr);
+  gap: 2.25rem; align-items: start;
+}
+.bench-body > * { min-width: 0; }
+.native { display: grid; gap: 1.25rem; }
+.native .key-facts { max-width: none; }
+.sky { display: grid; gap: 1.1rem; }
+.sky .charts { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+
+.edit-birth > summary {
+  cursor: pointer; color: var(--haldi-ink); text-decoration: underline; text-underline-offset: 3px;
+  width: fit-content; min-height: 2rem; display: flex; align-items: center; gap: 0.4rem;
+}
+.edit-birth > summary::marker, .edit-birth > summary::-webkit-details-marker { display: none; content: ""; }
+.edit-birth > summary::before { content: "+"; text-decoration: none; display: inline-block; width: 0.8rem; }
+.edit-birth[open] > summary::before { content: "−"; }
+.edit-birth .birth-form {
+  margin-top: 0.6rem; padding: 0.9rem 1rem; background: var(--surface); border: 1px solid var(--rule);
+}
+.edit-birth .field.preset select, .edit-birth .field.wide input { width: 100%; }
+.edit-birth .field.preset, .edit-birth .field.wide { flex-basis: 100%; }
+
+.graha-list { background: var(--surface); border: 1px solid var(--rule); padding: 0.8rem 1.1rem 0.5rem; }
+.graha-list h2 { font-size: 1.2rem; font-weight: 400; margin-bottom: 0.2rem; }
+.graha-list table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.graha-list th, .graha-list td { text-align: left; padding: 0.28rem 0.5rem 0.28rem 0; border-top: 1px solid #e6dbc7; white-space: nowrap; }
+.graha-list thead th { border-top: 0; color: var(--muted); font-weight: 500; font-size: 0.8rem; }
+.graha-list tbody th { font-weight: 500; }
+.graha-list .num { text-align: right; padding-right: 0; }
+.graha-list td:nth-child(4), .graha-list th:nth-child(4) { padding-left: 0.9rem; }
+.graha-list .lagna-row th { color: var(--sindoor); }
+.graha-list .dig.own { color: var(--leaf); }
+
+@media (max-width: 1100px) {
+  .bench-body { grid-template-columns: 1fr; }
+  .native { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-items: start; gap: 1.25rem 2rem; }
+  .native .title-block, .native .edit-birth { grid-column: 1; }
+  .native .graha-list { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 760px) {
+  .native { grid-template-columns: 1fr; }
+  .native { grid-template-rows: none; }
+  .native .graha-list { grid-column: auto; grid-row: auto; overflow-x: auto; }
+}

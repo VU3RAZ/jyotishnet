@@ -24,6 +24,7 @@ import { AshtakavargaView } from "@/components/AshtakavargaView";
 import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
 import { IndicativePanel } from "@/components/IndicativePanel";
+import { GrahaList } from "@/components/GrahaList";
 import { dms, GRAHA_ORDER, placements } from "@/lib/jyotish";
 import { PRESETS } from "@/lib/presets";
 import { formatLocal, parseLocal, prettyDate, prettyLocal, toUtcIso } from "@/lib/time";
@@ -228,115 +229,122 @@ export default function Workbench() {
       </div>
     </header>
     <main className="bench">
-      <header className="bench-head">
-        <div className="title-block">
-          <p className="eyebrow">{t("Birth chart")}</p>
-          <h1>{name}</h1>
-          <p className="birth-line">
-            {t("Born {when} local time", { when: prettyLocal(parseLocal(birth.local_datetime)) })},
-            {" "}{Math.abs(birth.latitude).toFixed(2)}° {birth.latitude >= 0 ? t("N") : t("S")},
-            {" "}{Math.abs(birth.longitude).toFixed(2)}° {birth.longitude >= 0 ? t("E") : t("W")}
-            {(mode === "rectify" ? chart : natal.data) &&
-              t(", ayanamsa {deg}° (Lahiri)", { deg: (mode === "rectify" ? chart : natal.data)!.ayanamsa.toFixed(4) })}
-            {chart?.source && (
-              <span className="engine-note" data-engine={chart.source}
-                title={chart.source === "browser"
-                  ? t("Swiss Ephemeris running in this browser (WebAssembly); same results as the API")
-                  : t("The browser engine could not start; charts come from the API")}>
-                {" "}· {chart.source === "browser" ? t("computed in this browser") : t("computed by the API")}
-              </span>
-            )}
-          </p>
-          {shown && (
-            <dl className="key-facts">
-              <div>
-                <dt>{grahaName("La")}</dt>
-                <dd className="kf-main">{signName(shown.lagna.sign)} {dms(shown.lagna.degree)}</dd>
-                <dd>{term(shown.lagna.nakshatra)}</dd>
-              </div>
-              <div>
-                <dt>{grahaName("Mo")}</dt>
-                <dd className="kf-main">{signName(shown.grahas.Mo.sign)} {dms(shown.grahas.Mo.degree)}</dd>
-                <dd>{term(shown.grahas.Mo.nakshatra)} {shown.grahas.Mo.pada}</dd>
-              </div>
-              {running.length > 1 && (
-                <div>
-                  <dt>{t("Mahadasha")}</dt>
-                  <dd className="kf-main">{grahaName(running[0].lord)}</dd>
-                  <dd>{t("Antardasha")}: {grahaName(running[1].lord)}</dd>
-                </div>
+      <div className="bench-body">
+        <aside className="native">
+          <div className="title-block">
+            <p className="eyebrow">{t("Birth chart")}</p>
+            <h1>{name}</h1>
+            <p className="birth-line">
+              {t("Born {when} local time", { when: prettyLocal(parseLocal(birth.local_datetime)) })},
+              {" "}{Math.abs(birth.latitude).toFixed(2)}° {birth.latitude >= 0 ? t("N") : t("S")},
+              {" "}{Math.abs(birth.longitude).toFixed(2)}° {birth.longitude >= 0 ? t("E") : t("W")}
+              {(mode === "rectify" ? chart : natal.data) &&
+                t(", ayanamsa {deg}° (Lahiri)", { deg: (mode === "rectify" ? chart : natal.data)!.ayanamsa.toFixed(4) })}
+              {chart?.source && (
+                <span className="engine-note" data-engine={chart.source}
+                  title={chart.source === "browser"
+                    ? t("Swiss Ephemeris running in this browser (WebAssembly); same results as the API")
+                    : t("The browser engine could not start; charts come from the API")}>
+                  {" "}· {chart.source === "browser" ? t("computed in this browser") : t("computed by the API")}
+                </span>
               )}
-            </dl>
-          )}
-          {lang !== "en" && (
-            <p className="muted small lang-note">
-              {t("Book titles in source citations and the checks' technical details stay in English.")}
             </p>
+            {shown && (
+              <dl className="key-facts">
+                <div>
+                  <dt>{grahaName("La")}</dt>
+                  <dd className="kf-main">{signName(shown.lagna.sign)} {dms(shown.lagna.degree)}</dd>
+                  <dd>{term(shown.lagna.nakshatra)}</dd>
+                </div>
+                <div>
+                  <dt>{grahaName("Mo")}</dt>
+                  <dd className="kf-main">{signName(shown.grahas.Mo.sign)} {dms(shown.grahas.Mo.degree)}</dd>
+                  <dd>{term(shown.grahas.Mo.nakshatra)} {shown.grahas.Mo.pada}</dd>
+                </div>
+                {running.length > 1 && (
+                  <div>
+                    <dt>{t("Mahadasha")}</dt>
+                    <dd className="kf-main">{grahaName(running[0].lord)}</dd>
+                    <dd>{t("Antardasha")}: {grahaName(running[1].lord)}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {lang !== "en" && (
+              <p className="muted small lang-note">
+                {t("Book titles in source citations and the checks' technical details stay in English.")}
+              </p>
+            )}
+          </div>
+          <details className="edit-birth">
+            <summary>{t("Change birth details")}</summary>
+            <BirthForm key={`${name}-${birth.local_datetime}`} name={name} birth={birth}
+              onSubmit={(n, b, preset) => {
+                // A preset is another person: detach the saved chart so its events stay its own.
+                if (preset) remember(null);
+                setName(n); setBirth(b); setOffset(0);
+              }} />
+          </details>
+          {shown && <GrahaList chart={shown} />}
+        </aside>
+        <div className="sky">
+        <nav className="mode-bar" aria-label={t("What the slider moves")}>
+          <div role="group" aria-label={t("Mode")} className="segmented">
+            <button type="button" aria-pressed={mode === "rectify"} onClick={() => switchMode("rectify")}>
+              {t("Rectify birth time")}
+            </button>
+            <button type="button" aria-pressed={mode === "transit"} onClick={() => switchMode("transit")}>
+              {t("Transits")}
+            </button>
+          </div>
+          <div role="group" aria-label={t("Chart style")} className="segmented quiet">
+            <button type="button" aria-pressed={style === "north"} onClick={() => setStyle("north")}>{t("North Indian")}</button>
+            <button type="button" aria-pressed={style === "south"} onClick={() => setStyle("south")}>{t("South Indian")}</button>
+          </div>
+        </nav>
+
+        <TimeRibbon value={offset} onChange={setOffset} range={range}
+          ranges={mode === "rectify" ? RECTIFY_RANGES : TRANSIT_RANGES}
+          onRange={(r) => { setRange(r); setOffset((o) => Math.max(-r.seconds, Math.min(r.seconds, o))); }}
+          momentMs={momentMs}
+          boundaries={mode === "rectify" ? bounds.data?.changes ?? [] : []}
+          highlightKeys={mode === "rectify"
+            ? [{ key: "D1.lagna", label: t("the Lagna"), strong: true },
+               { key: `D${varga}.lagna`, label: t("the D{n} Lagna", { n: varga }), strong: false }]
+            : []}
+          nudges={nudges} zeroLabel={mode === "rectify" ? t("recorded time") : t("now")}
+          curve={rectify && events.length ? curve.data : null} />
+
+        {error && (
+          <p className="service-error" role="alert">
+            {t("The calculation service did not answer ({error}). Start it with", { error: String(error) })}
+            {" "}<code>uvicorn jyotishnet_api.main:app --port 8000</code> {t("and try again.")}
+          </p>
+        )}
+
+        <section className="charts" aria-live="off">
+          {left && (
+            <ChartCard title={mode === "rectify" ? t("Rasi (D1)") : t("Birth chart (D1)")} style={style}
+              lagnaSign={left.lagnaSign} bySign={left.bySign} degrees={left.degrees} centre={t("Rasi")} />
           )}
+          {right && (
+            mode === "rectify" ? (
+              <ChartCard title={`D${varga}`} style={style} lagnaSign={right.lagnaSign} bySign={right.bySign}
+                varga={varga} onVarga={setVarga} centre={`D${varga}`} />
+            ) : (
+              <ChartCard title={t("Transits over the birth chart")} style={style} lagnaSign={right.lagnaSign}
+                bySign={right.bySign} note={prettyDate(toUtcIso(momentMs, birth.utc_offset_hours) + "Z")}
+                centre={t("Gochara")} />
+            )
+          )}
+          {!left && !error && <p className="muted">{t("Casting the chart…")}</p>}
+        </section>
         </div>
-        <BirthForm key={`${name}-${birth.local_datetime}`} name={name} birth={birth}
-          onSubmit={(n, b, preset) => {
-            // A preset is another person: detach the saved chart so its events stay its own.
-            if (preset) remember(null);
-            setName(n); setBirth(b); setOffset(0);
-          }} />
-      </header>
+      </div>
 
       <LibraryPanel name={name} birth={birth} events={events} savedId={savedId}
         eventNames={Object.fromEntries(rules.map((r) => [r.id, eventName(r.id, r.name)]))}
         onOpen={openSaved} onSaved={(c) => remember(c)} onForget={() => remember(null)} />
-
-      <nav className="mode-bar" aria-label={t("What the slider moves")}>
-        <div role="group" aria-label={t("Mode")} className="segmented">
-          <button type="button" aria-pressed={mode === "rectify"} onClick={() => switchMode("rectify")}>
-            {t("Rectify birth time")}
-          </button>
-          <button type="button" aria-pressed={mode === "transit"} onClick={() => switchMode("transit")}>
-            {t("Transits")}
-          </button>
-        </div>
-        <div role="group" aria-label={t("Chart style")} className="segmented quiet">
-          <button type="button" aria-pressed={style === "north"} onClick={() => setStyle("north")}>{t("North Indian")}</button>
-          <button type="button" aria-pressed={style === "south"} onClick={() => setStyle("south")}>{t("South Indian")}</button>
-        </div>
-      </nav>
-
-      <TimeRibbon value={offset} onChange={setOffset} range={range}
-        ranges={mode === "rectify" ? RECTIFY_RANGES : TRANSIT_RANGES}
-        onRange={(r) => { setRange(r); setOffset((o) => Math.max(-r.seconds, Math.min(r.seconds, o))); }}
-        momentMs={momentMs}
-        boundaries={mode === "rectify" ? bounds.data?.changes ?? [] : []}
-        highlightKeys={mode === "rectify"
-          ? [{ key: "D1.lagna", label: t("the Lagna"), strong: true },
-             { key: `D${varga}.lagna`, label: t("the D{n} Lagna", { n: varga }), strong: false }]
-          : []}
-        nudges={nudges} zeroLabel={mode === "rectify" ? t("recorded time") : t("now")}
-        curve={rectify && events.length ? curve.data : null} />
-
-      {error && (
-        <p className="service-error" role="alert">
-          {t("The calculation service did not answer ({error}). Start it with", { error: String(error) })}
-          {" "}<code>uvicorn jyotishnet_api.main:app --port 8000</code> {t("and try again.")}
-        </p>
-      )}
-
-      <section className="charts" aria-live="off">
-        {left && (
-          <ChartCard title={mode === "rectify" ? t("Rasi (D1)") : t("Birth chart (D1)")} style={style}
-            lagnaSign={left.lagnaSign} bySign={left.bySign} degrees={left.degrees} centre={t("Rasi")} />
-        )}
-        {right && (
-          mode === "rectify" ? (
-            <ChartCard title={`D${varga}`} style={style} lagnaSign={right.lagnaSign} bySign={right.bySign}
-              varga={varga} onVarga={setVarga} centre={`D${varga}`} />
-          ) : (
-            <ChartCard title={t("Transits over the birth chart")} style={style} lagnaSign={right.lagnaSign}
-              bySign={right.bySign} note={prettyDate(toUtcIso(momentMs, birth.utc_offset_hours) + "Z")}
-              centre={t("Gochara")} />
-          )
-        )}
-        {!left && !error && <p className="muted">{t("Casting the chart…")}</p>}
-      </section>
 
       {rectify && (
         <EventPanel rules={rules} events={events} loading={checks.loading || curve.loading}

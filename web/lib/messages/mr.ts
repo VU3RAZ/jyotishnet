@@ -439,4 +439,6 @@ export const MR: Record<string, string> = {
   "Book titles in source citations and the checks' technical details stay in English.": "स्रोत संदर्भांतील ग्रंथांची नावे आणि तपासण्यांचे तांत्रिक तपशील इंग्रजीत राहतात.",
   "Jyotisha workbench": "ज्योतिष कार्यशाळा",
   "Birth chart": "जन्म कुंडली",
+  "Change birth details": "जन्म तपशील बदला",
+  "Grahas": "ग्रह",
 };

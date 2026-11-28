@@ -439,4 +439,6 @@ export const HI: Record<string, string> = {
   "Book titles in source citations and the checks' technical details stay in English.": "स्रोत उद्धरणों में ग्रंथों के नाम और जाँचों के तकनीकी विवरण अंग्रेज़ी में रहते हैं।",
   "Jyotisha workbench": "ज्योतिष कार्यशाला",
   "Birth chart": "जन्म कुंडली",
+  "Change birth details": "जन्म विवरण बदलें",
+  "Grahas": "ग्रह",
 };

@@ -17,6 +17,13 @@ URL = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000"
 VARGAS = ["2", "3", "4", "7", "10", "12", "16", "20", "24", "27", "30", "40", "45", "60", "9"]
 
 
+async def open_birth_form(page) -> None:
+    """The birth form sits folded under "Change birth details"; open it by its summary."""
+    if not await page.evaluate("document.querySelector('.edit-birth').open"):
+        await page.click(".edit-birth > summary")
+    await page.wait_for_selector(".birth-form", state="visible")
+
+
 async def main() -> int:
     errors: list[str] = []
     async with async_playwright() as p:
@@ -78,6 +85,7 @@ async def main() -> int:
                 await page.wait_for_selector(".reading-factors tbody tr:first-child button[aria-pressed=true]")
                 # The default chart (1869) is past its 120-year Vimshottari cycle today: the panel says so.
                 await page.wait_for_selector(".reading-periods p:has-text('120-year cycle')")
+                await open_birth_form(page)
                 await page.select_option(".field.preset select", label="P. V. R. Narasimha Rao")
                 await page.wait_for_function("document.querySelectorAll('.reading-periods li').length === 2")
                 await page.select_option(".field.preset select", label="Mahatma Gandhi")
@@ -128,6 +136,7 @@ async def main() -> int:
         await step("back to rectify", 1500)
 
         # Time-zone warning in the birth form (1943 Delhi at +5:30: war time was +6:30).
+        await open_birth_form(page)
         await page.fill(".birth-form input[type=date]", "1943-05-01")
         await page.fill(".birth-form label:has-text('Latitude') input", "28.61")
         await page.fill(".birth-form label:has-text('Longitude') input", "77.21")
@@ -187,6 +196,7 @@ async def main() -> int:
         await page.click("summary:has-text('Saved charts and notes')")
         await page.wait_for_selector(".library-list li[aria-current=true]:has-text('3 life events')")
         await step("saved chart and its events reopen after a reload")
+        await open_birth_form(page)
         await page.select_option(".field.preset select", index=2)
         await page.wait_for_function("(s) => document.querySelector('h1').innerText.trim() !== s", arg=saved)
         await page.wait_for_selector(".events-stored:has-text('Kept in this browser only')")
