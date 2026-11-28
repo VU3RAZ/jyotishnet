@@ -57,6 +57,38 @@ jobs:
         run: "'{0:N0} MB' -f ((Get-ChildItem dist\\JyotishNet -Recurse | Measure-Object Length -Sum).Sum / 1MB)"
       - uses: actions/upload-artifact@v4
         with: {name: JyotishNet-windows, path: dist/JyotishNet}
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $version = (Select-String -Path pyproject.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          & $iscc /Qp "/DAppVersion=$version" packaging\jyotishnet.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem dist\*-setup.exe | ForEach-Object { "{0}  {1:N0} MB" -f $_.Name, ($_.Length / 1MB) }
+      - name: The installer installs, starts and uninstalls, keeping the saved charts
+        shell: pwsh
+        run: |
+          $setup = (Get-ChildItem dist\*-setup.exe)[0].FullName
+          Start-Process $setup -ArgumentList "/VERYSILENT /CURRENTUSER /SUPPRESSMSGBOXES /NORESTART" -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\JyotishNet\JyotishNet.exe"
+          if (-not (Test-Path $exe)) { throw "not installed at $exe" }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\JyotishNet.lnk")) { throw "no Start-menu shortcut" }
+          $p = Start-Process $exe -ArgumentList "--serve 8766" -PassThru
+          $ok = $false
+          foreach ($i in 1..60) { try { Invoke-RestMethod http://127.0.0.1:8766/api/health | Out-Null; $ok = $true; break } catch { Start-Sleep 1 } }
+          Stop-Process $p -Force
+          if (-not $ok) { throw "installed program did not answer" }
+          New-Item -ItemType Directory -Force "$env:APPDATA\JyotishNet" | Out-Null
+          Set-Content "$env:APPDATA\JyotishNet\keep-me.txt" "saved charts"
+          Start-Sleep 2
+          Start-Process "$env:LOCALAPPDATA\Programs\JyotishNet\unins000.exe" -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          Start-Sleep 3
+          if (Test-Path $exe) { throw "still installed after uninstall" }
+          if (-not (Test-Path "$env:APPDATA\JyotishNet\keep-me.txt")) { throw "uninstall removed the user's data" }
+          "installed, answered, uninstalled; user data kept"
+      - uses: actions/upload-artifact@v4
+        with: {name: JyotishNet-windows-installer, path: dist/*-setup.exe}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: window-screenshot, path: window.png, if-no-files-found: ignore}
