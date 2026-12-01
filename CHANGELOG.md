@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0: desktop program, Hindi and Marathi, classical rectification rules
 
 - **The Pothi look (prototype).** The workbench is restyled after the design direction
   of 28 November: handmade-paper ground and lamp-black ink, turmeric gold for what is

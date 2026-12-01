@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: AGPL-3.0-or-later
 ; Windows installer for JyotishNet (Inno Setup 6). Built in CI:
-;   iscc /DAppVersion=1.0.0 packaging\jyotishnet.iss
+;   iscc /DAppVersion=1.1.0 packaging\jyotishnet.iss
 ; Installs for the current user, so no administrator prompt. Saved charts live in
 ; %APPDATA%\JyotishNet and are never removed by the uninstaller.
 

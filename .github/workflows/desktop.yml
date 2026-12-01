@@ -5,14 +5,23 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ["v*"]
     paths: ["src/**", "web/**", "packaging/**", ".github/workflows/desktop.yml", "pyproject.toml"]
 
 jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: A release tag matches the version in pyproject.toml
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path pyproject.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ("v$version" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} but pyproject.toml says $version" }
       - uses: actions/setup-node@v4
         with: {node-version: 20, cache: npm, cache-dependency-path: web/package-lock.json}
       - uses: actions/setup-python@v5
@@ -92,3 +101,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: window-screenshot, path: window.png, if-no-files-found: ignore}
+      - name: Publish the GitHub Release with the installer
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.Substring(1)
+          $lines = Get-Content CHANGELOG.md -Encoding utf8
+          $start = ($lines | Select-String -Pattern "^## $([regex]::Escape($version))[: ]").LineNumber
+          if (-not $start) { throw "no CHANGELOG.md section for $version" }
+          $rest = $lines[$start..($lines.Count - 1)]
+          $end = ($rest | Select-String -Pattern '^## ' | Select-Object -First 1).LineNumber
+          $section = if ($end) { $rest[0..($end - 2)] } else { $rest }
+          $intro = @(
+            "**Windows:** download ``JyotishNet-$version-setup.exe`` below and run it. It installs for your user only, with no administrator prompt.",
+            "The installer is not yet code-signed, so Windows SmartScreen may warn: choose **More info**, then **Run anyway**. Your browser may also ask whether to keep the download.",
+            "**macOS and Linux:** clone the repository and run ``./scripts/start.sh`` (needs Python 3.11+ and Node.js 20+).",
+            "")
+          ($intro + $section) -join "`n" | Set-Content release-notes.md -Encoding utf8
+          gh release create $tag (Get-ChildItem dist\*-setup.exe).FullName --title "JyotishNet $version" --notes-file release-notes.md

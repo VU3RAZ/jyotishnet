@@ -106,7 +106,13 @@ behind the slider about 3 ms; a ±60 minute boundary map about 0.1 s.
 
 ## Run the workbench on your computer
 
-Needs Python 3.11+ and Node.js 20+. From the repository folder:
+**Windows program:** download `JyotishNet-<version>-setup.exe` from the
+[latest release](https://github.com/VU3RAZ/jyotishnet/releases/latest) and run it.
+It installs for your user only, needs neither Python nor Node.js, and its
+uninstaller keeps your saved charts. The installer is not yet code-signed, so
+SmartScreen may warn: choose "More info", then "Run anyway".
+
+**From the source**, on any system. Needs Python 3.11+ and Node.js 20+. From the repository folder:
 
 - macOS or Linux: `./scripts/start.sh`
 - Windows: double-click `scripts\start.bat`
