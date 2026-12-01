@@ -11,3 +11,6 @@ node_modules/
 .env
 ephe/
 web/out/
+
+# Generated model data (jyotishnet_model.synth)
+data/

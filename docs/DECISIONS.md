@@ -21,6 +21,7 @@
 | Calculation location | Deterministic Layer 0 outside the network |
 | Zodiac frame | Lagna rotated to 0 deg for the model |
 | House system for the model's frame (#1) | Whole-sign (`HouseSystem.WHOLE_SIGN`, the `SchoolConfig` default); Sripati, Placidus, Koch, Equal and Porphyry stay selectable (user, 1 Dec 2026) |
+| Synthetic pretraining charts (M5) | `jyotishnet_model.synth`: moment uniform in UT over 1900-2030, latitude uniform within +/-66 deg (the engine's polar limit), longitude uniform; default `SchoolConfig` only for now (`config_id` 0); train and held-out sets from different seeds. Records keep what the engine computed (D1 longitudes, varga signs and degrees, Shadbala, Ashtakavarga, dignity, avasthas, all 56 yoga rules present/cancelled); graph tensors are built from them at load time. About 1.1 KB and 3 ms per chart on one core. Four Nabhasa yogas (Shakata, Vihaga, Gola, Gada) did not occur in 100,000 charts: training must oversample rare yogas (1 Dec 2026) |
 | Vargas encoded by the model | 13: D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D30, D60 |
 | Golden reference | Jagannatha Hora exports in `tests/golden/jhora` (8 charts) |
 | Ayanamsa, nodes, positions | Lahiri, mean nodes, true (geometric) positions: JHora match within 2.2" |
