@@ -1,0 +1,205 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Rahul Sathe
+"""Pretraining (design doc: Training curriculum, stages 1-2; Build roadmap, phase 2).
+
+Trains ``model.PretrainModel`` on synthetic records and checks agreement with the
+engine on a held-out set made from another seed. Phase 2's gate: at least 99.5%
+agreement with the engine on yogas and varga placements of held-out charts.
+
+Defaults follow the design: AdamW, learning rate 3e-4 with cosine decay after a 2%
+warm-up, batch 512 charts, bf16 mixed precision on CUDA.
+
+Usage (on the GPU machine):
+    python -m jyotishnet_model.train --train data/synth/train --heldout data/synth/heldout \\
+        --out runs/pretrain-1 --epochs 3
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import time
+from contextlib import nullcontext
+from dataclasses import asdict
+from pathlib import Path
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader, IterableDataset, get_worker_info
+
+from . import graph, synth
+from .model import (EncoderConfig, PretrainModel, agreement, mask_vargas, targets, task_losses,
+                    total_loss)
+
+GATE = 0.995
+GATE_TASKS = ("yoga", "vsign")
+
+
+class Batches(IterableDataset):
+    """Featurised batches of records. Each epoch reshuffles; workers split the batches."""
+
+    def __init__(self, records: np.ndarray, batch: int, shuffle: bool, seed: int,
+                 with_derived: bool, mask_p: float):
+        self.records, self.batch, self.shuffle = records, batch, shuffle
+        self.seed, self.with_derived, self.mask_p = seed, with_derived, mask_p
+        self.epoch = 0
+
+    def __len__(self) -> int:
+        return math.ceil(len(self.records) / self.batch)
+
+    def __iter__(self):
+        info = get_worker_info()
+        wid, nw = (info.id, info.num_workers) if info else (0, 1)
+        rng = np.random.default_rng((self.seed, self.epoch))
+        order = rng.permutation(len(self.records)) if self.shuffle else np.arange(len(self.records))
+        for b in range(wid, len(self), nw):
+            idx = np.sort(order[b * self.batch:(b + 1) * self.batch])
+            yield collate(self.records[idx], self.with_derived, self.mask_p,
+                          np.random.default_rng((self.seed, self.epoch, b)))
+
+
+def collate(recs: np.ndarray, with_derived: bool, mask_p: float, rng) -> dict:
+    f = graph.featurize(recs, with_derived=with_derived)
+    batch = {k: torch.from_numpy(v) for k, v in f.items()}
+    batch["config_id"] = torch.from_numpy(recs["config_id"].astype(np.int64))
+    mask = rng.random((len(recs), recs["vsign"].shape[1])) < mask_p
+    mask[:, 0] = False                                             # D1 is never hidden
+    batch["mask_varga"] = torch.from_numpy(mask)
+    batch["targets"] = targets(recs)
+    return batch
+
+
+def to_device(batch: dict, device) -> tuple[dict, dict]:
+    tgt = {k: v.to(device, non_blocking=True) for k, v in batch.pop("targets").items()}
+    b = {k: v.to(device, non_blocking=True) for k, v in batch.items()}
+    tgt["mask_varga"] = b["mask_varga"]
+    return mask_vargas(b, b.pop("mask_varga")), tgt
+
+
+def lr_at(step: int, total: int, base: float, warmup: float = 0.02) -> float:
+    w = max(1, int(total * warmup))
+    if step < w:
+        return base * (step + 1) / w
+    return base * 0.5 * (1 + math.cos(math.pi * min(1.0, (step - w) / max(1, total - w))))
+
+
+@torch.no_grad()
+def evaluate(model: PretrainModel, loader, device, amp, limit: int | None = None) -> dict:
+    model.eval()
+    sums: dict[str, list[float]] = {}
+    per_yoga = None
+    n = 0
+    for batch in loader:
+        b, tgt = to_device(batch, device)
+        with amp:
+            pred = model(b)
+        for k, (c, t) in agreement(pred, tgt).items():
+            s = sums.setdefault(k, [0.0, 0.0])
+            s[0] += float(c)
+            s[1] += float(t)
+        ok = ((pred["yoga_present"] > 0).float() == tgt["yoga_present"])
+        pos = tgt["yoga_present"]
+        hits = torch.stack([(ok * pos).sum(0), pos.sum(0), ok.sum(0)]).double().cpu()
+        per_yoga = hits if per_yoga is None else per_yoga + hits
+        n += len(pos)
+        if limit and n >= limit:
+            break
+    model.train()
+    out = {k: c / max(t, 1) for k, (c, t) in sums.items()}
+    out["charts"] = n
+    out["per_yoga"] = {rid: {"recall": (float(per_yoga[0, i] / per_yoga[1, i]) if per_yoga[1, i] else None),
+                             "present": int(per_yoga[1, i]), "accuracy": float(per_yoga[2, i] / n)}
+                       for i, rid in enumerate(synth.RULE_IDS)}
+    out["gate_passed"] = all(out[k] >= GATE for k in GATE_TASKS)
+    return out
+
+
+def main(argv: list[str] | None = None) -> dict:
+    ap = argparse.ArgumentParser(description="JyotishNet pretraining")
+    ap.add_argument("--train", type=Path, required=True)
+    ap.add_argument("--heldout", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--epochs", type=float, default=1.0)
+    ap.add_argument("--batch", type=int, default=512)
+    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 1))
+    ap.add_argument("--mask-p", type=float, default=0.15)
+    ap.add_argument("--eval-every", type=int, default=2000)
+    ap.add_argument("--eval-charts", type=int, default=20000)
+    ap.add_argument("--limit-train", type=int, default=None)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--small", action="store_true", help="tiny model, for tests")
+    a = ap.parse_args(argv)
+
+    torch.manual_seed(a.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    amp = (torch.autocast("cuda", dtype=torch.bfloat16) if device.type == "cuda" else nullcontext())
+    cfg = EncoderConfig(use_derived=False)
+    if a.small:
+        cfg = EncoderConfig(d=32, heads=2, layers=1, varga_layers=1, use_derived=False)
+    a.out.mkdir(parents=True, exist_ok=True)
+
+    meta, train_recs = synth.load(a.train)
+    _, held = synth.load(a.heldout)
+    if meta["rule_ids"] != list(synth.RULE_IDS):
+        raise SystemExit("training data was made with another yoga rule set; regenerate it")
+    if a.limit_train:
+        train_recs = train_recs[: a.limit_train]
+    ds = Batches(train_recs, a.batch, True, a.seed, cfg.use_derived, a.mask_p)
+    held_ds = Batches(held, a.batch, False, 10_000 + a.seed, cfg.use_derived, a.mask_p)
+    kw = dict(batch_size=None, num_workers=a.workers, pin_memory=device.type == "cuda",
+              persistent_workers=False, prefetch_factor=4 if a.workers else None)
+    model = PretrainModel(cfg).to(device)
+    params = sum(p.numel() for p in model.parameters())
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    total = max(1, int(len(ds) * a.epochs))
+    log = (a.out / "log.jsonl").open("a")
+    (a.out / "config.json").write_text(json.dumps({
+        "args": {k: str(v) for k, v in vars(a).items()}, "encoder": asdict(cfg), "params": params,
+        "train_charts": len(train_recs), "heldout_charts": len(held), "data": meta,
+        "torch": torch.__version__, "device": str(device)}, indent=1))
+    print(f"{params / 1e6:.2f}M parameters, {len(train_recs)} charts, {total} steps on {device}")
+
+    step, t0, last = 0, time.time(), {}
+    while step < total:
+        for batch in DataLoader(ds, **kw):
+            b, tgt = to_device(batch, device)
+            for g in opt.param_groups:
+                g["lr"] = lr_at(step, total, a.lr)
+            with amp:
+                pred = model(b)
+            losses = task_losses(pred, tgt)
+            loss = total_loss(model, losses)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step()
+            step += 1
+            if step % 100 == 0 or step == total:
+                last = {"step": step, "loss": float(loss.detach()), "lr": opt.param_groups[0]["lr"],
+                        "charts_per_s": step * a.batch / (time.time() - t0),
+                        **{f"loss_{k}": float(v.detach()) for k, v in losses.items()}}
+                log.write(json.dumps(last) + "\n")
+                log.flush()
+            if step % a.eval_every == 0 or step == total:
+                ev = evaluate(model, DataLoader(held_ds, **kw), device, amp, a.eval_charts)
+                rec = {"step": step, "eval": {k: v for k, v in ev.items() if k != "per_yoga"}}
+                log.write(json.dumps(rec) + "\n")
+                log.flush()
+                print(json.dumps(rec))
+                torch.save({"model": model.state_dict(), "encoder": asdict(cfg), "step": step},
+                           a.out / "checkpoint.pt")
+            if step >= total:
+                break
+        ds.epoch += 1
+
+    final = evaluate(model, DataLoader(held_ds, **kw), device, amp)
+    (a.out / "eval.json").write_text(json.dumps(final, indent=1))
+    print(json.dumps({k: v for k, v in final.items() if k != "per_yoga"}))
+    return final
+
+
+if __name__ == "__main__":
+    main()
