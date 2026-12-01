@@ -4,7 +4,6 @@
 
 | # | Decision | Current default in code | Needed by |
 | --- | --- | --- | --- |
-| 1 | House system for the model's frame | Whole-sign; others selectable | Phase 1, week 1 |
 | 3 | Chara dasha method and Narayana dasha | Which Chara dasha the workbench and rectification should lead with. All of JHora 8.0's rasi dashas are now available and match it (see "Jaimini (M2.7)" below): Chara of K. N. Rao (default: JHora's year count, no exaltation +1 / debilitation -1 and JHora's co-lord rule; K. N. Rao's book rules as settings `chara_exaltation_adjust`, `chara_co_lord_rule="knrao"`), Chara of Parashara, Iranganti Rangacharya's Chara, Narayana and its variants | Before phase 2, expert |
 | 4 | Gender-dependent rules | Not yet implemented; the yoga engine has no gender input yet | Before phase 4 |
 | 12 | Shadbala: Kendra bala houses | Whole-sign houses (option: Sripati bhava) | Phase 1, expert |
@@ -21,6 +20,7 @@
 | Product scope | Astrologer workbench first, all branches over R1-R3; consumer edition later on the same API |
 | Calculation location | Deterministic Layer 0 outside the network |
 | Zodiac frame | Lagna rotated to 0 deg for the model |
+| House system for the model's frame (#1) | Whole-sign (`HouseSystem.WHOLE_SIGN`, the `SchoolConfig` default); Sripati, Placidus, Koch, Equal and Porphyry stay selectable (user, 1 Dec 2026) |
 | Vargas encoded by the model | 13: D1, D2, D3, D4, D7, D9, D10, D12, D16, D20, D24, D30, D60 |
 | Golden reference | Jagannatha Hora exports in `tests/golden/jhora` (8 charts) |
 | Ayanamsa, nodes, positions | Lahiri, mean nodes, true (geometric) positions: JHora match within 2.2" |

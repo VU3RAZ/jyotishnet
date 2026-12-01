@@ -29,7 +29,7 @@ class NodeType(str, Enum):
 
 
 class HouseSystem(str, Enum):
-    # Open decision #1 in the design doc; whole-sign is the model's default frame.
+    # Decision #1 (user, 1 Dec 2026): whole-sign is the model's default frame; others selectable.
     WHOLE_SIGN = "whole_sign"
     SRIPATI = "sripati"
     PLACIDUS = "placidus"
