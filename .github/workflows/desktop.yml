@@ -15,16 +15,16 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: A release tag matches the version in pyproject.toml
         if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           $version = (Select-String -Path pyproject.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
           if ("v$version" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} but pyproject.toml says $version" }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: {node-version: 20, cache: npm, cache-dependency-path: web/package-lock.json}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: {python-version: "3.12"}
       - name: Static web build
         working-directory: web
@@ -64,7 +64,7 @@ jobs:
       - name: Size
         shell: pwsh
         run: "'{0:N0} MB' -f ((Get-ChildItem dist\\JyotishNet -Recurse | Measure-Object Length -Sum).Sum / 1MB)"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: JyotishNet-windows, path: dist/JyotishNet}
       - name: Build the installer
         shell: pwsh
@@ -96,9 +96,9 @@ jobs:
           if (Test-Path $exe) { throw "still installed after uninstall" }
           if (-not (Test-Path "$env:APPDATA\JyotishNet\keep-me.txt")) { throw "uninstall removed the user's data" }
           "installed, answered, uninstalled; user data kept"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: {name: JyotishNet-windows-installer, path: dist/*-setup.exe}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: {name: window-screenshot, path: window.png, if-no-files-found: ignore}
       - name: Publish the GitHub Release with the installer
