@@ -131,6 +131,8 @@ def main(argv: list[str] | None = None) -> dict:
     ap.add_argument("--limit-train", type=int, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--small", action="store_true", help="tiny model, for tests")
+    ap.add_argument("--compile", action="store_true",
+                    help="torch.compile the training step (about 1.7x faster on the GB10)")
     a = ap.parse_args(argv)
 
     torch.manual_seed(a.seed)
@@ -153,7 +155,9 @@ def main(argv: list[str] | None = None) -> dict:
               persistent_workers=False, prefetch_factor=4 if a.workers else None)
     model = PretrainModel(cfg).to(device)
     params = sum(p.numel() for p in model.parameters())
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01,
+                            fused=device.type == "cuda")
+    fwd = torch.compile(model) if a.compile else model
     total = max(1, int(len(ds) * a.epochs))
     log = (a.out / "log.jsonl").open("a")
     (a.out / "config.json").write_text(json.dumps({
@@ -169,7 +173,7 @@ def main(argv: list[str] | None = None) -> dict:
             for g in opt.param_groups:
                 g["lr"] = lr_at(step, total, a.lr)
             with amp:
-                pred = model(b)
+                pred = fwd(b)
             losses = task_losses(pred, tgt)
             loss = total_loss(model, losses)
             opt.zero_grad(set_to_none=True)
@@ -185,7 +189,9 @@ def main(argv: list[str] | None = None) -> dict:
                 log.flush()
             if step % a.eval_every == 0 or step == total:
                 ev = evaluate(model, DataLoader(held_ds, **kw), device, amp, a.eval_charts)
-                rec = {"step": step, "eval": {k: v for k, v in ev.items() if k != "per_yoga"}}
+                rec = {"step": step, "hours": (time.time() - t0) / 3600,
+                       "eval": {k: v for k, v in ev.items() if k != "per_yoga"},
+                       "gates": model.encoder.gate_values()}
                 log.write(json.dumps(rec) + "\n")
                 log.flush()
                 print(json.dumps(rec))
