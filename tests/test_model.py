@@ -85,3 +85,18 @@ def test_fused_biases_match_each_layer(recs):
     for layer, bias in zip(m.layers, m.biases(e)):
         want = layer.edge_bias(e).permute(0, 3, 1, 2) + layer.free
         torch.testing.assert_close(bias, want)
+
+
+def test_oversample_repeats_charts_with_rare_yogas(recs):
+    many = np.concatenate([recs] * 50)
+    extra, report = train.oversample(many, target=200, cap=8)
+    present = many["yoga_present"].astype(bool)
+    n = present.sum(0)
+    for i, rid in enumerate(synth.RULE_IDS):
+        want = round(min(8, 200 / n[i])) if n[i] else 1
+        if want > 1:                                  # each chart with it seen >= want times
+            assert report[rid]["seen_per_epoch"] >= want * n[i]
+    assert any(round(min(8, 200 / k)) > 1 for k in n if k)
+    assert (np.bincount(extra, minlength=len(many)) <= 7).all()   # one chart at most cap times
+    ds = train.Batches(many, 64, True, 0, False, 0.0, extra)
+    assert len(ds.items) == len(many) + len(extra)

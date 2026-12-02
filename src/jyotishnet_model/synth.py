@@ -165,18 +165,23 @@ def make_records(seed: int, start: int, count: int, config_id: int = 0) -> np.nd
     return out
 
 
-def _shard_job(args: tuple[int, int, int, int, str]) -> str:
-    seed, start, count, config_id, path = args
+def _shard_job(args: tuple[int, int, int, int, str, tuple[str, ...]]) -> str:
+    seed, start, count, config_id, path, keep = args
     target = Path(path)
     if not target.exists():
         tmp = target.with_name(target.stem + ".part.npz")
-        np.savez_compressed(tmp, records=make_records(seed, start, count, config_id))
+        recs = make_records(seed, start, count, config_id)
+        if keep:
+            recs = recs[recs["yoga_present"][:, [RULE_IDS.index(r) for r in keep]].any(1)]
+        np.savez_compressed(tmp, records=recs)
         os.replace(tmp, target)
     return path
 
 
-def manifest(seed: int, n: int, shard_size: int, config_id: int) -> dict:
-    return {
+def manifest(seed: int, n: int, shard_size: int, config_id: int,
+             keep: tuple[str, ...] = ()) -> dict:
+    extra = {"keep_only_with": list(keep)} if keep else {}
+    return {**extra,
         "format_version": FORMAT_VERSION, "engine_version": ENGINE_VERSION,
         "seed": seed, "n": n, "shard_size": shard_size, "config_id": config_id,
         "config_key": CONFIGS[config_id].key(), "points": list(POINTS),
@@ -189,11 +194,14 @@ def manifest(seed: int, n: int, shard_size: int, config_id: int) -> dict:
 
 
 def generate(out: Path, n: int, seed: int, shard_size: int = 50_000, workers: int = 1,
-             config_id: int = 0) -> list[Path]:
+             config_id: int = 0, keep: tuple[str, ...] = ()) -> list[Path]:
     """Write ``n`` charts in shards under ``out``. Finished shards are kept on a rerun,
-    so an interrupted run resumes; a manifest that differs refuses the folder."""
+    so an interrupted run resumes; a manifest that differs refuses the folder.
+
+    With ``keep`` (yoga rule ids), only charts with at least one of those yogas are
+    written: a test set for rare yogas, mined from ``n`` sampled charts."""
     out.mkdir(parents=True, exist_ok=True)
-    meta = manifest(seed, n, shard_size, config_id)
+    meta = manifest(seed, n, shard_size, config_id, tuple(keep))
     mpath = out / "manifest.json"
     if mpath.exists():
         old = json.loads(mpath.read_text())
@@ -201,7 +209,8 @@ def generate(out: Path, n: int, seed: int, shard_size: int = 50_000, workers: in
             raise SystemExit(f"{mpath} was written with other settings; use a new folder")
     else:
         mpath.write_text(json.dumps(meta, indent=1))
-    jobs = [(seed, s, min(shard_size, n - s), config_id, str(out / f"shard-{s // shard_size:05d}.npz"))
+    jobs = [(seed, s, min(shard_size, n - s), config_id, str(out / f"shard-{s // shard_size:05d}.npz"),
+             tuple(keep))
             for s in range(0, n, shard_size)]
     if workers <= 1:
         return [Path(_shard_job(j)) for j in jobs]
@@ -224,9 +233,14 @@ def main(argv: list[str] | None = None) -> None:
                     help="different seeds for train and held-out sets")
     ap.add_argument("--shard-size", type=int, default=50_000)
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--keep", nargs="*", default=[], metavar="RULE",
+                    help="keep only charts with one of these yogas (a rare-yoga test set)")
     a = ap.parse_args(argv)
+    unknown = set(a.keep) - set(RULE_IDS)
+    if unknown:
+        raise SystemExit(f"unknown yoga rules: {sorted(unknown)}")
     t0 = time.perf_counter()
-    paths = generate(a.out, a.n, a.seed, a.shard_size, a.workers)
+    paths = generate(a.out, a.n, a.seed, a.shard_size, a.workers, keep=tuple(a.keep))
     dt = time.perf_counter() - t0
     size = sum(p.stat().st_size for p in paths)
     print(f"{a.n} charts in {len(paths)} shards, {size / 1e6:.1f} MB, {dt:.0f} s")

@@ -61,3 +61,13 @@ def test_generate_writes_resumable_shards(tmp_path):
     with pytest.raises(SystemExit):
         synth.generate(tmp_path, n=7, seed=6, shard_size=3)    # other settings refused
     assert json.loads((tmp_path / "manifest.json").read_text())["seed"] == 5
+
+
+def test_generate_keeps_only_charts_with_the_named_yogas(tmp_path):
+    rule = synth.RULE_IDS[0]
+    synth.generate(tmp_path / "rare", n=12, seed=41, shard_size=6, keep=(rule,))
+    meta, recs = synth.load(tmp_path / "rare")
+    assert meta["keep_only_with"] == [rule]
+    assert recs["yoga_present"][:, 0].all()
+    every = synth.make_records(41, 0, 12)
+    assert len(recs) == int(every["yoga_present"][:, 0].sum())
