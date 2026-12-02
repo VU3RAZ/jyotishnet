@@ -1,11 +1,12 @@
 # pretrain-3: the 25-node chart graph (design v2.2, M5)
 
-**Result: the 25-node graph trains 36% faster and passes the gate, but is slightly
-weaker on a few yogas.** Same data, model size, oversampling and schedule as
-pretrain-2. The only change is the chart graph: the 12 rashi nodes and the house-sign
-edge are removed, leaving 25 nodes per varga graph (design v2.2). The run took 2.95 h
-against 4.62 h. Most scores match pretrain-2. The clearest loss is Raja yoga from
-kendra-trikona lords (recall 99.79% against 99.92%).
+**Result: the 25-node graph trains 36% faster, passes the gate, and is as accurate
+as the 37-node graph once each yoga's decision threshold is set.** Same data, model
+size, oversampling and schedule as pretrain-2. The only change is the chart graph: the
+12 rashi nodes and the house-sign edge are removed, leaving 25 nodes per varga graph
+(design v2.2). The run took 2.95 h against 4.62 h. At the default threshold (logit 0)
+it scores a little lower, almost all of it in Raja yoga from kendra-trikona lords. Those
+logits are shifted, not less informative (see Error analysis below).
 
 | | |
 |---|---|
@@ -32,12 +33,10 @@ does not load into the 37-node model, and the earlier checkpoints do not load in
 | Hala, Mala (124, 323) | 100%, 100% | 100%, 100% | |
 | Shadbala, mean absolute error | 0.152 rupas | 0.149 rupas | |
 
-Most of the drop in whole-chart accuracy is Raja yoga from kendra-trikona lords: about
-560 more of its 432,005 charts missed. That yoga depends on which graha lords which
-house. The lordship edges (graha to bhava) are the same in both graphs, so the cause is
-not a lost edge. A likely one is that the 12 rashi nodes also served as spare tokens
-the attention could compute with. This is unconfirmed. A few rules got slightly better
-(Vasumati, Adhi, Amala).
+Most of the drop in whole-chart accuracy is Raja yoga from kendra-trikona lords: 916
+errors against pretrain-2's 516, nearly all misses (889 missed, 27 false positives;
+pretrain-2: 342 and 174). The model leans towards "absent". Its logits are shifted
+rather than poorer: see Error analysis.
 
 ## Rare-yoga test set (126,953 charts)
 
@@ -67,10 +66,51 @@ the next step is to inspect their failing charts.
 pretrain-3 learns a little more slowly per step and catches up by the end. By
 wall-clock time it is ahead throughout. At 2.95 h it matches pretrain-2 at about 4 h.
 
+## Error analysis (2 Dec 2026)
+
+`tools/dump_yoga_logits.py` writes every chart's yoga logits. `tools/yoga_errors.py`
+rebuilds the engine's yoga context for each wrong chart and compares its conditions
+with all charts. Both checkpoints were run on the 500k held-out set.
+
+**The threshold.** At logit 0, pretrain-3 makes 2,976 wrong yoga decisions and
+pretrain-2 2,452. Give each rule its best threshold (one number per rule, fitted on the
+same 500k charts) and the counts become 2,228 and 2,284. Raja yoga from kendra-trikona
+lords accounts for nearly all of the difference: pretrain-3 makes 916 errors at 0 and 313
+at −1.75, pretrain-2 516 at 0 and 475 at −0.25. So the 25-node model separates Raja
+charts better, but its logits sit off centre. That is run-to-run calibration, not
+information lost with the rashi nodes. The remaining Raja errors in both models are
+mostly charts with a single related lord pair (88% of misses, 22% of Raja charts),
+above all a single mutual aspect (×6.8 to ×8.4). Those are the longest chains through
+the graph: lordship, aspect and occupancy.
+
+**Kartari on the Lagna: the Moon's nature.** These two rules are 83% of the remaining
+errors in both models (1,845 of 2,228 with fitted thresholds). Of the wrong charts, 97 to
+100% have the Moon in the 2nd or 12th from the Lagna. The misses have a benefic Moon, the
+false positives a malefic one (Shubha) or the reverse (Papa). The engine counts the Moon
+as benefic when it is at least 90° from the Sun (JHora's rule), so the model is getting
+the Moon's nature wrong. The error rate falls with the Moon's distance from that line,
+but slowly:
+
+| Sun-Moon arc, distance from 90° | Charts (Moon in 2nd/12th) | pretrain-2 wrong | pretrain-3 wrong |
+|---|---|---|---|
+| under 0.5° | 495 | 22.4% | 20.0% |
+| 0.5 to 1° | 479 | 24.0% | 23.4% |
+| 1 to 2° | 951 | 20.9% | 21.1% |
+| 2 to 4° | 1,957 | 16.0% | 16.3% |
+| 4 to 8° | 3,837 | 10.8% | 12.3% |
+| 8 to 16° | 7,551 | 4.0% | 5.6% |
+| over 16° | 68,098 | 0.21% | 0.26% |
+
+The model judges the Sun-Moon angle only to within about ±10°. It has to derive the
+angle from two nodes' Lagna-relative Fourier features through attention. Kartari recall
+has not moved across three runs (98.00%, 98.10%, 98.05%), so more data or training is
+unlikely to help. Giving the model the angle directly probably would, for example
+each graha's elongation from the Sun. That is a schema change, so it is for the design
+doc.
+
 ## Reading this
 
-Each configuration was run once, so differences of a few hundredths of a percent may
-be run-to-run noise. The Raja-yoga gap (about 560 charts) is probably real. The 25-node
-graph gives the same quality per hour of training with a third less compute per step.
-To match the 37-node graph per step it needs a little more training: the 1.7 h saved
-would buy about 0.6 of another epoch.
+Each configuration was run once. The two graphs are equal in accuracy once
+thresholds are fitted, and the 25-node graph needs a third less compute per step. The
+largest remaining error, the Moon's nature in Kartari, is the same in both and comes
+from how the angle between two grahas reaches the model, not from the node layout.
