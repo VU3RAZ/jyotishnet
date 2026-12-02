@@ -102,6 +102,19 @@ def test_oversample_repeats_charts_with_rare_yogas(recs):
     assert len(ds.items) == len(many) + len(extra)
 
 
+def test_moon_line_repeats_charts_near_the_benefic_line():
+    recs = synth.make_records(21, 1, 200)
+    extra, report = train.moon_line(recs, within=30.0, reps=3)
+    picked = set(extra.tolist())
+    assert report["extra"] == len(extra) == 3 * len(picked) and picked
+    lon, su, mo, la = recs["lon"], *(synth.POINTS.index(p) for p in ("Su", "Mo", "La"))
+    for i in range(len(recs)):
+        arc = abs((lon[i, mo] - lon[i, su] + 180) % 360 - 180)
+        house = (int(lon[i, mo] // 30) - int(lon[i, la] // 30)) % 12 + 1
+        assert (i in picked) == (house in (2, 12) and abs(arc - 90) < 30)
+    assert train.moon_line(recs, within=0.0, reps=3)[0].size == 0
+
+
 def test_sav_by_house_is_rotated_into_sign_order():
     from jyotishnet_model.model import _rotate_to_signs
     by_house = torch.arange(12.0)[None].repeat(2, 1)            # value = house index

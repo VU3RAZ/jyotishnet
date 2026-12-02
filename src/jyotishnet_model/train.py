@@ -85,6 +85,24 @@ def oversample(records: np.ndarray, target: int, cap: int) -> tuple[np.ndarray, 
     return extra, report
 
 
+def moon_line(records: np.ndarray, within: float, reps: int) -> tuple[np.ndarray, dict]:
+    """Extra indices: ``reps`` more copies of each chart whose Moon is close to benefic.
+
+    Picks charts with the Moon in the 2nd or 12th from the D1 Lagna and the Sun-Moon arc
+    within ``within`` degrees of 90 (the engine's benefic line). There the Moon's nature
+    decides both Kartari yogas on the Lagna, the network's largest remaining error
+    (``docs/runs/pretrain-4/``). Returns the indices and a short report.
+    """
+    lon = records["lon"]
+    su, mo, la = synth.POINTS.index("Su"), synth.POINTS.index("Mo"), synth.POINTS.index("La")
+    arc = np.abs((lon[:, mo] - lon[:, su] + 180.0) % 360.0 - 180.0)
+    house = ((lon[:, mo] // 30).astype(int) - (lon[:, la] // 30).astype(int)) % 12 + 1
+    pick = np.flatnonzero(((house == 2) | (house == 12)) & (np.abs(arc - 90.0) < within))
+    extra = np.repeat(pick, reps)
+    return extra, {"within_deg": within, "reps": reps, "charts": int(len(pick)),
+                   "extra": int(len(extra))}
+
+
 def collate(recs: np.ndarray, with_derived: bool, mask_p: float, rng) -> dict:
     f = graph.featurize(recs, with_derived=with_derived)
     batch = {k: torch.from_numpy(v) for k, v in f.items()}
@@ -161,6 +179,11 @@ def main(argv: list[str] | None = None) -> dict:
                          "charts an epoch (0: off)")
     ap.add_argument("--oversample-cap", type=int, default=50,
                     help="most times one chart is seen in an epoch")
+    ap.add_argument("--moon-line", type=float, default=0.0, metavar="DEG",
+                    help="also repeat charts with the Moon in the 2nd/12th from the Lagna and "
+                         "within DEG of 90 deg from the Sun (0: off)")
+    ap.add_argument("--moon-line-reps", type=int, default=4,
+                    help="extra copies of each such chart an epoch")
     ap.add_argument("--extra-eval", type=Path, nargs="*", default=[],
                     help="more held-out folders, evaluated in full at the end (eval-<name>.json)")
     ap.add_argument("--init", type=Path, help="start from this checkpoint's weights")
@@ -184,6 +207,9 @@ def main(argv: list[str] | None = None) -> dict:
         train_recs = train_recs[: a.limit_train]
     extra, over = (oversample(train_recs, a.oversample, a.oversample_cap) if a.oversample
                    else (None, {}))
+    if a.moon_line:
+        ml, over["moon_line"] = moon_line(train_recs, a.moon_line, a.moon_line_reps)
+        extra = ml if extra is None else np.concatenate([extra, ml])
     ds = Batches(train_recs, a.batch, True, a.seed, cfg.use_derived, a.mask_p, extra)
     held_ds = Batches(held, a.batch, False, 10_000 + a.seed, cfg.use_derived, a.mask_p)
     kw = dict(batch_size=None, num_workers=a.workers, pin_memory=device.type == "cuda",
