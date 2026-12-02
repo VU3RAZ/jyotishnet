@@ -90,3 +90,18 @@ def test_speed(benchmark=None):
     t = time.perf_counter()
     graph.featurize(recs)
     assert (time.perf_counter() - t) / 64 < 0.01        # well under 10 ms a chart
+
+
+def test_elongation_from_the_sun_gives_the_moons_nature():
+    from jyotishnet_engine.yogas import Context
+    recs = synth.make_records(12, 0, 40)
+    f = graph.featurize(recs, with_derived=False)
+    s0 = 2 * len(graph.FOURIER_K) + 4
+    ks = len(graph.SUN_K)
+    sin1, cos1 = f["cont"][:, 0, :9, s0], f["cont"][:, 0, :9, s0 + ks]
+    assert np.allclose(sin1[:, 0], 0, atol=1e-6) and np.allclose(cos1[:, 0], 1)   # the Sun itself
+    assert (f["cont"][:, :, graph.L0:, s0:] == 0).all()                           # grahas only
+    for b in range(40):
+        chart = build_chart(synth.sample_birth(12, b))
+        benefic = Context.from_chart(chart).moon_benefic                # at least 90 deg from the Sun
+        assert benefic == (cos1[b, 1] <= 0)

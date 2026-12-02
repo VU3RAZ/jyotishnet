@@ -6,8 +6,9 @@ Turns a batch of synthetic records (``jyotishnet_model.synth.DTYPE``) into the
 network's inputs, one graph per model varga, vectorised over the batch:
 
 - ``cat``     [B, V, N, 5]  int16    entity, sign, house, nakshatra, pada
-- ``cont``    [B, V, N, 16] float32  rotated-longitude Fourier features (12), degree in
-                                     sign, retrograde, combust, speed
+- ``cont``    [B, V, N, 20] float32  rotated-longitude Fourier features (12), degree in
+                                     sign, retrograde, combust, speed, and for grahas the
+                                     elongation from the Sun as Fourier features (4)
 - ``dcat``    [B, V, N, 3]  int16    derived: dignity, Baladi, Jagradadi
 - ``derived`` [B, V, N, 20] float32  derived: Shadbala parts (7), own BAV bindus,
                                      SAV of the sign, moods (11)
@@ -17,7 +18,10 @@ network's inputs, one graph per model varga, vectorised over the batch:
 V = 13 model vargas, N = 25 nodes in this order: the nine grahas (Su..Ke), the four
 Lagna-type nodes (La, HL, GL, PP) and the 12 bhavas (houses 1..12). Houses are
 whole-sign from each varga's own Lagna (decision #1), and longitudes are rotated so that
-varga's Lagna sits at 0 deg ("Zodiac frame").
+varga's Lagna sits at 0 deg ("Zodiac frame"). Graha nodes also carry their elongation
+from that varga's Sun (design v2.3, 2 Dec 2026): rules such as the Moon's benefic test
+(at least 90 deg from the Sun), Mercury's nature and combustion turn on that angle, and
+from Lagna-relative features alone the network judged it only to about +/-10 deg.
 
 There are no separate rashi nodes (design v2.2, 2 Dec 2026): under whole-sign houses
 bhava h holds exactly the h-th sign from the Lagna, so a rashi node only repeated its
@@ -47,6 +51,7 @@ N_GRAHA, N_LAGNA = 9, 4
 G0, L0, B0 = 0, 9, 13                         # first node of each kind
 N = B0 + 12                                   # 25
 FOURIER_K = (1, 2, 3, 4, 9, 12)
+SUN_K = (1, 2)                                # elongation from the Sun (v2.3)
 EDGE_TYPES = ("aspect_7th", "aspect_special", "conjunction", "lordship", "occupancy",
               "nakshatra_lord", "parivartana", "natural_relation", "free")
 E = len(EDGE_TYPES)
@@ -54,7 +59,7 @@ CAT_FIELDS = ("entity", "sign", "house", "nakshatra", "pada")
 CAT_SIZES = (N, 13, 13, 28, 5)                # incl. the "not applicable" index
 DCAT_FIELDS = ("dignity", "baladi", "jagradadi")
 DCAT_SIZES = (len(DIGNITIES) + 1, len(BALADI) + 1, len(JAGRADADI) + 1)
-CONT_WIDTH, DERIVED_WIDTH = 2 * len(FOURIER_K) + 4, 7 + 2 + len(MOODS)
+CONT_WIDTH, DERIVED_WIDTH = 2 * len(FOURIER_K) + 4 + 2 * len(SUN_K), 7 + 2 + len(MOODS)
 # Mean daily motion, for scaling speed (degrees/day; nodes by magnitude).
 MEAN_SPEED = np.array([0.9856, 13.176, 0.524, 0.9856, 0.0831, 0.9856, 0.0335, 0.053, 0.053])
 
@@ -110,6 +115,10 @@ def featurize(records: np.ndarray, with_derived: bool = True) -> dict[str, np.nd
     cont[:, :, :N_GRAHA, 2 * k + 1] = rec["retrograde"][:, None, :]
     cont[:, :, :N_GRAHA, 2 * k + 2] = rec["combust"][:, None, :]
     cont[:, :, :N_GRAHA, 2 * k + 3] = (np.abs(rec["speed"]) / MEAN_SPEED)[:, None, :]
+    # Elongation from the Sun in the same varga (the Sun's own is 0).
+    elong = np.deg2rad(lon_p[:, :, :N_GRAHA] - lon_p[:, :, :1])[..., None] * np.array(SUN_K)
+    ks, s0 = len(SUN_K), 2 * k + 4
+    cont[:, :, :N_GRAHA, s0:s0 + ks], cont[:, :, :N_GRAHA, s0 + ks:s0 + 2 * ks] = np.sin(elong), np.cos(elong)
 
     out = {"cat": cat, "cont": cont, "edges": _edges(sign, house, deg_p, nak)}
     if with_derived:

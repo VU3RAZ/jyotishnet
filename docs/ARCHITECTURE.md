@@ -16,7 +16,7 @@ edition uses the same API with a stricter output profile.
 | --- | --- | --- |
 | 0. Verified calculation core | Ephemeris, vargas, dashas, special lagnas, yogas (YAML rules), boundary map; deterministic and tested | **Largely built (this repo)**; see status below |
 | 1. Uncertainty-aware input | Birth-time window, 16-chart ensemble, stability scores, reliability gates | Planned |
-| 2. Encoders | Relational graph transformer over 25 nodes per chart (9 grahas, 4 Lagna-type, 12 bhavas; no separate rashi nodes under whole-sign houses, design v2.2), 9 edge types incl. a free edge; shared encoder over 13 vargas; temporal encoder for dashas and transits | Encoder and stage-1 pretraining built (`jyotishnet_model`); temporal encoder planned |
+| 2. Encoders | Relational graph transformer over 25 nodes per chart (9 grahas, 4 Lagna-type, 12 bhavas; no separate rashi nodes under whole-sign houses, design v2.2; grahas carry their elongation from the Sun as well as Lagna-relative longitude, v2.3), 9 edge types incl. a free edge; shared encoder over 13 vargas; temporal encoder for dashas and transits | Encoder and stage-1 pretraining built (`jyotishnet_model`); temporal encoder planned |
 | 3. De-confounding | Cohort adversary (gradient reversal), covariate baseline | Planned (research mode) |
 | 4. Heads | Yoga, strength, timing (research mode), query head for the AI assistant, grounded reading generator with verifier and safety filter | Planned |
 
