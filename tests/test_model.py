@@ -74,3 +74,14 @@ def test_training_runs_and_reports_the_gate(tmp_path):
     lines = [json.loads(x) for x in (tmp_path / "run" / "log.jsonl").read_text().splitlines()]
     assert any("eval" in x for x in lines)
     assert train.lr_at(0, 100, 1.0) == pytest.approx(0.5) and train.lr_at(99, 100, 1.0) < 0.01
+
+
+def test_fused_biases_match_each_layer(recs):
+    b = train.collate(recs, False, 0.0, np.random.default_rng(0))
+    m = PretrainModel(small(use_derived=False)).encoder
+    for layer in m.layers:
+        torch.nn.init.normal_(layer.free)
+    e = b["edges"][..., : graph.E - 1].float().flatten(0, 1)
+    for layer, bias in zip(m.layers, m.biases(e)):
+        want = layer.edge_bias(e).permute(0, 3, 1, 2) + layer.free
+        torch.testing.assert_close(bias, want)

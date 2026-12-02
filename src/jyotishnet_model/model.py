@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 
 import torch
 from torch import Tensor, nn
+from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from . import graph
 from .synth import BALADI, DIGNITIES, JAGRADADI, RULE_IDS, SHADBALA_PARTS
@@ -69,13 +70,15 @@ class GraphAttentionLayer(nn.Module):
         self.drop = nn.Dropout(c.dropout)
         self.p = c.dropout
 
-    def forward(self, x: Tensor, edges: Tensor) -> Tensor:
-        # x [G, N, d]; edges [G, N, N, E-1] (classical types, after edge dropout)
+    def forward(self, x: Tensor, bias: Tensor) -> Tensor:
+        # x [G, N, d]; bias [G, h, N, N]: this layer's attention bias (``ChartEncoder.biases``)
         G, N, d = x.shape
         q, k, v = self.qkv(self.ln1(x)).view(G, N, 3, self.h, self.dk).permute(2, 0, 3, 1, 4)
-        bias = self.edge_bias(edges).permute(0, 3, 1, 2) + self.free   # [G, h, N, N]
-        a = nn.functional.scaled_dot_product_attention(
-            q, k, v, attn_mask=bias.to(q.dtype), dropout_p=self.p if self.training else 0.0)
+        # Written out rather than SDPA: with a float mask on 37-node graphs SDPA's
+        # backward runs fp32 batched matmuls; this way they stay in bf16.
+        s = (q @ k.transpose(-1, -2)) * self.dk ** -0.5 + bias.to(q.dtype)
+        w = torch.softmax(s.float(), dim=-1).to(q.dtype)
+        a = nn.functional.dropout(w, self.p, self.training) @ v
         x = x + self.drop(self.out(a.transpose(1, 2).reshape(G, N, d)))
         return x + self.drop(self.ffn(self.ln2(x)))
 
@@ -132,6 +135,19 @@ class ChartEncoder(nn.Module):
             return {}
         return dict(zip(self.gate_names, torch.sigmoid(self.gate_logits).tolist()))
 
+    def biases(self, e: Tensor) -> list[Tensor]:
+        """Every layer's attention bias [G, h, N, N] from the edges [G, N, N, E-1] in one
+        pass: edge-type bias per head plus the free pair bias. Reading the large edge
+        tensor once instead of once per layer is what matters on a bandwidth-bound GPU."""
+        w = torch.cat([layer.edge_bias.weight for layer in self.layers])   # [L*h, E-1]
+        free = torch.cat([layer.free for layer in self.layers])           # [L*h, N, N]
+        dev = e.device.type
+        dt = torch.get_autocast_dtype(dev) if torch.is_autocast_enabled(dev) else e.dtype
+        G, N = e.shape[:2]
+        b = (e.to(dt).view(G * N * N, -1) @ w.to(dt).t()).view(G, N, N, -1).permute(0, 3, 1, 2)
+        b = b + free.to(dt)
+        return list(b.split(self.config.heads, dim=1))
+
     def forward(self, batch: dict[str, Tensor]) -> tuple[Tensor, Tensor]:
         """Natal nodes [B, N, d] and chart embedding z [B, d]; also keeps the per-varga
         node states after cross-varga attention [B, V, N, d] as ``self.last_varga_nodes``."""
@@ -152,12 +168,19 @@ class ChartEncoder(nn.Module):
         if self.training and c.edge_dropout > 0:
             keep = torch.rand(B, 1, 1, 1, graph.E - 1, device=e.device) >= c.edge_dropout
             e = e * keep
+        if torch.is_autocast_enabled(x.device.type):
+            # Keep the residual stream in the autocast dtype (bf16): it halves the memory
+            # traffic of every elementwise and normalisation kernel.
+            x = x.to(torch.get_autocast_dtype(x.device.type))
         h = x.reshape(B * V, N, c.d)
-        e = e.reshape(B * V, N, N, graph.E - 1)
-        for layer in self.layers:
-            h = layer(h, e)
+        biases = self.biases(e.reshape(B * V, N, N, graph.E - 1))
+        for layer, bias in zip(self.layers, biases):
+            h = layer(h, bias)
         h = h.view(B, V, N, c.d)
-        hv = self.varga_attn(h.permute(0, 2, 1, 3).reshape(B * N, V, c.d))
+        # Sequences of 13 vargas are far too short for the flash kernels; the plain
+        # attention path is about 5x faster here (and torch.compile fuses it).
+        with sdpa_kernel([SDPBackend.MATH]):
+            hv = self.varga_attn(h.permute(0, 2, 1, 3).reshape(B * N, V, c.d))
         hv = self.norm(hv.view(B, N, V, c.d))
         self.last_varga_nodes = hv.permute(0, 2, 1, 3)               # [B, V, N, d]
         natal = hv[:, :, 0]                                          # the D1 copy
