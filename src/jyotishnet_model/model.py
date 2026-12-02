@@ -74,7 +74,7 @@ class GraphAttentionLayer(nn.Module):
         # x [G, N, d]; bias [G, h, N, N]: this layer's attention bias (``ChartEncoder.biases``)
         G, N, d = x.shape
         q, k, v = self.qkv(self.ln1(x)).view(G, N, 3, self.h, self.dk).permute(2, 0, 3, 1, 4)
-        # Written out rather than SDPA: with a float mask on 37-node graphs SDPA's
+        # Written out rather than SDPA: with a float mask on 25-node graphs SDPA's
         # backward runs fp32 batched matmuls; this way they stay in bf16.
         s = (q @ k.transpose(-1, -2)) * self.dk ** -0.5 + bias.to(q.dtype)
         w = torch.softmax(s.float(), dim=-1).to(q.dtype)
@@ -213,6 +213,10 @@ class PretrainModel(nn.Module):
         # Uncertainty weighting (Kendall et al., 2018): one log-variance per task.
         self.log_var = nn.Parameter(torch.zeros(len(self.TASKS)))
 
+    @staticmethod
+    def _by_sign(by_house: Tensor, batch: dict[str, Tensor]) -> Tensor:
+        return _rotate_to_signs(by_house, batch["cat"][:, 0, graph.L0, 1].long())  # D1 Lagna
+
     def forward(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
         natal, z = self.encoder(batch)
         R = self.encoder.config.n_rules
@@ -223,11 +227,18 @@ class PretrainModel(nn.Module):
             "yoga_present": yoga[:, 0], "yoga_cancelled": yoga[:, 1],
             "shadbala": self.shadbala(g[:, :7]),                     # [B, 7, 7] rupas
             "bav": self.bav(g[:, :7]),                               # [B, 7, 12]
-            "sav": self.sav(natal[:, graph.R0:]).squeeze(-1),        # [B, 12] by sign
+            "sav": self._by_sign(self.sav(natal[:, graph.B0:]).squeeze(-1), batch),  # [B, 12]
             "dignity": self.dignity(g),                              # [B, 9, 8]
             "baladi": self.baladi(g), "jagradadi": self.jagradadi(g),
             "vsign": self.vsign(varga_grahas),                       # [B, V, 9, 12]
         }
+
+
+def _rotate_to_signs(by_house: Tensor, lagna_sign: Tensor) -> Tensor:
+    """[B, 12] values per D1 bhava (house 1..12) -> per sign (Aries..Pisces): sign s is
+    house (s - Lagna) + 1 under whole-sign houses."""
+    idx = (torch.arange(12, device=by_house.device) - lagna_sign[:, None]) % 12
+    return by_house.gather(1, idx)
 
 
 def targets(records) -> dict[str, Tensor]:

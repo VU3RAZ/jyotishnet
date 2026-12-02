@@ -14,13 +14,18 @@ network's inputs, one graph per model varga, vectorised over the batch:
 - ``edges``   [B, V, N, N, 10] float16, ``edges[..., i, j, e]`` = edge of type e from
               node i to node j (see EDGE_TYPES)
 
-V = 13 model vargas, N = 37 nodes in this order: the nine grahas (Su..Ke), the four
-Lagna-type nodes (La, HL, GL, PP), the 12 bhavas (houses 1..12), the 12 rashis
-(Aries..Pisces). Houses are whole-sign from each varga's own Lagna (decision #1), and
-longitudes are rotated so that varga's Lagna sits at 0 deg ("Zodiac frame").
+V = 13 model vargas, N = 25 nodes in this order: the nine grahas (Su..Ke), the four
+Lagna-type nodes (La, HL, GL, PP) and the 12 bhavas (houses 1..12). Houses are
+whole-sign from each varga's own Lagna (decision #1), and longitudes are rotated so that
+varga's Lagna sits at 0 deg ("Zodiac frame").
+
+There are no separate rashi nodes (design v2.2, 2 Dec 2026): under whole-sign houses
+bhava h holds exactly the h-th sign from the Lagna, so a rashi node only repeated its
+bhava. Each bhava carries its sign (the sign embedding stands for the sign's element,
+modality and ruler, which are functions of it; the ruler is also the lordship edge).
 
 The categorical fields use their last index for "not applicable" (a bhava has no
-nakshatra, a rashi no dignity). Positional fields of a varga come from the varga
+nakshatra or dignity). Positional fields of a varga come from the varga
 longitude (sign x 30 + degree in sign) as Layer 0 recorded it; D1 dignity, Shadbala,
 Ashtakavarga and avasthas are the engine's own, repeated in every varga. Dignity in the
 other vargas uses the engine's ``dignity`` on the varga longitude.
@@ -39,11 +44,11 @@ from jyotishnet_engine.dignity import dignity as engine_dignity
 from .synth import BALADI, DIGNITIES, JAGRADADI, MOODS, POINTS
 
 N_GRAHA, N_LAGNA = 9, 4
-G0, L0, B0, R0 = 0, 9, 13, 25                 # first node of each kind
-N = R0 + 12                                   # 37
+G0, L0, B0 = 0, 9, 13                         # first node of each kind
+N = B0 + 12                                   # 25
 FOURIER_K = (1, 2, 3, 4, 9, 12)
 EDGE_TYPES = ("aspect_7th", "aspect_special", "conjunction", "lordship", "occupancy",
-              "nakshatra_lord", "parivartana", "natural_relation", "house_sign", "free")
+              "nakshatra_lord", "parivartana", "natural_relation", "free")
 E = len(EDGE_TYPES)
 CAT_FIELDS = ("entity", "sign", "house", "nakshatra", "pada")
 CAT_SIZES = (N, 13, 13, 28, 5)                # incl. the "not applicable" index
@@ -78,13 +83,12 @@ def featurize(records: np.ndarray, with_derived: bool = True) -> dict[str, np.nd
     lagna_lon = lon_p[:, :, L0]
 
     nodes = np.arange(N)
-    # Sign of every node: points their own, bhava h the h-th sign from the Lagna, rashis fixed.
+    # Sign of every node: points their own, bhava h the h-th sign from the Lagna.
     sign = np.empty((B, V, N), np.int64)
     sign[:, :, :P] = sign_p
-    sign[:, :, B0:R0] = (lagna_sign[..., None] + np.arange(12)) % 12
-    sign[:, :, R0:] = np.arange(12)
+    sign[:, :, B0:] = (lagna_sign[..., None] + np.arange(12)) % 12
     house = (sign - lagna_sign[..., None]) % 12
-    # Rotated longitude: points exact, bhavas and rashis at the middle of their sign.
+    # Rotated longitude: points exact, bhavas at the middle of their sign.
     rot = np.empty((B, V, N))
     rot[:, :, :P] = (lon_p - lagna_lon[..., None]) % 360.0
     rot[:, :, P:] = (sign[:, :, P:] * 30.0 + 15.0 - lagna_lon[..., None]) % 360.0
@@ -145,18 +149,18 @@ def _edges(sign: np.ndarray, house: np.ndarray, deg_p: np.ndarray, nak: np.ndarr
     eye = np.eye(N_GRAHA, dtype=bool)
     for i, offsets in enumerate(_SPECIAL):
         e[:, :, i, :N_GRAHA, 0] = off[:, :, i] == 6
-        e[:, :, i, B0:R0, 0] = hoff[:, :, i] == 6
+        e[:, :, i, B0:, 0] = hoff[:, :, i] == 6
         for o in offsets:
             e[:, :, i, :N_GRAHA, 1] += off[:, :, i] == o
-            e[:, :, i, B0:R0, 1] += hoff[:, :, i] == o
+            e[:, :, i, B0:, 1] += hoff[:, :, i] == o
     ddeg = np.abs(deg_p[:, :, :N_GRAHA, None] - deg_p[:, :, None, :N_GRAHA])
     e[:, :, :N_GRAHA, :N_GRAHA, 2] = np.where(same_sign & ~eye, 1.0 - ddeg / 30.0, 0.0)
     # Lordship: each graha to the bhavas whose sign it rules (Rahu and Ketu rule none).
-    bh_sign = sign[:, :, B0:R0]                                    # [B, V, 12]
-    e[:, :, :N_GRAHA, B0:R0, 3] = _LORD[bh_sign][:, :, None, :] == np.arange(N_GRAHA)[:, None]
+    bh_sign = sign[:, :, B0:]                                    # [B, V, 12]
+    e[:, :, :N_GRAHA, B0:, 3] = _LORD[bh_sign][:, :, None, :] == np.arange(N_GRAHA)[:, None]
     # Occupancy: grahas and Lagna-type nodes to the bhava they sit in.
     pts = slice(0, B0)
-    e[:, :, pts, B0:R0, 4] = house[:, :, pts, None] == np.arange(12)
+    e[:, :, pts, B0:, 4] = house[:, :, pts, None] == np.arange(12)
     # Nakshatra lord: grahas and Lagna-type nodes to the graha ruling their nakshatra.
     e[:, :, pts, :N_GRAHA, 5] = _NAK_LORD[nak][..., None] == np.arange(N_GRAHA)
     # Parivartana: i in a sign of j and j in a sign of i (the seven grahas).
@@ -165,9 +169,5 @@ def _edges(sign: np.ndarray, house: np.ndarray, deg_p: np.ndarray, nak: np.ndarr
     pv = (lord7[..., :, None] == j7) & (lord7[..., None, :] == j7[:, None]) & ~np.eye(7, dtype=bool)
     e[:, :, :7, :7, 6] = pv
     e[:, :, :N_GRAHA, :N_GRAHA, 7] = _RELATION
-    # House-sign: bhava h <-> the rashi on it, both ways.
-    hs = bh_sign[..., None] == np.arange(12)                       # [B, V, 12 bhava, 12 rashi]
-    e[:, :, B0:R0, R0:, 8] = hs
-    e[:, :, R0:, B0:R0, 8] = np.swapaxes(hs, -1, -2)
-    e[..., 9] = 1.0
+    e[..., E - 1] = 1.0
     return e

@@ -100,3 +100,12 @@ def test_oversample_repeats_charts_with_rare_yogas(recs):
     assert (np.bincount(extra, minlength=len(many)) <= 7).all()   # one chart at most cap times
     ds = train.Batches(many, 64, True, 0, False, 0.0, extra)
     assert len(ds.items) == len(many) + len(extra)
+
+
+def test_sav_by_house_is_rotated_into_sign_order():
+    from jyotishnet_model.model import _rotate_to_signs
+    by_house = torch.arange(12.0)[None].repeat(2, 1)            # value = house index
+    out = _rotate_to_signs(by_house, torch.tensor([0, 3]))
+    assert out[0].tolist() == list(range(12))
+    assert out[1, 3] == 0 and out[1, 2] == 11                    # Lagna Cancer: Cancer is house 1
+

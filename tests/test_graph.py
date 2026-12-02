@@ -12,7 +12,7 @@ from jyotishnet_engine.constants import GRAHAS, MODEL_VARGAS  # noqa: E402
 from jyotishnet_engine.dignity import dignity  # noqa: E402
 from jyotishnet_model import graph, synth  # noqa: E402
 
-B0, R0 = graph.B0, graph.R0
+B0 = graph.B0
 
 
 @pytest.fixture(scope="module")
@@ -49,15 +49,13 @@ def test_d1_graph_matches_the_engine(batch):
             assert e[i, B0 + p.house - 1, 4] == 1                              # occupancy
             assert e[i, GRAHAS.index(p.nakshatra_lord), 5] == 1
             aspected = {B0 + h - 1 for h in p.aspects_houses}
-            got = set(np.flatnonzero(e[i, B0:R0, 0] + e[i, B0:R0, 1]) + B0)
+            got = set(np.flatnonzero(e[i, B0:, 0] + e[i, B0:, 1]) + B0)
             assert got == aspected
             ruled = {B0 + h - 1 for h, lord in chart.house_lords.items() if lord == g}
-            assert set(np.flatnonzero(e[i, B0:R0, 3]) + B0) == ruled
+            assert set(np.flatnonzero(e[i, B0:, 3]) + B0) == ruled
             assert f["dcat"][b, 0, i, 0] == synth.DIGNITIES.index(p.dignity)
-        for h in range(12):                                                    # house-sign
-            r = (lagna + h) % 12
-            assert e[B0 + h, R0 + r, 8] == 1 and e[R0 + r, B0 + h, 8] == 1
-            assert e[B0 + h, R0:, 8].sum() == 1
+        for h in range(12):                              # bhava h carries the h-th sign
+            assert cat[B0 + h, 1] == (lagna + h) % 12 and cat[B0 + h, 2] == h
 
 
 def test_varga_houses_follow_the_varga_lagna(batch):
@@ -72,7 +70,7 @@ def test_varga_houses_follow_the_varga_lagna(batch):
 
 def test_conjunction_and_parivartana_are_symmetric(batch):
     e = batch[2]["edges"].astype(np.float32)
-    for t in (2, 6, 8):
+    for t in (2, 6):
         np.testing.assert_array_equal(e[..., t], np.swapaxes(e[..., t], 2, 3))
     assert (e[..., 2] <= 1).all() and (e[..., 2] >= 0).all()
 
