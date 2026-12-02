@@ -12,7 +12,7 @@ the engine on 99.990% of yoga decisions and 99.839% of hidden-varga placements (
 | Model | `PretrainModel`, 7.08M parameters: graph encoder d = 256, 6 layers, 8 heads; 2 cross-varga layers; raw branch only (`use_derived=False`) |
 | Data | training: 10,000,000 synthetic charts (seed 1); held-out: 500,000 (seed 2); default `SchoolConfig` (whole-sign, decision #1) |
 | Training | 1 epoch, 19,532 steps of 512 charts; AdamW 3e-4, cosine decay after a 2% warm-up, weight decay 0.01, gradient clip 1.0; varga masking p = 0.15; edge dropout 0.15; dropout 0.1 |
-| Files here | `config.json` (run arguments and data manifest), `eval.json` (final held-out results with per-yoga recall), `evals.jsonl` (the eval every 2,000 steps, on 20,480 held-out charts) |
+| Files here | `config.json` (run arguments and data manifest), `eval.json` (final held-out results with per-yoga recall), `evals.jsonl` (the eval every 2,000 steps, on 20,480 held-out charts), `eval-rare-test.json` (scored afterwards on the rare-yoga test set, see pretrain-2) |
 
 The checkpoint (28 MB) is on the GB10 at `~/code/jyotishnet/runs/pretrain-1/checkpoint.pt`.
 
@@ -62,7 +62,9 @@ remaining errors are concentrated in a few yogas.
 - **Rare yogas.** Hala and Mala are short of examples (about 2,500 and 6,500 in the
   10M training charts). Four Nabhasa yogas are rarer still: Shakata 2, Vihaga 5, Gola 27,
   Gada 28 in the held-out set. All four scored 100%, but on so few charts that says
-  little. Next run: oversample charts with rare yogas.
+  little. pretrain-2 oversampled them; on a rare-yoga test set pretrain-1 scores as low
+  as 94.4% (Shringataka), pretrain-2 100% (`eval-rare-test.json` here and
+  `../pretrain-2/`).
 - **Kartari on the Lagna.** Common, yet the weakest common yogas. Both depend on which
   grahas sit in the 12th and 2nd from the Lagna, which the model sees through the bhava
   nodes. Worth a look at the errors before adding data.

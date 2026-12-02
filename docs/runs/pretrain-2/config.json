@@ -1,0 +1,410 @@
+{
+ "args": {
+  "train": "data/synth/train",
+  "heldout": "data/synth/heldout",
+  "out": "runs/pretrain-2",
+  "epochs": "1.0",
+  "batch": "512",
+  "lr": "0.0003",
+  "workers": "12",
+  "mask_p": "0.15",
+  "eval_every": "2000",
+  "eval_charts": "20000",
+  "limit_train": "None",
+  "seed": "0",
+  "small": "False",
+  "oversample": "20000",
+  "oversample_cap": "50",
+  "extra_eval": "[PosixPath('data/synth/rare-test')]",
+  "init": "None",
+  "compile": "True"
+ },
+ "encoder": {
+  "d": 256,
+  "heads": 8,
+  "layers": 6,
+  "ffn_mult": 4,
+  "dropout": 0.1,
+  "edge_dropout": 0.15,
+  "varga_layers": 2,
+  "n_vargas": 13,
+  "n_configs": 8,
+  "use_derived": false,
+  "n_rules": 56,
+  "extra": {}
+ },
+ "params": 7081225,
+ "train_charts": 10000000,
+ "heldout_charts": 500000,
+ "data": {
+  "format_version": 1,
+  "engine_version": "1.1.0",
+  "seed": 1,
+  "n": 10000000,
+  "shard_size": 50000,
+  "config_id": 0,
+  "config_key": "3b2def92cf953ccd",
+  "points": [
+   "Su",
+   "Mo",
+   "Ma",
+   "Me",
+   "Ju",
+   "Ve",
+   "Sa",
+   "Ra",
+   "Ke",
+   "La",
+   "HL",
+   "GL",
+   "PP"
+  ],
+  "vargas": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   9,
+   10,
+   12,
+   16,
+   20,
+   24,
+   30,
+   60
+  ],
+  "rule_ids": [
+   "sunapha",
+   "anapha",
+   "durudhara",
+   "kemadruma",
+   "gajakesari",
+   "adhi",
+   "chandra_mangala",
+   "shakata",
+   "vasumati",
+   "dhana_2_11",
+   "dhana_wealth_trikona",
+   "lakshmi",
+   "ruchaka",
+   "bhadra",
+   "hamsa",
+   "malavya",
+   "sasa",
+   "amala",
+   "saraswati",
+   "parvata",
+   "kahala",
+   "shubha_kartari_lagna",
+   "papa_kartari_lagna",
+   "vallaki",
+   "damini",
+   "pasha",
+   "kedara",
+   "shoola",
+   "yuga",
+   "gola",
+   "rajju",
+   "musala",
+   "nala",
+   "mala",
+   "sarpa",
+   "gada",
+   "shakata_akriti",
+   "vihaga",
+   "shringataka",
+   "hala",
+   "kamala",
+   "vapi",
+   "raja_kendra_trikona",
+   "dharma_karmadhipati",
+   "yogakaraka",
+   "harsha",
+   "sarala",
+   "vimala",
+   "neecha_bhanga",
+   "maha_parivartana",
+   "khala_parivartana",
+   "dainya_parivartana",
+   "vesi",
+   "vosi",
+   "ubhayachari",
+   "budha_aditya"
+  ],
+  "dignities": [
+   "exalted",
+   "moolatrikona",
+   "own",
+   "friend",
+   "neutral",
+   "enemy",
+   "debilitated",
+   "node"
+  ],
+  "shadbala_parts": [
+   "sthana",
+   "dig",
+   "kala",
+   "cheshta",
+   "naisargika",
+   "drik",
+   "total"
+  ],
+  "baladi": [
+   "Baala",
+   "Kumara",
+   "Yuva",
+   "Vriddha",
+   "Mrita"
+  ],
+  "jagradadi": [
+   "Jaagrita",
+   "Swapna",
+   "Sushupta"
+  ],
+  "moods": [
+   "Deepta",
+   "Swastha",
+   "Mudita",
+   "Saanta",
+   "Deena",
+   "Duhkhita",
+   "Vikala",
+   "Khala",
+   "Kopita",
+   "Lajjita",
+   "Garvita"
+  ],
+  "sampling": {
+   "start": "1900-01-01T00:00:00+00:00",
+   "end": "2031-01-01T00:00:00+00:00",
+   "max_abs_latitude": 66.0
+  }
+ },
+ "oversampled": {
+  "sunapha": {
+   "charts": 2229290,
+   "seen_per_epoch": 2232906
+  },
+  "anapha": {
+   "charts": 2231932,
+   "seen_per_epoch": 2236016
+  },
+  "durudhara": {
+   "charts": 1070210,
+   "seen_per_epoch": 1070450
+  },
+  "kemadruma": {
+   "charts": 4468568,
+   "seen_per_epoch": 4615824
+  },
+  "gajakesari": {
+   "charts": 3334082,
+   "seen_per_epoch": 3459649
+  },
+  "adhi": {
+   "charts": 478874,
+   "seen_per_epoch": 487258
+  },
+  "chandra_mangala": {
+   "charts": 834444,
+   "seen_per_epoch": 882304
+  },
+  "shakata": {
+   "charts": 2494137,
+   "seen_per_epoch": 2496763
+  },
+  "vasumati": {
+   "charts": 795897,
+   "seen_per_epoch": 822597
+  },
+  "dhana_2_11": {
+   "charts": 1739449,
+   "seen_per_epoch": 1822414
+  },
+  "dhana_wealth_trikona": {
+   "charts": 5311597,
+   "seen_per_epoch": 5450013
+  },
+  "lakshmi": {
+   "charts": 799861,
+   "seen_per_epoch": 816134
+  },
+  "ruchaka": {
+   "charts": 741382,
+   "seen_per_epoch": 768646
+  },
+  "bhadra": {
+   "charts": 549200,
+   "seen_per_epoch": 555644
+  },
+  "hamsa": {
+   "charts": 817406,
+   "seen_per_epoch": 832489
+  },
+  "malavya": {
+   "charts": 866165,
+   "seen_per_epoch": 898871
+  },
+  "sasa": {
+   "charts": 931354,
+   "seen_per_epoch": 963122
+  },
+  "amala": {
+   "charts": 2011596,
+   "seen_per_epoch": 2029381
+  },
+  "saraswati": {
+   "charts": 996424,
+   "seen_per_epoch": 1027205
+  },
+  "parvata": {
+   "charts": 306509,
+   "seen_per_epoch": 309042
+  },
+  "kahala": {
+   "charts": 2321827,
+   "seen_per_epoch": 2413540
+  },
+  "papa_kartari_lagna": {
+   "charts": 1244416,
+   "seen_per_epoch": 1249688
+  },
+  "vallaki": {
+   "charts": 234238,
+   "seen_per_epoch": 234910
+  },
+  "damini": {
+   "charts": 2168035,
+   "seen_per_epoch": 2174045
+  },
+  "pasha": {
+   "charts": 4319825,
+   "seen_per_epoch": 4324465
+  },
+  "kedara": {
+   "charts": 2724883,
+   "seen_per_epoch": 2751895
+  },
+  "shoola": {
+   "charts": 531924,
+   "seen_per_epoch": 594066
+  },
+  "yuga": {
+   "charts": 20655,
+   "seen_per_epoch": 56015
+  },
+  "gola": {
+   "charts": 440,
+   "seen_per_epoch": 19800
+  },
+  "rajju": {
+   "charts": 5833,
+   "seen_per_epoch": 64640
+  },
+  "musala": {
+   "charts": 6625,
+   "seen_per_epoch": 27664
+  },
+  "nala": {
+   "charts": 2204,
+   "seen_per_epoch": 27346
+  },
+  "mala": {
+   "charts": 6404,
+   "seen_per_epoch": 19212
+  },
+  "sarpa": {
+   "charts": 1437830,
+   "seen_per_epoch": 1454994
+  },
+  "gada": {
+   "charts": 672,
+   "seen_per_epoch": 20160
+  },
+  "shakata_akriti": {
+   "charts": 121,
+   "seen_per_epoch": 6050
+  },
+  "vihaga": {
+   "charts": 115,
+   "seen_per_epoch": 5750
+  },
+  "shringataka": {
+   "charts": 881,
+   "seen_per_epoch": 20263
+  },
+  "hala": {
+   "charts": 2574,
+   "seen_per_epoch": 20592
+  },
+  "kamala": {
+   "charts": 852,
+   "seen_per_epoch": 19596
+  },
+  "vapi": {
+   "charts": 9706,
+   "seen_per_epoch": 50058
+  },
+  "raja_kendra_trikona": {
+   "charts": 8632413,
+   "seen_per_epoch": 8786557
+  },
+  "dharma_karmadhipati": {
+   "charts": 3126670,
+   "seen_per_epoch": 3224798
+  },
+  "yogakaraka": {
+   "charts": 4958333,
+   "seen_per_epoch": 5037884
+  },
+  "harsha": {
+   "charts": 2486605,
+   "seen_per_epoch": 2509441
+  },
+  "sarala": {
+   "charts": 2509725,
+   "seen_per_epoch": 2530898
+  },
+  "vimala": {
+   "charts": 2515818,
+   "seen_per_epoch": 2537504
+  },
+  "neecha_bhanga": {
+   "charts": 3632206,
+   "seen_per_epoch": 3724044
+  },
+  "maha_parivartana": {
+   "charts": 1644733,
+   "seen_per_epoch": 1679726
+  },
+  "khala_parivartana": {
+   "charts": 520524,
+   "seen_per_epoch": 524570
+  },
+  "dainya_parivartana": {
+   "charts": 1800763,
+   "seen_per_epoch": 1811191
+  },
+  "vesi": {
+   "charts": 2740205,
+   "seen_per_epoch": 2746573
+  },
+  "vosi": {
+   "charts": 2788355,
+   "seen_per_epoch": 2793487
+  },
+  "ubhayachari": {
+   "charts": 3429307,
+   "seen_per_epoch": 3430615
+  },
+  "budha_aditya": {
+   "charts": 5115846,
+   "seen_per_epoch": 5258234
+  }
+ },
+ "epoch_charts": 10155196,
+ "torch": "2.14.1+cu130",
+ "device": "cuda"
+}
