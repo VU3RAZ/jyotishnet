@@ -138,7 +138,7 @@ def conclusions(recs: np.ndarray) -> dict[str, tuple[np.ndarray, int]]:
     out.update({f"grahas_D{v}": (recs["vsign"][..., j, :9].astype(np.int64), 12)
                 for j, v in enumerate(synth.MODEL_VARGAS)})
     out["yogas"] = (recs["yoga_present"].astype(np.int64), 2)
-    out["dignity"] = (recs["dignity"].astype(np.int64), len(synth.DIGNITIES))
+    out["dignity"] = (recs["dignity"][..., :7].astype(np.int64), len(synth.DIGNITIES))  # as trained
     return out
 
 
@@ -148,7 +148,8 @@ def engine_report(recs: np.ndarray, k: int) -> dict:
 
 
 def model_votes(recs: np.ndarray, checkpoint: Path, batch: int = 2048) -> dict[str, np.ndarray]:
-    """The network's conclusions on records [N, K]: yogas (logit > 0) and D1 dignity."""
+    """The network's conclusions on records [N, K]: yogas (logit > 0) and D1 dignity of
+    the seven grahas (the nodes' dignity is not a training target)."""
     import torch
 
     from .model import EncoderConfig, PretrainModel
@@ -170,7 +171,7 @@ def model_votes(recs: np.ndarray, checkpoint: Path, batch: int = 2048) -> dict[s
             b.pop("targets"), b.pop("mask_varga")
             pred = model({k: v.to(dev) for k, v in b.items()})
             yogas.append((pred["yoga_present"] > 0).cpu().numpy())
-            dignity.append(pred["dignity"].float().argmax(-1).cpu().numpy())
+            dignity.append(pred["dignity"][:, :7].float().argmax(-1).cpu().numpy())
     shape = recs.shape
     return {"yogas": np.concatenate(yogas).reshape(*shape, -1).astype(np.int64),
             "dignity": np.concatenate(dignity).reshape(*shape, -1).astype(np.int64)}
