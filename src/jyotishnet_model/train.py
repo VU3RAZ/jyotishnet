@@ -29,9 +29,12 @@ import numpy as np
 import torch
 from torch.utils.data import DataLoader, IterableDataset, get_worker_info
 
-from . import graph, synth
+from . import graph, synth, temporal
 from .model import (EncoderConfig, PretrainModel, agreement, mask_vargas, targets, task_losses,
                     total_loss)
+from .temporal_model import StageTwoModel, temporal_agreement, temporal_losses
+
+DASHA_MASK_P = 0.15
 
 GATE = 0.995
 GATE_TASKS = ("yoga", "vsign")
@@ -41,8 +44,10 @@ class Batches(IterableDataset):
     """Featurised batches of records. Each epoch reshuffles; workers split the batches."""
 
     def __init__(self, records: np.ndarray, batch: int, shuffle: bool, seed: int,
-                 with_derived: bool, mask_p: float, extra: np.ndarray | None = None):
-        self.records, self.batch, self.shuffle = records, batch, shuffle
+                 with_derived: bool, mask_p: float, extra: np.ndarray | None = None,
+                 dates: np.ndarray | None = None):
+        # ``dates`` [charts, q]: dated queries (``temporal``); each batch takes one per chart.
+        self.records, self.batch, self.shuffle, self.dates = records, batch, shuffle, dates
         self.seed, self.with_derived, self.mask_p = seed, with_derived, mask_p
         # Every chart once per epoch, plus the ``extra`` indices (repeats of charts with
         # rare yogas, see ``oversample``).
@@ -62,7 +67,8 @@ class Batches(IterableDataset):
         for b in range(wid, len(self), nw):
             idx = np.sort(order[b * self.batch:(b + 1) * self.batch])
             yield collate(self.records[idx], self.with_derived, self.mask_p,
-                          np.random.default_rng((self.seed, self.epoch, b)))
+                          np.random.default_rng((self.seed, self.epoch, b)),
+                          None if self.dates is None else self.dates[idx])
 
 
 def oversample(records: np.ndarray, target: int, cap: int) -> tuple[np.ndarray, dict]:
@@ -103,7 +109,8 @@ def moon_line(records: np.ndarray, within: float, reps: int) -> tuple[np.ndarray
                    "extra": int(len(extra))}
 
 
-def collate(recs: np.ndarray, with_derived: bool, mask_p: float, rng) -> dict:
+def collate(recs: np.ndarray, with_derived: bool, mask_p: float, rng,
+            dates: np.ndarray | None = None) -> dict:
     f = graph.featurize(recs, with_derived=with_derived)
     batch = {k: torch.from_numpy(v) for k, v in f.items()}
     batch["config_id"] = torch.from_numpy(recs["config_id"].astype(np.int64))
@@ -111,6 +118,15 @@ def collate(recs: np.ndarray, with_derived: bool, mask_p: float, rng) -> dict:
     mask[:, 0] = False                                             # D1 is never hidden
     batch["mask_varga"] = torch.from_numpy(mask)
     batch["targets"] = targets(recs)
+    if dates is not None:
+        one = dates[np.arange(len(dates)), rng.integers(dates.shape[1], size=len(dates))]
+        tf = temporal.featurize(recs, one)
+        dmask = rng.random(tf["d_lord"].shape) < DASHA_MASK_P
+        batch.update({k: torch.from_numpy(v) for k, v in tf.items()})
+        batch["d_mask"] = torch.from_numpy(dmask)
+        tt = {k: torch.from_numpy(v) for k, v in temporal.targets(one).items()}
+        tt["d_lord"], tt["d_mask"] = batch["d_lord"], batch["d_mask"]
+        batch["targets"].update(tt)
     return batch
 
 
@@ -138,7 +154,10 @@ def evaluate(model: PretrainModel, loader, device, amp, limit: int | None = None
         b, tgt = to_device(batch, device)
         with amp:
             pred = model(b)
-        for k, (c, t) in agreement(pred, tgt).items():
+        counts = agreement(pred, tgt)
+        if "run" in pred:
+            counts.update({f"t_{k}": v for k, v in temporal_agreement(pred, tgt).items()})
+        for k, (c, t) in counts.items():
             s = sums.setdefault(k, [0.0, 0.0])
             s[0] += float(c)
             s[1] += float(t)
@@ -157,6 +176,21 @@ def evaluate(model: PretrainModel, loader, device, amp, limit: int | None = None
                        for i, rid in enumerate(synth.RULE_IDS)}
     out["gate_passed"] = all(out[k] >= GATE for k in GATE_TASKS)
     return out
+
+
+def load_matching(model: torch.nn.Module, path: Path) -> dict:
+    """Load the weights of checkpoint ``path`` whose name and shape match ``model``'s (a
+    stage-2 model starts from a stage-1 checkpoint; new parts keep their initialisation)."""
+    src = torch.load(path, map_location="cpu")["model"]
+    own = model.state_dict()
+    ok = {k: v for k, v in src.items() if k in own and own[k].shape == v.shape}
+    if "log_var" in src and "log_var" not in ok:     # stage-1 task weights, then the new tasks
+        lv = own["log_var"].clone()
+        lv[: len(src["log_var"])] = src["log_var"]
+        ok["log_var"] = lv
+    model.load_state_dict(ok, strict=False)
+    return {"checkpoint": str(path), "loaded": len(ok), "of": len(own),
+            "skipped": sorted(k for k in src if k not in ok)}
 
 
 def main(argv: list[str] | None = None) -> dict:
@@ -186,7 +220,12 @@ def main(argv: list[str] | None = None) -> dict:
                     help="extra copies of each such chart an epoch")
     ap.add_argument("--extra-eval", type=Path, nargs="*", default=[],
                     help="more held-out folders, evaluated in full at the end (eval-<name>.json)")
-    ap.add_argument("--init", type=Path, help="start from this checkpoint's weights")
+    ap.add_argument("--init", type=Path,
+                    help="start from this checkpoint's weights (those whose name and shape match)")
+    ap.add_argument("--train-temporal", type=Path,
+                    help="dated queries for the training charts (stage 2, ``temporal``)")
+    ap.add_argument("--heldout-temporal", type=Path,
+                    help="dated queries for the held-out charts (needed with --train-temporal)")
     ap.add_argument("--compile", action="store_true",
                     help="torch.compile the training step (about 1.7x faster on the GB10)")
     a = ap.parse_args(argv)
@@ -210,13 +249,18 @@ def main(argv: list[str] | None = None) -> dict:
     if a.moon_line:
         ml, over["moon_line"] = moon_line(train_recs, a.moon_line, a.moon_line_reps)
         extra = ml if extra is None else np.concatenate([extra, ml])
-    ds = Batches(train_recs, a.batch, True, a.seed, cfg.use_derived, a.mask_p, extra)
-    held_ds = Batches(held, a.batch, False, 10_000 + a.seed, cfg.use_derived, a.mask_p)
+    stage2 = a.train_temporal is not None
+    if stage2 and a.heldout_temporal is None:
+        raise SystemExit("--train-temporal needs --heldout-temporal")
+    train_dates = temporal.load(a.train_temporal, len(train_recs))[1] if stage2 else None
+    held_dates = temporal.load(a.heldout_temporal, len(held))[1] if stage2 else None
+    ds = Batches(train_recs, a.batch, True, a.seed, cfg.use_derived, a.mask_p, extra, train_dates)
+    held_ds = Batches(held, a.batch, False, 10_000 + a.seed, cfg.use_derived, a.mask_p,
+                      dates=held_dates)
     kw = dict(batch_size=None, num_workers=a.workers, pin_memory=device.type == "cuda",
               persistent_workers=False, prefetch_factor=4 if a.workers else None)
-    model = PretrainModel(cfg).to(device)
-    if a.init:
-        model.load_state_dict(torch.load(a.init, map_location=device)["model"])
+    model = (StageTwoModel(cfg) if stage2 else PretrainModel(cfg)).to(device)
+    init = load_matching(model, a.init) if a.init else None
     params = sum(p.numel() for p in model.parameters())
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01,
                             fused=device.type == "cuda")
@@ -226,7 +270,8 @@ def main(argv: list[str] | None = None) -> dict:
     (a.out / "config.json").write_text(json.dumps({
         "args": {k: str(v) for k, v in vars(a).items()}, "encoder": asdict(cfg), "params": params,
         "train_charts": len(train_recs), "heldout_charts": len(held), "data": meta,
-        "oversampled": over, "epoch_charts": len(ds.items),
+        "oversampled": over, "epoch_charts": len(ds.items), "stage": 2 if stage2 else 1,
+        "init": init,
         "torch": torch.__version__, "device": str(device)}, indent=1))
     print(f"{params / 1e6:.2f}M parameters, {len(train_recs)} charts, {total} steps on {device}")
 
@@ -239,6 +284,8 @@ def main(argv: list[str] | None = None) -> dict:
             with amp:
                 pred = fwd(b)
             losses = task_losses(pred, tgt)
+            if stage2:
+                losses.update(temporal_losses(pred, tgt))
             loss = total_loss(model, losses)
             opt.zero_grad(set_to_none=True)
             loss.backward()
@@ -259,7 +306,8 @@ def main(argv: list[str] | None = None) -> dict:
                 log.write(json.dumps(rec) + "\n")
                 log.flush()
                 print(json.dumps(rec))
-                torch.save({"model": model.state_dict(), "encoder": asdict(cfg), "step": step},
+                torch.save({"model": model.state_dict(), "encoder": asdict(cfg), "step": step,
+                            "stage": 2 if stage2 else 1},
                            a.out / "checkpoint.pt")
             if step >= total:
                 break

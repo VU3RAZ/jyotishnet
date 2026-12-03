@@ -219,6 +219,9 @@ class PretrainModel(nn.Module):
 
     def forward(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
         natal, z = self.encoder(batch)
+        return self.heads(natal, z, batch)
+
+    def heads(self, natal: Tensor, z: Tensor, batch: dict[str, Tensor]) -> dict[str, Tensor]:
         R = self.encoder.config.n_rules
         g = natal[:, : graph.N_GRAHA]
         yoga = self.yoga(z).view(-1, 2, R)

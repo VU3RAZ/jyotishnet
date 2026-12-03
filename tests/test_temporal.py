@@ -87,3 +87,32 @@ def test_generate_and_load_keep_chart_order(tmp_path):
     _, dates = temporal.load(tmp_path / "t")
     assert dates.shape == (6, 2)
     assert (dates["index"][:, 0] == charts["index"]).all() and (dates["q"][:, 1] == 1).all()
+
+
+def test_stage_two_trains_from_a_stage_one_checkpoint(tmp_path):
+    import json
+
+    import torch
+
+    from jyotishnet_model import train
+    synth.generate(tmp_path / "train", n=16, seed=31, shard_size=8)
+    synth.generate(tmp_path / "held", n=8, seed=32, shard_size=8)
+    temporal.generate(tmp_path / "train", tmp_path / "train-t", 2)
+    temporal.generate(tmp_path / "held", tmp_path / "held-t", 2)
+    common = ["--train", str(tmp_path / "train"), "--heldout", str(tmp_path / "held"),
+              "--batch", "8", "--workers", "0", "--eval-every", "2", "--small"]
+    train.main(common + ["--out", str(tmp_path / "s1")])
+    out = train.main(common + ["--out", str(tmp_path / "s2"), "--epochs", "2",
+                               "--init", str(tmp_path / "s1" / "checkpoint.pt"),
+                               "--train-temporal", str(tmp_path / "train-t"),
+                               "--heldout-temporal", str(tmp_path / "held-t"),
+                               "--extra-eval", str(tmp_path / "held")])
+    for k in ("t_maha", "t_antar", "t_pratyantar", "t_transit_good", "t_tara", "t_dasha_mask",
+              "t_date_exact"):
+        assert 0.0 <= out[k] <= 1.0
+    cfg = json.loads((tmp_path / "s2" / "config.json").read_text())
+    assert cfg["stage"] == 2 and cfg["init"]["loaded"] > 0
+    assert not any(k.startswith("encoder.") for k in cfg["init"]["skipped"])
+    s1 = torch.load(tmp_path / "s1" / "checkpoint.pt")["model"]["log_var"]
+    assert torch.load(tmp_path / "s2" / "checkpoint.pt")["model"]["log_var"].shape[0] == len(s1) + 4
+    assert "t_maha" not in json.loads((tmp_path / "s2" / "eval-held.json").read_text())
