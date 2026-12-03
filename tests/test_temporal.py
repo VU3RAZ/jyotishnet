@@ -92,7 +92,7 @@ def test_generate_and_load_keep_chart_order(tmp_path):
 def test_stage_two_trains_from_a_stage_one_checkpoint(tmp_path):
     import json
 
-    import torch
+    torch = pytest.importorskip("torch")
 
     from jyotishnet_model import train
     synth.generate(tmp_path / "train", n=16, seed=31, shard_size=8)
