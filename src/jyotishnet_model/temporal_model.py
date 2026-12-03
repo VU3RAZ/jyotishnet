@@ -8,7 +8,8 @@ Tokens (``jyotishnet_model.temporal.featurize``):
 - one query token: its age, time2vec-encoded;
 - 9 transit tokens: the transiting graha, its houses from the natal Lagna and Moon, its
   nakshatra, its longitude relative to the natal Lagna and Moon, motion and Ashtakavarga
-  transit scores, plus the graha's own natal node;
+  transit scores, its kakshya and natal prastara row for the transit sign, plus the
+  graha's own natal node;
 - 100 dasha tokens (10 mahadashas, each with its 9 antardashas): lord, level, start and
   end, and the query's place relative to them (time from the start, time to the end, the
   elapsed fraction), all time2vec-encoded. Each dasha token reads its lord's natal
@@ -37,7 +38,7 @@ from torch import Tensor, nn
 
 from . import graph
 from .model import EncoderConfig, PretrainModel, _mlp
-from .temporal import SATURN_PHASES, T_DASHA, TRANSIT_CONT
+from .temporal import N_KAKSHYA, SATURN_PHASES, T_DASHA, TRANSIT_CONT
 
 N_LORD = 9
 
@@ -76,6 +77,12 @@ class TemporalEncoder(nn.Module):
         self.t_cat = nn.ModuleList(nn.Embedding(n, d) for n in (9, 12, 12, 27))
         self.t_cont = nn.Linear(TRANSIT_CONT, d)
         self.t_natal = nn.Linear(d, d)
+        # Kakshya and the natal prastara row (added after pretrain-6): zero at the start,
+        # so a model loaded from an earlier checkpoint starts out unchanged.
+        self.t_kakshya = nn.Embedding(N_KAKSHYA, d)
+        self.t_bindu = nn.Linear(N_KAKSHYA, d)
+        for p in (self.t_kakshya.weight, self.t_bindu.weight, self.t_bindu.bias):
+            nn.init.zeros_(p)
         self.query = nn.Parameter(torch.zeros(d))
         self.layers = nn.TransformerDecoder(
             nn.TransformerDecoderLayer(d, c.heads, c.ffn_mult * d, c.dropout, activation="gelu",
@@ -106,7 +113,8 @@ class TemporalEncoder(nn.Module):
                  + self.frac(((q - start) / span).clamp(-1, 2)[..., None]))
         tc = batch["t_cat"].long()
         transit = (sum(emb(tc[..., i]) for i, emb in enumerate(self.t_cat))
-                   + self.t_cont(batch["t_cont"]) + self.t_natal(natal[:, : graph.N_GRAHA]))
+                   + self.t_cont(batch["t_cont"]) + self.t_natal(natal[:, : graph.N_GRAHA])
+                   + self.t_kakshya(batch["t_kakshya"].long()) + self.t_bindu(batch["t_bindu"]))
         query = (self.query + self.t_query(batch["q_years"]))[:, None]
         x = torch.cat([query, transit.to(query.dtype), dasha.to(query.dtype)], 1)
         kinds = torch.cat([torch.zeros(1), torch.ones(9), torch.full((T_DASHA,), 2)]).long()

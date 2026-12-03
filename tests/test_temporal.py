@@ -76,6 +76,13 @@ def test_transit_inputs_and_labels_agree_with_gochara(pairs):
                     assert f["t_cont"][0, i, s + 2] * 8 == pytest.approx(tp.av_score)
                     assert f["t_cont"][0, i, s + 3] * 56 == pytest.approx(tp.sav_score)
                     assert d["kakshya_good"][i] == tp.kakshya_good
+                    k = f["t_kakshya"][0, i]
+                    assert temporal.KAKSHYA_LORDS[k] == tp.kakshya
+                    gave = [c for c, b in zip(temporal.KAKSHYA_LORDS, f["t_bindu"][0, i]) if b]
+                    assert sorted(gave) == sorted(tp.bindu_from)
+                    assert bool(f["t_bindu"][0, i, k]) == tp.kakshya_good
+                else:
+                    assert not f["t_bindu"][0, i].any()
             phase = sade_sati_phase(tr.grahas["Sa"].sign, natal.grahas["Mo"].sign)
             assert temporal.SATURN_PHASES[d["saturn_phase"]] == phase
 

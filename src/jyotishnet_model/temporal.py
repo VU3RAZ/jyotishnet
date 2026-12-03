@@ -20,7 +20,11 @@ Network inputs built here (``featurize``):
 - transit tokens: each transiting graha's house from the natal Lagna and Moon, its
   nakshatra, its longitude relative to the natal Lagna and Moon as Fourier features,
   retrograde, speed, and its Ashtakavarga transit scores (own natal BAV bindus and SAV in
-  the transit sign), as the design specifies.
+  the transit sign), as the design specifies. Also each graha's kakshya (which eighth
+  of the sign, 3°45' each, it is in) and, for the seven, the natal prastara row for the
+  transit sign: which of the eight contributors gave a bindu there, in kakshya-lord order
+  (Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, Lagna). Without it the kakshya label
+  needs a lookup the transit token cannot make (pretrain-6: 90.4%).
 - the query: its age in dasha years.
 
 A dasha year is the configured year (solar by default, as JHora); query ages are drawn
@@ -46,11 +50,11 @@ from pathlib import Path
 import numpy as np
 
 from jyotishnet_engine import __version__ as ENGINE_VERSION
-from jyotishnet_engine.ashtakavarga import ashtakavarga
+from jyotishnet_engine.ashtakavarga import ashtakavarga, bav_table
 from jyotishnet_engine.chart import build_chart
 from jyotishnet_engine.constants import GRAHAS, NAKSHATRA_SPAN, VIMSHOTTARI_LORDS, VIMSHOTTARI_YEARS
 from jyotishnet_engine.dasha import YearClock, running, vimshottari
-from jyotishnet_engine.transits import gochara, sade_sati_phase
+from jyotishnet_engine.transits import KAKSHYA_LORDS, gochara, sade_sati_phase
 
 from . import synth
 from .graph import FOURIER_K, MEAN_SPEED
@@ -61,6 +65,14 @@ N_MAHA, N_ANTAR = 10, 9
 T_DASHA = N_MAHA * (1 + N_ANTAR)                       # 100 dasha tokens
 SATURN_PHASES = (None, "rising", "peak", "setting", "kantaka", "ashtama")
 TRANSIT_CONT = 4 * len(FOURIER_K) + 5                  # see ``featurize``
+N_KAKSHYA = len(KAKSHYA_LORDS)
+# _PRASTARA[target, contributor, house - 1]: contributor gives target a bindu in the sign
+# that many houses from it; contributors in kakshya-lord order. The default ("pvr")
+# table, as the chart records' BAV.
+_PRASTARA = np.zeros((7, N_KAKSHYA, 12), bool)
+for _t, _row in enumerate(bav_table().values()):
+    for _c, _code in enumerate(KAKSHYA_LORDS):
+        _PRASTARA[_t, _c, np.array(_row[_code]) - 1] = True
 
 DTYPE = np.dtype([
     ("index", "<i8"),              # chart index within its seed (joins synth records)
@@ -172,7 +184,14 @@ def featurize(charts: np.ndarray, dates: np.ndarray) -> dict[str, np.ndarray]:
     cont[:, :7, s + 2] = bav / 8.0                                      # own BAV bindus there
     cont[:, :7, s + 4] = 1.0                                            # has a BAV
     cont[..., s + 3] = np.take_along_axis(charts["sav"].astype(np.float32), t_sign, 1) / 56.0
-    return {"d_lord": tok["lord"].astype(np.int64), "d_level": tok["level"].astype(np.int64),
+    kak = np.minimum(((t_lon % 30.0) / 3.75).astype(np.int64), N_KAKSHYA - 1)
+    sign_of = (charts["lon"][:, [synth.POINTS.index(c) for c in KAKSHYA_LORDS]] // 30
+               ).astype(np.int64)                                       # [B, 8]
+    house = (t_sign[:, :7, None] - sign_of[:, None]) % 12               # [B, 7, 8]
+    bindu = np.zeros((B, 9, N_KAKSHYA), np.float32)
+    bindu[:, :7] = _PRASTARA[np.arange(7)[None, :, None], np.arange(N_KAKSHYA)[None, None], house]
+    return {"t_kakshya": kak, "t_bindu": bindu,
+            "d_lord": tok["lord"].astype(np.int64), "d_level": tok["level"].astype(np.int64),
             "d_start": tok["start"].astype(np.float32), "d_end": tok["end"].astype(np.float32),
             "t_cat": cat, "t_cont": cont, "q_years": dates["years"].astype(np.float32)}
 
