@@ -27,6 +27,7 @@ Usage: ``python -m jyotishnet_model.synth --n 1000000 --seed 1 --out data/synth/
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import os
@@ -111,10 +112,14 @@ def _combust(code: str, lon: float, sun: float, retro: bool) -> bool:
     return abs((lon - sun + 180.0) % 360.0 - 180.0) < orb
 
 
-def make_record(seed: int, index: int, config_id: int = 0) -> np.ndarray:
-    """One labelled chart as a record of DTYPE (shape ())."""
+def make_record(seed: int, index: int, config_id: int = 0, shift_min: float = 0.0) -> np.ndarray:
+    """One labelled chart as a record of DTYPE (shape ()); ``shift_min`` moves the birth
+    moment by that many minutes (the birth-window ensemble, ``jyotishnet_model.ensemble``)."""
     cfg: SchoolConfig = CONFIGS[config_id]
     birth = sample_birth(seed, index)
+    if shift_min:
+        birth = dataclasses.replace(birth, local_datetime=birth.local_datetime
+                                    + timedelta(minutes=shift_min))
     chart = build_chart(birth, cfg, vargas=MODEL_VARGAS)
     rec = np.zeros((), DTYPE)
     rec["index"], rec["config_id"], rec["jd_ut"] = index, config_id, chart.jd_ut
