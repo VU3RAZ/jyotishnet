@@ -1,13 +1,14 @@
 # ensemble-1: birth-window ensemble and stability scores (M6)
 
 **Result: stability scores track the actual flip rates (the M6 gate). Over the
-conclusions that are not unanimous, stated stability is within 0.7 points of the true
-rate for the yogas, within 2 points for every varga Lagna and graha sign up to D30, and
-1.3-4.7 points for D1 dignity (only a few hundred unstable cases, so noisy). The one
-real bias: a varga Lagna that cycles through several signs inside the window (D60 for
-A to C ratings) is stated 2.3-5.8 points too confident, at stabilities of 2-7/16 that
-are shown as unstable anyway. pretrain-7's 16 votes give the same stability as the
-engine's to within 0.01 points.**
+conclusions that are not unanimous, the stated stability is within 0.7 points of the
+true rate for the yogas and within 2.4 points for the Lagna in D1 to D12. Graha signs
+are within 2 points except for the handful of unstable D1-D4 placements at AA (34-129
+cases, about 3 points). D1 dignity is within 1.3 to 4.7 points (only a few hundred
+unstable cases, so noisy). The one real bias: a Lagna that passes through several signs
+inside the window (D16 to D60 at B and C, D60 from A) is stated 2.4 to 5.8 points too
+confident, at stabilities that are shown as unstable anyway. pretrain-7's 16 votes give
+the same stability as the engine's to within 0.01 points.**
 
 Code: `jyotishnet_model/ensemble.py` (commits `9add83d`, `934aa72`). Data:
 `data/synth/ensemble` (20,000 charts, seed 50, 10 min on TERMSERVER). Model:
