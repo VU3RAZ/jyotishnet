@@ -1,0 +1,294 @@
+{
+ "yoga": 0.9999978901078127,
+ "yoga_chart_exact": 0.99988184603751,
+ "dignity": 1.0,
+ "baladi": 0.9999851213528717,
+ "jagradadi": 1.0,
+ "vsign": 0.9987664215568198,
+ "bav": 1.0,
+ "shadbala_abs_err_rupas": 0.1383333032773121,
+ "charts": 126953,
+ "per_yoga": {
+  "sunapha": {
+   "recall": 1.0,
+   "present": 19836,
+   "accuracy": 1.0
+  },
+  "anapha": {
+   "recall": 1.0,
+   "present": 20615,
+   "accuracy": 1.0
+  },
+  "durudhara": {
+   "recall": 1.0,
+   "present": 415,
+   "accuracy": 1.0
+  },
+  "kemadruma": {
+   "recall": 1.0,
+   "present": 86087,
+   "accuracy": 1.0
+  },
+  "gajakesari": {
+   "recall": 1.0,
+   "present": 74463,
+   "accuracy": 1.0
+  },
+  "adhi": {
+   "recall": 1.0,
+   "present": 10335,
+   "accuracy": 1.0
+  },
+  "chandra_mangala": {
+   "recall": 1.0,
+   "present": 33722,
+   "accuracy": 1.0
+  },
+  "shakata": {
+   "recall": 1.0,
+   "present": 16474,
+   "accuracy": 1.0
+  },
+  "vasumati": {
+   "recall": 1.0,
+   "present": 25776,
+   "accuracy": 1.0
+  },
+  "dhana_2_11": {
+   "recall": 1.0,
+   "present": 53662,
+   "accuracy": 1.0
+  },
+  "dhana_wealth_trikona": {
+   "recall": 1.0,
+   "present": 113435,
+   "accuracy": 1.0
+  },
+  "lakshmi": {
+   "recall": 1.0,
+   "present": 13576,
+   "accuracy": 1.0
+  },
+  "ruchaka": {
+   "recall": 1.0,
+   "present": 12607,
+   "accuracy": 1.0
+  },
+  "bhadra": {
+   "recall": 1.0,
+   "present": 7228,
+   "accuracy": 1.0
+  },
+  "hamsa": {
+   "recall": 1.0,
+   "present": 12643,
+   "accuracy": 1.0
+  },
+  "malavya": {
+   "recall": 1.0,
+   "present": 14548,
+   "accuracy": 1.0
+  },
+  "sasa": {
+   "recall": 1.0,
+   "present": 16421,
+   "accuracy": 1.0
+  },
+  "amala": {
+   "recall": 1.0,
+   "present": 13651,
+   "accuracy": 1.0
+  },
+  "saraswati": {
+   "recall": 1.0,
+   "present": 26927,
+   "accuracy": 1.0
+  },
+  "parvata": {
+   "recall": 1.0,
+   "present": 1262,
+   "accuracy": 1.0
+  },
+  "kahala": {
+   "recall": 1.0,
+   "present": 51645,
+   "accuracy": 1.0
+  },
+  "shubha_kartari_lagna": {
+   "recall": 1.0,
+   "present": 696,
+   "accuracy": 1.0
+  },
+  "papa_kartari_lagna": {
+   "recall": 0.9994577006507592,
+   "present": 9220,
+   "accuracy": 0.9999606153458367
+  },
+  "vallaki": {
+   "recall": 1.0,
+   "present": 1055,
+   "accuracy": 1.0
+  },
+  "damini": {
+   "recall": 1.0,
+   "present": 8914,
+   "accuracy": 1.0
+  },
+  "pasha": {
+   "recall": 1.0,
+   "present": 6954,
+   "accuracy": 1.0
+  },
+  "kedara": {
+   "recall": 1.0,
+   "present": 9869,
+   "accuracy": 1.0
+  },
+  "shoola": {
+   "recall": 1.0,
+   "present": 37081,
+   "accuracy": 1.0
+  },
+  "yuga": {
+   "recall": 1.0,
+   "present": 61891,
+   "accuracy": 1.0
+  },
+  "gola": {
+   "recall": 1.0,
+   "present": 1189,
+   "accuracy": 1.0
+  },
+  "rajju": {
+   "recall": 1.0,
+   "present": 17420,
+   "accuracy": 1.0
+  },
+  "musala": {
+   "recall": 1.0,
+   "present": 19516,
+   "accuracy": 1.0
+  },
+  "nala": {
+   "recall": 1.0,
+   "present": 6573,
+   "accuracy": 1.0
+  },
+  "mala": {
+   "recall": 0.9994748450792984,
+   "present": 19042,
+   "accuracy": 0.9999212306916733
+  },
+  "sarpa": {
+   "recall": 1.0,
+   "present": 15117,
+   "accuracy": 1.0
+  },
+  "gada": {
+   "recall": 1.0,
+   "present": 2077,
+   "accuracy": 1.0
+  },
+  "shakata_akriti": {
+   "recall": 1.0,
+   "present": 328,
+   "accuracy": 1.0
+  },
+  "vihaga": {
+   "recall": 1.0,
+   "present": 387,
+   "accuracy": 1.0
+  },
+  "shringataka": {
+   "recall": 1.0,
+   "present": 2672,
+   "accuracy": 1.0
+  },
+  "hala": {
+   "recall": 1.0,
+   "present": 7913,
+   "accuracy": 1.0
+  },
+  "kamala": {
+   "recall": 1.0,
+   "present": 2592,
+   "accuracy": 1.0
+  },
+  "vapi": {
+   "recall": 1.0,
+   "present": 28935,
+   "accuracy": 1.0
+  },
+  "raja_kendra_trikona": {
+   "recall": 1.0,
+   "present": 125520,
+   "accuracy": 1.0
+  },
+  "dharma_karmadhipati": {
+   "recall": 1.0,
+   "present": 72590,
+   "accuracy": 1.0
+  },
+  "yogakaraka": {
+   "recall": 1.0,
+   "present": 59994,
+   "accuracy": 1.0
+  },
+  "harsha": {
+   "recall": 1.0,
+   "present": 28904,
+   "accuracy": 1.0
+  },
+  "sarala": {
+   "recall": 1.0,
+   "present": 29130,
+   "accuracy": 1.0
+  },
+  "vimala": {
+   "recall": 1.0,
+   "present": 28452,
+   "accuracy": 1.0
+  },
+  "neecha_bhanga": {
+   "recall": 1.0,
+   "present": 63459,
+   "accuracy": 1.0
+  },
+  "maha_parivartana": {
+   "recall": 1.0,
+   "present": 17430,
+   "accuracy": 1.0
+  },
+  "khala_parivartana": {
+   "recall": 1.0,
+   "present": 3996,
+   "accuracy": 1.0
+  },
+  "dainya_parivartana": {
+   "recall": 1.0,
+   "present": 13771,
+   "accuracy": 1.0
+  },
+  "vesi": {
+   "recall": 1.0,
+   "present": 19719,
+   "accuracy": 1.0
+  },
+  "vosi": {
+   "recall": 1.0,
+   "present": 23760,
+   "accuracy": 1.0
+  },
+  "ubhayachari": {
+   "recall": 1.0,
+   "present": 2010,
+   "accuracy": 1.0
+  },
+  "budha_aditya": {
+   "recall": 1.0,
+   "present": 96732,
+   "accuracy": 1.0
+  }
+ },
+ "gate_passed": true
+}
