@@ -1,0 +1,7137 @@
+{
+ "data": {
+  "seed": 50,
+  "n": 20000,
+  "k": 16,
+  "t": 16,
+  "windows_min": {
+   "AA": 2.0,
+   "A": 5.0,
+   "B": 15.0,
+   "C": 30.0
+  },
+  "rule_ids": [
+   "sunapha",
+   "anapha",
+   "durudhara",
+   "kemadruma",
+   "gajakesari",
+   "adhi",
+   "chandra_mangala",
+   "shakata",
+   "vasumati",
+   "dhana_2_11",
+   "dhana_wealth_trikona",
+   "lakshmi",
+   "ruchaka",
+   "bhadra",
+   "hamsa",
+   "malavya",
+   "sasa",
+   "amala",
+   "saraswati",
+   "parvata",
+   "kahala",
+   "shubha_kartari_lagna",
+   "papa_kartari_lagna",
+   "vallaki",
+   "damini",
+   "pasha",
+   "kedara",
+   "shoola",
+   "yuga",
+   "gola",
+   "rajju",
+   "musala",
+   "nala",
+   "mala",
+   "sarpa",
+   "gada",
+   "shakata_akriti",
+   "vihaga",
+   "shringataka",
+   "hala",
+   "kamala",
+   "vapi",
+   "raja_kendra_trikona",
+   "dharma_karmadhipati",
+   "yogakaraka",
+   "harsha",
+   "sarala",
+   "vimala",
+   "neecha_bhanga",
+   "maha_parivartana",
+   "khala_parivartana",
+   "dainya_parivartana",
+   "vesi",
+   "vosi",
+   "ubhayachari",
+   "budha_aditya"
+  ],
+  "vargas": [
+   1,
+   2,
+   3,
+   4,
+   7,
+   9,
+   10,
+   12,
+   16,
+   20,
+   24,
+   30,
+   60
+  ],
+  "seconds": 600
+ },
+ "AA": {
+  "engine": {
+   "lagna_D1": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0056,
+    "share_unstable": 0.0336,
+    "flip_rate": 0.0088,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 45,
+      "right": 0.4958
+     },
+     {
+      "stability": "9/16",
+      "n": 77,
+      "right": 0.5552
+     },
+     {
+      "stability": "10/16",
+      "n": 88,
+      "right": 0.6214
+     },
+     {
+      "stability": "11/16",
+      "n": 83,
+      "right": 0.689
+     },
+     {
+      "stability": "12/16",
+      "n": 105,
+      "right": 0.7649
+     },
+     {
+      "stability": "13/16",
+      "n": 92,
+      "right": 0.8152
+     },
+     {
+      "stability": "14/16",
+      "n": 97,
+      "right": 0.8711
+     },
+     {
+      "stability": "15/16",
+      "n": 84,
+      "right": 0.933
+     },
+     {
+      "stability": "16/16",
+      "n": 19329,
+      "right": 1.0
+     }
+    ]
+   },
+   "lagna_D2": {
+    "ece": 0.0004,
+    "ece_unstable": 0.0057,
+    "share_unstable": 0.0632,
+    "flip_rate": 0.0164,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 76,
+      "right": 0.5041
+     },
+     {
+      "stability": "9/16",
+      "n": 147,
+      "right": 0.5531
+     },
+     {
+      "stability": "10/16",
+      "n": 158,
+      "right": 0.6226
+     },
+     {
+      "stability": "11/16",
+      "n": 164,
+      "right": 0.6955
+     },
+     {
+      "stability": "12/16",
+      "n": 186,
+      "right": 0.7571
+     },
+     {
+      "stability": "13/16",
+      "n": 181,
+      "right": 0.8122
+     },
+     {
+      "stability": "14/16",
+      "n": 178,
+      "right": 0.8669
+     },
+     {
+      "stability": "15/16",
+      "n": 174,
+      "right": 0.9314
+     },
+     {
+      "stability": "16/16",
+      "n": 18736,
+      "right": 0.9999
+     }
+    ]
+   },
+   "lagna_D3": {
+    "ece": 0.0006,
+    "ece_unstable": 0.0045,
+    "share_unstable": 0.0978,
+    "flip_rate": 0.026,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 133,
+      "right": 0.5042
+     },
+     {
+      "stability": "9/16",
+      "n": 261,
+      "right": 0.5663
+     },
+     {
+      "stability": "10/16",
+      "n": 262,
+      "right": 0.6307
+     },
+     {
+      "stability": "11/16",
+      "n": 263,
+      "right": 0.6851
+     },
+     {
+      "stability": "12/16",
+      "n": 267,
+      "right": 0.7542
+     },
+     {
+      "stability": "13/16",
+      "n": 263,
+      "right": 0.8146
+     },
+     {
+      "stability": "14/16",
+      "n": 265,
+      "right": 0.88
+     },
+     {
+      "stability": "15/16",
+      "n": 241,
+      "right": 0.9466
+     },
+     {
+      "stability": "16/16",
+      "n": 18045,
+      "right": 0.9999
+     }
+    ]
+   },
+   "lagna_D4": {
+    "ece": 0.0004,
+    "ece_unstable": 0.0027,
+    "share_unstable": 0.1261,
+    "flip_rate": 0.033,
+    "table": [
+     {
+      "stability": "6/16",
+      "n": 2,
+      "right": 0.4062
+     },
+     {
+      "stability": "8/16",
+      "n": 166,
+      "right": 0.5117
+     },
+     {
+      "stability": "9/16",
+      "n": 307,
+      "right": 0.5629
+     },
+     {
+      "stability": "10/16",
+      "n": 323,
+      "right": 0.6271
+     },
+     {
+      "stability": "11/16",
+      "n": 331,
+      "right": 0.6913
+     },
+     {
+      "stability": "12/16",
+      "n": 341,
+      "right": 0.7537
+     },
+     {
+      "stability": "13/16",
+      "n": 372,
+      "right": 0.8117
+     },
+     {
+      "stability": "14/16",
+      "n": 336,
+      "right": 0.8748
+     },
+     {
+      "stability": "15/16",
+      "n": 344,
+      "right": 0.934
+     },
+     {
+      "stability": "16/16",
+      "n": 17478,
+      "right": 0.9999
+     }
+    ]
+   },
+   "lagna_D7": {
+    "ece": 0.0009,
+    "ece_unstable": 0.003,
+    "share_unstable": 0.2192,
+    "flip_rate": 0.0587,
+    "table": [
+     {
+      "stability": "4/16",
+      "n": 2,
+      "right": 0.125
+     },
+     {
+      "stability": "6/16",
+      "n": 3,
+      "right": 0.3542
+     },
+     {
+      "stability": "7/16",
+      "n": 2,
+      "right": 0.5
+     },
+     {
+      "stability": "8/16",
+      "n": 286,
+      "right": 0.5083
+     },
+     {
+      "stability": "9/16",
+      "n": 578,
+      "right": 0.5589
+     },
+     {
+      "stability": "10/16",
+      "n": 556,
+      "right": 0.6249
+     },
+     {
+      "stability": "11/16",
+      "n": 578,
+      "right": 0.6817
+     },
+     {
+      "stability": "12/16",
+      "n": 648,
+      "right": 0.7524
+     },
+     {
+      "stability": "13/16",
+      "n": 562,
+      "right": 0.8142
+     },
+     {
+      "stability": "14/16",
+      "n": 595,
+      "right": 0.8714
+     },
+     {
+      "stability": "15/16",
+      "n": 574,
+      "right": 0.9379
+     },
+     {
+      "stability": "16/16",
+      "n": 15616,
+      "right": 0.9997
+     }
+    ]
+   },
+   "lagna_D9": {
+    "ece": 0.0011,
+    "ece_unstable": 0.0029,
+    "share_unstable": 0.2849,
+    "flip_rate": 0.0774,
+    "table": [
+     {
+      "stability": "3/16",
+      "n": 2,
+      "right": 0.2188
+     },
+     {
+      "stability": "5/16",
+      "n": 3,
+      "right": 0.2917
+     },
+     {
+      "stability": "6/16",
+      "n": 6,
+      "right": 0.3646
+     },
+     {
+      "stability": "7/16",
+      "n": 4,
+      "right": 0.4844
+     },
+     {
+      "stability": "8/16",
+      "n": 398,
+      "right": 0.5013
+     },
+     {
+      "stability": "9/16",
+      "n": 774,
+      "right": 0.5558
+     },
+     {
+      "stability": "10/16",
+      "n": 780,
+      "right": 0.6315
+     },
+     {
+      "stability": "11/16",
+      "n": 757,
+      "right": 0.6889
+     },
+     {
+      "stability": "12/16",
+      "n": 740,
+      "right": 0.7488
+     },
+     {
+      "stability": "13/16",
+      "n": 773,
+      "right": 0.8114
+     },
+     {
+      "stability": "14/16",
+      "n": 747,
+      "right": 0.8769
+     },
+     {
+      "stability": "15/16",
+      "n": 715,
+      "right": 0.9392
+     },
+     {
+      "stability": "16/16",
+      "n": 14301,
+      "right": 0.9996
+     }
+    ]
+   },
+   "lagna_D10": {
+    "ece": 0.0012,
+    "ece_unstable": 0.003,
+    "share_unstable": 0.2935,
+    "flip_rate": 0.0799,
+    "table": [
+     {
+      "stability": "4/16",
+      "n": 3,
+      "right": 0.2708
+     },
+     {
+      "stability": "5/16",
+      "n": 4,
+      "right": 0.2969
+     },
+     {
+      "stability": "6/16",
+      "n": 5,
+      "right": 0.425
+     },
+     {
+      "stability": "7/16",
+      "n": 8,
+      "right": 0.3828
+     },
+     {
+      "stability": "8/16",
+      "n": 413,
+      "right": 0.5032
+     },
+     {
+      "stability": "9/16",
+      "n": 803,
+      "right": 0.5602
+     },
+     {
+      "stability": "10/16",
+      "n": 727,
+      "right": 0.6191
+     },
+     {
+      "stability": "11/16",
+      "n": 768,
+      "right": 0.6814
+     },
+     {
+      "stability": "12/16",
+      "n": 807,
+      "right": 0.7498
+     },
+     {
+      "stability": "13/16",
+      "n": 791,
+      "right": 0.8112
+     },
+     {
+      "stability": "14/16",
+      "n": 767,
+      "right": 0.8712
+     },
+     {
+      "stability": "15/16",
+      "n": 775,
+      "right": 0.9367
+     },
+     {
+      "stability": "16/16",
+      "n": 14129,
+      "right": 0.9996
+     }
+    ]
+   },
+   "lagna_D12": {
+    "ece": 0.0012,
+    "ece_unstable": 0.0023,
+    "share_unstable": 0.3697,
+    "flip_rate": 0.0996,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 2,
+      "right": 0.125
+     },
+     {
+      "stability": "4/16",
+      "n": 5,
+      "right": 0.275
+     },
+     {
+      "stability": "5/16",
+      "n": 5,
+      "right": 0.2875
+     },
+     {
+      "stability": "6/16",
+      "n": 12,
+      "right": 0.3646
+     },
+     {
+      "stability": "7/16",
+      "n": 9,
+      "right": 0.4306
+     },
+     {
+      "stability": "8/16",
+      "n": 495,
+      "right": 0.5085
+     },
+     {
+      "stability": "9/16",
+      "n": 985,
+      "right": 0.5645
+     },
+     {
+      "stability": "10/16",
+      "n": 1013,
+      "right": 0.6223
+     },
+     {
+      "stability": "11/16",
+      "n": 973,
+      "right": 0.6887
+     },
+     {
+      "stability": "12/16",
+      "n": 985,
+      "right": 0.7527
+     },
+     {
+      "stability": "13/16",
+      "n": 995,
+      "right": 0.8146
+     },
+     {
+      "stability": "14/16",
+      "n": 975,
+      "right": 0.8761
+     },
+     {
+      "stability": "15/16",
+      "n": 940,
+      "right": 0.9386
+     },
+     {
+      "stability": "16/16",
+      "n": 12606,
+      "right": 0.9995
+     }
+    ]
+   },
+   "lagna_D16": {
+    "ece": 0.0019,
+    "ece_unstable": 0.0028,
+    "share_unstable": 0.4906,
+    "flip_rate": 0.1333,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 2,
+      "right": 0.0625
+     },
+     {
+      "stability": "3/16",
+      "n": 5,
+      "right": 0.175
+     },
+     {
+      "stability": "4/16",
+      "n": 7,
+      "right": 0.2232
+     },
+     {
+      "stability": "5/16",
+      "n": 18,
+      "right": 0.3194
+     },
+     {
+      "stability": "6/16",
+      "n": 20,
+      "right": 0.3688
+     },
+     {
+      "stability": "7/16",
+      "n": 18,
+      "right": 0.4236
+     },
+     {
+      "stability": "8/16",
+      "n": 690,
+      "right": 0.4997
+     },
+     {
+      "stability": "9/16",
+      "n": 1306,
+      "right": 0.571
+     },
+     {
+      "stability": "10/16",
+      "n": 1308,
+      "right": 0.623
+     },
+     {
+      "stability": "11/16",
+      "n": 1273,
+      "right": 0.6889
+     },
+     {
+      "stability": "12/16",
+      "n": 1308,
+      "right": 0.7534
+     },
+     {
+      "stability": "13/16",
+      "n": 1326,
+      "right": 0.812
+     },
+     {
+      "stability": "14/16",
+      "n": 1278,
+      "right": 0.8712
+     },
+     {
+      "stability": "15/16",
+      "n": 1254,
+      "right": 0.9369
+     },
+     {
+      "stability": "16/16",
+      "n": 10187,
+      "right": 0.9991
+     }
+    ]
+   },
+   "lagna_D20": {
+    "ece": 0.0018,
+    "ece_unstable": 0.0019,
+    "share_unstable": 0.5984,
+    "flip_rate": 0.166,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1,
+      "right": 0.125
+     },
+     {
+      "stability": "3/16",
+      "n": 10,
+      "right": 0.1875
+     },
+     {
+      "stability": "4/16",
+      "n": 19,
+      "right": 0.2007
+     },
+     {
+      "stability": "5/16",
+      "n": 19,
+      "right": 0.273
+     },
+     {
+      "stability": "6/16",
+      "n": 29,
+      "right": 0.3254
+     },
+     {
+      "stability": "7/16",
+      "n": 49,
+      "right": 0.449
+     },
+     {
+      "stability": "8/16",
+      "n": 869,
+      "right": 0.5035
+     },
+     {
+      "stability": "9/16",
+      "n": 1637,
+      "right": 0.5625
+     },
+     {
+      "stability": "10/16",
+      "n": 1592,
+      "right": 0.62
+     },
+     {
+      "stability": "11/16",
+      "n": 1580,
+      "right": 0.6892
+     },
+     {
+      "stability": "12/16",
+      "n": 1560,
+      "right": 0.7488
+     },
+     {
+      "stability": "13/16",
+      "n": 1607,
+      "right": 0.8128
+     },
+     {
+      "stability": "14/16",
+      "n": 1524,
+      "right": 0.8743
+     },
+     {
+      "stability": "15/16",
+      "n": 1472,
+      "right": 0.936
+     },
+     {
+      "stability": "16/16",
+      "n": 8032,
+      "right": 0.9985
+     }
+    ]
+   },
+   "lagna_D24": {
+    "ece": 0.0019,
+    "ece_unstable": 0.0018,
+    "share_unstable": 0.6904,
+    "flip_rate": 0.1939,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 4,
+      "right": 0.0938
+     },
+     {
+      "stability": "3/16",
+      "n": 15,
+      "right": 0.175
+     },
+     {
+      "stability": "4/16",
+      "n": 24,
+      "right": 0.2396
+     },
+     {
+      "stability": "5/16",
+      "n": 30,
+      "right": 0.2833
+     },
+     {
+      "stability": "6/16",
+      "n": 52,
+      "right": 0.3281
+     },
+     {
+      "stability": "7/16",
+      "n": 90,
+      "right": 0.4174
+     },
+     {
+      "stability": "8/16",
+      "n": 1024,
+      "right": 0.499
+     },
+     {
+      "stability": "9/16",
+      "n": 1868,
+      "right": 0.5658
+     },
+     {
+      "stability": "10/16",
+      "n": 1889,
+      "right": 0.6242
+     },
+     {
+      "stability": "11/16",
+      "n": 1816,
+      "right": 0.6881
+     },
+     {
+      "stability": "12/16",
+      "n": 1882,
+      "right": 0.7515
+     },
+     {
+      "stability": "13/16",
+      "n": 1769,
+      "right": 0.8101
+     },
+     {
+      "stability": "14/16",
+      "n": 1735,
+      "right": 0.8737
+     },
+     {
+      "stability": "15/16",
+      "n": 1610,
+      "right": 0.9378
+     },
+     {
+      "stability": "16/16",
+      "n": 6192,
+      "right": 0.9981
+     }
+    ]
+   },
+   "lagna_D30": {
+    "ece": 0.0009,
+    "ece_unstable": 0.0047,
+    "share_unstable": 0.157,
+    "flip_rate": 0.042,
+    "table": [
+     {
+      "stability": "5/16",
+      "n": 1,
+      "right": 0.125
+     },
+     {
+      "stability": "6/16",
+      "n": 2,
+      "right": 0.375
+     },
+     {
+      "stability": "7/16",
+      "n": 1,
+      "right": 0.375
+     },
+     {
+      "stability": "8/16",
+      "n": 213,
+      "right": 0.5026
+     },
+     {
+      "stability": "9/16",
+      "n": 404,
+      "right": 0.5622
+     },
+     {
+      "stability": "10/16",
+      "n": 407,
+      "right": 0.613
+     },
+     {
+      "stability": "11/16",
+      "n": 418,
+      "right": 0.6897
+     },
+     {
+      "stability": "12/16",
+      "n": 452,
+      "right": 0.763
+     },
+     {
+      "stability": "13/16",
+      "n": 414,
+      "right": 0.8101
+     },
+     {
+      "stability": "14/16",
+      "n": 436,
+      "right": 0.8759
+     },
+     {
+      "stability": "15/16",
+      "n": 391,
+      "right": 0.9394
+     },
+     {
+      "stability": "16/16",
+      "n": 16861,
+      "right": 0.9998
+     }
+    ]
+   },
+   "lagna_D60": {
+    "ece": 0.0064,
+    "ece_unstable": 0.0064,
+    "share_unstable": 1.0,
+    "flip_rate": 0.4758,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 67,
+      "right": 0.1063
+     },
+     {
+      "stability": "3/16",
+      "n": 176,
+      "right": 0.158
+     },
+     {
+      "stability": "4/16",
+      "n": 330,
+      "right": 0.2303
+     },
+     {
+      "stability": "5/16",
+      "n": 619,
+      "right": 0.297
+     },
+     {
+      "stability": "6/16",
+      "n": 1319,
+      "right": 0.3636
+     },
+     {
+      "stability": "7/16",
+      "n": 2376,
+      "right": 0.4292
+     },
+     {
+      "stability": "8/16",
+      "n": 5102,
+      "right": 0.5017
+     },
+     {
+      "stability": "9/16",
+      "n": 5307,
+      "right": 0.5563
+     },
+     {
+      "stability": "10/16",
+      "n": 2364,
+      "right": 0.6161
+     },
+     {
+      "stability": "11/16",
+      "n": 1170,
+      "right": 0.6879
+     },
+     {
+      "stability": "12/16",
+      "n": 635,
+      "right": 0.7436
+     },
+     {
+      "stability": "13/16",
+      "n": 355,
+      "right": 0.8074
+     },
+     {
+      "stability": "14/16",
+      "n": 146,
+      "right": 0.878
+     },
+     {
+      "stability": "15/16",
+      "n": 34,
+      "right": 0.8897
+     }
+    ]
+   },
+   "grahas_D1": {
+    "ece": 0.0,
+    "ece_unstable": 0.0331,
+    "share_unstable": 0.0002,
+    "flip_rate": 0.0,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 2,
+      "right": 0.5
+     },
+     {
+      "stability": "9/16",
+      "n": 4,
+      "right": 0.5625
+     },
+     {
+      "stability": "10/16",
+      "n": 5,
+      "right": 0.5875
+     },
+     {
+      "stability": "11/16",
+      "n": 4,
+      "right": 0.8281
+     },
+     {
+      "stability": "12/16",
+      "n": 6,
+      "right": 0.7708
+     },
+     {
+      "stability": "13/16",
+      "n": 6,
+      "right": 0.8229
+     },
+     {
+      "stability": "14/16",
+      "n": 1,
+      "right": 0.8125
+     },
+     {
+      "stability": "15/16",
+      "n": 6,
+      "right": 0.9583
+     },
+     {
+      "stability": "16/16",
+      "n": 179966,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D2": {
+    "ece": 0.0,
+    "ece_unstable": 0.033,
+    "share_unstable": 0.0004,
+    "flip_rate": 0.0001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 6,
+      "right": 0.5521
+     },
+     {
+      "stability": "9/16",
+      "n": 11,
+      "right": 0.5284
+     },
+     {
+      "stability": "10/16",
+      "n": 12,
+      "right": 0.5781
+     },
+     {
+      "stability": "11/16",
+      "n": 9,
+      "right": 0.7847
+     },
+     {
+      "stability": "12/16",
+      "n": 12,
+      "right": 0.7552
+     },
+     {
+      "stability": "13/16",
+      "n": 9,
+      "right": 0.8056
+     },
+     {
+      "stability": "14/16",
+      "n": 4,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 9,
+      "right": 0.9514
+     },
+     {
+      "stability": "16/16",
+      "n": 179928,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D3": {
+    "ece": 0.0,
+    "ece_unstable": 0.028,
+    "share_unstable": 0.0005,
+    "flip_rate": 0.0002,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 7,
+      "right": 0.4821
+     },
+     {
+      "stability": "9/16",
+      "n": 15,
+      "right": 0.5167
+     },
+     {
+      "stability": "10/16",
+      "n": 9,
+      "right": 0.5972
+     },
+     {
+      "stability": "11/16",
+      "n": 15,
+      "right": 0.7208
+     },
+     {
+      "stability": "12/16",
+      "n": 15,
+      "right": 0.7833
+     },
+     {
+      "stability": "13/16",
+      "n": 16,
+      "right": 0.8242
+     },
+     {
+      "stability": "14/16",
+      "n": 13,
+      "right": 0.8462
+     },
+     {
+      "stability": "15/16",
+      "n": 8,
+      "right": 0.9531
+     },
+     {
+      "stability": "16/16",
+      "n": 179902,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D4": {
+    "ece": 0.0,
+    "ece_unstable": 0.031,
+    "share_unstable": 0.0007,
+    "flip_rate": 0.0002,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 12,
+      "right": 0.5208
+     },
+     {
+      "stability": "9/16",
+      "n": 20,
+      "right": 0.5094
+     },
+     {
+      "stability": "10/16",
+      "n": 20,
+      "right": 0.5938
+     },
+     {
+      "stability": "11/16",
+      "n": 14,
+      "right": 0.7679
+     },
+     {
+      "stability": "12/16",
+      "n": 18,
+      "right": 0.7674
+     },
+     {
+      "stability": "13/16",
+      "n": 14,
+      "right": 0.808
+     },
+     {
+      "stability": "14/16",
+      "n": 12,
+      "right": 0.8281
+     },
+     {
+      "stability": "15/16",
+      "n": 19,
+      "right": 0.9375
+     },
+     {
+      "stability": "16/16",
+      "n": 179871,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D7": {
+    "ece": 0.0,
+    "ece_unstable": 0.015,
+    "share_unstable": 0.0012,
+    "flip_rate": 0.0003,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 15,
+      "right": 0.4958
+     },
+     {
+      "stability": "9/16",
+      "n": 33,
+      "right": 0.5928
+     },
+     {
+      "stability": "10/16",
+      "n": 26,
+      "right": 0.6226
+     },
+     {
+      "stability": "11/16",
+      "n": 31,
+      "right": 0.7177
+     },
+     {
+      "stability": "12/16",
+      "n": 37,
+      "right": 0.7669
+     },
+     {
+      "stability": "13/16",
+      "n": 26,
+      "right": 0.8197
+     },
+     {
+      "stability": "14/16",
+      "n": 20,
+      "right": 0.8594
+     },
+     {
+      "stability": "15/16",
+      "n": 29,
+      "right": 0.9397
+     },
+     {
+      "stability": "16/16",
+      "n": 179783,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D9": {
+    "ece": 0.0,
+    "ece_unstable": 0.0171,
+    "share_unstable": 0.0016,
+    "flip_rate": 0.0004,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 18,
+      "right": 0.4861
+     },
+     {
+      "stability": "9/16",
+      "n": 39,
+      "right": 0.5369
+     },
+     {
+      "stability": "10/16",
+      "n": 32,
+      "right": 0.6152
+     },
+     {
+      "stability": "11/16",
+      "n": 40,
+      "right": 0.6781
+     },
+     {
+      "stability": "12/16",
+      "n": 43,
+      "right": 0.7747
+     },
+     {
+      "stability": "13/16",
+      "n": 39,
+      "right": 0.8413
+     },
+     {
+      "stability": "14/16",
+      "n": 44,
+      "right": 0.8608
+     },
+     {
+      "stability": "15/16",
+      "n": 30,
+      "right": 0.9333
+     },
+     {
+      "stability": "16/16",
+      "n": 179715,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D10": {
+    "ece": 0.0,
+    "ece_unstable": 0.0212,
+    "share_unstable": 0.0017,
+    "flip_rate": 0.0005,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 27,
+      "right": 0.5255
+     },
+     {
+      "stability": "9/16",
+      "n": 44,
+      "right": 0.5298
+     },
+     {
+      "stability": "10/16",
+      "n": 46,
+      "right": 0.6101
+     },
+     {
+      "stability": "11/16",
+      "n": 37,
+      "right": 0.7399
+     },
+     {
+      "stability": "12/16",
+      "n": 41,
+      "right": 0.7302
+     },
+     {
+      "stability": "13/16",
+      "n": 34,
+      "right": 0.8015
+     },
+     {
+      "stability": "14/16",
+      "n": 37,
+      "right": 0.8868
+     },
+     {
+      "stability": "15/16",
+      "n": 35,
+      "right": 0.9375
+     },
+     {
+      "stability": "16/16",
+      "n": 179699,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D12": {
+    "ece": 0.0,
+    "ece_unstable": 0.0173,
+    "share_unstable": 0.0021,
+    "flip_rate": 0.0006,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 27,
+      "right": 0.4931
+     },
+     {
+      "stability": "9/16",
+      "n": 61,
+      "right": 0.541
+     },
+     {
+      "stability": "10/16",
+      "n": 47,
+      "right": 0.5864
+     },
+     {
+      "stability": "11/16",
+      "n": 49,
+      "right": 0.6913
+     },
+     {
+      "stability": "12/16",
+      "n": 59,
+      "right": 0.7712
+     },
+     {
+      "stability": "13/16",
+      "n": 47,
+      "right": 0.8152
+     },
+     {
+      "stability": "14/16",
+      "n": 46,
+      "right": 0.8451
+     },
+     {
+      "stability": "15/16",
+      "n": 44,
+      "right": 0.9446
+     },
+     {
+      "stability": "16/16",
+      "n": 179620,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D16": {
+    "ece": 0.0,
+    "ece_unstable": 0.0105,
+    "share_unstable": 0.0026,
+    "flip_rate": 0.0007,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 41,
+      "right": 0.4771
+     },
+     {
+      "stability": "9/16",
+      "n": 65,
+      "right": 0.5567
+     },
+     {
+      "stability": "10/16",
+      "n": 54,
+      "right": 0.5984
+     },
+     {
+      "stability": "11/16",
+      "n": 62,
+      "right": 0.7006
+     },
+     {
+      "stability": "12/16",
+      "n": 63,
+      "right": 0.7639
+     },
+     {
+      "stability": "13/16",
+      "n": 54,
+      "right": 0.8137
+     },
+     {
+      "stability": "14/16",
+      "n": 56,
+      "right": 0.8683
+     },
+     {
+      "stability": "15/16",
+      "n": 71,
+      "right": 0.9375
+     },
+     {
+      "stability": "16/16",
+      "n": 179534,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D20": {
+    "ece": 0.0,
+    "ece_unstable": 0.0092,
+    "share_unstable": 0.0035,
+    "flip_rate": 0.0009,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 51,
+      "right": 0.5
+     },
+     {
+      "stability": "9/16",
+      "n": 79,
+      "right": 0.5546
+     },
+     {
+      "stability": "10/16",
+      "n": 89,
+      "right": 0.6313
+     },
+     {
+      "stability": "11/16",
+      "n": 85,
+      "right": 0.7169
+     },
+     {
+      "stability": "12/16",
+      "n": 82,
+      "right": 0.7485
+     },
+     {
+      "stability": "13/16",
+      "n": 77,
+      "right": 0.7955
+     },
+     {
+      "stability": "14/16",
+      "n": 81,
+      "right": 0.8681
+     },
+     {
+      "stability": "15/16",
+      "n": 78,
+      "right": 0.9367
+     },
+     {
+      "stability": "16/16",
+      "n": 179378,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D24": {
+    "ece": 0.0,
+    "ece_unstable": 0.0118,
+    "share_unstable": 0.004,
+    "flip_rate": 0.0011,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 56,
+      "right": 0.4833
+     },
+     {
+      "stability": "9/16",
+      "n": 103,
+      "right": 0.5492
+     },
+     {
+      "stability": "10/16",
+      "n": 85,
+      "right": 0.6051
+     },
+     {
+      "stability": "11/16",
+      "n": 97,
+      "right": 0.6791
+     },
+     {
+      "stability": "12/16",
+      "n": 107,
+      "right": 0.7658
+     },
+     {
+      "stability": "13/16",
+      "n": 83,
+      "right": 0.8223
+     },
+     {
+      "stability": "14/16",
+      "n": 91,
+      "right": 0.864
+     },
+     {
+      "stability": "15/16",
+      "n": 92,
+      "right": 0.9361
+     },
+     {
+      "stability": "16/16",
+      "n": 179286,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D30": {
+    "ece": 0.0,
+    "ece_unstable": 0.0229,
+    "share_unstable": 0.0008,
+    "flip_rate": 0.0002,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 12,
+      "right": 0.5052
+     },
+     {
+      "stability": "9/16",
+      "n": 27,
+      "right": 0.5509
+     },
+     {
+      "stability": "10/16",
+      "n": 14,
+      "right": 0.5759
+     },
+     {
+      "stability": "11/16",
+      "n": 15,
+      "right": 0.7125
+     },
+     {
+      "stability": "12/16",
+      "n": 26,
+      "right": 0.7668
+     },
+     {
+      "stability": "13/16",
+      "n": 22,
+      "right": 0.8438
+     },
+     {
+      "stability": "14/16",
+      "n": 15,
+      "right": 0.8208
+     },
+     {
+      "stability": "15/16",
+      "n": 22,
+      "right": 0.9432
+     },
+     {
+      "stability": "16/16",
+      "n": 179847,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D60": {
+    "ece": 0.0001,
+    "ece_unstable": 0.005,
+    "share_unstable": 0.0102,
+    "flip_rate": 0.0028,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 122,
+      "right": 0.4949
+     },
+     {
+      "stability": "9/16",
+      "n": 241,
+      "right": 0.5625
+     },
+     {
+      "stability": "10/16",
+      "n": 269,
+      "right": 0.6294
+     },
+     {
+      "stability": "11/16",
+      "n": 247,
+      "right": 0.6943
+     },
+     {
+      "stability": "12/16",
+      "n": 264,
+      "right": 0.7519
+     },
+     {
+      "stability": "13/16",
+      "n": 239,
+      "right": 0.8013
+     },
+     {
+      "stability": "14/16",
+      "n": 247,
+      "right": 0.8664
+     },
+     {
+      "stability": "15/16",
+      "n": 215,
+      "right": 0.9398
+     },
+     {
+      "stability": "16/16",
+      "n": 178156,
+      "right": 1.0
+     }
+    ]
+   },
+   "yogas": {
+    "ece": 0.0,
+    "ece_unstable": 0.006,
+    "share_unstable": 0.0039,
+    "flip_rate": 0.001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 301,
+      "right": 0.5
+     },
+     {
+      "stability": "9/16",
+      "n": 483,
+      "right": 0.5503
+     },
+     {
+      "stability": "10/16",
+      "n": 585,
+      "right": 0.6219
+     },
+     {
+      "stability": "11/16",
+      "n": 522,
+      "right": 0.6931
+     },
+     {
+      "stability": "12/16",
+      "n": 679,
+      "right": 0.7697
+     },
+     {
+      "stability": "13/16",
+      "n": 626,
+      "right": 0.8128
+     },
+     {
+      "stability": "14/16",
+      "n": 597,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 552,
+      "right": 0.9338
+     },
+     {
+      "stability": "16/16",
+      "n": 1115655,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0469,
+    "share_unstable": 0.0001,
+    "flip_rate": 0.0,
+    "table": [
+     {
+      "stability": "9/16",
+      "n": 2,
+      "right": 0.5938
+     },
+     {
+      "stability": "10/16",
+      "n": 3,
+      "right": 0.5208
+     },
+     {
+      "stability": "11/16",
+      "n": 2,
+      "right": 0.7812
+     },
+     {
+      "stability": "12/16",
+      "n": 4,
+      "right": 0.7969
+     },
+     {
+      "stability": "13/16",
+      "n": 4,
+      "right": 0.8281
+     },
+     {
+      "stability": "14/16",
+      "n": 1,
+      "right": 0.9375
+     },
+     {
+      "stability": "15/16",
+      "n": 4,
+      "right": 0.9531
+     },
+     {
+      "stability": "16/16",
+      "n": 139980,
+      "right": 1.0
+     }
+    ]
+   }
+  },
+  "model": {
+   "yogas": {
+    "ece": 0.0,
+    "ece_unstable": 0.0059,
+    "share_unstable": 0.0039,
+    "flip_rate": 0.001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 301,
+      "right": 0.5
+     },
+     {
+      "stability": "9/16",
+      "n": 483,
+      "right": 0.5503
+     },
+     {
+      "stability": "10/16",
+      "n": 585,
+      "right": 0.6219
+     },
+     {
+      "stability": "11/16",
+      "n": 522,
+      "right": 0.6931
+     },
+     {
+      "stability": "12/16",
+      "n": 680,
+      "right": 0.7686
+     },
+     {
+      "stability": "13/16",
+      "n": 626,
+      "right": 0.8128
+     },
+     {
+      "stability": "14/16",
+      "n": 597,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 553,
+      "right": 0.9339
+     },
+     {
+      "stability": "16/16",
+      "n": 1115653,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0469,
+    "share_unstable": 0.0001,
+    "flip_rate": 0.0,
+    "table": [
+     {
+      "stability": "9/16",
+      "n": 2,
+      "right": 0.5938
+     },
+     {
+      "stability": "10/16",
+      "n": 3,
+      "right": 0.5208
+     },
+     {
+      "stability": "11/16",
+      "n": 2,
+      "right": 0.7812
+     },
+     {
+      "stability": "12/16",
+      "n": 4,
+      "right": 0.7969
+     },
+     {
+      "stability": "13/16",
+      "n": 4,
+      "right": 0.8281
+     },
+     {
+      "stability": "14/16",
+      "n": 1,
+      "right": 0.9375
+     },
+     {
+      "stability": "15/16",
+      "n": 4,
+      "right": 0.9531
+     },
+     {
+      "stability": "16/16",
+      "n": 139980,
+      "right": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "A": {
+  "engine": {
+   "lagna_D1": {
+    "ece": 0.0005,
+    "ece_unstable": 0.0051,
+    "share_unstable": 0.081,
+    "flip_rate": 0.0222,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 107,
+      "right": 0.493
+     },
+     {
+      "stability": "9/16",
+      "n": 207,
+      "right": 0.5583
+     },
+     {
+      "stability": "10/16",
+      "n": 248,
+      "right": 0.623
+     },
+     {
+      "stability": "11/16",
+      "n": 224,
+      "right": 0.6825
+     },
+     {
+      "stability": "12/16",
+      "n": 211,
+      "right": 0.7476
+     },
+     {
+      "stability": "13/16",
+      "n": 220,
+      "right": 0.8031
+     },
+     {
+      "stability": "14/16",
+      "n": 207,
+      "right": 0.8829
+     },
+     {
+      "stability": "15/16",
+      "n": 197,
+      "right": 0.9416
+     },
+     {
+      "stability": "16/16",
+      "n": 18379,
+      "right": 0.9999
+     }
+    ]
+   },
+   "lagna_D2": {
+    "ece": 0.0006,
+    "ece_unstable": 0.0033,
+    "share_unstable": 0.1558,
+    "flip_rate": 0.042,
+    "table": [
+     {
+      "stability": "5/16",
+      "n": 2,
+      "right": 0.3438
+     },
+     {
+      "stability": "8/16",
+      "n": 195,
+      "right": 0.4875
+     },
+     {
+      "stability": "9/16",
+      "n": 387,
+      "right": 0.5659
+     },
+     {
+      "stability": "10/16",
+      "n": 462,
+      "right": 0.6219
+     },
+     {
+      "stability": "11/16",
+      "n": 420,
+      "right": 0.6884
+     },
+     {
+      "stability": "12/16",
+      "n": 408,
+      "right": 0.7454
+     },
+     {
+      "stability": "13/16",
+      "n": 431,
+      "right": 0.8115
+     },
+     {
+      "stability": "14/16",
+      "n": 420,
+      "right": 0.8702
+     },
+     {
+      "stability": "15/16",
+      "n": 391,
+      "right": 0.9385
+     },
+     {
+      "stability": "16/16",
+      "n": 16884,
+      "right": 0.9999
+     }
+    ]
+   },
+   "lagna_D3": {
+    "ece": 0.0009,
+    "ece_unstable": 0.0028,
+    "share_unstable": 0.2369,
+    "flip_rate": 0.0644,
+    "table": [
+     {
+      "stability": "4/16",
+      "n": 2,
+      "right": 0.1875
+     },
+     {
+      "stability": "6/16",
+      "n": 2,
+      "right": 0.4688
+     },
+     {
+      "stability": "7/16",
+      "n": 4,
+      "right": 0.4375
+     },
+     {
+      "stability": "8/16",
+      "n": 320,
+      "right": 0.4928
+     },
+     {
+      "stability": "9/16",
+      "n": 666,
+      "right": 0.5649
+     },
+     {
+      "stability": "10/16",
+      "n": 655,
+      "right": 0.6243
+     },
+     {
+      "stability": "11/16",
+      "n": 630,
+      "right": 0.6869
+     },
+     {
+      "stability": "12/16",
+      "n": 641,
+      "right": 0.7535
+     },
+     {
+      "stability": "13/16",
+      "n": 627,
+      "right": 0.8115
+     },
+     {
+      "stability": "14/16",
+      "n": 598,
+      "right": 0.8835
+     },
+     {
+      "stability": "15/16",
+      "n": 593,
+      "right": 0.9379
+     },
+     {
+      "stability": "16/16",
+      "n": 15262,
+      "right": 0.9997
+     }
+    ]
+   },
+   "lagna_D4": {
+    "ece": 0.0013,
+    "ece_unstable": 0.0035,
+    "share_unstable": 0.3123,
+    "flip_rate": 0.0846,
+    "table": [
+     {
+      "stability": "3/16",
+      "n": 2,
+      "right": 0.1562
+     },
+     {
+      "stability": "5/16",
+      "n": 4,
+      "right": 0.1875
+     },
+     {
+      "stability": "6/16",
+      "n": 6,
+      "right": 0.375
+     },
+     {
+      "stability": "7/16",
+      "n": 9,
+      "right": 0.4097
+     },
+     {
+      "stability": "8/16",
+      "n": 419,
+      "right": 0.4963
+     },
+     {
+      "stability": "9/16",
+      "n": 792,
+      "right": 0.5667
+     },
+     {
+      "stability": "10/16",
+      "n": 881,
+      "right": 0.6188
+     },
+     {
+      "stability": "11/16",
+      "n": 816,
+      "right": 0.6873
+     },
+     {
+      "stability": "12/16",
+      "n": 843,
+      "right": 0.7473
+     },
+     {
+      "stability": "13/16",
+      "n": 873,
+      "right": 0.8157
+     },
+     {
+      "stability": "14/16",
+      "n": 811,
+      "right": 0.8688
+     },
+     {
+      "stability": "15/16",
+      "n": 790,
+      "right": 0.9384
+     },
+     {
+      "stability": "16/16",
+      "n": 13754,
+      "right": 0.9997
+     }
+    ]
+   },
+   "lagna_D7": {
+    "ece": 0.0018,
+    "ece_unstable": 0.0025,
+    "share_unstable": 0.5359,
+    "flip_rate": 0.1472,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 2,
+      "right": 0.0625
+     },
+     {
+      "stability": "3/16",
+      "n": 5,
+      "right": 0.2125
+     },
+     {
+      "stability": "4/16",
+      "n": 11,
+      "right": 0.233
+     },
+     {
+      "stability": "5/16",
+      "n": 18,
+      "right": 0.3056
+     },
+     {
+      "stability": "6/16",
+      "n": 22,
+      "right": 0.3267
+     },
+     {
+      "stability": "7/16",
+      "n": 25,
+      "right": 0.405
+     },
+     {
+      "stability": "8/16",
+      "n": 748,
+      "right": 0.4967
+     },
+     {
+      "stability": "9/16",
+      "n": 1429,
+      "right": 0.5576
+     },
+     {
+      "stability": "10/16",
+      "n": 1490,
+      "right": 0.6276
+     },
+     {
+      "stability": "11/16",
+      "n": 1423,
+      "right": 0.6878
+     },
+     {
+      "stability": "12/16",
+      "n": 1362,
+      "right": 0.7474
+     },
+     {
+      "stability": "13/16",
+      "n": 1407,
+      "right": 0.8099
+     },
+     {
+      "stability": "14/16",
+      "n": 1393,
+      "right": 0.8769
+     },
+     {
+      "stability": "15/16",
+      "n": 1383,
+      "right": 0.9371
+     },
+     {
+      "stability": "16/16",
+      "n": 9282,
+      "right": 0.9989
+     }
+    ]
+   },
+   "lagna_D9": {
+    "ece": 0.002,
+    "ece_unstable": 0.0022,
+    "share_unstable": 0.6692,
+    "flip_rate": 0.1886,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 2,
+      "right": 0.1562
+     },
+     {
+      "stability": "3/16",
+      "n": 15,
+      "right": 0.1583
+     },
+     {
+      "stability": "4/16",
+      "n": 24,
+      "right": 0.2344
+     },
+     {
+      "stability": "5/16",
+      "n": 25,
+      "right": 0.2825
+     },
+     {
+      "stability": "6/16",
+      "n": 41,
+      "right": 0.3537
+     },
+     {
+      "stability": "7/16",
+      "n": 69,
+      "right": 0.4574
+     },
+     {
+      "stability": "8/16",
+      "n": 1000,
+      "right": 0.4919
+     },
+     {
+      "stability": "9/16",
+      "n": 1921,
+      "right": 0.5626
+     },
+     {
+      "stability": "10/16",
+      "n": 1849,
+      "right": 0.6241
+     },
+     {
+      "stability": "11/16",
+      "n": 1767,
+      "right": 0.6865
+     },
+     {
+      "stability": "12/16",
+      "n": 1773,
+      "right": 0.7516
+     },
+     {
+      "stability": "13/16",
+      "n": 1687,
+      "right": 0.8164
+     },
+     {
+      "stability": "14/16",
+      "n": 1630,
+      "right": 0.8777
+     },
+     {
+      "stability": "15/16",
+      "n": 1580,
+      "right": 0.9374
+     },
+     {
+      "stability": "16/16",
+      "n": 6617,
+      "right": 0.9984
+     }
+    ]
+   },
+   "lagna_D10": {
+    "ece": 0.0025,
+    "ece_unstable": 0.0028,
+    "share_unstable": 0.6996,
+    "flip_rate": 0.1977,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 3,
+      "right": 0.1667
+     },
+     {
+      "stability": "3/16",
+      "n": 10,
+      "right": 0.1875
+     },
+     {
+      "stability": "4/16",
+      "n": 22,
+      "right": 0.2244
+     },
+     {
+      "stability": "5/16",
+      "n": 36,
+      "right": 0.2865
+     },
+     {
+      "stability": "6/16",
+      "n": 61,
+      "right": 0.3484
+     },
+     {
+      "stability": "7/16",
+      "n": 76,
+      "right": 0.435
+     },
+     {
+      "stability": "8/16",
+      "n": 1081,
+      "right": 0.5018
+     },
+     {
+      "stability": "9/16",
+      "n": 1866,
+      "right": 0.5613
+     },
+     {
+      "stability": "10/16",
+      "n": 1940,
+      "right": 0.6236
+     },
+     {
+      "stability": "11/16",
+      "n": 1837,
+      "right": 0.6918
+     },
+     {
+      "stability": "12/16",
+      "n": 1898,
+      "right": 0.7465
+     },
+     {
+      "stability": "13/16",
+      "n": 1838,
+      "right": 0.8105
+     },
+     {
+      "stability": "14/16",
+      "n": 1687,
+      "right": 0.8697
+     },
+     {
+      "stability": "15/16",
+      "n": 1636,
+      "right": 0.9368
+     },
+     {
+      "stability": "16/16",
+      "n": 6009,
+      "right": 0.998
+     }
+    ]
+   },
+   "lagna_D12": {
+    "ece": 0.0029,
+    "ece_unstable": 0.0028,
+    "share_unstable": 0.847,
+    "flip_rate": 0.2483,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 11,
+      "right": 0.0852
+     },
+     {
+      "stability": "3/16",
+      "n": 30,
+      "right": 0.1479
+     },
+     {
+      "stability": "4/16",
+      "n": 35,
+      "right": 0.2196
+     },
+     {
+      "stability": "5/16",
+      "n": 65,
+      "right": 0.301
+     },
+     {
+      "stability": "6/16",
+      "n": 116,
+      "right": 0.3459
+     },
+     {
+      "stability": "7/16",
+      "n": 160,
+      "right": 0.4379
+     },
+     {
+      "stability": "8/16",
+      "n": 1309,
+      "right": 0.5018
+     },
+     {
+      "stability": "9/16",
+      "n": 2474,
+      "right": 0.5701
+     },
+     {
+      "stability": "10/16",
+      "n": 2424,
+      "right": 0.6235
+     },
+     {
+      "stability": "11/16",
+      "n": 2336,
+      "right": 0.6885
+     },
+     {
+      "stability": "12/16",
+      "n": 2309,
+      "right": 0.7497
+     },
+     {
+      "stability": "13/16",
+      "n": 2120,
+      "right": 0.8126
+     },
+     {
+      "stability": "14/16",
+      "n": 1855,
+      "right": 0.8701
+     },
+     {
+      "stability": "15/16",
+      "n": 1697,
+      "right": 0.9355
+     },
+     {
+      "stability": "16/16",
+      "n": 3059,
+      "right": 0.9965
+     }
+    ]
+   },
+   "lagna_D16": {
+    "ece": 0.003,
+    "ece_unstable": 0.0029,
+    "share_unstable": 0.9637,
+    "flip_rate": 0.3282,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 25,
+      "right": 0.0925
+     },
+     {
+      "stability": "3/16",
+      "n": 51,
+      "right": 0.1716
+     },
+     {
+      "stability": "4/16",
+      "n": 100,
+      "right": 0.2256
+     },
+     {
+      "stability": "5/16",
+      "n": 162,
+      "right": 0.2924
+     },
+     {
+      "stability": "6/16",
+      "n": 255,
+      "right": 0.3792
+     },
+     {
+      "stability": "7/16",
+      "n": 387,
+      "right": 0.4343
+     },
+     {
+      "stability": "8/16",
+      "n": 2001,
+      "right": 0.4957
+     },
+     {
+      "stability": "9/16",
+      "n": 3299,
+      "right": 0.5644
+     },
+     {
+      "stability": "10/16",
+      "n": 3281,
+      "right": 0.6233
+     },
+     {
+      "stability": "11/16",
+      "n": 3074,
+      "right": 0.6855
+     },
+     {
+      "stability": "12/16",
+      "n": 2703,
+      "right": 0.7482
+     },
+     {
+      "stability": "13/16",
+      "n": 2138,
+      "right": 0.8098
+     },
+     {
+      "stability": "14/16",
+      "n": 1091,
+      "right": 0.8713
+     },
+     {
+      "stability": "15/16",
+      "n": 708,
+      "right": 0.9314
+     },
+     {
+      "stability": "16/16",
+      "n": 725,
+      "right": 0.9943
+     }
+    ]
+   },
+   "lagna_D20": {
+    "ece": 0.0041,
+    "ece_unstable": 0.0041,
+    "share_unstable": 0.9935,
+    "flip_rate": 0.4045,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 42,
+      "right": 0.1012
+     },
+     {
+      "stability": "3/16",
+      "n": 98,
+      "right": 0.1601
+     },
+     {
+      "stability": "4/16",
+      "n": 203,
+      "right": 0.2312
+     },
+     {
+      "stability": "5/16",
+      "n": 308,
+      "right": 0.3058
+     },
+     {
+      "stability": "6/16",
+      "n": 581,
+      "right": 0.3631
+     },
+     {
+      "stability": "7/16",
+      "n": 1038,
+      "right": 0.4315
+     },
+     {
+      "stability": "8/16",
+      "n": 3094,
+      "right": 0.4981
+     },
+     {
+      "stability": "9/16",
+      "n": 4473,
+      "right": 0.5616
+     },
+     {
+      "stability": "10/16",
+      "n": 4321,
+      "right": 0.6206
+     },
+     {
+      "stability": "11/16",
+      "n": 2870,
+      "right": 0.684
+     },
+     {
+      "stability": "12/16",
+      "n": 1383,
+      "right": 0.7447
+     },
+     {
+      "stability": "13/16",
+      "n": 778,
+      "right": 0.8068
+     },
+     {
+      "stability": "14/16",
+      "n": 415,
+      "right": 0.863
+     },
+     {
+      "stability": "15/16",
+      "n": 266,
+      "right": 0.9297
+     },
+     {
+      "stability": "16/16",
+      "n": 130,
+      "right": 0.9856
+     }
+    ]
+   },
+   "lagna_D24": {
+    "ece": 0.0054,
+    "ece_unstable": 0.0054,
+    "share_unstable": 0.9933,
+    "flip_rate": 0.4651,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 48,
+      "right": 0.0951
+     },
+     {
+      "stability": "3/16",
+      "n": 173,
+      "right": 0.1727
+     },
+     {
+      "stability": "4/16",
+      "n": 308,
+      "right": 0.2328
+     },
+     {
+      "stability": "5/16",
+      "n": 593,
+      "right": 0.2983
+     },
+     {
+      "stability": "6/16",
+      "n": 1314,
+      "right": 0.3625
+     },
+     {
+      "stability": "7/16",
+      "n": 2230,
+      "right": 0.4349
+     },
+     {
+      "stability": "8/16",
+      "n": 4965,
+      "right": 0.5017
+     },
+     {
+      "stability": "9/16",
+      "n": 5219,
+      "right": 0.5584
+     },
+     {
+      "stability": "10/16",
+      "n": 2354,
+      "right": 0.6167
+     },
+     {
+      "stability": "11/16",
+      "n": 1196,
+      "right": 0.6817
+     },
+     {
+      "stability": "12/16",
+      "n": 713,
+      "right": 0.7405
+     },
+     {
+      "stability": "13/16",
+      "n": 412,
+      "right": 0.8123
+     },
+     {
+      "stability": "14/16",
+      "n": 240,
+      "right": 0.8635
+     },
+     {
+      "stability": "15/16",
+      "n": 101,
+      "right": 0.927
+     },
+     {
+      "stability": "16/16",
+      "n": 134,
+      "right": 0.9986
+     }
+    ]
+   },
+   "lagna_D30": {
+    "ece": 0.001,
+    "ece_unstable": 0.0019,
+    "share_unstable": 0.3864,
+    "flip_rate": 0.1048,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1,
+      "right": 0.125
+     },
+     {
+      "stability": "3/16",
+      "n": 1,
+      "right": 0.0
+     },
+     {
+      "stability": "4/16",
+      "n": 2,
+      "right": 0.25
+     },
+     {
+      "stability": "5/16",
+      "n": 9,
+      "right": 0.3333
+     },
+     {
+      "stability": "6/16",
+      "n": 15,
+      "right": 0.3375
+     },
+     {
+      "stability": "7/16",
+      "n": 13,
+      "right": 0.4038
+     },
+     {
+      "stability": "8/16",
+      "n": 519,
+      "right": 0.5048
+     },
+     {
+      "stability": "9/16",
+      "n": 1034,
+      "right": 0.5641
+     },
+     {
+      "stability": "10/16",
+      "n": 1077,
+      "right": 0.6231
+     },
+     {
+      "stability": "11/16",
+      "n": 1007,
+      "right": 0.6869
+     },
+     {
+      "stability": "12/16",
+      "n": 1025,
+      "right": 0.7476
+     },
+     {
+      "stability": "13/16",
+      "n": 983,
+      "right": 0.8112
+     },
+     {
+      "stability": "14/16",
+      "n": 1035,
+      "right": 0.8774
+     },
+     {
+      "stability": "15/16",
+      "n": 1006,
+      "right": 0.938
+     },
+     {
+      "stability": "16/16",
+      "n": 12273,
+      "right": 0.9995
+     }
+    ]
+   },
+   "lagna_D60": {
+    "ece": 0.0234,
+    "ece_unstable": 0.0234,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7792,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1057,
+      "right": 0.1061
+     },
+     {
+      "stability": "3/16",
+      "n": 4929,
+      "right": 0.1681
+     },
+     {
+      "stability": "4/16",
+      "n": 9946,
+      "right": 0.2245
+     },
+     {
+      "stability": "5/16",
+      "n": 2978,
+      "right": 0.2892
+     },
+     {
+      "stability": "6/16",
+      "n": 1068,
+      "right": 0.3483
+     },
+     {
+      "stability": "7/16",
+      "n": 22,
+      "right": 0.4119
+     }
+    ]
+   },
+   "grahas_D1": {
+    "ece": 0.0,
+    "ece_unstable": 0.0236,
+    "share_unstable": 0.0005,
+    "flip_rate": 0.0001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 5,
+      "right": 0.5125
+     },
+     {
+      "stability": "9/16",
+      "n": 11,
+      "right": 0.5909
+     },
+     {
+      "stability": "10/16",
+      "n": 11,
+      "right": 0.6477
+     },
+     {
+      "stability": "11/16",
+      "n": 11,
+      "right": 0.6591
+     },
+     {
+      "stability": "12/16",
+      "n": 12,
+      "right": 0.7396
+     },
+     {
+      "stability": "13/16",
+      "n": 9,
+      "right": 0.7986
+     },
+     {
+      "stability": "14/16",
+      "n": 9,
+      "right": 0.9514
+     },
+     {
+      "stability": "15/16",
+      "n": 14,
+      "right": 0.933
+     },
+     {
+      "stability": "16/16",
+      "n": 179918,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D2": {
+    "ece": 0.0,
+    "ece_unstable": 0.0161,
+    "share_unstable": 0.0009,
+    "flip_rate": 0.0002,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 13,
+      "right": 0.4663
+     },
+     {
+      "stability": "9/16",
+      "n": 28,
+      "right": 0.5737
+     },
+     {
+      "stability": "10/16",
+      "n": 19,
+      "right": 0.625
+     },
+     {
+      "stability": "11/16",
+      "n": 17,
+      "right": 0.6765
+     },
+     {
+      "stability": "12/16",
+      "n": 21,
+      "right": 0.7202
+     },
+     {
+      "stability": "13/16",
+      "n": 17,
+      "right": 0.8346
+     },
+     {
+      "stability": "14/16",
+      "n": 17,
+      "right": 0.9118
+     },
+     {
+      "stability": "15/16",
+      "n": 31,
+      "right": 0.9355
+     },
+     {
+      "stability": "16/16",
+      "n": 179837,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D3": {
+    "ece": 0.0,
+    "ece_unstable": 0.0079,
+    "share_unstable": 0.0014,
+    "flip_rate": 0.0004,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 19,
+      "right": 0.5
+     },
+     {
+      "stability": "9/16",
+      "n": 33,
+      "right": 0.5663
+     },
+     {
+      "stability": "10/16",
+      "n": 34,
+      "right": 0.6324
+     },
+     {
+      "stability": "11/16",
+      "n": 24,
+      "right": 0.6589
+     },
+     {
+      "stability": "12/16",
+      "n": 39,
+      "right": 0.7468
+     },
+     {
+      "stability": "13/16",
+      "n": 33,
+      "right": 0.8144
+     },
+     {
+      "stability": "14/16",
+      "n": 29,
+      "right": 0.8879
+     },
+     {
+      "stability": "15/16",
+      "n": 35,
+      "right": 0.9464
+     },
+     {
+      "stability": "16/16",
+      "n": 179754,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D4": {
+    "ece": 0.0,
+    "ece_unstable": 0.0116,
+    "share_unstable": 0.0017,
+    "flip_rate": 0.0004,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 27,
+      "right": 0.4977
+     },
+     {
+      "stability": "9/16",
+      "n": 44,
+      "right": 0.5795
+     },
+     {
+      "stability": "10/16",
+      "n": 35,
+      "right": 0.6304
+     },
+     {
+      "stability": "11/16",
+      "n": 36,
+      "right": 0.6736
+     },
+     {
+      "stability": "12/16",
+      "n": 43,
+      "right": 0.7355
+     },
+     {
+      "stability": "13/16",
+      "n": 34,
+      "right": 0.8199
+     },
+     {
+      "stability": "14/16",
+      "n": 33,
+      "right": 0.9091
+     },
+     {
+      "stability": "15/16",
+      "n": 49,
+      "right": 0.9375
+     },
+     {
+      "stability": "16/16",
+      "n": 179699,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D7": {
+    "ece": 0.0,
+    "ece_unstable": 0.0071,
+    "share_unstable": 0.0029,
+    "flip_rate": 0.0008,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 39,
+      "right": 0.4984
+     },
+     {
+      "stability": "9/16",
+      "n": 75,
+      "right": 0.5733
+     },
+     {
+      "stability": "10/16",
+      "n": 68,
+      "right": 0.6278
+     },
+     {
+      "stability": "11/16",
+      "n": 73,
+      "right": 0.6918
+     },
+     {
+      "stability": "12/16",
+      "n": 72,
+      "right": 0.7691
+     },
+     {
+      "stability": "13/16",
+      "n": 70,
+      "right": 0.8036
+     },
+     {
+      "stability": "14/16",
+      "n": 78,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 52,
+      "right": 0.9303
+     },
+     {
+      "stability": "16/16",
+      "n": 179473,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D9": {
+    "ece": 0.0,
+    "ece_unstable": 0.0042,
+    "share_unstable": 0.0039,
+    "flip_rate": 0.001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 47,
+      "right": 0.4934
+     },
+     {
+      "stability": "9/16",
+      "n": 94,
+      "right": 0.5685
+     },
+     {
+      "stability": "10/16",
+      "n": 101,
+      "right": 0.625
+     },
+     {
+      "stability": "11/16",
+      "n": 84,
+      "right": 0.6927
+     },
+     {
+      "stability": "12/16",
+      "n": 91,
+      "right": 0.7418
+     },
+     {
+      "stability": "13/16",
+      "n": 99,
+      "right": 0.8188
+     },
+     {
+      "stability": "14/16",
+      "n": 92,
+      "right": 0.8757
+     },
+     {
+      "stability": "15/16",
+      "n": 102,
+      "right": 0.94
+     },
+     {
+      "stability": "16/16",
+      "n": 179290,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D10": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0146,
+    "share_unstable": 0.004,
+    "flip_rate": 0.0011,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 63,
+      "right": 0.5218
+     },
+     {
+      "stability": "9/16",
+      "n": 102,
+      "right": 0.546
+     },
+     {
+      "stability": "10/16",
+      "n": 90,
+      "right": 0.591
+     },
+     {
+      "stability": "11/16",
+      "n": 77,
+      "right": 0.6664
+     },
+     {
+      "stability": "12/16",
+      "n": 104,
+      "right": 0.7446
+     },
+     {
+      "stability": "13/16",
+      "n": 75,
+      "right": 0.8117
+     },
+     {
+      "stability": "14/16",
+      "n": 96,
+      "right": 0.8646
+     },
+     {
+      "stability": "15/16",
+      "n": 105,
+      "right": 0.9476
+     },
+     {
+      "stability": "16/16",
+      "n": 179288,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D12": {
+    "ece": 0.0,
+    "ece_unstable": 0.0045,
+    "share_unstable": 0.0053,
+    "flip_rate": 0.0014,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 74,
+      "right": 0.5127
+     },
+     {
+      "stability": "9/16",
+      "n": 130,
+      "right": 0.5702
+     },
+     {
+      "stability": "10/16",
+      "n": 118,
+      "right": 0.6218
+     },
+     {
+      "stability": "11/16",
+      "n": 105,
+      "right": 0.6911
+     },
+     {
+      "stability": "12/16",
+      "n": 128,
+      "right": 0.7456
+     },
+     {
+      "stability": "13/16",
+      "n": 127,
+      "right": 0.812
+     },
+     {
+      "stability": "14/16",
+      "n": 121,
+      "right": 0.8781
+     },
+     {
+      "stability": "15/16",
+      "n": 145,
+      "right": 0.9414
+     },
+     {
+      "stability": "16/16",
+      "n": 179052,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D16": {
+    "ece": 0.0,
+    "ece_unstable": 0.006,
+    "share_unstable": 0.0064,
+    "flip_rate": 0.0017,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 89,
+      "right": 0.4972
+     },
+     {
+      "stability": "9/16",
+      "n": 144,
+      "right": 0.5625
+     },
+     {
+      "stability": "10/16",
+      "n": 144,
+      "right": 0.6263
+     },
+     {
+      "stability": "11/16",
+      "n": 169,
+      "right": 0.6697
+     },
+     {
+      "stability": "12/16",
+      "n": 145,
+      "right": 0.7526
+     },
+     {
+      "stability": "13/16",
+      "n": 159,
+      "right": 0.8101
+     },
+     {
+      "stability": "14/16",
+      "n": 144,
+      "right": 0.8876
+     },
+     {
+      "stability": "15/16",
+      "n": 163,
+      "right": 0.9429
+     },
+     {
+      "stability": "16/16",
+      "n": 178843,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D20": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0089,
+    "share_unstable": 0.0085,
+    "flip_rate": 0.0023,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 111,
+      "right": 0.5084
+     },
+     {
+      "stability": "9/16",
+      "n": 210,
+      "right": 0.5563
+     },
+     {
+      "stability": "10/16",
+      "n": 201,
+      "right": 0.6132
+     },
+     {
+      "stability": "11/16",
+      "n": 181,
+      "right": 0.6651
+     },
+     {
+      "stability": "12/16",
+      "n": 223,
+      "right": 0.7422
+     },
+     {
+      "stability": "13/16",
+      "n": 179,
+      "right": 0.817
+     },
+     {
+      "stability": "14/16",
+      "n": 194,
+      "right": 0.8779
+     },
+     {
+      "stability": "15/16",
+      "n": 223,
+      "right": 0.9453
+     },
+     {
+      "stability": "16/16",
+      "n": 178478,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D24": {
+    "ece": 0.0,
+    "ece_unstable": 0.0036,
+    "share_unstable": 0.0099,
+    "flip_rate": 0.0026,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 133,
+      "right": 0.507
+     },
+     {
+      "stability": "9/16",
+      "n": 241,
+      "right": 0.5641
+     },
+     {
+      "stability": "10/16",
+      "n": 226,
+      "right": 0.6264
+     },
+     {
+      "stability": "11/16",
+      "n": 213,
+      "right": 0.6816
+     },
+     {
+      "stability": "12/16",
+      "n": 229,
+      "right": 0.7481
+     },
+     {
+      "stability": "13/16",
+      "n": 237,
+      "right": 0.8078
+     },
+     {
+      "stability": "14/16",
+      "n": 240,
+      "right": 0.8747
+     },
+     {
+      "stability": "15/16",
+      "n": 260,
+      "right": 0.9447
+     },
+     {
+      "stability": "16/16",
+      "n": 178221,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D30": {
+    "ece": 0.0,
+    "ece_unstable": 0.0096,
+    "share_unstable": 0.0021,
+    "flip_rate": 0.0005,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 33,
+      "right": 0.5095
+     },
+     {
+      "stability": "9/16",
+      "n": 43,
+      "right": 0.5727
+     },
+     {
+      "stability": "10/16",
+      "n": 50,
+      "right": 0.6238
+     },
+     {
+      "stability": "11/16",
+      "n": 43,
+      "right": 0.6788
+     },
+     {
+      "stability": "12/16",
+      "n": 55,
+      "right": 0.7557
+     },
+     {
+      "stability": "13/16",
+      "n": 49,
+      "right": 0.8048
+     },
+     {
+      "stability": "14/16",
+      "n": 46,
+      "right": 0.8995
+     },
+     {
+      "stability": "15/16",
+      "n": 53,
+      "right": 0.9481
+     },
+     {
+      "stability": "16/16",
+      "n": 179628,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D60": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0051,
+    "share_unstable": 0.0254,
+    "flip_rate": 0.0069,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 299,
+      "right": 0.5031
+     },
+     {
+      "stability": "9/16",
+      "n": 650,
+      "right": 0.5598
+     },
+     {
+      "stability": "10/16",
+      "n": 613,
+      "right": 0.6181
+     },
+     {
+      "stability": "11/16",
+      "n": 546,
+      "right": 0.6779
+     },
+     {
+      "stability": "12/16",
+      "n": 669,
+      "right": 0.7536
+     },
+     {
+      "stability": "13/16",
+      "n": 607,
+      "right": 0.8079
+     },
+     {
+      "stability": "14/16",
+      "n": 589,
+      "right": 0.8785
+     },
+     {
+      "stability": "15/16",
+      "n": 607,
+      "right": 0.9441
+     },
+     {
+      "stability": "16/16",
+      "n": 175420,
+      "right": 1.0
+     }
+    ]
+   },
+   "yogas": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0066,
+    "share_unstable": 0.0094,
+    "flip_rate": 0.0026,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 694,
+      "right": 0.5039
+     },
+     {
+      "stability": "9/16",
+      "n": 1343,
+      "right": 0.5553
+     },
+     {
+      "stability": "10/16",
+      "n": 1608,
+      "right": 0.6238
+     },
+     {
+      "stability": "11/16",
+      "n": 1435,
+      "right": 0.6763
+     },
+     {
+      "stability": "12/16",
+      "n": 1342,
+      "right": 0.7462
+     },
+     {
+      "stability": "13/16",
+      "n": 1409,
+      "right": 0.8038
+     },
+     {
+      "stability": "14/16",
+      "n": 1365,
+      "right": 0.8857
+     },
+     {
+      "stability": "15/16",
+      "n": 1315,
+      "right": 0.943
+     },
+     {
+      "stability": "16/16",
+      "n": 1109489,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0301,
+    "share_unstable": 0.0004,
+    "flip_rate": 0.0001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 1,
+      "right": 0.3125
+     },
+     {
+      "stability": "9/16",
+      "n": 7,
+      "right": 0.6161
+     },
+     {
+      "stability": "10/16",
+      "n": 7,
+      "right": 0.6607
+     },
+     {
+      "stability": "11/16",
+      "n": 8,
+      "right": 0.6875
+     },
+     {
+      "stability": "12/16",
+      "n": 8,
+      "right": 0.7422
+     },
+     {
+      "stability": "13/16",
+      "n": 7,
+      "right": 0.8036
+     },
+     {
+      "stability": "14/16",
+      "n": 7,
+      "right": 0.9554
+     },
+     {
+      "stability": "15/16",
+      "n": 9,
+      "right": 0.9514
+     },
+     {
+      "stability": "16/16",
+      "n": 139946,
+      "right": 1.0
+     }
+    ]
+   }
+  },
+  "model": {
+   "yogas": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0066,
+    "share_unstable": 0.0094,
+    "flip_rate": 0.0026,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 694,
+      "right": 0.5039
+     },
+     {
+      "stability": "9/16",
+      "n": 1343,
+      "right": 0.5553
+     },
+     {
+      "stability": "10/16",
+      "n": 1609,
+      "right": 0.624
+     },
+     {
+      "stability": "11/16",
+      "n": 1434,
+      "right": 0.6766
+     },
+     {
+      "stability": "12/16",
+      "n": 1343,
+      "right": 0.7464
+     },
+     {
+      "stability": "13/16",
+      "n": 1410,
+      "right": 0.8034
+     },
+     {
+      "stability": "14/16",
+      "n": 1365,
+      "right": 0.8857
+     },
+     {
+      "stability": "15/16",
+      "n": 1314,
+      "right": 0.9431
+     },
+     {
+      "stability": "16/16",
+      "n": 1109488,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0301,
+    "share_unstable": 0.0004,
+    "flip_rate": 0.0001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 1,
+      "right": 0.3125
+     },
+     {
+      "stability": "9/16",
+      "n": 7,
+      "right": 0.6161
+     },
+     {
+      "stability": "10/16",
+      "n": 7,
+      "right": 0.6607
+     },
+     {
+      "stability": "11/16",
+      "n": 8,
+      "right": 0.6875
+     },
+     {
+      "stability": "12/16",
+      "n": 8,
+      "right": 0.7422
+     },
+     {
+      "stability": "13/16",
+      "n": 7,
+      "right": 0.8036
+     },
+     {
+      "stability": "14/16",
+      "n": 7,
+      "right": 0.9554
+     },
+     {
+      "stability": "15/16",
+      "n": 9,
+      "right": 0.9514
+     },
+     {
+      "stability": "16/16",
+      "n": 139946,
+      "right": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "B": {
+  "engine": {
+   "lagna_D1": {
+    "ece": 0.0009,
+    "ece_unstable": 0.0027,
+    "share_unstable": 0.2362,
+    "flip_rate": 0.0638,
+    "table": [
+     {
+      "stability": "5/16",
+      "n": 2,
+      "right": 0.4062
+     },
+     {
+      "stability": "6/16",
+      "n": 2,
+      "right": 0.3125
+     },
+     {
+      "stability": "7/16",
+      "n": 5,
+      "right": 0.425
+     },
+     {
+      "stability": "8/16",
+      "n": 316,
+      "right": 0.5061
+     },
+     {
+      "stability": "9/16",
+      "n": 682,
+      "right": 0.5598
+     },
+     {
+      "stability": "10/16",
+      "n": 620,
+      "right": 0.6236
+     },
+     {
+      "stability": "11/16",
+      "n": 592,
+      "right": 0.6896
+     },
+     {
+      "stability": "12/16",
+      "n": 609,
+      "right": 0.7488
+     },
+     {
+      "stability": "13/16",
+      "n": 625,
+      "right": 0.8105
+     },
+     {
+      "stability": "14/16",
+      "n": 629,
+      "right": 0.8708
+     },
+     {
+      "stability": "15/16",
+      "n": 642,
+      "right": 0.9402
+     },
+     {
+      "stability": "16/16",
+      "n": 15276,
+      "right": 0.9996
+     }
+    ]
+   },
+   "lagna_D2": {
+    "ece": 0.0021,
+    "ece_unstable": 0.0035,
+    "share_unstable": 0.458,
+    "flip_rate": 0.1248,
+    "table": [
+     {
+      "stability": "3/16",
+      "n": 2,
+      "right": 0.1875
+     },
+     {
+      "stability": "4/16",
+      "n": 6,
+      "right": 0.3333
+     },
+     {
+      "stability": "5/16",
+      "n": 10,
+      "right": 0.3563
+     },
+     {
+      "stability": "6/16",
+      "n": 20,
+      "right": 0.3656
+     },
+     {
+      "stability": "7/16",
+      "n": 20,
+      "right": 0.4219
+     },
+     {
+      "stability": "8/16",
+      "n": 592,
+      "right": 0.5002
+     },
+     {
+      "stability": "9/16",
+      "n": 1279,
+      "right": 0.5557
+     },
+     {
+      "stability": "10/16",
+      "n": 1234,
+      "right": 0.6282
+     },
+     {
+      "stability": "11/16",
+      "n": 1190,
+      "right": 0.689
+     },
+     {
+      "stability": "12/16",
+      "n": 1189,
+      "right": 0.7449
+     },
+     {
+      "stability": "13/16",
+      "n": 1204,
+      "right": 0.8114
+     },
+     {
+      "stability": "14/16",
+      "n": 1187,
+      "right": 0.8707
+     },
+     {
+      "stability": "15/16",
+      "n": 1227,
+      "right": 0.9401
+     },
+     {
+      "stability": "16/16",
+      "n": 10840,
+      "right": 0.9991
+     }
+    ]
+   },
+   "lagna_D3": {
+    "ece": 0.0024,
+    "ece_unstable": 0.0025,
+    "share_unstable": 0.6728,
+    "flip_rate": 0.1878,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1,
+      "right": 0.0
+     },
+     {
+      "stability": "3/16",
+      "n": 9,
+      "right": 0.2222
+     },
+     {
+      "stability": "4/16",
+      "n": 22,
+      "right": 0.2301
+     },
+     {
+      "stability": "5/16",
+      "n": 26,
+      "right": 0.274
+     },
+     {
+      "stability": "6/16",
+      "n": 45,
+      "right": 0.375
+     },
+     {
+      "stability": "7/16",
+      "n": 66,
+      "right": 0.4129
+     },
+     {
+      "stability": "8/16",
+      "n": 1016,
+      "right": 0.5038
+     },
+     {
+      "stability": "9/16",
+      "n": 1920,
+      "right": 0.5656
+     },
+     {
+      "stability": "10/16",
+      "n": 1793,
+      "right": 0.6289
+     },
+     {
+      "stability": "11/16",
+      "n": 1758,
+      "right": 0.6909
+     },
+     {
+      "stability": "12/16",
+      "n": 1783,
+      "right": 0.7501
+     },
+     {
+      "stability": "13/16",
+      "n": 1753,
+      "right": 0.8099
+     },
+     {
+      "stability": "14/16",
+      "n": 1679,
+      "right": 0.8757
+     },
+     {
+      "stability": "15/16",
+      "n": 1585,
+      "right": 0.9387
+     },
+     {
+      "stability": "16/16",
+      "n": 6544,
+      "right": 0.9979
+     }
+    ]
+   },
+   "lagna_D4": {
+    "ece": 0.0033,
+    "ece_unstable": 0.0032,
+    "share_unstable": 0.8441,
+    "flip_rate": 0.2476,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 3,
+      "right": 0.125
+     },
+     {
+      "stability": "3/16",
+      "n": 30,
+      "right": 0.1708
+     },
+     {
+      "stability": "4/16",
+      "n": 33,
+      "right": 0.2045
+     },
+     {
+      "stability": "5/16",
+      "n": 70,
+      "right": 0.3125
+     },
+     {
+      "stability": "6/16",
+      "n": 120,
+      "right": 0.3594
+     },
+     {
+      "stability": "7/16",
+      "n": 145,
+      "right": 0.4159
+     },
+     {
+      "stability": "8/16",
+      "n": 1300,
+      "right": 0.5071
+     },
+     {
+      "stability": "9/16",
+      "n": 2523,
+      "right": 0.5569
+     },
+     {
+      "stability": "10/16",
+      "n": 2425,
+      "right": 0.6277
+     },
+     {
+      "stability": "11/16",
+      "n": 2232,
+      "right": 0.689
+     },
+     {
+      "stability": "12/16",
+      "n": 2260,
+      "right": 0.7465
+     },
+     {
+      "stability": "13/16",
+      "n": 2101,
+      "right": 0.8112
+     },
+     {
+      "stability": "14/16",
+      "n": 1922,
+      "right": 0.8736
+     },
+     {
+      "stability": "15/16",
+      "n": 1718,
+      "right": 0.9373
+     },
+     {
+      "stability": "16/16",
+      "n": 3118,
+      "right": 0.9958
+     }
+    ]
+   },
+   "lagna_D7": {
+    "ece": 0.0034,
+    "ece_unstable": 0.0034,
+    "share_unstable": 0.9964,
+    "flip_rate": 0.4211,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 36,
+      "right": 0.0868
+     },
+     {
+      "stability": "3/16",
+      "n": 109,
+      "right": 0.1628
+     },
+     {
+      "stability": "4/16",
+      "n": 225,
+      "right": 0.2311
+     },
+     {
+      "stability": "5/16",
+      "n": 367,
+      "right": 0.3052
+     },
+     {
+      "stability": "6/16",
+      "n": 755,
+      "right": 0.3618
+     },
+     {
+      "stability": "7/16",
+      "n": 1278,
+      "right": 0.4414
+     },
+     {
+      "stability": "8/16",
+      "n": 3412,
+      "right": 0.4989
+     },
+     {
+      "stability": "9/16",
+      "n": 4893,
+      "right": 0.5611
+     },
+     {
+      "stability": "10/16",
+      "n": 4449,
+      "right": 0.6219
+     },
+     {
+      "stability": "11/16",
+      "n": 2116,
+      "right": 0.6831
+     },
+     {
+      "stability": "12/16",
+      "n": 1118,
+      "right": 0.7488
+     },
+     {
+      "stability": "13/16",
+      "n": 644,
+      "right": 0.8062
+     },
+     {
+      "stability": "14/16",
+      "n": 365,
+      "right": 0.8702
+     },
+     {
+      "stability": "15/16",
+      "n": 162,
+      "right": 0.939
+     },
+     {
+      "stability": "16/16",
+      "n": 71,
+      "right": 0.9815
+     }
+    ]
+   },
+   "lagna_D9": {
+    "ece": 0.0063,
+    "ece_unstable": 0.0063,
+    "share_unstable": 1.0,
+    "flip_rate": 0.523,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 66,
+      "right": 0.107
+     },
+     {
+      "stability": "3/16",
+      "n": 262,
+      "right": 0.1562
+     },
+     {
+      "stability": "4/16",
+      "n": 485,
+      "right": 0.2366
+     },
+     {
+      "stability": "5/16",
+      "n": 1033,
+      "right": 0.2942
+     },
+     {
+      "stability": "6/16",
+      "n": 2279,
+      "right": 0.3684
+     },
+     {
+      "stability": "7/16",
+      "n": 4225,
+      "right": 0.4375
+     },
+     {
+      "stability": "8/16",
+      "n": 6080,
+      "right": 0.4927
+     },
+     {
+      "stability": "9/16",
+      "n": 2906,
+      "right": 0.5561
+     },
+     {
+      "stability": "10/16",
+      "n": 1415,
+      "right": 0.6198
+     },
+     {
+      "stability": "11/16",
+      "n": 704,
+      "right": 0.6856
+     },
+     {
+      "stability": "12/16",
+      "n": 411,
+      "right": 0.74
+     },
+     {
+      "stability": "13/16",
+      "n": 114,
+      "right": 0.8081
+     },
+     {
+      "stability": "14/16",
+      "n": 20,
+      "right": 0.8594
+     }
+    ]
+   },
+   "lagna_D10": {
+    "ece": 0.0081,
+    "ece_unstable": 0.0081,
+    "share_unstable": 0.9945,
+    "flip_rate": 0.5379,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 31,
+      "right": 0.125
+     },
+     {
+      "stability": "3/16",
+      "n": 199,
+      "right": 0.1583
+     },
+     {
+      "stability": "4/16",
+      "n": 705,
+      "right": 0.2352
+     },
+     {
+      "stability": "5/16",
+      "n": 1501,
+      "right": 0.2958
+     },
+     {
+      "stability": "6/16",
+      "n": 3309,
+      "right": 0.3724
+     },
+     {
+      "stability": "7/16",
+      "n": 5973,
+      "right": 0.4296
+     },
+     {
+      "stability": "8/16",
+      "n": 3504,
+      "right": 0.4905
+     },
+     {
+      "stability": "9/16",
+      "n": 1985,
+      "right": 0.56
+     },
+     {
+      "stability": "10/16",
+      "n": 1123,
+      "right": 0.6153
+     },
+     {
+      "stability": "11/16",
+      "n": 735,
+      "right": 0.6826
+     },
+     {
+      "stability": "12/16",
+      "n": 366,
+      "right": 0.7317
+     },
+     {
+      "stability": "13/16",
+      "n": 199,
+      "right": 0.8213
+     },
+     {
+      "stability": "14/16",
+      "n": 163,
+      "right": 0.8857
+     },
+     {
+      "stability": "15/16",
+      "n": 97,
+      "right": 0.9291
+     },
+     {
+      "stability": "16/16",
+      "n": 110,
+      "right": 0.9955
+     }
+    ]
+   },
+   "lagna_D12": {
+    "ece": 0.0155,
+    "ece_unstable": 0.0155,
+    "share_unstable": 1.0,
+    "flip_rate": 0.6363,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 171,
+      "right": 0.1045
+     },
+     {
+      "stability": "3/16",
+      "n": 617,
+      "right": 0.1674
+     },
+     {
+      "stability": "4/16",
+      "n": 1567,
+      "right": 0.2296
+     },
+     {
+      "stability": "5/16",
+      "n": 3810,
+      "right": 0.296
+     },
+     {
+      "stability": "6/16",
+      "n": 7528,
+      "right": 0.3594
+     },
+     {
+      "stability": "7/16",
+      "n": 3335,
+      "right": 0.42
+     },
+     {
+      "stability": "8/16",
+      "n": 1726,
+      "right": 0.4934
+     },
+     {
+      "stability": "9/16",
+      "n": 972,
+      "right": 0.5545
+     },
+     {
+      "stability": "10/16",
+      "n": 259,
+      "right": 0.6156
+     },
+     {
+      "stability": "11/16",
+      "n": 15,
+      "right": 0.6167
+     }
+    ]
+   },
+   "lagna_D16": {
+    "ece": 0.0219,
+    "ece_unstable": 0.0219,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7261,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 473,
+      "right": 0.1107
+     },
+     {
+      "stability": "3/16",
+      "n": 1811,
+      "right": 0.1671
+     },
+     {
+      "stability": "4/16",
+      "n": 5920,
+      "right": 0.2328
+     },
+     {
+      "stability": "5/16",
+      "n": 7753,
+      "right": 0.2855
+     },
+     {
+      "stability": "6/16",
+      "n": 2640,
+      "right": 0.3518
+     },
+     {
+      "stability": "7/16",
+      "n": 1226,
+      "right": 0.4218
+     },
+     {
+      "stability": "8/16",
+      "n": 177,
+      "right": 0.4831
+     }
+    ]
+   },
+   "lagna_D20": {
+    "ece": 0.0244,
+    "ece_unstable": 0.0244,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7799,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1021,
+      "right": 0.1072
+     },
+     {
+      "stability": "3/16",
+      "n": 4942,
+      "right": 0.1665
+     },
+     {
+      "stability": "4/16",
+      "n": 9963,
+      "right": 0.2234
+     },
+     {
+      "stability": "5/16",
+      "n": 2961,
+      "right": 0.2883
+     },
+     {
+      "stability": "6/16",
+      "n": 1086,
+      "right": 0.3495
+     },
+     {
+      "stability": "7/16",
+      "n": 27,
+      "right": 0.3704
+     }
+    ]
+   },
+   "lagna_D24": {
+    "ece": 0.0203,
+    "ece_unstable": 0.0203,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7999,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1780,
+      "right": 0.1075
+     },
+     {
+      "stability": "3/16",
+      "n": 10198,
+      "right": 0.1691
+     },
+     {
+      "stability": "4/16",
+      "n": 5189,
+      "right": 0.2222
+     },
+     {
+      "stability": "5/16",
+      "n": 1967,
+      "right": 0.2954
+     },
+     {
+      "stability": "6/16",
+      "n": 500,
+      "right": 0.3623
+     },
+     {
+      "stability": "7/16",
+      "n": 228,
+      "right": 0.4339
+     },
+     {
+      "stability": "8/16",
+      "n": 79,
+      "right": 0.5055
+     },
+     {
+      "stability": "9/16",
+      "n": 46,
+      "right": 0.5557
+     },
+     {
+      "stability": "10/16",
+      "n": 11,
+      "right": 0.5625
+     },
+     {
+      "stability": "11/16",
+      "n": 2,
+      "right": 0.5312
+     }
+    ]
+   },
+   "lagna_D30": {
+    "ece": 0.0028,
+    "ece_unstable": 0.0027,
+    "share_unstable": 0.9115,
+    "flip_rate": 0.3052,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 4,
+      "right": 0.1406
+     },
+     {
+      "stability": "3/16",
+      "n": 32,
+      "right": 0.1621
+     },
+     {
+      "stability": "4/16",
+      "n": 79,
+      "right": 0.2263
+     },
+     {
+      "stability": "5/16",
+      "n": 142,
+      "right": 0.3072
+     },
+     {
+      "stability": "6/16",
+      "n": 248,
+      "right": 0.376
+     },
+     {
+      "stability": "7/16",
+      "n": 431,
+      "right": 0.4317
+     },
+     {
+      "stability": "8/16",
+      "n": 1895,
+      "right": 0.5021
+     },
+     {
+      "stability": "9/16",
+      "n": 3205,
+      "right": 0.5658
+     },
+     {
+      "stability": "10/16",
+      "n": 3025,
+      "right": 0.6245
+     },
+     {
+      "stability": "11/16",
+      "n": 2830,
+      "right": 0.6881
+     },
+     {
+      "stability": "12/16",
+      "n": 2407,
+      "right": 0.7437
+     },
+     {
+      "stability": "13/16",
+      "n": 1644,
+      "right": 0.8089
+     },
+     {
+      "stability": "14/16",
+      "n": 1317,
+      "right": 0.8763
+     },
+     {
+      "stability": "15/16",
+      "n": 972,
+      "right": 0.9392
+     },
+     {
+      "stability": "16/16",
+      "n": 1769,
+      "right": 0.9954
+     }
+    ]
+   },
+   "lagna_D60": {
+    "ece": 0.0338,
+    "ece_unstable": 0.0338,
+    "share_unstable": 1.0,
+    "flip_rate": 0.8948,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 15750,
+      "right": 0.0981
+     },
+     {
+      "stability": "3/16",
+      "n": 4028,
+      "right": 0.1311
+     },
+     {
+      "stability": "4/16",
+      "n": 219,
+      "right": 0.139
+     },
+     {
+      "stability": "5/16",
+      "n": 2,
+      "right": 0.0938
+     },
+     {
+      "stability": "6/16",
+      "n": 1,
+      "right": 0.0625
+     }
+    ]
+   },
+   "grahas_D1": {
+    "ece": 0.0,
+    "ece_unstable": 0.0075,
+    "share_unstable": 0.0013,
+    "flip_rate": 0.0004,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 16,
+      "right": 0.5156
+     },
+     {
+      "stability": "9/16",
+      "n": 34,
+      "right": 0.5423
+     },
+     {
+      "stability": "10/16",
+      "n": 32,
+      "right": 0.623
+     },
+     {
+      "stability": "11/16",
+      "n": 34,
+      "right": 0.6746
+     },
+     {
+      "stability": "12/16",
+      "n": 18,
+      "right": 0.7431
+     },
+     {
+      "stability": "13/16",
+      "n": 35,
+      "right": 0.8143
+     },
+     {
+      "stability": "14/16",
+      "n": 32,
+      "right": 0.8789
+     },
+     {
+      "stability": "15/16",
+      "n": 32,
+      "right": 0.9375
+     },
+     {
+      "stability": "16/16",
+      "n": 179767,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D2": {
+    "ece": 0.0,
+    "ece_unstable": 0.0031,
+    "share_unstable": 0.0026,
+    "flip_rate": 0.0007,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 41,
+      "right": 0.5015
+     },
+     {
+      "stability": "9/16",
+      "n": 57,
+      "right": 0.5559
+     },
+     {
+      "stability": "10/16",
+      "n": 65,
+      "right": 0.6221
+     },
+     {
+      "stability": "11/16",
+      "n": 66,
+      "right": 0.6828
+     },
+     {
+      "stability": "12/16",
+      "n": 58,
+      "right": 0.7478
+     },
+     {
+      "stability": "13/16",
+      "n": 59,
+      "right": 0.8136
+     },
+     {
+      "stability": "14/16",
+      "n": 66,
+      "right": 0.8769
+     },
+     {
+      "stability": "15/16",
+      "n": 59,
+      "right": 0.9407
+     },
+     {
+      "stability": "16/16",
+      "n": 179529,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D3": {
+    "ece": 0.0,
+    "ece_unstable": 0.0056,
+    "share_unstable": 0.0038,
+    "flip_rate": 0.001,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 52,
+      "right": 0.506
+     },
+     {
+      "stability": "9/16",
+      "n": 97,
+      "right": 0.558
+     },
+     {
+      "stability": "10/16",
+      "n": 97,
+      "right": 0.6198
+     },
+     {
+      "stability": "11/16",
+      "n": 79,
+      "right": 0.6962
+     },
+     {
+      "stability": "12/16",
+      "n": 73,
+      "right": 0.7594
+     },
+     {
+      "stability": "13/16",
+      "n": 101,
+      "right": 0.8175
+     },
+     {
+      "stability": "14/16",
+      "n": 87,
+      "right": 0.8693
+     },
+     {
+      "stability": "15/16",
+      "n": 90,
+      "right": 0.9389
+     },
+     {
+      "stability": "16/16",
+      "n": 179324,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D4": {
+    "ece": 0.0,
+    "ece_unstable": 0.0067,
+    "share_unstable": 0.005,
+    "flip_rate": 0.0014,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 71,
+      "right": 0.5176
+     },
+     {
+      "stability": "9/16",
+      "n": 114,
+      "right": 0.5554
+     },
+     {
+      "stability": "10/16",
+      "n": 116,
+      "right": 0.6282
+     },
+     {
+      "stability": "11/16",
+      "n": 131,
+      "right": 0.6794
+     },
+     {
+      "stability": "12/16",
+      "n": 119,
+      "right": 0.7521
+     },
+     {
+      "stability": "13/16",
+      "n": 107,
+      "right": 0.7991
+     },
+     {
+      "stability": "14/16",
+      "n": 122,
+      "right": 0.8791
+     },
+     {
+      "stability": "15/16",
+      "n": 120,
+      "right": 0.9344
+     },
+     {
+      "stability": "16/16",
+      "n": 179100,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D7": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0055,
+    "share_unstable": 0.0087,
+    "flip_rate": 0.0024,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 114,
+      "right": 0.5126
+     },
+     {
+      "stability": "9/16",
+      "n": 213,
+      "right": 0.5528
+     },
+     {
+      "stability": "10/16",
+      "n": 200,
+      "right": 0.6212
+     },
+     {
+      "stability": "11/16",
+      "n": 207,
+      "right": 0.6736
+     },
+     {
+      "stability": "12/16",
+      "n": 213,
+      "right": 0.7497
+     },
+     {
+      "stability": "13/16",
+      "n": 206,
+      "right": 0.8119
+     },
+     {
+      "stability": "14/16",
+      "n": 203,
+      "right": 0.8713
+     },
+     {
+      "stability": "15/16",
+      "n": 204,
+      "right": 0.9396
+     },
+     {
+      "stability": "16/16",
+      "n": 178440,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D9": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0047,
+    "share_unstable": 0.0113,
+    "flip_rate": 0.003,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 141,
+      "right": 0.4942
+     },
+     {
+      "stability": "9/16",
+      "n": 276,
+      "right": 0.5718
+     },
+     {
+      "stability": "10/16",
+      "n": 293,
+      "right": 0.6241
+     },
+     {
+      "stability": "11/16",
+      "n": 268,
+      "right": 0.6903
+     },
+     {
+      "stability": "12/16",
+      "n": 243,
+      "right": 0.7613
+     },
+     {
+      "stability": "13/16",
+      "n": 275,
+      "right": 0.8184
+     },
+     {
+      "stability": "14/16",
+      "n": 264,
+      "right": 0.8774
+     },
+     {
+      "stability": "15/16",
+      "n": 268,
+      "right": 0.937
+     },
+     {
+      "stability": "16/16",
+      "n": 177972,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D10": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0058,
+    "share_unstable": 0.0119,
+    "flip_rate": 0.0032,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 165,
+      "right": 0.4905
+     },
+     {
+      "stability": "9/16",
+      "n": 271,
+      "right": 0.5694
+     },
+     {
+      "stability": "10/16",
+      "n": 276,
+      "right": 0.615
+     },
+     {
+      "stability": "11/16",
+      "n": 288,
+      "right": 0.6845
+     },
+     {
+      "stability": "12/16",
+      "n": 286,
+      "right": 0.7552
+     },
+     {
+      "stability": "13/16",
+      "n": 294,
+      "right": 0.8053
+     },
+     {
+      "stability": "14/16",
+      "n": 274,
+      "right": 0.8784
+     },
+     {
+      "stability": "15/16",
+      "n": 284,
+      "right": 0.9349
+     },
+     {
+      "stability": "16/16",
+      "n": 177862,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D12": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0056,
+    "share_unstable": 0.0151,
+    "flip_rate": 0.0041,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 204,
+      "right": 0.5184
+     },
+     {
+      "stability": "9/16",
+      "n": 351,
+      "right": 0.5639
+     },
+     {
+      "stability": "10/16",
+      "n": 393,
+      "right": 0.6299
+     },
+     {
+      "stability": "11/16",
+      "n": 361,
+      "right": 0.6773
+     },
+     {
+      "stability": "12/16",
+      "n": 336,
+      "right": 0.7548
+     },
+     {
+      "stability": "13/16",
+      "n": 352,
+      "right": 0.8155
+     },
+     {
+      "stability": "14/16",
+      "n": 357,
+      "right": 0.8706
+     },
+     {
+      "stability": "15/16",
+      "n": 357,
+      "right": 0.9345
+     },
+     {
+      "stability": "16/16",
+      "n": 177289,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D16": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0041,
+    "share_unstable": 0.0198,
+    "flip_rate": 0.0053,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 233,
+      "right": 0.5075
+     },
+     {
+      "stability": "9/16",
+      "n": 458,
+      "right": 0.5534
+     },
+     {
+      "stability": "10/16",
+      "n": 466,
+      "right": 0.6203
+     },
+     {
+      "stability": "11/16",
+      "n": 522,
+      "right": 0.6867
+     },
+     {
+      "stability": "12/16",
+      "n": 460,
+      "right": 0.7541
+     },
+     {
+      "stability": "13/16",
+      "n": 457,
+      "right": 0.807
+     },
+     {
+      "stability": "14/16",
+      "n": 489,
+      "right": 0.8778
+     },
+     {
+      "stability": "15/16",
+      "n": 478,
+      "right": 0.9371
+     },
+     {
+      "stability": "16/16",
+      "n": 176437,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D20": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0022,
+    "share_unstable": 0.0249,
+    "flip_rate": 0.0067,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 321,
+      "right": 0.4967
+     },
+     {
+      "stability": "9/16",
+      "n": 605,
+      "right": 0.5619
+     },
+     {
+      "stability": "10/16",
+      "n": 596,
+      "right": 0.6214
+     },
+     {
+      "stability": "11/16",
+      "n": 598,
+      "right": 0.6868
+     },
+     {
+      "stability": "12/16",
+      "n": 597,
+      "right": 0.7493
+     },
+     {
+      "stability": "13/16",
+      "n": 587,
+      "right": 0.8097
+     },
+     {
+      "stability": "14/16",
+      "n": 584,
+      "right": 0.88
+     },
+     {
+      "stability": "15/16",
+      "n": 588,
+      "right": 0.9361
+     },
+     {
+      "stability": "16/16",
+      "n": 175524,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D24": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0026,
+    "share_unstable": 0.029,
+    "flip_rate": 0.0078,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 374,
+      "right": 0.5027
+     },
+     {
+      "stability": "9/16",
+      "n": 668,
+      "right": 0.5662
+     },
+     {
+      "stability": "10/16",
+      "n": 737,
+      "right": 0.6258
+     },
+     {
+      "stability": "11/16",
+      "n": 714,
+      "right": 0.6845
+     },
+     {
+      "stability": "12/16",
+      "n": 673,
+      "right": 0.7529
+     },
+     {
+      "stability": "13/16",
+      "n": 701,
+      "right": 0.8131
+     },
+     {
+      "stability": "14/16",
+      "n": 682,
+      "right": 0.8729
+     },
+     {
+      "stability": "15/16",
+      "n": 669,
+      "right": 0.9325
+     },
+     {
+      "stability": "16/16",
+      "n": 174782,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D30": {
+    "ece": 0.0,
+    "ece_unstable": 0.0054,
+    "share_unstable": 0.0062,
+    "flip_rate": 0.0016,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 76,
+      "right": 0.4992
+     },
+     {
+      "stability": "9/16",
+      "n": 148,
+      "right": 0.5693
+     },
+     {
+      "stability": "10/16",
+      "n": 148,
+      "right": 0.6229
+     },
+     {
+      "stability": "11/16",
+      "n": 134,
+      "right": 0.6772
+     },
+     {
+      "stability": "12/16",
+      "n": 125,
+      "right": 0.754
+     },
+     {
+      "stability": "13/16",
+      "n": 166,
+      "right": 0.8242
+     },
+     {
+      "stability": "14/16",
+      "n": 155,
+      "right": 0.8794
+     },
+     {
+      "stability": "15/16",
+      "n": 158,
+      "right": 0.9383
+     },
+     {
+      "stability": "16/16",
+      "n": 178890,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D60": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0015,
+    "share_unstable": 0.0756,
+    "flip_rate": 0.0203,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 949,
+      "right": 0.5038
+     },
+     {
+      "stability": "9/16",
+      "n": 1828,
+      "right": 0.5644
+     },
+     {
+      "stability": "10/16",
+      "n": 1803,
+      "right": 0.6251
+     },
+     {
+      "stability": "11/16",
+      "n": 1820,
+      "right": 0.6881
+     },
+     {
+      "stability": "12/16",
+      "n": 1804,
+      "right": 0.7521
+     },
+     {
+      "stability": "13/16",
+      "n": 1812,
+      "right": 0.8144
+     },
+     {
+      "stability": "14/16",
+      "n": 1845,
+      "right": 0.8738
+     },
+     {
+      "stability": "15/16",
+      "n": 1746,
+      "right": 0.936
+     },
+     {
+      "stability": "16/16",
+      "n": 166393,
+      "right": 0.9999
+     }
+    ]
+   },
+   "yogas": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0027,
+    "share_unstable": 0.0274,
+    "flip_rate": 0.0074,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 2050,
+      "right": 0.4949
+     },
+     {
+      "stability": "9/16",
+      "n": 4389,
+      "right": 0.5599
+     },
+     {
+      "stability": "10/16",
+      "n": 4072,
+      "right": 0.6228
+     },
+     {
+      "stability": "11/16",
+      "n": 3869,
+      "right": 0.6899
+     },
+     {
+      "stability": "12/16",
+      "n": 3831,
+      "right": 0.748
+     },
+     {
+      "stability": "13/16",
+      "n": 4121,
+      "right": 0.8144
+     },
+     {
+      "stability": "14/16",
+      "n": 4141,
+      "right": 0.8709
+     },
+     {
+      "stability": "15/16",
+      "n": 4183,
+      "right": 0.9396
+     },
+     {
+      "stability": "16/16",
+      "n": 1089344,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0132,
+    "share_unstable": 0.0011,
+    "flip_rate": 0.0003,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 8,
+      "right": 0.4688
+     },
+     {
+      "stability": "9/16",
+      "n": 23,
+      "right": 0.5326
+     },
+     {
+      "stability": "10/16",
+      "n": 23,
+      "right": 0.6359
+     },
+     {
+      "stability": "11/16",
+      "n": 23,
+      "right": 0.7038
+     },
+     {
+      "stability": "12/16",
+      "n": 15,
+      "right": 0.7417
+     },
+     {
+      "stability": "13/16",
+      "n": 23,
+      "right": 0.8098
+     },
+     {
+      "stability": "14/16",
+      "n": 15,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 21,
+      "right": 0.9494
+     },
+     {
+      "stability": "16/16",
+      "n": 139849,
+      "right": 1.0
+     }
+    ]
+   }
+  },
+  "model": {
+   "yogas": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0026,
+    "share_unstable": 0.0274,
+    "flip_rate": 0.0074,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 2051,
+      "right": 0.4952
+     },
+     {
+      "stability": "9/16",
+      "n": 4388,
+      "right": 0.56
+     },
+     {
+      "stability": "10/16",
+      "n": 4072,
+      "right": 0.6227
+     },
+     {
+      "stability": "11/16",
+      "n": 3870,
+      "right": 0.69
+     },
+     {
+      "stability": "12/16",
+      "n": 3831,
+      "right": 0.748
+     },
+     {
+      "stability": "13/16",
+      "n": 4120,
+      "right": 0.8143
+     },
+     {
+      "stability": "14/16",
+      "n": 4141,
+      "right": 0.8709
+     },
+     {
+      "stability": "15/16",
+      "n": 4182,
+      "right": 0.9396
+     },
+     {
+      "stability": "16/16",
+      "n": 1089345,
+      "right": 1.0
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0132,
+    "share_unstable": 0.0011,
+    "flip_rate": 0.0003,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 8,
+      "right": 0.4688
+     },
+     {
+      "stability": "9/16",
+      "n": 23,
+      "right": 0.5326
+     },
+     {
+      "stability": "10/16",
+      "n": 23,
+      "right": 0.6359
+     },
+     {
+      "stability": "11/16",
+      "n": 23,
+      "right": 0.7038
+     },
+     {
+      "stability": "12/16",
+      "n": 15,
+      "right": 0.7417
+     },
+     {
+      "stability": "13/16",
+      "n": 23,
+      "right": 0.8098
+     },
+     {
+      "stability": "14/16",
+      "n": 15,
+      "right": 0.875
+     },
+     {
+      "stability": "15/16",
+      "n": 21,
+      "right": 0.9494
+     },
+     {
+      "stability": "16/16",
+      "n": 139849,
+      "right": 1.0
+     }
+    ]
+   }
+  }
+ },
+ "C": {
+  "engine": {
+   "lagna_D1": {
+    "ece": 0.0017,
+    "ece_unstable": 0.0026,
+    "share_unstable": 0.4612,
+    "flip_rate": 0.1256,
+    "table": [
+     {
+      "stability": "4/16",
+      "n": 1,
+      "right": 0.375
+     },
+     {
+      "stability": "5/16",
+      "n": 13,
+      "right": 0.3462
+     },
+     {
+      "stability": "6/16",
+      "n": 20,
+      "right": 0.3406
+     },
+     {
+      "stability": "7/16",
+      "n": 20,
+      "right": 0.4906
+     },
+     {
+      "stability": "8/16",
+      "n": 676,
+      "right": 0.5037
+     },
+     {
+      "stability": "9/16",
+      "n": 1236,
+      "right": 0.5683
+     },
+     {
+      "stability": "10/16",
+      "n": 1213,
+      "right": 0.6248
+     },
+     {
+      "stability": "11/16",
+      "n": 1254,
+      "right": 0.6882
+     },
+     {
+      "stability": "12/16",
+      "n": 1252,
+      "right": 0.7537
+     },
+     {
+      "stability": "13/16",
+      "n": 1208,
+      "right": 0.8148
+     },
+     {
+      "stability": "14/16",
+      "n": 1164,
+      "right": 0.8731
+     },
+     {
+      "stability": "15/16",
+      "n": 1167,
+      "right": 0.9366
+     },
+     {
+      "stability": "16/16",
+      "n": 10776,
+      "right": 0.9991
+     }
+    ]
+   },
+   "lagna_D2": {
+    "ece": 0.0027,
+    "ece_unstable": 0.0024,
+    "share_unstable": 0.8435,
+    "flip_rate": 0.2461,
+    "table": [
+     {
+      "stability": "3/16",
+      "n": 14,
+      "right": 0.183
+     },
+     {
+      "stability": "4/16",
+      "n": 35,
+      "right": 0.2536
+     },
+     {
+      "stability": "5/16",
+      "n": 64,
+      "right": 0.3145
+     },
+     {
+      "stability": "6/16",
+      "n": 119,
+      "right": 0.3761
+     },
+     {
+      "stability": "7/16",
+      "n": 171,
+      "right": 0.4371
+     },
+     {
+      "stability": "8/16",
+      "n": 1359,
+      "right": 0.5029
+     },
+     {
+      "stability": "9/16",
+      "n": 2407,
+      "right": 0.5669
+     },
+     {
+      "stability": "10/16",
+      "n": 2344,
+      "right": 0.6276
+     },
+     {
+      "stability": "11/16",
+      "n": 2409,
+      "right": 0.6846
+     },
+     {
+      "stability": "12/16",
+      "n": 2308,
+      "right": 0.7502
+     },
+     {
+      "stability": "13/16",
+      "n": 2028,
+      "right": 0.815
+     },
+     {
+      "stability": "14/16",
+      "n": 1966,
+      "right": 0.8749
+     },
+     {
+      "stability": "15/16",
+      "n": 1645,
+      "right": 0.9339
+     },
+     {
+      "stability": "16/16",
+      "n": 3131,
+      "right": 0.9957
+     }
+    ]
+   },
+   "lagna_D3": {
+    "ece": 0.0028,
+    "ece_unstable": 0.0027,
+    "share_unstable": 0.9833,
+    "flip_rate": 0.3652,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 8,
+      "right": 0.0703
+     },
+     {
+      "stability": "3/16",
+      "n": 49,
+      "right": 0.1582
+     },
+     {
+      "stability": "4/16",
+      "n": 146,
+      "right": 0.241
+     },
+     {
+      "stability": "5/16",
+      "n": 226,
+      "right": 0.2984
+     },
+     {
+      "stability": "6/16",
+      "n": 383,
+      "right": 0.3714
+     },
+     {
+      "stability": "7/16",
+      "n": 688,
+      "right": 0.44
+     },
+     {
+      "stability": "8/16",
+      "n": 2512,
+      "right": 0.5035
+     },
+     {
+      "stability": "9/16",
+      "n": 3856,
+      "right": 0.5634
+     },
+     {
+      "stability": "10/16",
+      "n": 3751,
+      "right": 0.6249
+     },
+     {
+      "stability": "11/16",
+      "n": 3331,
+      "right": 0.6868
+     },
+     {
+      "stability": "12/16",
+      "n": 2488,
+      "right": 0.7447
+     },
+     {
+      "stability": "13/16",
+      "n": 1151,
+      "right": 0.8045
+     },
+     {
+      "stability": "14/16",
+      "n": 687,
+      "right": 0.8677
+     },
+     {
+      "stability": "15/16",
+      "n": 391,
+      "right": 0.9324
+     },
+     {
+      "stability": "16/16",
+      "n": 333,
+      "right": 0.9934
+     }
+    ]
+   },
+   "lagna_D4": {
+    "ece": 0.0064,
+    "ece_unstable": 0.0064,
+    "share_unstable": 0.9999,
+    "flip_rate": 0.4748,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 27,
+      "right": 0.1227
+     },
+     {
+      "stability": "3/16",
+      "n": 157,
+      "right": 0.1688
+     },
+     {
+      "stability": "4/16",
+      "n": 328,
+      "right": 0.2288
+     },
+     {
+      "stability": "5/16",
+      "n": 612,
+      "right": 0.2932
+     },
+     {
+      "stability": "6/16",
+      "n": 1367,
+      "right": 0.3637
+     },
+     {
+      "stability": "7/16",
+      "n": 2400,
+      "right": 0.4303
+     },
+     {
+      "stability": "8/16",
+      "n": 5079,
+      "right": 0.5026
+     },
+     {
+      "stability": "9/16",
+      "n": 5390,
+      "right": 0.5546
+     },
+     {
+      "stability": "10/16",
+      "n": 2264,
+      "right": 0.6186
+     },
+     {
+      "stability": "11/16",
+      "n": 1247,
+      "right": 0.6862
+     },
+     {
+      "stability": "12/16",
+      "n": 613,
+      "right": 0.7477
+     },
+     {
+      "stability": "13/16",
+      "n": 325,
+      "right": 0.8127
+     },
+     {
+      "stability": "14/16",
+      "n": 150,
+      "right": 0.8717
+     },
+     {
+      "stability": "15/16",
+      "n": 39,
+      "right": 0.9327
+     },
+     {
+      "stability": "16/16",
+      "n": 2,
+      "right": 0.8438
+     }
+    ]
+   },
+   "lagna_D7": {
+    "ece": 0.0179,
+    "ece_unstable": 0.018,
+    "share_unstable": 1.0,
+    "flip_rate": 0.6874,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 259,
+      "right": 0.1127
+     },
+     {
+      "stability": "3/16",
+      "n": 1034,
+      "right": 0.1701
+     },
+     {
+      "stability": "4/16",
+      "n": 3186,
+      "right": 0.2304
+     },
+     {
+      "stability": "5/16",
+      "n": 8057,
+      "right": 0.2962
+     },
+     {
+      "stability": "6/16",
+      "n": 4433,
+      "right": 0.3522
+     },
+     {
+      "stability": "7/16",
+      "n": 1875,
+      "right": 0.4191
+     },
+     {
+      "stability": "8/16",
+      "n": 989,
+      "right": 0.4948
+     },
+     {
+      "stability": "9/16",
+      "n": 167,
+      "right": 0.5419
+     }
+    ]
+   },
+   "lagna_D9": {
+    "ece": 0.0203,
+    "ece_unstable": 0.0203,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7548,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 599,
+      "right": 0.1062
+     },
+     {
+      "stability": "3/16",
+      "n": 3085,
+      "right": 0.1689
+     },
+     {
+      "stability": "4/16",
+      "n": 9708,
+      "right": 0.2321
+     },
+     {
+      "stability": "5/16",
+      "n": 4390,
+      "right": 0.285
+     },
+     {
+      "stability": "6/16",
+      "n": 1822,
+      "right": 0.3578
+     },
+     {
+      "stability": "7/16",
+      "n": 396,
+      "right": 0.4096
+     }
+    ]
+   },
+   "lagna_D10": {
+    "ece": 0.0203,
+    "ece_unstable": 0.0203,
+    "share_unstable": 1.0,
+    "flip_rate": 0.7354,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 233,
+      "right": 0.1183
+     },
+     {
+      "stability": "3/16",
+      "n": 2635,
+      "right": 0.1708
+     },
+     {
+      "stability": "4/16",
+      "n": 9671,
+      "right": 0.2246
+     },
+     {
+      "stability": "5/16",
+      "n": 3766,
+      "right": 0.2951
+     },
+     {
+      "stability": "6/16",
+      "n": 2036,
+      "right": 0.3603
+     },
+     {
+      "stability": "7/16",
+      "n": 844,
+      "right": 0.4291
+     },
+     {
+      "stability": "8/16",
+      "n": 442,
+      "right": 0.4846
+     },
+     {
+      "stability": "9/16",
+      "n": 205,
+      "right": 0.5433
+     },
+     {
+      "stability": "10/16",
+      "n": 102,
+      "right": 0.625
+     },
+     {
+      "stability": "11/16",
+      "n": 44,
+      "right": 0.6733
+     },
+     {
+      "stability": "12/16",
+      "n": 19,
+      "right": 0.75
+     },
+     {
+      "stability": "13/16",
+      "n": 3,
+      "right": 0.7292
+     }
+    ]
+   },
+   "lagna_D12": {
+    "ece": 0.0237,
+    "ece_unstable": 0.0238,
+    "share_unstable": 1.0,
+    "flip_rate": 0.816,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 1863,
+      "right": 0.1096
+     },
+     {
+      "stability": "3/16",
+      "n": 11365,
+      "right": 0.166
+     },
+     {
+      "stability": "4/16",
+      "n": 5242,
+      "right": 0.2188
+     },
+     {
+      "stability": "5/16",
+      "n": 1512,
+      "right": 0.2879
+     },
+     {
+      "stability": "6/16",
+      "n": 18,
+      "right": 0.3056
+     }
+    ]
+   },
+   "lagna_D16": {
+    "ece": 0.0299,
+    "ece_unstable": 0.0299,
+    "share_unstable": 1.0,
+    "flip_rate": 0.8605,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 7380,
+      "right": 0.1087
+     },
+     {
+      "stability": "3/16",
+      "n": 11018,
+      "right": 0.1491
+     },
+     {
+      "stability": "4/16",
+      "n": 1601,
+      "right": 0.216
+     },
+     {
+      "stability": "5/16",
+      "n": 1,
+      "right": 0.125
+     }
+    ]
+   },
+   "lagna_D20": {
+    "ece": 0.027,
+    "ece_unstable": 0.027,
+    "share_unstable": 1.0,
+    "flip_rate": 0.8862,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 15007,
+      "right": 0.103
+     },
+     {
+      "stability": "3/16",
+      "n": 4941,
+      "right": 0.1463
+     },
+     {
+      "stability": "4/16",
+      "n": 50,
+      "right": 0.1388
+     },
+     {
+      "stability": "5/16",
+      "n": 2,
+      "right": 0.0938
+     }
+    ]
+   },
+   "lagna_D24": {
+    "ece": 0.0283,
+    "ece_unstable": 0.0283,
+    "share_unstable": 1.0,
+    "flip_rate": 0.8817,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 13937,
+      "right": 0.0991
+     },
+     {
+      "stability": "3/16",
+      "n": 5327,
+      "right": 0.1531
+     },
+     {
+      "stability": "4/16",
+      "n": 637,
+      "right": 0.2219
+     },
+     {
+      "stability": "5/16",
+      "n": 97,
+      "right": 0.2822
+     },
+     {
+      "stability": "6/16",
+      "n": 2,
+      "right": 0.2188
+     }
+    ]
+   },
+   "lagna_D30": {
+    "ece": 0.0072,
+    "ece_unstable": 0.0072,
+    "share_unstable": 0.9999,
+    "flip_rate": 0.5432,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 21,
+      "right": 0.0952
+     },
+     {
+      "stability": "3/16",
+      "n": 237,
+      "right": 0.1722
+     },
+     {
+      "stability": "4/16",
+      "n": 670,
+      "right": 0.2367
+     },
+     {
+      "stability": "5/16",
+      "n": 1846,
+      "right": 0.3029
+     },
+     {
+      "stability": "6/16",
+      "n": 4647,
+      "right": 0.3655
+     },
+     {
+      "stability": "7/16",
+      "n": 3427,
+      "right": 0.433
+     },
+     {
+      "stability": "8/16",
+      "n": 3515,
+      "right": 0.4994
+     },
+     {
+      "stability": "9/16",
+      "n": 2865,
+      "right": 0.557
+     },
+     {
+      "stability": "10/16",
+      "n": 1501,
+      "right": 0.6108
+     },
+     {
+      "stability": "11/16",
+      "n": 642,
+      "right": 0.6741
+     },
+     {
+      "stability": "12/16",
+      "n": 333,
+      "right": 0.738
+     },
+     {
+      "stability": "13/16",
+      "n": 184,
+      "right": 0.802
+     },
+     {
+      "stability": "14/16",
+      "n": 82,
+      "right": 0.8735
+     },
+     {
+      "stability": "15/16",
+      "n": 27,
+      "right": 0.9213
+     },
+     {
+      "stability": "16/16",
+      "n": 3,
+      "right": 0.9792
+     }
+    ]
+   },
+   "lagna_D60": {
+    "ece": 0.0577,
+    "ece_unstable": 0.0577,
+    "share_unstable": 1.0,
+    "flip_rate": 0.9052,
+    "table": [
+     {
+      "stability": "2/16",
+      "n": 11634,
+      "right": 0.0906
+     },
+     {
+      "stability": "3/16",
+      "n": 7962,
+      "right": 0.1012
+     },
+     {
+      "stability": "4/16",
+      "n": 372,
+      "right": 0.0919
+     },
+     {
+      "stability": "5/16",
+      "n": 29,
+      "right": 0.069
+     },
+     {
+      "stability": "6/16",
+      "n": 3,
+      "right": 0.0208
+     }
+    ]
+   },
+   "grahas_D1": {
+    "ece": 0.0,
+    "ece_unstable": 0.0091,
+    "share_unstable": 0.0025,
+    "flip_rate": 0.0007,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 34,
+      "right": 0.5074
+     },
+     {
+      "stability": "9/16",
+      "n": 67,
+      "right": 0.569
+     },
+     {
+      "stability": "10/16",
+      "n": 48,
+      "right": 0.6367
+     },
+     {
+      "stability": "11/16",
+      "n": 67,
+      "right": 0.6903
+     },
+     {
+      "stability": "12/16",
+      "n": 63,
+      "right": 0.756
+     },
+     {
+      "stability": "13/16",
+      "n": 52,
+      "right": 0.7945
+     },
+     {
+      "stability": "14/16",
+      "n": 64,
+      "right": 0.8711
+     },
+     {
+      "stability": "15/16",
+      "n": 63,
+      "right": 0.9187
+     },
+     {
+      "stability": "16/16",
+      "n": 179542,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D2": {
+    "ece": 0.0,
+    "ece_unstable": 0.0081,
+    "share_unstable": 0.0052,
+    "flip_rate": 0.0014,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 72,
+      "right": 0.5052
+     },
+     {
+      "stability": "9/16",
+      "n": 122,
+      "right": 0.5702
+     },
+     {
+      "stability": "10/16",
+      "n": 118,
+      "right": 0.6409
+     },
+     {
+      "stability": "11/16",
+      "n": 126,
+      "right": 0.6845
+     },
+     {
+      "stability": "12/16",
+      "n": 138,
+      "right": 0.7563
+     },
+     {
+      "stability": "13/16",
+      "n": 106,
+      "right": 0.8031
+     },
+     {
+      "stability": "14/16",
+      "n": 128,
+      "right": 0.8774
+     },
+     {
+      "stability": "15/16",
+      "n": 128,
+      "right": 0.9229
+     },
+     {
+      "stability": "16/16",
+      "n": 179062,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D3": {
+    "ece": 0.0,
+    "ece_unstable": 0.005,
+    "share_unstable": 0.0074,
+    "flip_rate": 0.002,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 98,
+      "right": 0.4962
+     },
+     {
+      "stability": "9/16",
+      "n": 193,
+      "right": 0.5544
+     },
+     {
+      "stability": "10/16",
+      "n": 152,
+      "right": 0.6283
+     },
+     {
+      "stability": "11/16",
+      "n": 193,
+      "right": 0.6859
+     },
+     {
+      "stability": "12/16",
+      "n": 162,
+      "right": 0.7554
+     },
+     {
+      "stability": "13/16",
+      "n": 181,
+      "right": 0.8101
+     },
+     {
+      "stability": "14/16",
+      "n": 173,
+      "right": 0.8725
+     },
+     {
+      "stability": "15/16",
+      "n": 187,
+      "right": 0.9255
+     },
+     {
+      "stability": "16/16",
+      "n": 178661,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D4": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0054,
+    "share_unstable": 0.0102,
+    "flip_rate": 0.0027,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 129,
+      "right": 0.5053
+     },
+     {
+      "stability": "9/16",
+      "n": 229,
+      "right": 0.5669
+     },
+     {
+      "stability": "10/16",
+      "n": 239,
+      "right": 0.6347
+     },
+     {
+      "stability": "11/16",
+      "n": 246,
+      "right": 0.6956
+     },
+     {
+      "stability": "12/16",
+      "n": 258,
+      "right": 0.7505
+     },
+     {
+      "stability": "13/16",
+      "n": 230,
+      "right": 0.8065
+     },
+     {
+      "stability": "14/16",
+      "n": 260,
+      "right": 0.8764
+     },
+     {
+      "stability": "15/16",
+      "n": 248,
+      "right": 0.9294
+     },
+     {
+      "stability": "16/16",
+      "n": 178161,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D7": {
+    "ece": 0.0001,
+    "ece_unstable": 0.005,
+    "share_unstable": 0.0176,
+    "flip_rate": 0.0046,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 217,
+      "right": 0.504
+     },
+     {
+      "stability": "9/16",
+      "n": 415,
+      "right": 0.5756
+     },
+     {
+      "stability": "10/16",
+      "n": 402,
+      "right": 0.6219
+     },
+     {
+      "stability": "11/16",
+      "n": 426,
+      "right": 0.6875
+     },
+     {
+      "stability": "12/16",
+      "n": 433,
+      "right": 0.7615
+     },
+     {
+      "stability": "13/16",
+      "n": 413,
+      "right": 0.8105
+     },
+     {
+      "stability": "14/16",
+      "n": 397,
+      "right": 0.8714
+     },
+     {
+      "stability": "15/16",
+      "n": 460,
+      "right": 0.9397
+     },
+     {
+      "stability": "16/16",
+      "n": 176837,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D9": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0029,
+    "share_unstable": 0.0229,
+    "flip_rate": 0.0062,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 285,
+      "right": 0.4996
+     },
+     {
+      "stability": "9/16",
+      "n": 569,
+      "right": 0.5574
+     },
+     {
+      "stability": "10/16",
+      "n": 498,
+      "right": 0.6245
+     },
+     {
+      "stability": "11/16",
+      "n": 550,
+      "right": 0.6892
+     },
+     {
+      "stability": "12/16",
+      "n": 542,
+      "right": 0.752
+     },
+     {
+      "stability": "13/16",
+      "n": 573,
+      "right": 0.8087
+     },
+     {
+      "stability": "14/16",
+      "n": 566,
+      "right": 0.8721
+     },
+     {
+      "stability": "15/16",
+      "n": 545,
+      "right": 0.9326
+     },
+     {
+      "stability": "16/16",
+      "n": 175872,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D10": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0025,
+    "share_unstable": 0.0237,
+    "flip_rate": 0.0063,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 301,
+      "right": 0.4965
+     },
+     {
+      "stability": "9/16",
+      "n": 562,
+      "right": 0.5616
+     },
+     {
+      "stability": "10/16",
+      "n": 579,
+      "right": 0.6258
+     },
+     {
+      "stability": "11/16",
+      "n": 563,
+      "right": 0.6889
+     },
+     {
+      "stability": "12/16",
+      "n": 535,
+      "right": 0.7547
+     },
+     {
+      "stability": "13/16",
+      "n": 571,
+      "right": 0.8185
+     },
+     {
+      "stability": "14/16",
+      "n": 560,
+      "right": 0.874
+     },
+     {
+      "stability": "15/16",
+      "n": 588,
+      "right": 0.9355
+     },
+     {
+      "stability": "16/16",
+      "n": 175741,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D12": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0049,
+    "share_unstable": 0.0301,
+    "flip_rate": 0.0081,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 380,
+      "right": 0.4959
+     },
+     {
+      "stability": "9/16",
+      "n": 735,
+      "right": 0.5577
+     },
+     {
+      "stability": "10/16",
+      "n": 699,
+      "right": 0.6313
+     },
+     {
+      "stability": "11/16",
+      "n": 736,
+      "right": 0.6929
+     },
+     {
+      "stability": "12/16",
+      "n": 709,
+      "right": 0.742
+     },
+     {
+      "stability": "13/16",
+      "n": 725,
+      "right": 0.8187
+     },
+     {
+      "stability": "14/16",
+      "n": 718,
+      "right": 0.8752
+     },
+     {
+      "stability": "15/16",
+      "n": 714,
+      "right": 0.9335
+     },
+     {
+      "stability": "16/16",
+      "n": 174584,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D16": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0018,
+    "share_unstable": 0.0401,
+    "flip_rate": 0.0107,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 466,
+      "right": 0.4933
+     },
+     {
+      "stability": "9/16",
+      "n": 962,
+      "right": 0.5638
+     },
+     {
+      "stability": "10/16",
+      "n": 916,
+      "right": 0.6292
+     },
+     {
+      "stability": "11/16",
+      "n": 976,
+      "right": 0.6858
+     },
+     {
+      "stability": "12/16",
+      "n": 978,
+      "right": 0.7515
+     },
+     {
+      "stability": "13/16",
+      "n": 1000,
+      "right": 0.8121
+     },
+     {
+      "stability": "14/16",
+      "n": 957,
+      "right": 0.8743
+     },
+     {
+      "stability": "15/16",
+      "n": 971,
+      "right": 0.9378
+     },
+     {
+      "stability": "16/16",
+      "n": 172774,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D20": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0021,
+    "share_unstable": 0.0495,
+    "flip_rate": 0.0133,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 622,
+      "right": 0.4944
+     },
+     {
+      "stability": "9/16",
+      "n": 1198,
+      "right": 0.5628
+     },
+     {
+      "stability": "10/16",
+      "n": 1193,
+      "right": 0.6267
+     },
+     {
+      "stability": "11/16",
+      "n": 1174,
+      "right": 0.6904
+     },
+     {
+      "stability": "12/16",
+      "n": 1163,
+      "right": 0.7492
+     },
+     {
+      "stability": "13/16",
+      "n": 1185,
+      "right": 0.816
+     },
+     {
+      "stability": "14/16",
+      "n": 1155,
+      "right": 0.8773
+     },
+     {
+      "stability": "15/16",
+      "n": 1223,
+      "right": 0.9362
+     },
+     {
+      "stability": "16/16",
+      "n": 171087,
+      "right": 0.9999
+     }
+    ]
+   },
+   "grahas_D24": {
+    "ece": 0.0002,
+    "ece_unstable": 0.0017,
+    "share_unstable": 0.0581,
+    "flip_rate": 0.0156,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 714,
+      "right": 0.496
+     },
+     {
+      "stability": "9/16",
+      "n": 1409,
+      "right": 0.5584
+     },
+     {
+      "stability": "10/16",
+      "n": 1372,
+      "right": 0.6258
+     },
+     {
+      "stability": "11/16",
+      "n": 1413,
+      "right": 0.6887
+     },
+     {
+      "stability": "12/16",
+      "n": 1348,
+      "right": 0.7477
+     },
+     {
+      "stability": "13/16",
+      "n": 1387,
+      "right": 0.8144
+     },
+     {
+      "stability": "14/16",
+      "n": 1421,
+      "right": 0.8744
+     },
+     {
+      "stability": "15/16",
+      "n": 1390,
+      "right": 0.9376
+     },
+     {
+      "stability": "16/16",
+      "n": 169546,
+      "right": 0.9999
+     }
+    ]
+   },
+   "grahas_D30": {
+    "ece": 0.0001,
+    "ece_unstable": 0.0046,
+    "share_unstable": 0.0125,
+    "flip_rate": 0.0033,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 153,
+      "right": 0.5008
+     },
+     {
+      "stability": "9/16",
+      "n": 284,
+      "right": 0.5572
+     },
+     {
+      "stability": "10/16",
+      "n": 279,
+      "right": 0.6234
+     },
+     {
+      "stability": "11/16",
+      "n": 328,
+      "right": 0.6864
+     },
+     {
+      "stability": "12/16",
+      "n": 276,
+      "right": 0.7455
+     },
+     {
+      "stability": "13/16",
+      "n": 305,
+      "right": 0.8195
+     },
+     {
+      "stability": "14/16",
+      "n": 306,
+      "right": 0.8683
+     },
+     {
+      "stability": "15/16",
+      "n": 325,
+      "right": 0.9296
+     },
+     {
+      "stability": "16/16",
+      "n": 177744,
+      "right": 1.0
+     }
+    ]
+   },
+   "grahas_D60": {
+    "ece": 0.0004,
+    "ece_unstable": 0.0023,
+    "share_unstable": 0.144,
+    "flip_rate": 0.0404,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 1844,
+      "right": 0.4972
+     },
+     {
+      "stability": "9/16",
+      "n": 3614,
+      "right": 0.5623
+     },
+     {
+      "stability": "10/16",
+      "n": 3661,
+      "right": 0.623
+     },
+     {
+      "stability": "11/16",
+      "n": 3635,
+      "right": 0.6901
+     },
+     {
+      "stability": "12/16",
+      "n": 3622,
+      "right": 0.7492
+     },
+     {
+      "stability": "13/16",
+      "n": 4118,
+      "right": 0.8152
+     },
+     {
+      "stability": "14/16",
+      "n": 3248,
+      "right": 0.8706
+     },
+     {
+      "stability": "15/16",
+      "n": 2185,
+      "right": 0.9331
+     },
+     {
+      "stability": "16/16",
+      "n": 154073,
+      "right": 0.9999
+     }
+    ]
+   },
+   "yogas": {
+    "ece": 0.0002,
+    "ece_unstable": 0.002,
+    "share_unstable": 0.0539,
+    "flip_rate": 0.0145,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 4342,
+      "right": 0.4994
+     },
+     {
+      "stability": "9/16",
+      "n": 8018,
+      "right": 0.5668
+     },
+     {
+      "stability": "10/16",
+      "n": 7860,
+      "right": 0.6271
+     },
+     {
+      "stability": "11/16",
+      "n": 8352,
+      "right": 0.6854
+     },
+     {
+      "stability": "12/16",
+      "n": 8095,
+      "right": 0.7519
+     },
+     {
+      "stability": "13/16",
+      "n": 7963,
+      "right": 0.8129
+     },
+     {
+      "stability": "14/16",
+      "n": 7816,
+      "right": 0.8726
+     },
+     {
+      "stability": "15/16",
+      "n": 7901,
+      "right": 0.9359
+     },
+     {
+      "stability": "16/16",
+      "n": 1059653,
+      "right": 0.9999
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0205,
+    "share_unstable": 0.0021,
+    "flip_rate": 0.0006,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 20,
+      "right": 0.4531
+     },
+     {
+      "stability": "9/16",
+      "n": 46,
+      "right": 0.5353
+     },
+     {
+      "stability": "10/16",
+      "n": 35,
+      "right": 0.6339
+     },
+     {
+      "stability": "11/16",
+      "n": 38,
+      "right": 0.6908
+     },
+     {
+      "stability": "12/16",
+      "n": 41,
+      "right": 0.7683
+     },
+     {
+      "stability": "13/16",
+      "n": 30,
+      "right": 0.7729
+     },
+     {
+      "stability": "14/16",
+      "n": 38,
+      "right": 0.8832
+     },
+     {
+      "stability": "15/16",
+      "n": 41,
+      "right": 0.9116
+     },
+     {
+      "stability": "16/16",
+      "n": 139711,
+      "right": 1.0
+     }
+    ]
+   }
+  },
+  "model": {
+   "yogas": {
+    "ece": 0.0002,
+    "ece_unstable": 0.002,
+    "share_unstable": 0.0539,
+    "flip_rate": 0.0145,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 4341,
+      "right": 0.4993
+     },
+     {
+      "stability": "9/16",
+      "n": 8018,
+      "right": 0.5668
+     },
+     {
+      "stability": "10/16",
+      "n": 7859,
+      "right": 0.6271
+     },
+     {
+      "stability": "11/16",
+      "n": 8353,
+      "right": 0.6854
+     },
+     {
+      "stability": "12/16",
+      "n": 8097,
+      "right": 0.7517
+     },
+     {
+      "stability": "13/16",
+      "n": 7962,
+      "right": 0.8128
+     },
+     {
+      "stability": "14/16",
+      "n": 7817,
+      "right": 0.8726
+     },
+     {
+      "stability": "15/16",
+      "n": 7901,
+      "right": 0.9359
+     },
+     {
+      "stability": "16/16",
+      "n": 1059652,
+      "right": 0.9999
+     }
+    ]
+   },
+   "dignity": {
+    "ece": 0.0,
+    "ece_unstable": 0.0205,
+    "share_unstable": 0.0021,
+    "flip_rate": 0.0006,
+    "table": [
+     {
+      "stability": "8/16",
+      "n": 20,
+      "right": 0.4531
+     },
+     {
+      "stability": "9/16",
+      "n": 46,
+      "right": 0.5353
+     },
+     {
+      "stability": "10/16",
+      "n": 35,
+      "right": 0.6339
+     },
+     {
+      "stability": "11/16",
+      "n": 38,
+      "right": 0.6908
+     },
+     {
+      "stability": "12/16",
+      "n": 41,
+      "right": 0.7683
+     },
+     {
+      "stability": "13/16",
+      "n": 30,
+      "right": 0.7729
+     },
+     {
+      "stability": "14/16",
+      "n": 38,
+      "right": 0.8832
+     },
+     {
+      "stability": "15/16",
+      "n": 41,
+      "right": 0.9116
+     },
+     {
+      "stability": "16/16",
+      "n": 139711,
+      "right": 1.0
+     }
+    ]
+   }
+  }
+ }
+}
