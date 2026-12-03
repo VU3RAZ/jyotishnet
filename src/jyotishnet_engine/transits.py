@@ -115,8 +115,11 @@ def murthi(code: str, jd_ut: float, natal_moon_sign: int, cfg: SchoolConfig) -> 
 
 
 def gochara(natal: Chart, transit: Chart, cfg: SchoolConfig,
-            av: Ashtakavarga | None = None) -> dict[str, TransitPlanet]:
-    """Transit results of the nine grahas of `transit` against the natal chart."""
+            av: Ashtakavarga | None = None, with_murthi: bool = True) -> dict[str, TransitPlanet]:
+    """Transit results of the nine grahas of `transit` against the natal chart.
+
+    ``with_murthi=False`` leaves ``murthi`` None: finding each graha's sign entry is most
+    of the cost, and the synthetic pretraining data does not use it."""
     av = av or ashtakavarga(natal)
     moon = natal.grahas["Mo"]
     out: dict[str, TransitPlanet] = {}
@@ -125,7 +128,7 @@ def gochara(natal: Chart, transit: Chart, cfg: SchoolConfig,
         h = house_from(g.sign, moon.sign)
         k, name = tara(moon.longitude, g.longitude)
         tp = TransitPlanet(p, g.longitude, g.sign, h, h in VEDHA[p], tara=name, tara_number=k,
-                           murthi=murthi(p, transit.jd_ut, moon.sign, cfg))
+                           murthi=murthi(p, transit.jd_ut, moon.sign, cfg) if with_murthi else None)
         if p in av.bav:
             tp.av_score = av.bav[p][g.sign]
             tp.sav_score = av.sav[g.sign]
