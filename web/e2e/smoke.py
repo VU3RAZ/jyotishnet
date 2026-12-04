@@ -191,10 +191,16 @@ async def main() -> int:
         await step("life events and fit significance")
         # Varga Lagnas against the events: D9 (marriage), D10 (career), D7 (child) and D1 rows.
         # One row per varga (16), one column per sign; D16 has no event entered here.
-        await page.wait_for_function("document.querySelectorAll('.varga-evidence-table tbody tr').length === 16",
+        # Timeline: the total row and one row per varga (16); D16 has no event entered here.
+        await page.wait_for_function("document.querySelectorAll('.vt .vt-row:not(.vt-axis):not(.vt-total)').length === 16",
                                      timeout=15000)
-        await page.wait_for_selector(".varga-evidence-table tr:has(th:has-text('D16')) .missing")
-        await page.wait_for_selector(".varga-evidence-table td.sign-cell.recorded")
+        await page.wait_for_selector(".vt-row:has(.vt-label strong:text-is('D16')) .missing")
+        before = await page.inner_text(".ribbon-offset")
+        await page.click(".vt-row:has(.vt-label strong:text-is('D9')) .vt-seg >> nth=0")   # moves the ribbon
+        await page.wait_for_function("(b) => document.querySelector('.ribbon-offset').textContent !== b", arg=before,
+                                     timeout=5000)
+        await page.click(".varga-table > summary")
+        await page.wait_for_function("document.querySelectorAll('.varga-evidence-table tbody tr').length === 16")
         await step("varga Lagnas and the life events")
 
         # Saved charts and notes (M3.1): save, annotate, open another, reopen, delete.

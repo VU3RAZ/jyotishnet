@@ -393,6 +393,13 @@ export default function Workbench() {
       )}
       {rectify && events.length > 0 && (
         <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading}
+          onPick={(m) => {
+            // Move the ribbon there, widening its range if the time lies outside it.
+            const sec = Math.round(m * 60);
+            if (Math.abs(sec) > range.seconds) setRange(RECTIFY_RANGES.find((r) => r.seconds >= Math.abs(sec)) ?? range);
+            setOffset(sec);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
           eventNames={Object.fromEntries(rules.map((r) => [r.id, eventName(r.id, r.name)]))} />
       )}
 

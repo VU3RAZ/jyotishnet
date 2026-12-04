@@ -138,9 +138,11 @@ export type VargaOption = {
     maha_linked: boolean; antar_linked: boolean; score: number }[];
 };
 export type VargaFit = {
-  window_min: number; points: number; events: number; rules: string;
+  window_min: number; points: number; events: number; rules: string; offsets_min: number[];
   vargas: { varga: number; judged: string[]; events: number; max_score: number; options: VargaOption[];
     best: number | null;
+    /** Per candidate time (offsets_min): the varga's Lagna sign and the events' total score. */
+    signs: number[]; scores: number[];
     significance: { shuffles: number; random_at_least: number; p_value: number;
       verdict: "unlikely by chance" | "weak" | "no signal" } | null }[];
 };

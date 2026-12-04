@@ -25,11 +25,16 @@ def test_events_are_judged_in_their_governing_varga():
 
 def test_options_cover_the_window():
     r = varga_fit(PVR, EVENTS, 15.0, shuffles=0)
-    assert r["points"] == 121 and len(r["vargas"]) == 16
+    assert r["points"] == 121 and len(r["vargas"]) == 16 and len(r["offsets_min"]) == 121
+    assert r["offsets_min"][0] == -15 and r["offsets_min"][60] == 0 and r["offsets_min"][-1] == 15
     for row in r["vargas"]:
         assert abs(sum(o["share"] for o in row["options"]) - 1) < 1e-3
         assert sum(o["recorded"] for o in row["options"]) == 1
         assert all(a <= b for o in row["options"] for a, b in o["spans"])
+        assert len(row["signs"]) == len(row["scores"]) == 121
+        for o in row["options"]:      # an option's score is the mean over its times
+            sc = [x for x, sg in zip(row["scores"], row["signs"]) if sg == o["sign"]]
+            assert abs(sum(sc) / len(sc) - o["score"]) < 1e-3
     d9 = next(x for x in r["vargas"] if x["varga"] == 9)
     assert d9["judged"] == ["marriage"] and d9["events"] == 1 and d9["max_score"] == 1.5
     assert len(d9["options"]) > 1                 # the D9 Lagna moves within ±15 min

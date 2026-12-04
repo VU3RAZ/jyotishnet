@@ -887,3 +887,37 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .varga-legend .score { color: var(--muted); }
 .varga-legend .score.best { color: var(--sindoor); font-weight: 600; text-decoration: underline; text-decoration-color: var(--haldi); }
 .varga-legend .legend-cell.recorded { justify-self: center; padding: 0 0.6rem; outline: 1.5px solid var(--saffron); border-radius: 4px; }
+
+/* Varga Lagnas along the birth-time window (rectify mode). */
+.vt { display: grid; gap: 2px; margin-top: 0.25rem; }
+.vt-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); align-items: center; gap: 0.75rem; }
+.vt-label { font-size: var(--step--1); line-height: 1.3; }
+.vt-label strong { font-weight: 600; }
+.vt-sub { font-size: 0.78rem; color: var(--muted); }
+.vt-sub .missing { color: var(--sindoor); font-style: italic; }
+.vt-sub .sig.unlikely-by-chance { color: var(--leaf); font-weight: 600; }
+.vt-track { position: relative; height: 2.3rem; background: var(--surface); border: 1px solid var(--rule); }
+.vt-row.no-events .vt-track { height: 1.7rem; }
+.vt-seg { position: absolute; top: 0; bottom: 0; margin: 0; padding: 0; border: 0; border-right: 1px solid var(--rule-strong);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 0.75rem; line-height: 1.1; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 0; }
+.vt-seg.alt { background: var(--saffron-wash); }
+.vt-seg.dark { color: #fffaf0; }
+.vt-seg.best { outline: 2px solid var(--sindoor); outline-offset: -2px; z-index: 1; }
+.vt-seg:hover, .vt-seg:focus-visible { outline: 2px solid var(--saffron); outline-offset: -2px; z-index: 2; }
+.vt-seg .vt-score { font-size: 0.7rem; opacity: 0.85; }
+.vt-zero { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--haldi); z-index: 3; pointer-events: none; }
+.vt-axis .vt-track { height: 1.2rem; background: none; border: 0; }
+.vt-tick { position: absolute; transform: translateX(-50%); font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+.vt-tick.zero { color: var(--saffron); font-weight: 600; }
+.vt-total .vt-track { height: 3rem; }
+.vt-area { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vt-area path { fill: color-mix(in srgb, var(--leaf) 45%, var(--surface)); stroke: var(--leaf); stroke-width: 0.02; vector-effect: non-scaling-stroke; }
+.vt-peak { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; padding: 0; border: 0; background: var(--sindoor); cursor: pointer; z-index: 2; }
+.varga-legend .legend-swatch { justify-self: center; width: 2.2rem; height: 1rem; border: 1px solid var(--rule-strong); }
+.varga-legend .legend-swatch.best { outline: 2px solid var(--sindoor); outline-offset: -2px; background: var(--surface); }
+.varga-legend .legend-swatch.total { background: color-mix(in srgb, var(--leaf) 45%, var(--surface)); border-left: 3px solid var(--sindoor); }
+.varga-table > summary { cursor: pointer; color: var(--saffron); }
+@media (max-width: 760px) { .vt-row { grid-template-columns: 1fr; gap: 0.2rem; } }
+.vt-tick.first { transform: none; }
+.vt-tick.last { transform: translateX(-100%); }

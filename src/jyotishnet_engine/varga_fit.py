@@ -145,7 +145,8 @@ def varga_fit(birth: BirthData, events: list[tuple[str, date]], window_min: floa
                             "recorded": n in g, "score": round(sum(real[i] for i in g) / len(g), 3),
                             "events": per})
         row: dict = {"varga": v, "judged": list(judged), "events": len(idx), "max_score": 1.5 * len(idx),
-                     "options": options, "best": None, "significance": None}
+                     "options": options, "best": None, "significance": None,
+                     "signs": signs, "scores": real}           # per candidate time (offsets_min)
         if idx and len(groups) > 1:
             top = max(o["score"] for o in options)
             leaders = [o["sign"] for o in options if o["score"] == top]
@@ -160,4 +161,5 @@ def varga_fit(birth: BirthData, events: list[tuple[str, date]], window_min: floa
                                        else "no signal"}
         out.append(row)
     return {"window_min": window_min, "points": len(times), "events": len(events), "vargas": out,
+            "offsets_min": [round(t.offset_min, 4) for t in times],
             "rules": "R1 links (rules/btr_events.yaml; draft, not stated in BPHS)"}
