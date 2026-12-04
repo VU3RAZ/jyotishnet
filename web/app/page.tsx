@@ -16,6 +16,7 @@ import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT
 import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic,
   SavedChart, Stability, YogaOptions } from "@/lib/api";
 import { StabilityBadge } from "@/components/StabilityBadge";
+import { VargaEvidence } from "@/components/VargaEvidence";
 import { VimshopakaView } from "@/components/VimshopakaView";
 import { EventPanel } from "@/components/EventPanel";
 import { AnalysisTabs, TabId } from "@/components/AnalysisTabs";
@@ -155,6 +156,9 @@ export default function Workbench() {
   const windowMin = Math.min(range.seconds / 60, 120);
   const curve = useLive(rectify && events.length ? JSON.stringify([birth, evKey, windowMin, ruleSet]) : null,
     () => btr.curve(birth, events, windowMin, windowMin <= 30 ? 30 : 60, ruleSet), 300);
+  // Which sign of each varga's Lagna the events support, across the rating's window.
+  const vargaFit = useLive(rectify && events.length ? JSON.stringify([birth, evKey]) : null,
+    () => btr.vargas(birth, events), 300);
   const indicative = useLive(rectify ? JSON.stringify([moving, ruleSet, lang]) : null,
     () => btr.indicative(moving, ruleSet), 250);
 
@@ -386,6 +390,10 @@ export default function Workbench() {
           helps={events.length ? curve.data?.helps_decide ?? null : null}
           onAdd={(e) => saveEvents([...events, e])}
           onRemove={(i) => saveEvents(events.filter((_, j) => j !== i))} />
+      )}
+      {rectify && events.length > 0 && (
+        <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading}
+          eventNames={Object.fromEntries(rules.map((r) => [r.id, eventName(r.id, r.name)]))} />
       )}
 
       <AnalysisTabs tab={tab} onTab={setTab}

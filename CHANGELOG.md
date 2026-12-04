@@ -10,6 +10,11 @@
   that form only elsewhere in the window), and each reading factor and sentence. A line
   under the birth details counts what changes. On 20,000 test charts per rating a badge
   of n/16 was right about n/16 of the time (docs/runs/ensemble-1). `POST /v1/stability`.
+- **Varga Lagnas and the life events.** In rectify mode, for every varga the Lagna signs
+  it takes across the birth-time window are scored by the life events judged from that
+  varga (marriage D9, children D7, career D10, property D4, siblings D3, vehicles D16,
+  spiritual D20, education D24, parents D12, all events in D1), with a check against
+  random event dates for each varga. `POST /v1/btr/vargas`.
 
 ## 1.1.0: desktop program, Hindi and Marathi, classical rectification rules
 

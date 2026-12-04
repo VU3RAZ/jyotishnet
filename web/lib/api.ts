@@ -131,7 +131,22 @@ export type IndicativePeriod = {
   maha_links: string[]; antar_links: string[]; quality_reasons?: string[];
 };
 
+/** Which sign of each varga's Lagna the life events support across the birth window. */
+export type VargaOption = {
+  sign: number; share: number; spans: [number, number][]; recorded: boolean; score: number;
+  events: { event: string; date: string; mahadasha: string | null; antardasha: string | null;
+    maha_linked: boolean; antar_linked: boolean; score: number }[];
+};
+export type VargaFit = {
+  window_min: number; points: number; events: number; rules: string;
+  vargas: { varga: number; judged: string[]; events: number; max_score: number; options: VargaOption[];
+    best: number | null;
+    significance: { shuffles: number; random_at_least: number; p_value: number;
+      verdict: "unlikely by chance" | "weak" | "no signal" } | null }[];
+};
+
 export const btr = {
+  vargas: (birth: Birth, events: LifeEvent[]) => post<VargaFit>("/v1/btr/vargas", { birth, events }),
   events: () => fetch("/api/v1/btr/events").then((r) => r.json() as Promise<{ events: EventRule[] }>),
   check: (birth: Birth, events: LifeEvent[], ruleSet: RuleSet) =>
     post<{ checks: EventCheck[] }>(lang("/v1/btr/check"), { birth, events, rule_set: ruleSet }),

@@ -189,6 +189,11 @@ async def main() -> int:
             print("FAIL: the best-fit line should be marked doubtful when there is no signal")
             raise SystemExit(1)
         await step("life events and fit significance")
+        # Varga Lagnas against the events: D9 (marriage), D10 (career), D7 (child) and D1 rows.
+        await page.wait_for_function("document.querySelectorAll('.varga-evidence-table tbody tr').length === 4",
+                                     timeout=15000)
+        await page.wait_for_selector(".varga-evidence-table th:has-text('D9')")
+        await step("varga Lagnas and the life events")
 
         # Saved charts and notes (M3.1): save, annotate, open another, reopen, delete.
         page.on("dialog", lambda d: asyncio.ensure_future(d.accept()))

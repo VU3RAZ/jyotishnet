@@ -429,6 +429,12 @@ class BtrCurveRequest(BtrRequest):
     shuffles: int = Field(200, ge=0, le=2000, description="Sets of random event dates for the significance test (0 = skip)")
 
 
+class BtrVargaRequest(BtrRequest):
+    window_min: float | None = Field(None, gt=0, le=60,
+                                     description="Minutes either side; default from birth.rating (unrated as C, 30)")
+    shuffles: int = Field(200, ge=0, le=2000, description="Sets of random event dates per varga (0 = skip)")
+
+
 class BtrIndicativeRequest(BtrRequest):
     min_age_years: float = Field(16.0, ge=0, le=90, description="List periods from this age (default 16)")
 
@@ -478,6 +484,16 @@ def btr_curve(req: BtrCurveRequest) -> dict:
                 "significance": None}
     return fit_curve(req.birth.to_birth(), _events(req), req.window_min, req.step_s,
                      req.config.to_config(), req.shuffles, req.rule_set)
+
+
+@app.post("/v1/btr/vargas")
+def btr_vargas(req: BtrVargaRequest) -> dict:
+    """For each varga, the Lagna signs it takes across the birth-time window and which
+    of them the life events support (engine/varga_fit.py), with a significance test."""
+    from jyotishnet_engine.varga_fit import varga_fit
+    return varga_fit(req.birth.to_birth(), _events(req) if req.events else [],
+                     window_of(req.birth.rating, req.window_min), req.config.to_config(),
+                     shuffles=req.shuffles)
 
 
 @app.post("/v1/btr/indicative")
