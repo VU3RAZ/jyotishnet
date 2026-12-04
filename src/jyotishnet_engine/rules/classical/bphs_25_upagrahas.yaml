@@ -1,0 +1,1390 @@
+# BPHS chapter 25 (Santhanam; Jha 26): the upagrahas and Pranapada in the twelve houses.
+# Dhooma, Vyatipata, Paridhi (Parivesha), Chapa (Indra Chapa), Dhwaja (Upaketu),
+# Gulika and Pranapada, as the engine computes them (chart.special, matched to
+# Jagannatha Hora on the golden charts). Gulika is the point at the start of Saturn's
+# part of the day or night; Jha's verse 69 calls it Mandi: whether Maandi (the middle
+# of the part) should be used instead is open (DECISIONS #27).
+# Santhanam's OCR lacks verses 15, 68, 72 and 81: the cards were written from Jha's
+# Sanskrit (verse numbers agree within the chapter).
+# Handling: illness, defects, short life: check_only; conduct and liaisons: sensitive.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Upagrahas in the houses (ch. 25)", editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, longevity: Longevity}
+cards:
+- id: bphs.25.2
+  verses: '25.2'
+  title: Dhooma in the 1st house
+  when:
+    in_house:
+      planet: Dh
+      houses: [1]
+  results:
+  - say: brave, with fine eyes
+    topics: [personality]
+    reads: favours
+  - say: dull, unkind and very short-tempered
+    topics: [personality]
+    reads: against
+- id: bphs.25.3
+  verses: '25.3'
+  title: Dhooma in the 2nd house
+  when:
+    in_house:
+      planet: Dh
+      houses: [2]
+  results:
+  - say: sickly
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: humiliated by authority
+    topics: [fame]
+    reads: against
+  - say: dull-witted
+    topics: [personality]
+    reads: against
+- id: bphs.25.4
+  verses: '25.4'
+  title: Dhooma in the 3rd house
+  when:
+    in_house:
+      planet: Dh
+      houses: [3]
+  results:
+  - say: intelligent, bold, cheerful and eloquent
+    topics: [personality]
+    reads: favours
+  - say: people and wealth around him
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.25.5
+  verses: '25.5'
+  title: Dhooma in the 4th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [4]
+  results:
+  - say: grieved by separation from a partner
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: learned in the sciences
+    topics: [education]
+    reads: favours
+- id: bphs.25.6
+  verses: '25.6'
+  title: Dhooma in the 5th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [5]
+  results:
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: little wealth and few friends
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  - say: eminent
+    topics: [fame]
+    reads: favours
+- id: bphs.25.7
+  verses: '25.7'
+  title: Dhooma in the 6th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [6]
+  results:
+  - say: strong; conquers enemies
+    topics: [disputes]
+    reads: favours
+  - say: brilliant and famous
+    topics: [fame]
+    reads: favours
+  - say: good health
+    topics: [health]
+    reads: favours
+- id: bphs.25.8
+  verses: '25.8'
+  title: Dhooma in the 7th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [7]
+  results:
+  - say: penniless
+    topics: [accumulated_wealth]
+    reads: against
+  - say: sensuous and given to liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: lacks lustre
+    topics: [personality]
+    reads: against
+- id: bphs.25.9
+  verses: '25.9'
+  title: Dhooma in the 8th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [8]
+  results:
+  - say: lacks courage but is enthusiastic
+    topics: [personality]
+    reads: mixed
+  - say: truthful yet disagreeable, hard-hearted and selfish
+    topics: [personality]
+    reads: mixed
+- id: bphs.25.10
+  verses: '25.10'
+  title: Dhooma in the 9th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [9]
+  results:
+  - say: children and fortune
+    topics: [children, accumulated_wealth]
+    reads: favours
+  - say: rich, honoured, kind and religious, good to relatives
+    topics: [accumulated_wealth, fame, spiritual]
+    reads: favours
+- id: bphs.25.11
+  verses: '25.11'
+  title: Dhooma in the 10th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [10]
+  results:
+  - say: children and fortune
+    topics: [children, accumulated_wealth]
+    reads: favours
+  - say: cheerful, intelligent, happy and truthful
+    topics: [personality, wellbeing]
+    reads: favours
+- id: bphs.25.12
+  verses: '25.12'
+  title: Dhooma in the 11th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [11]
+  results:
+  - say: wealth, grain and gold
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: handsome, modest, skilled in the arts and song
+    topics: [personality, education]
+    reads: favours
+- id: bphs.25.13
+  verses: '25.13'
+  title: Dhooma in the 12th house
+  when:
+    in_house:
+      planet: Dh
+      houses: [12]
+  results:
+  - say: given to wrongdoing and liaisons
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: unkind and crafty
+    topics: [personality]
+    reads: against
+- id: bphs.25.14
+  verses: '25.14'
+  title: Vyatipata in the 1st house
+  when:
+    in_house:
+      planet: Vy
+      houses: [1]
+  results:
+  - say: troubled by miseries
+    topics: [wellbeing]
+    reads: against
+  - say: harsh, destructive and foolish; at odds with relatives
+    topics: [personality]
+    reads: against
+- id: bphs.25.15
+  verses: '25.15'
+  title: Vyatipata in the 2nd house
+  when:
+    in_house:
+      planet: Vy
+      houses: [2]
+  results:
+  - say: devious and bilious
+    topics: [personality]
+    reads: against
+  - say: pleasure-loving
+    topics: [personality]
+    reads: mixed
+  - say: merciless, ungrateful and given to wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.16
+  verses: '25.16'
+  title: Vyatipata in the 3rd house
+  when:
+    in_house:
+      planet: Vy
+      houses: [3]
+  results:
+  - say: firm, a fighter and generous
+    topics: [personality]
+    reads: favours
+  - say: very rich and favoured by those in power
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: heads an army
+    topics: [career]
+    reads: favours
+- id: bphs.25.17
+  verses: '25.17'
+  title: Vyatipata in the 4th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [4]
+  results:
+  - say: relatives, but not children or fortune
+    topics: [wellbeing, children, accumulated_wealth]
+    reads: mixed
+- id: bphs.25.18
+  verses: '25.18'
+  title: Vyatipata in the 5th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [5]
+  results:
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+  - say: charming in appearance
+    topics: [personality]
+    reads: favours
+  - say: imbalance of the humours
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: hard-hearted and shameless
+    topics: [personality]
+    reads: against
+- id: bphs.25.19
+  verses: '25.19'
+  title: Vyatipata in the 6th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [6]
+  results:
+  - say: destroys enemies
+    topics: [disputes]
+    reads: favours
+  - say: strong, skilled with weapons and in the arts
+    topics: [personality]
+    reads: favours
+  - say: peaceful
+    topics: [personality]
+    reads: favours
+- id: bphs.25.20
+  verses: '25.20'
+  title: Vyatipata in the 7th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [7]
+  results:
+  - say: without wealth, spouse or children
+    topics: [accumulated_wealth, marriage, children]
+    reads: against
+    handling: sensitive
+  - say: miserable, sensuous and shameless
+    topics: [personality]
+    reads: against
+- id: bphs.25.21
+  verses: '25.21'
+  title: Vyatipata in the 8th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [8]
+  results:
+  - say: a defect of the eyes; disorders of the blood
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: plain, unfortunate and spiteful
+    topics: [personality]
+    reads: against
+- id: bphs.25.22
+  verses: '25.22'
+  title: Vyatipata in the 9th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [9]
+  results:
+  - say: many kinds of business and many friends
+    topics: [career, wellbeing]
+    reads: favours
+  - say: very learned, eloquent, good to the spouse
+    topics: [education, marriage]
+    reads: favours
+- id: bphs.25.23
+  verses: '25.23'
+  title: Vyatipata in the 10th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [10]
+  results:
+  - say: rich and religious
+    topics: [accumulated_wealth, spiritual]
+    reads: favours
+  - say: peaceful, learned and far-sighted
+    topics: [personality, education]
+    reads: favours
+- id: bphs.25.24
+  verses: '25.24'
+  title: Vyatipata in the 11th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [11]
+  results:
+  - say: very wealthy and honoured; many horses
+    topics: [accumulated_wealth, fame, vehicles]
+    reads: favours
+  - say: truthful and firm in policy; fond of song
+    topics: [personality]
+    reads: favours
+- id: bphs.25.25
+  verses: '25.25'
+  title: Vyatipata in the 12th house
+  when:
+    in_house:
+      planet: Vy
+      houses: [12]
+  results:
+  - say: given to anger and busy with many things
+    topics: [personality]
+    reads: mixed
+  - say: a disability
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: irreligious; hates his relatives
+    topics: [spiritual, wellbeing]
+    reads: against
+- id: bphs.25.26
+  verses: '25.26'
+  title: Paridhi (Parivesha) in the 1st house
+  when:
+    in_house:
+      planet: Pv
+      houses: [1]
+  results:
+  - say: learned, truthful and peaceful
+    topics: [education, personality]
+    reads: favours
+  - say: rich, with children
+    topics: [accumulated_wealth, children]
+    reads: favours
+  - say: pure, charitable and dear to elders
+    topics: [personality]
+    reads: favours
+- id: bphs.25.27
+  verses: '25.27'
+  title: Paridhi (Parivesha) in the 2nd house
+  when:
+    in_house:
+      planet: Pv
+      houses: [2]
+  results:
+  - say: wealthy, charming and happy
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+  - say: very religious; a leader
+    topics: [spiritual, career]
+    reads: favours
+- id: bphs.25.28
+  verses: '25.28'
+  title: Paridhi (Parivesha) in the 3rd house
+  when:
+    in_house:
+      planet: Pv
+      houses: [3]
+  results:
+  - say: fond of the spouse
+    topics: [marriage]
+    reads: favours
+  - say: charming and pious, respectful of elders
+    topics: [personality]
+    reads: favours
+  - say: works under others
+    topics: [career]
+    reads: mixed
+- id: bphs.25.29
+  verses: '25.29'
+  title: Paridhi (Parivesha) in the 4th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [4]
+  results:
+  - say: wondering, kind even to enemies
+    topics: [personality]
+    reads: favours
+  - say: has everything; skilled in song
+    topics: [accumulated_wealth, education]
+    reads: favours
+- id: bphs.25.30
+  verses: '25.30'
+  title: Paridhi (Parivesha) in the 5th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [5]
+  results:
+  - say: affluent, virtuous and splendid
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: religious; dear to the spouse
+    topics: [spiritual, marriage]
+    reads: favours
+- id: bphs.25.31
+  verses: '25.31'
+  title: Paridhi (Parivesha) in the 6th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [6]
+  results:
+  - say: famous and wealthy
+    topics: [fame, accumulated_wealth]
+    reads: favours
+  - say: children and pleasures
+    topics: [children]
+    reads: favours
+  - say: conquers enemies
+    topics: [disputes]
+    reads: favours
+- id: bphs.25.32
+  verses: '25.32'
+  title: Paridhi (Parivesha) in the 7th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [7]
+  results:
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: little happiness
+    topics: [wellbeing]
+    reads: against
+  - say: hard-hearted, of middling intelligence
+    topics: [personality]
+    reads: against
+  - say: a sickly spouse
+    topics: [marriage]
+    reads: against
+    handling: check_only
+- id: bphs.25.33
+  verses: '25.33'
+  title: Paridhi (Parivesha) in the 8th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [8]
+  results:
+  - say: spiritual, peaceful and religious
+    topics: [spiritual]
+    reads: favours
+  - say: strong-bodied and firm
+    topics: [personality]
+    reads: favours
+- id: bphs.25.34
+  verses: '25.34'
+  title: Paridhi (Parivesha) in the 9th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [9]
+  results:
+  - say: children and happiness
+    topics: [children, wellbeing]
+    reads: favours
+  - say: brilliant, very affluent and honoured
+    topics: [accumulated_wealth, fame]
+    reads: favours
+  - say: content with little
+    topics: [personality]
+    reads: favours
+- id: bphs.25.35
+  verses: '25.35'
+  title: Paridhi (Parivesha) in the 10th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [10]
+  results:
+  - say: versed in the arts and all the sciences
+    topics: [education]
+    reads: favours
+  - say: enjoys pleasures; strong-bodied
+    topics: [wellbeing, personality]
+    reads: favours
+- id: bphs.25.36
+  verses: '25.36'
+  title: Paridhi (Parivesha) in the 11th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [11]
+  results:
+  - say: pleasures through the spouse
+    topics: [marriage]
+    reads: favours
+  - say: virtuous, intelligent and liked
+    topics: [personality]
+    reads: favours
+  - say: weak digestion
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.25.37
+  verses: '25.37'
+  title: Paridhi (Parivesha) in the 12th house
+  when:
+    in_house:
+      planet: Pv
+      houses: [12]
+  results:
+  - say: a spendthrift
+    topics: [accumulated_wealth]
+    reads: against
+  - say: miserable but firm
+    topics: [wellbeing]
+    reads: against
+  - say: disrespects elders
+    topics: [personality]
+    reads: against
+- id: bphs.25.38
+  verses: '25.38'
+  title: Chapa (Indra Chapa) in the 1st house
+  when:
+    in_house:
+      planet: IC
+      houses: [1]
+  results:
+  - say: wealth, grain and gold
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: grateful and agreeable
+    topics: [personality]
+    reads: favours
+  - say: free from afflictions
+    topics: [wellbeing]
+    reads: favours
+- id: bphs.25.39
+  verses: '25.39'
+  title: Chapa (Indra Chapa) in the 2nd house
+  when:
+    in_house:
+      planet: IC
+      houses: [2]
+  results:
+  - say: affable speech
+    topics: [personality]
+    reads: favours
+  - say: very rich
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: modest, learned, charming and religious
+    topics: [education, spiritual]
+    reads: favours
+- id: bphs.25.40
+  verses: '25.40'
+  title: Chapa (Indra Chapa) in the 3rd house
+  when:
+    in_house:
+      planet: IC
+      houses: [3]
+  results:
+  - say: miserly and unfriendly
+    topics: [personality]
+    reads: against
+  - say: versed in many arts
+    topics: [education]
+    reads: favours
+  - say: given to theft
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: a defect of a limb
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.25.41
+  verses: '25.41'
+  title: Chapa (Indra Chapa) in the 4th house
+  when:
+    in_house:
+      planet: IC
+      houses: [4]
+  results:
+  - say: happy, with cattle, wealth and grain
+    topics: [wellbeing, accumulated_wealth, property]
+    reads: favours
+  - say: honoured by those in power
+    topics: [fame]
+    reads: favours
+  - say: good health
+    topics: [health]
+    reads: favours
+- id: bphs.25.42
+  verses: '25.42'
+  title: Chapa (Indra Chapa) in the 5th house
+  when:
+    in_house:
+      planet: IC
+      houses: [5]
+  results:
+  - say: splendid, far-sighted, pious and affable
+    topics: [personality]
+    reads: favours
+  - say: prospers in all undertakings
+    topics: [career]
+    reads: favours
+- id: bphs.25.43
+  verses: '25.43'
+  title: Chapa (Indra Chapa) in the 6th house
+  when:
+    in_house:
+      planet: IC
+      houses: [6]
+  results:
+  - say: destroys enemies
+    topics: [disputes]
+    reads: favours
+  - say: happy, affectionate and pure
+    topics: [personality]
+    reads: favours
+  - say: plenty in all undertakings
+    topics: [career]
+    reads: favours
+- id: bphs.25.44
+  verses: '25.44'
+  title: Chapa (Indra Chapa) in the 7th house
+  when:
+    in_house:
+      planet: IC
+      houses: [7]
+  results:
+  - say: wealthy, virtuous, learned and religious
+    topics: [accumulated_wealth, education, spiritual]
+    reads: favours
+- id: bphs.25.45
+  verses: '25.45'
+  title: Chapa (Indra Chapa) in the 8th house
+  when:
+    in_house:
+      planet: IC
+      houses: [8]
+  results:
+  - say: meddles in others' work; harsh
+    topics: [personality]
+    reads: against
+  - say: liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: a defect of a limb
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.25.46
+  verses: '25.46'
+  title: Chapa (Indra Chapa) in the 9th house
+  when:
+    in_house:
+      planet: IC
+      houses: [9]
+  results:
+  - say: austerities and religious observance
+    topics: [spiritual]
+    reads: favours
+  - say: highly learned and famous
+    topics: [education, fame]
+    reads: favours
+- id: bphs.25.47
+  verses: '25.47'
+  title: Chapa (Indra Chapa) in the 10th house
+  when:
+    in_house:
+      planet: IC
+      houses: [10]
+  results:
+  - say: many children
+    topics: [children]
+    reads: favours
+  - say: abundant wealth and cattle
+    topics: [accumulated_wealth, property]
+    reads: favours
+  - say: famous
+    topics: [fame]
+    reads: favours
+- id: bphs.25.48
+  verses: '25.48'
+  title: Chapa (Indra Chapa) in the 11th house
+  when:
+    in_house:
+      planet: IC
+      houses: [11]
+  results:
+  - say: gains
+    topics: [earned_income]
+    reads: favours
+  - say: good health
+    topics: [health]
+    reads: favours
+  - say: fiery yet loving to the spouse
+    topics: [personality, marriage]
+    reads: mixed
+  - say: knows mantras and weapons
+    topics: [spiritual, education]
+    reads: favours
+- id: bphs.25.49
+  verses: '25.49'
+  title: Chapa (Indra Chapa) in the 12th house
+  when:
+    in_house:
+      planet: IC
+      houses: [12]
+  results:
+  - say: wicked and shameless
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: always poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.25.50
+  verses: '25.50'
+  title: Dhwaja (Upaketu) in the 1st house
+  when:
+    in_house:
+      planet: UK
+      houses: [1]
+  results:
+  - say: skilled in all learning
+    topics: [education]
+    reads: favours
+  - say: happy, eloquent, agreeable and affectionate
+    topics: [wellbeing, personality]
+    reads: favours
+- id: bphs.25.51
+  verses: '25.51'
+  title: Dhwaja (Upaketu) in the 2nd house
+  when:
+    in_house:
+      planet: UK
+      houses: [2]
+  results:
+  - say: a fine, affable speaker; writes poetry
+    topics: [personality, education]
+    reads: favours
+  - say: scholarly, honoured and modest
+    topics: [education, fame]
+    reads: favours
+  - say: vehicles
+    topics: [vehicles]
+    reads: favours
+- id: bphs.25.52
+  verses: '25.52'
+  title: Dhwaja (Upaketu) in the 3rd house
+  when:
+    in_house:
+      planet: UK
+      houses: [3]
+  results:
+  - say: miserly, harsh and thin
+    topics: [personality]
+    reads: against
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+  - say: severe illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.25.53
+  verses: '25.53'
+  title: Dhwaja (Upaketu) in the 4th house
+  when:
+    in_house:
+      planet: UK
+      houses: [4]
+  results:
+  - say: charming, virtuous and gentle
+    topics: [personality]
+    reads: favours
+  - say: devoted to the Vedas; always happy
+    topics: [spiritual, wellbeing]
+    reads: favours
+- id: bphs.25.54
+  verses: '25.54'
+  title: Dhwaja (Upaketu) in the 5th house
+  when:
+    in_house:
+      planet: UK
+      houses: [5]
+  results:
+  - say: happy, enjoys pleasures
+    topics: [wellbeing]
+    reads: favours
+  - say: versed in the arts, resourceful, intelligent and eloquent
+    topics: [education, personality]
+    reads: favours
+  - say: respects elders
+    topics: [personality]
+    reads: favours
+- id: bphs.25.55
+  verses: '25.55'
+  title: Dhwaja (Upaketu) in the 6th house
+  when:
+    in_house:
+      planet: UK
+      houses: [6]
+  results:
+  - say: unlucky for maternal relatives
+    topics: [mother]
+    reads: against
+    handling: sensitive
+  - say: wins over enemies
+    topics: [disputes]
+    reads: favours
+  - say: many relatives; brave, splendid and skilful
+    topics: [wellbeing, personality]
+    reads: favours
+- id: bphs.25.56
+  verses: '25.56'
+  title: Dhwaja (Upaketu) in the 7th house
+  when:
+    in_house:
+      planet: UK
+      houses: [7]
+  results:
+  - say: fond of gambling and pleasure
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: company of courtesans
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: bphs.25.57
+  verses: '25.57'
+  title: Dhwaja (Upaketu) in the 8th house
+  when:
+    in_house:
+      planet: UK
+      houses: [8]
+  results:
+  - say: base deeds, shameless; blames others
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: little marital happiness
+    topics: [marriage]
+    reads: against
+- id: bphs.25.58
+  verses: '25.58'
+  title: Dhwaja (Upaketu) in the 9th house
+  when:
+    in_house:
+      planet: UK
+      houses: [9]
+  results:
+  - say: wears religious marks; skilled in religious rites
+    topics: [spiritual]
+    reads: favours
+  - say: cheerful and helpful to all
+    topics: [personality]
+    reads: favours
+- id: bphs.25.59
+  verses: '25.59'
+  title: Dhwaja (Upaketu) in the 10th house
+  when:
+    in_house:
+      planet: UK
+      houses: [10]
+  results:
+  - say: happiness and fortune
+    topics: [wellbeing, accumulated_wealth]
+    reads: favours
+  - say: fond of women
+    topics: [marriage]
+    reads: mixed
+    handling: sensitive
+  - say: charitable; friend of the learned
+    topics: [personality, spiritual]
+    reads: favours
+- id: bphs.25.60
+  verses: '25.60'
+  title: Dhwaja (Upaketu) in the 11th house
+  when:
+    in_house:
+      planet: UK
+      houses: [11]
+  results:
+  - say: always gaining
+    topics: [earned_income]
+    reads: favours
+  - say: very religious, honoured, affluent, fortunate and brave
+    topics: [spiritual, fame, accumulated_wealth]
+    reads: favours
+  - say: skilled in rites
+    topics: [spiritual]
+    reads: favours
+- id: bphs.25.61
+  verses: '25.61'
+  title: Dhwaja (Upaketu) in the 12th house
+  when:
+    in_house:
+      planet: UK
+      houses: [12]
+  results:
+  - say: given to wrongdoing and liaisons
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: brave but untrustworthy, unkind and short-tempered
+    topics: [personality]
+    reads: against
+- id: bphs.25.62
+  verses: '25.62'
+  title: Gulika in the 1st house
+  when:
+    in_house:
+      planet: Gk
+      houses: [1]
+  results:
+  - say: diseases
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: lustful, crafty and very miserable
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.63
+  verses: '25.63'
+  title: Gulika in the 2nd house
+  when:
+    in_house:
+      planet: Gk
+      houses: [2]
+  results:
+  - say: unsightly, miserable and mean
+    topics: [personality]
+    reads: against
+  - say: given to vices, shameless
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: penniless
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.25.64
+  verses: '25.64'
+  title: Gulika in the 3rd house
+  when:
+    in_house:
+      planet: Gk
+      houses: [3]
+  results:
+  - say: charming
+    topics: [personality]
+    reads: favours
+  - say: heads a village; honoured by those in power
+    topics: [career, fame]
+    reads: favours
+  - say: fond of good people
+    topics: [personality]
+    reads: favours
+- id: bphs.25.65
+  verses: '25.65'
+  title: Gulika in the 4th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [4]
+  results:
+  - say: sickly, with excess of wind and bile
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: unhappy
+    topics: [wellbeing]
+    reads: against
+  - say: given to wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.66
+  verses: '25.66'
+  title: Gulika in the 5th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [5]
+  results:
+  - say: not praised; poor
+    topics: [fame, accumulated_wealth]
+    reads: against
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: spiteful and mean
+    topics: [personality]
+    reads: against
+  - say: impotence; dominated by the spouse
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: unorthodox
+    topics: [spiritual]
+    reads: mixed
+- id: bphs.25.67
+  verses: '25.67'
+  title: Gulika in the 6th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [6]
+  results:
+  - say: no enemies
+    topics: [disputes]
+    reads: favours
+  - say: strong-bodied, splendid, enthusiastic and friendly
+    topics: [personality]
+    reads: favours
+  - say: liked by the spouse
+    topics: [marriage]
+    reads: favours
+- id: bphs.25.68
+  verses: '25.68'
+  title: Gulika in the 7th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [7]
+  results:
+  - say: ruled by the spouse; liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: thin and friendless
+    topics: [personality, wellbeing]
+    reads: against
+  - say: lives on the spouse's wealth
+    topics: [accumulated_wealth]
+    reads: mixed
+    handling: sensitive
+- id: bphs.25.69
+  verses: '25.69'
+  title: Gulika in the 8th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [8]
+  results:
+  - say: hungry and poor
+    topics: [accumulated_wealth]
+    reads: against
+  - say: miserable, harsh, very short-tempered and unkind
+    topics: [personality]
+    reads: against
+- id: bphs.25.70
+  verses: '25.70'
+  title: Gulika in the 9th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [9]
+  results:
+  - say: many ordeals
+    topics: [wellbeing]
+    reads: against
+  - say: emaciated
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: evil deeds, unkind, sluggish; a gossip
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.71
+  verses: '25.71'
+  title: Gulika in the 10th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [10]
+  results:
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: happy, enjoys many things
+    topics: [wellbeing]
+    reads: favours
+  - say: worships the gods; meditation and religion
+    topics: [spiritual]
+    reads: favours
+- id: bphs.25.72
+  verses: '25.72'
+  title: Gulika in the 11th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [11]
+  results:
+  - say: happy, enjoys pleasures
+    topics: [wellbeing]
+    reads: favours
+  - say: a leader of people; works for relatives
+    topics: [career, fame]
+    reads: favours
+  - say: short-limbed
+    topics: [personality]
+    reads: mixed
+- id: bphs.25.73
+  verses: '25.73'
+  title: Gulika in the 12th house
+  when:
+    in_house:
+      planet: Gk
+      houses: [12]
+  results:
+  - say: base deeds, mean company
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: a defect of a limb
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: unfortunate and idle
+    topics: [accumulated_wealth, personality]
+    reads: against
+- id: bphs.25.74
+  verses: '25.74'
+  title: Pranapada in the 1st house
+  when:
+    in_house:
+      planet: PP
+      houses: [1]
+  results:
+  - say: weak, sickly and emaciated; a defect of a limb or of speech
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: dull-witted and miserable
+    topics: [personality]
+    reads: against
+- id: bphs.25.75
+  verses: '25.75'
+  title: Pranapada in the 2nd house
+  when:
+    in_house:
+      planet: PP
+      houses: [2]
+  results:
+  - say: abundant grain, wealth and attendants
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: many children
+    topics: [children]
+    reads: favours
+  - say: fortunate
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.25.76
+  verses: '25.76'
+  title: Pranapada in the 3rd house
+  when:
+    in_house:
+      planet: PP
+      houses: [3]
+  results:
+  - say: mischievous, proud and hard-hearted
+    topics: [personality]
+    reads: against
+  - say: unclean; disrespects elders
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.77
+  verses: '25.77'
+  title: Pranapada in the 4th house
+  when:
+    in_house:
+      planet: PP
+      houses: [4]
+  results:
+  - say: happy and friendly; gentle and truthful
+    topics: [wellbeing, personality]
+    reads: favours
+  - say: attached to women and elders
+    topics: [personality]
+    reads: mixed
+- id: bphs.25.78
+  verses: '25.78'
+  title: Pranapada in the 5th house
+  when:
+    in_house:
+      planet: PP
+      houses: [5]
+  results:
+  - say: happy and kind; does good deeds
+    topics: [wellbeing, personality]
+    reads: favours
+- id: bphs.25.79
+  verses: '25.79'
+  title: Pranapada in the 6th house
+  when:
+    in_house:
+      planet: PP
+      houses: [6]
+  results:
+  - say: dominated by relatives and enemies
+    topics: [disputes]
+    reads: against
+  - say: sharp but wicked
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: weak digestion, sickly, short life
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: affluent
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.25.80
+  verses: '25.80'
+  title: Pranapada in the 7th house
+  when:
+    in_house:
+      planet: PP
+      houses: [7]
+  results:
+  - say: fierce-looking, libidinous and not respected
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: bphs.25.81
+  verses: '25.81'
+  title: Pranapada in the 8th house
+  when:
+    in_house:
+      planet: PP
+      houses: [8]
+  results:
+  - say: troubled by disease
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: troubled by rulers
+    topics: [career]
+    reads: against
+  - say: grief through servants, relatives and children
+    topics: [wellbeing, children]
+    reads: against
+- id: bphs.25.82
+  verses: '25.82'
+  title: Pranapada in the 9th house
+  when:
+    in_house:
+      planet: PP
+      houses: [9]
+  results:
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: very rich, fortunate and charming
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: skilful in service
+    topics: [career]
+    reads: favours
+- id: bphs.25.83
+  verses: '25.83'
+  title: Pranapada in the 10th house
+  when:
+    in_house:
+      planet: PP
+      houses: [10]
+  results:
+  - say: brave, intelligent and skilful
+    topics: [personality]
+    reads: favours
+  - say: carries out the orders of those in power
+    topics: [career]
+    reads: favours
+  - say: worships the gods
+    topics: [spiritual]
+    reads: favours
+- id: bphs.25.84
+  verses: '25.84'
+  title: Pranapada in the 11th house
+  when:
+    in_house:
+      planet: PP
+      houses: [11]
+  results:
+  - say: famous, virtuous, learned and wealthy
+    topics: [fame, education, accumulated_wealth]
+    reads: favours
+  - say: devoted to the mother
+    topics: [mother]
+    reads: favours
+- id: bphs.25.85
+  verses: '25.85'
+  title: Pranapada in the 12th house
+  when:
+    in_house:
+      planet: PP
+      houses: [12]
+  results:
+  - say: mean and wicked
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: hates relatives
+    topics: [wellbeing]
+    reads: against
+  - say: a defect of a limb; eye disease
+    topics: [health]
+    reads: against
+    handling: check_only

@@ -1,0 +1,1888 @@
+# Phaladeepika, chapter 18: two planets together (verses 1-5), the Moon in each sign
+# aspected by each planet (6-11) and in each planet's Navamsa aspected (12-15).
+# Kapoor's translation; our wording. "Together" is the same sign; aspects are full
+# graha drishti, of the six planets on the Moon. Where Kapoor's list skips a planet
+# (Moon in Aries by Venus; in Leo, Virgo and Scorpio by Saturn) there is no card.
+# Verse 5: three or more together combine the pairs (each pair's card holds).
+# Not applied yet (open, DECISIONS #27): verse 15 end (the Sun in Navamsas aspected),
+# 16 (the sign results also for the Dwadasamsa), 17 (good results full, medium or little
+# by vargottama, own or other Navamsa; the Navamsa lord's strength).
+# Handling: statements on parentage: never; conduct: sensitive; eyes, limbs: check_only.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "Conjunctions and aspects on the Moon (ch. 18)", editions: {kapoor: 0}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind}
+cards:
+- id: pd.18.1a
+  verses: '18.1'
+  title: Sun and Moon together
+  when:
+    in_house:
+      planets: [Su, Mo]
+      houses: [1]
+      from: Su
+  results:
+  - say: skilled with machines and stonework
+    topics: [career]
+    reads: favours
+- id: pd.18.1b
+  verses: '18.1'
+  title: Sun and Mars together
+  when:
+    in_house:
+      planets: [Su, Ma]
+      houses: [1]
+      from: Su
+  results:
+  - say: given to wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.1c
+  verses: '18.1'
+  title: Sun and Mercury together
+  when:
+    in_house:
+      planets: [Su, Me]
+      houses: [1]
+      from: Su
+  results:
+  - say: talented, intelligent, renowned and happy
+    topics: [personality, fame]
+    reads: favours
+- id: pd.18.1d
+  verses: '18.1'
+  title: Sun and Jupiter together
+  when:
+    in_house:
+      planets: [Su, Ju]
+      houses: [1]
+      from: Su
+  results:
+  - say: harsh, yet intent on helping others
+    topics: [personality]
+    reads: mixed
+- id: pd.18.1e
+  verses: '18.1'
+  title: Sun and Venus together
+  when:
+    in_house:
+      planets: [Su, Ve]
+      houses: [1]
+      from: Su
+  results:
+  - say: earns through dance, music, the stage or arms
+    topics: [career, earned_income]
+    reads: favours
+- id: pd.18.1f
+  verses: '18.1'
+  title: Sun and Saturn together
+  when:
+    in_house:
+      planets: [Su, Sa]
+      houses: [1]
+      from: Su
+  results:
+  - say: skilled in metalwork or pottery
+    topics: [career]
+    reads: favours
+- id: pd.18.2a
+  verses: '18.2'
+  title: Moon and Mars together
+  when:
+    in_house:
+      planets: [Mo, Ma]
+      houses: [1]
+      from: Mo
+  results:
+  - say: deals in tools and earthenware
+    topics: [career]
+    reads: mixed
+  - say: disobedient to the mother
+    topics: [mother]
+    reads: against
+- id: pd.18.2b
+  verses: '18.2'
+  title: Moon and Mercury together
+  when:
+    in_house:
+      planets: [Mo, Me]
+      houses: [1]
+      from: Mo
+  results:
+  - say: soft-spoken and clever with interpretation or money
+    topics: [personality, career]
+    reads: favours
+  - say: fortunate and famous
+    topics: [fame]
+    reads: favours
+- id: pd.18.2c
+  verses: '18.2'
+  title: Moon and Jupiter together
+  when:
+    in_house:
+      planets: [Mo, Ju]
+      houses: [1]
+      from: Mo
+  results:
+  - say: victorious over enemies
+    topics: [disputes]
+    reads: favours
+  - say: fickle-minded
+    topics: [personality]
+    reads: against
+  - say: head of the family and very wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.2d
+  verses: '18.2'
+  title: Moon and Venus together
+  when:
+    in_house:
+      planets: [Mo, Ve]
+      houses: [1]
+      from: Mo
+  results:
+  - say: skilled in weaving, tailoring or dyeing
+    topics: [career]
+    reads: favours
+- id: pd.18.2e
+  verses: '18.2'
+  title: Moon and Saturn together
+  when:
+    in_house:
+      planets: [Mo, Sa]
+      houses: [1]
+      from: Mo
+  results:
+  - say: a statement on the mother's remarriage
+    topics: [mother]
+    reads: mixed
+    handling: never
+- id: pd.18.3a
+  verses: '18.3'
+  title: Mars and Mercury together
+  when:
+    in_house:
+      planets: [Ma, Me]
+      houses: [1]
+      from: Ma
+  results:
+  - say: deals in herbs, books, oils and medicines
+    topics: [career]
+    reads: favours
+  - say: skilled in boxing
+    topics: [personality]
+    reads: mixed
+- id: pd.18.3b
+  verses: '18.3'
+  title: Mars and Jupiter together
+  when:
+    in_house:
+      planets: [Ma, Ju]
+      houses: [1]
+      from: Ma
+  results:
+  - say: governs a town, or becomes a ruler or a rich scholar
+    topics: [career, accumulated_wealth]
+    reads: favours
+- id: pd.18.3c
+  verses: '18.3'
+  title: Mars and Venus together
+  when:
+    in_house:
+      planets: [Ma, Ve]
+      houses: [1]
+      from: Ma
+  results:
+  - say: clever; a wrestler or a gambler
+    topics: [personality]
+    reads: mixed
+    handling: sensitive
+  - say: liaisons with others' spouses
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.18.3d
+  verses: '18.3'
+  title: Mars and Saturn together
+  when:
+    in_house:
+      planets: [Ma, Sa]
+      houses: [1]
+      from: Ma
+  results:
+  - say: unhappy and criticised by all
+    topics: [personality, fame]
+    reads: against
+  - say: does not keep his word
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.4a
+  verses: '18.4'
+  title: Mercury and Jupiter together
+  when:
+    in_house:
+      planets: [Me, Ju]
+      houses: [1]
+      from: Me
+  results:
+  - say: an actor, fond of song and skilled in dance
+    topics: [career]
+    reads: favours
+- id: pd.18.4b
+  verses: '18.4'
+  title: Mercury and Venus together
+  when:
+    in_house:
+      planets: [Me, Ve]
+      houses: [1]
+      from: Me
+  results:
+  - say: eloquent; owns land; heads an assembly
+    topics: [personality, property, career]
+    reads: favours
+- id: pd.18.4c
+  verses: '18.4'
+  title: Mercury and Saturn together
+  when:
+    in_house:
+      planets: [Me, Sa]
+      houses: [1]
+      from: Me
+  results:
+  - say: deceitful and pleasure-seeking
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.4d
+  verses: '18.4'
+  title: Jupiter and Venus together
+  when:
+    in_house:
+      planets: [Ju, Ve]
+      houses: [1]
+      from: Ju
+  results:
+  - say: learned, with wealth, a spouse and noble qualities
+    topics: [education, accumulated_wealth, marriage, personality]
+    reads: favours
+- id: pd.18.4e
+  verses: '18.4'
+  title: Jupiter and Saturn together
+  when:
+    in_house:
+      planets: [Ju, Sa]
+      houses: [1]
+      from: Ju
+  results:
+  - say: a trade such as hairdressing, pottery or cooking
+    topics: [career]
+    reads: mixed
+- id: pd.18.5a
+  verses: '18.5'
+  title: Venus and Saturn together
+  when:
+    in_house:
+      planets: [Ve, Sa]
+      houses: [1]
+      from: Ve
+  results:
+  - say: short-sighted
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: prospers through a young woman
+    topics: [accumulated_wealth]
+    reads: favours
+    handling: sensitive
+  - say: skilled in painting and writing
+    topics: [career, education]
+    reads: favours
+- id: pd.18.6a
+  verses: '18.6'
+  title: Moon in Aries aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [0]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.18.6b
+  verses: '18.6'
+  title: Moon in Aries aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [0]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.6c
+  verses: '18.6'
+  title: Moon in Aries aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [0]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: learned
+    topics: [education]
+    reads: favours
+- id: pd.18.6d
+  verses: '18.6'
+  title: Moon in Aries aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [0]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: equal to a ruler
+    topics: [career]
+    reads: favours
+- id: pd.18.6f
+  verses: '18.6'
+  title: Moon in Aries aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [0]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: given to theft
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.6g
+  verses: '18.6'
+  title: Moon in Taurus aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: a servant
+    topics: [career]
+    reads: against
+- id: pd.18.6h
+  verses: '18.6'
+  title: Moon in Taurus aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.18.6i
+  verses: '18.6'
+  title: Moon in Taurus aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: given to theft
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.6j
+  verses: '18.6'
+  title: Moon in Taurus aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: revered by all
+    topics: [fame]
+    reads: favours
+- id: pd.18.6k
+  verses: '18.6'
+  title: Moon in Taurus aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.6l
+  verses: '18.6'
+  title: Moon in Taurus aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [1]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.7a
+  verses: '18.7'
+  title: Moon in Gemini aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.18.7b
+  verses: '18.7'
+  title: Moon in Gemini aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: deals in iron tools
+    topics: [career]
+    reads: mixed
+- id: pd.18.7c
+  verses: '18.7'
+  title: Moon in Gemini aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.7d
+  verses: '18.7'
+  title: Moon in Gemini aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: learned
+    topics: [education]
+    reads: favours
+- id: pd.18.7e
+  verses: '18.7'
+  title: Moon in Gemini aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: courageous
+    topics: [personality]
+    reads: favours
+- id: pd.18.7f
+  verses: '18.7'
+  title: Moon in Gemini aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [2]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: a weaver
+    topics: [career]
+    reads: mixed
+- id: pd.18.7g
+  verses: '18.7'
+  title: Moon in Cancer aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: trouble with the eyes
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.18.7h
+  verses: '18.7'
+  title: Moon in Cancer aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: a soldier
+    topics: [career]
+    reads: mixed
+- id: pd.18.7i
+  verses: '18.7'
+  title: Moon in Cancer aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: learned
+    topics: [education]
+    reads: favours
+- id: pd.18.7j
+  verses: '18.7'
+  title: Moon in Cancer aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: intelligent
+    topics: [personality]
+    reads: favours
+- id: pd.18.7k
+  verses: '18.7'
+  title: Moon in Cancer aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.7l
+  verses: '18.7'
+  title: Moon in Cancer aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [3]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: lives by ironware
+    topics: [career]
+    reads: mixed
+- id: pd.18.8a
+  verses: '18.8'
+  title: Moon in Leo aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [4]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.8b
+  verses: '18.8'
+  title: Moon in Leo aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [4]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: versed in astrology
+    topics: [education]
+    reads: favours
+- id: pd.18.8c
+  verses: '18.8'
+  title: Moon in Leo aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [4]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.8d
+  verses: '18.8'
+  title: Moon in Leo aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [4]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.8e
+  verses: '18.8'
+  title: Moon in Leo aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [4]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: a barber
+    topics: [career]
+    reads: mixed
+- id: pd.18.8g
+  verses: '18.8'
+  title: Moon in Virgo aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [5]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.8h
+  verses: '18.8'
+  title: Moon in Virgo aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [5]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: clever
+    topics: [personality]
+    reads: favours
+- id: pd.18.8i
+  verses: '18.8'
+  title: Moon in Virgo aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [5]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.8j
+  verses: '18.8'
+  title: Moon in Virgo aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [5]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a commander
+    topics: [career]
+    reads: favours
+- id: pd.18.8k
+  verses: '18.8'
+  title: Moon in Virgo aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [5]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: a landowner
+    topics: [property]
+    reads: favours
+- id: pd.18.9a
+  verses: '18.9'
+  title: Moon in Libra aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: wicked
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.9b
+  verses: '18.9'
+  title: Moon in Libra aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: a rogue
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.9c
+  verses: '18.9'
+  title: Moon in Libra aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.9d
+  verses: '18.9'
+  title: Moon in Libra aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a goldsmith
+    topics: [career]
+    reads: mixed
+- id: pd.18.9e
+  verses: '18.9'
+  title: Moon in Libra aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: in business
+    topics: [career]
+    reads: favours
+- id: pd.18.9f
+  verses: '18.9'
+  title: Moon in Libra aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [6]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: a backbiter
+    topics: [personality]
+    reads: against
+- id: pd.18.9g
+  verses: '18.9'
+  title: Moon in Scorpio aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [7]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.18.9h
+  verses: '18.9'
+  title: Moon in Scorpio aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [7]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.9i
+  verses: '18.9'
+  title: Moon in Scorpio aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [7]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: a parent of twins
+    topics: [children]
+    reads: mixed
+    handling: sensitive
+- id: pd.18.9j
+  verses: '18.9'
+  title: Moon in Scorpio aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [7]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a cloth dealer
+    topics: [career]
+    reads: mixed
+- id: pd.18.9k
+  verses: '18.9'
+  title: Moon in Scorpio aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [7]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: a deformity of the limbs
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.18.10a
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: arrogant and proud
+    topics: [personality]
+    reads: against
+- id: pd.18.10b
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: a cheat
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.10c
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: directs many people
+    topics: [career]
+    reads: favours
+- id: pd.18.10d
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a ruler or head of a group
+    topics: [career]
+    reads: favours
+- id: pd.18.10e
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: supports many people
+    topics: [personality, fame]
+    reads: favours
+- id: pd.18.10f
+  verses: '18.10'
+  title: Moon in Sagittarius aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: dull
+    topics: [personality]
+    reads: against
+- id: pd.18.10g
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.18.10h
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.10i
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.10j
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.10k
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: learned and wise
+    topics: [education]
+    reads: favours
+- id: pd.18.10l
+  verses: '18.10'
+  title: Moon in Capricorn aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [9]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.11a
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: revered by people
+    topics: [fame]
+    reads: favours
+- id: pd.18.11b
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: witty
+    topics: [personality]
+    reads: favours
+- id: pd.18.11c
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: a landowner
+    topics: [property]
+    reads: favours
+- id: pd.18.11d
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.11e
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: popular with courtesans
+    topics: [marriage]
+    reads: mixed
+    handling: sensitive
+- id: pd.18.11f
+  verses: '18.11'
+  title: Moon in Aquarius aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [10]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: a ruler of rulers
+    topics: [career]
+    reads: favours
+- id: pd.18.11g
+  verses: '18.11'
+  title: Moon in Pisces aspected by Sun
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: wicked
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.11h
+  verses: '18.11'
+  title: Moon in Pisces aspected by Mars
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: sinful
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.11i
+  verses: '18.11'
+  title: Moon in Pisces aspected by Mercury
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: intelligent
+    topics: [personality]
+    reads: favours
+- id: pd.18.11j
+  verses: '18.11'
+  title: Moon in Pisces aspected by Jupiter
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.11k
+  verses: '18.11'
+  title: Moon in Pisces aspected by Venus
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: learned
+    topics: [education]
+    reads: favours
+- id: pd.18.11l
+  verses: '18.11'
+  title: Moon in Pisces aspected by Saturn
+  when:
+    all:
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: fault-finding
+    topics: [personality]
+    reads: against
+- id: pd.18.12a
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: a watchman
+    topics: [career]
+    reads: mixed
+- id: pd.18.12b
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: fond of killing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.12c
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: skilled in fighting
+    topics: [career]
+    reads: mixed
+- id: pd.18.12d
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.18.12e
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.12f
+  verses: '18.12'
+  title: Moon in the Navamsa of Mars, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ma}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: quarrelsome
+    topics: [disputes]
+    reads: against
+- id: pd.18.12g
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: dull
+    topics: [personality]
+    reads: against
+- id: pd.18.12h
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: liaisons with others' spouses
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.18.12i
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: a gifted poet
+    topics: [education]
+    reads: favours
+- id: pd.18.12j
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a gifted poet
+    topics: [education]
+    reads: favours
+- id: pd.18.12k
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: gathers comforts and luxuries
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.12l
+  verses: '18.12'
+  title: Moon in the Navamsa of Venus, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ve}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: illicit relations
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.18.13a
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: an actor
+    topics: [career]
+    reads: mixed
+- id: pd.18.13b
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: given to theft
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.13c
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: a poet
+    topics: [education]
+    reads: favours
+- id: pd.18.13d
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a minister
+    topics: [career]
+    reads: favours
+- id: pd.18.13e
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: versed in song
+    topics: [career]
+    reads: favours
+- id: pd.18.13f
+  verses: '18.13'
+  title: Moon in the Navamsa of Mercury, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Me}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: skilled in the arts
+    topics: [career]
+    reads: favours
+- id: pd.18.13g
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: short
+    topics: [personality]
+    reads: mixed
+- id: pd.18.13h
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: greedy
+    topics: [personality]
+    reads: against
+- id: pd.18.13i
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: given to austerities
+    topics: [spiritual]
+    reads: favours
+- id: pd.18.13j
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: holds a high position
+    topics: [career]
+    reads: favours
+- id: pd.18.13k
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: serves under a woman
+    topics: [career]
+    reads: mixed
+- id: pd.18.13l
+  verses: '18.13'
+  title: Moon in the Navamsa of the Moon (its own), aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, own: true}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: absorbed in work
+    topics: [career]
+    reads: favours
+- id: pd.18.14a
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: quick to anger
+    topics: [personality]
+    reads: against
+- id: pd.18.14b
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: favoured by those in power
+    topics: [career]
+    reads: favours
+- id: pd.18.14c
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: owns a treasure
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.18.14d
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: holds a high position
+    topics: [career]
+    reads: favours
+- id: pd.18.14e
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: childless
+    topics: [children]
+    reads: against
+    handling: sensitive
+- id: pd.18.14f
+  verses: '18.14'
+  title: Moon in the Navamsa of the Sun, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Su}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: violent and harsh
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.18.14g
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: renowned for strength and power
+    topics: [fame]
+    reads: favours
+- id: pd.18.14h
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: a commander
+    topics: [career]
+    reads: favours
+- id: pd.18.14i
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: witty
+    topics: [personality]
+    reads: favours
+- id: pd.18.14j
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: a minister
+    topics: [career]
+    reads: favours
+- id: pd.18.14k
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: free from lust
+    topics: [personality]
+    reads: favours
+- id: pd.18.14l
+  verses: '18.14'
+  title: Moon in the Navamsa of Jupiter, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Ju}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: old in habits, or virtuous
+    topics: [personality]
+    reads: mixed
+- id: pd.18.15a
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Sun
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Su]
+  results:
+  - say: few children
+    topics: [children]
+    reads: against
+- id: pd.18.15b
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Mars
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Ma]
+  results:
+  - say: unhappy
+    topics: [wellbeing]
+    reads: against
+- id: pd.18.15c
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Mercury
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Me]
+  results:
+  - say: arrogant
+    topics: [personality]
+    reads: against
+- id: pd.18.15d
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Jupiter
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: absorbed in his own work
+    topics: [career]
+    reads: mixed
+- id: pd.18.15e
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Venus
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Ve]
+  results:
+  - say: favoured by a wicked woman
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.18.15f
+  verses: '18.15'
+  title: Moon in the Navamsa of Saturn, aspected by Saturn
+  when:
+    all:
+    - in_navamsa: {point: Mo, of: Sa}
+    - aspected:
+        point: Mo
+        by: [Sa]
+  results:
+  - say: quick to anger
+    topics: [personality]
+    reads: against

@@ -89,6 +89,14 @@ class YogaOptions:
 
 # --------------------------------------------------------------------- context
 
+SPECIAL_NAMES = {"Dh": "Dhooma", "Vy": "Vyatipata", "Pv": "Parivesha", "IC": "Indra Chapa", "UK": "Upaketu",
+                 "Kl": "Kaala", "Mr": "Mrityu", "AP": "Artha Prahara", "YG": "Yama Ghantaka", "Gk": "Gulika",
+                 "Md": "Maandi", "SL": "Sree Lagna", "IL": "Indu Lagna", "VL": "Varnada Lagna", "BB": "Bhrigu Bindu",
+                 "BL": "Bhava Lagna", "HL": "Hora Lagna", "GL": "Ghati Lagna", "PP": "Pranapada", "ViL": "Vighati Lagna"}
+KARAKA_NAMES = {"AK": "Atmakaraka", "AmK": "Amatyakaraka", "BK": "Bhratrikaraka", "MK": "Matrikaraka",
+                "PiK": "Pitrikaraka", "PK": "Putrakaraka", "GK": "Gnatikaraka", "DK": "Darakaraka"}
+
+
 @dataclass
 class Context:
     lagna: int                         # sign 0..11
@@ -99,6 +107,9 @@ class Context:
     options: YogaOptions = field(default_factory=YogaOptions)
     retrograde: dict[str, bool] = field(default_factory=dict)
     shadbala_ratio: dict[str, float] | None = None    # rupas / required, for strong_lord="shadbala"
+    lagna_degree: float | None = None                 # the Lagna's longitude (for its Navamsa)
+    special: dict[str, float] = field(default_factory=dict)   # upagrahas, special lagnas (chart.special)
+    karakas: dict[str, str] = field(default_factory=dict)     # chara karakas {"AK": "Sa", ...}
 
     @classmethod
     def from_chart(cls, chart: Chart, options: YogaOptions | None = None, birth=None,
@@ -125,7 +136,8 @@ class Context:
         retro = {k: bool(p.retrograde) for k, p in chart.grahas.items()}
         return cls(chart.lagna.sign, signs, degs, moon_benefic,
                    not mercury_is_malefic(signs, moon_benefic, ShadbalaOptions(mercury_rule="any")),
-                   options, retro, ratio)
+                   options, retro, ratio, chart.lagna.longitude,
+                   {k: p.longitude for k, p in chart.special.items()}, dict(chart.karakas))
 
     @classmethod
     def from_signs(cls, lagna: int, signs: dict[str, int], **kw) -> "Context":
@@ -145,10 +157,25 @@ class Context:
             return self.signs[SIGN_LORD[self.sign_of(point[11:])]]
         if point.startswith("lord:"):
             return self.signs[self.lord(int(point[5:]))]
+        if point.startswith("karaka:"):
+            return self.signs[self.karakas[point[7:]]]
+        if point in self.special:
+            return int(self.special[point] // 30) % 12
         return self.signs[point]
 
     def lord(self, house: int) -> str:
         return SIGN_LORD[(self.lagna + house - 1) % 12]
+
+    def navamsa(self, point: str) -> int:
+        """The Navamsa sign (D9) of a planet, a lord ("lord:7") or the Lagna."""
+        from .vargas import varga_sign
+        if point == "La":
+            lon = self.lagna_degree if self.lagna_degree is not None else self.lagna * 30 + 15.0
+        elif point in self.special:
+            lon = self.special[point]
+        else:
+            lon = self.degrees[_resolve(self, point)]
+        return varga_sign(lon, 9)
 
     def house(self, planet: str, ref: str = "La") -> int:
         return (self.sign_of(planet) - self.sign_of(ref)) % 12 + 1
@@ -217,12 +244,18 @@ class Context:
             return M("the {n} house", n=ordinal(int(point[6:])))
         if point.startswith("dispositor:"):
             return M("dispositor of {p} ({d})", p=self.name(point[11:]), d=Code(SIGN_LORD[self.sign_of(point[11:])]))
+        if point.startswith("karaka:"):
+            return M("{k} ({p})", k=M(KARAKA_NAMES[point[7:]]), p=Code(self.karakas[point[7:]]))
+        if point in SPECIAL_NAMES:
+            return M(SPECIAL_NAMES[point])
         return Code(point)
 
 
 def _resolve(ctx: Context, point: str) -> str:
     if point.startswith("lord:"):
         return ctx.lord(int(point[5:]))
+    if point.startswith("karaka:"):
+        return ctx.karakas[point[7:]]
     if point.startswith("dispositor:"):                 # lord of the sign the planet is in
         return SIGN_LORD[ctx.signs[_resolve(ctx, point[11:])]]
     return point
@@ -547,6 +580,30 @@ def nature(ctx: Context, a: dict) -> Result:
     ben = p in ctx.benefics
     return ben == (a["is"] == "benefic"), [M("{p} a natural benefic", p=ctx.name(a["planet"])) if ben
                                          else M("{p} a natural malefic", p=ctx.name(a["planet"]))]
+
+
+@predicate
+def in_navamsa(ctx: Context, a: dict) -> Result:
+    """Point's Navamsa sign in `signs`, or a sign ruled by `of` (a planet or list), or
+    (own: true) a sign of its own."""
+    p = a["point"]
+    nv = ctx.navamsa(p)
+    if "signs" in a:
+        ok = nv in a["signs"]
+    elif a.get("own"):
+        ok = SIGN_LORD[nv] == _resolve(ctx, p)
+    else:
+        lords = a["of"] if isinstance(a["of"], list) else [a["of"]]
+        ok = SIGN_LORD[nv] in [_resolve(ctx, q) for q in lords]
+    return ok, [M("{p} in the Navamsa of {s}", p=ctx.name(p), s=sign_name(nv))]
+
+
+@predicate
+def vargottama(ctx: Context, a: dict) -> Result:
+    """Point in the same sign in the Rasi and the Navamsa."""
+    p = a["point"]
+    ok = ctx.navamsa(p) == ctx.sign_of(p)
+    return ok, [M("{p} vargottama", p=ctx.name(p)) if ok else M("{p} not vargottama", p=ctx.name(p))]
 
 
 SIGNS_OF_MODALITY = {"movable": (0, 3, 6, 9), "fixed": (1, 4, 7, 10), "dual": (2, 5, 8, 11)}

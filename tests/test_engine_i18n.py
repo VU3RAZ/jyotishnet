@@ -27,7 +27,7 @@ from jyotishnet_engine.constants import GRAHA_NAMES, SIGNS  # noqa: E402
 from jyotishnet_engine.i18n import Code, Join, M, catalogue, localize, vocabulary  # noqa: E402
 from jyotishnet_engine.readings import BLOCKED_DEVA, reading, topics  # noqa: E402
 from jyotishnet_engine.timeutil import zone_warnings  # noqa: E402
-from jyotishnet_engine.yogas import YogaOptions, find_yogas, load_rules  # noqa: E402
+from jyotishnet_engine.yogas import KARAKA_NAMES, SPECIAL_NAMES, YogaOptions, find_yogas, load_rules  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "src" / "jyotishnet_engine"
@@ -74,7 +74,7 @@ def _has_words(k: str) -> bool:
 
 
 def all_keys() -> set[str]:
-    return _literal_keys() | _rule_keys() | set(vocabulary())
+    return _literal_keys() | _rule_keys() | set(vocabulary()) | set(SPECIAL_NAMES.values()) | set(KARAKA_NAMES.values())
 
 
 def keys() -> set[str]:

@@ -41,14 +41,25 @@ def join(santhanam: list[dict], jha: list[dict], chapter_map: list[dict]) -> tup
         aligned = j is not None and abs(jha_last.get(j, -99) - s_last[ch]) <= 2
         lines.append(f"santhanam {ch:3d} (last {s_last[ch]:4d}) -> jha {j if j else '-':>3} "
                      f"(last {jha_last.get(j, 0) if j else '-':>4})  {'aligned' if aligned else 'CHECK'}")
+    shifts = {r["santhanam"]: r.get("shift", []) for r in chapter_map if r["santhanam"] is not None}
+
+    def jv(ch: int, n: int) -> int:
+        """Jha's verse number for Santhanam's verse n: chapter rows may give [[from, delta], ...]."""
+        d = 0
+        for frm, delta in shifts.get(ch, []):
+            if n >= frm:
+                d = delta
+        return n + d
+
     for r in santhanam:
         j = s2j.get(r["chapter"])
-        found = [jha_by[(j, n)] for n in range(r["verse_from"], r["verse_to"] + 1) if (j, n) in jha_by] if j else []
+        a, b = jv(r["chapter"], r["verse_from"]), jv(r["chapter"], r["verse_to"])
+        found = [jha_by[(j, n)] for n in range(a, b + 1) if (j, n) in jha_by] if j else []
         aligned = j is not None and abs(jha_last.get(j, -99) - s_last[r["chapter"]]) <= 2
         out.append({**r,
-                    "jha_ref": f"jha:{j}.{r['verse_from']}" + (f"-{r['verse_to']}" if r["verse_to"] != r["verse_from"] else "") if j else None,
+                    "jha_ref": f"jha:{j}.{a}" + (f"-{b}" if b != a else "") if j else None,
                     "sanskrit": " ".join(v["sanskrit"] for v in found),
-                    "sanskrit_complete": bool(found) and len(found) == r["verse_to"] - r["verse_from"] + 1,
+                    "sanskrit_complete": bool(found) and len(found) == b - a + 1,
                     "chapter_aligned": aligned})
     return out, lines
 

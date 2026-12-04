@@ -1,0 +1,617 @@
+# BPHS chapter 35 (Santhanam; Jha 36): the effects of the 32 Nabhasa yogas (verses
+# 18-49). Where the engine has the yoga (rules/yogas/nabhasa.yaml) the card uses it;
+# Vajra, Yava, Yupa, Shara, Shakti, Danda, Nauka, Koota, Chatra, Chapa, Ardha Chandra,
+# Chakra and Samudra are defined here from verses 9-15 (the seven planets; every house
+# of the shape occupied, as in Jagannatha Hora; Vajra and Yava by the benefic and
+# malefic groups only). Verse 50: the results hold in every dasa.
+# Not applied: the order of precedence among Nabhasa yogas (the texts let some yogas
+# exclude others); open (DECISIONS #27).
+# Jha numbers one verse ahead from verse 18 (Pasha: Jha 47); Santhanam lacks verses 31
+# and 43 (Vapi, Veena): written from Jha 32 and 44. Verse 24 (Shakata) is cut short.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Nabhasa yogas (ch. 35)", editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys, longevity: Longevity}
+cards:
+- id: bphs.35.18
+  verses: '35.18'
+  title: Rajju yoga
+  when:
+    yoga: {id: rajju}
+  results:
+  - say: fond of travel
+    topics: [travel]
+    reads: mixed
+  - say: charming
+    topics: [personality]
+    reads: favours
+  - say: earns abroad
+    topics: [foreign, earned_income]
+    reads: favours
+  - say: harsh and mischievous
+    topics: [personality]
+    reads: against
+  refs: {jha: '36.19'}
+- id: bphs.35.19
+  verses: '35.19'
+  title: Musala yoga
+  when:
+    yoga: {id: musala}
+  results:
+  - say: honour, wisdom and wealth
+    topics: [fame, education, accumulated_wealth]
+    reads: favours
+  - say: dear to those in power; famous
+    topics: [career, fame]
+    reads: favours
+  - say: many children
+    topics: [children]
+    reads: favours
+  - say: firm
+    topics: [personality]
+    reads: favours
+  refs: {jha: '36.20'}
+- id: bphs.35.20
+  verses: '35.20'
+  title: Nala yoga
+  when:
+    yoga: {id: nala}
+  results:
+  - say: an uneven build
+    topics: [personality]
+    reads: mixed
+  - say: keen to accumulate money
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: very skilful, helpful to relatives and charming
+    topics: [personality]
+    reads: favours
+  refs: {jha: '36.21'}
+- id: bphs.35.21
+  verses: '35.21'
+  title: Maala yoga
+  when:
+    yoga: {id: mala}
+  results:
+  - say: always happy
+    topics: [wellbeing]
+    reads: favours
+  - say: vehicles, clothes, food and pleasures
+    topics: [vehicles, accumulated_wealth]
+    reads: favours
+  - say: splendid
+    topics: [personality]
+    reads: favours
+  - say: many companions of the other sex
+    topics: [marriage]
+    reads: mixed
+    handling: sensitive
+  refs: {jha: '36.22'}
+- id: bphs.35.22
+  verses: '35.22'
+  title: Sarpa yoga
+  when:
+    yoga: {id: sarpa}
+  results:
+  - say: crooked and harsh
+    topics: [personality]
+    reads: against
+  - say: poor and miserable
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  - say: depends on others for food
+    topics: [accumulated_wealth]
+    reads: against
+  refs: {jha: '36.23'}
+- id: bphs.35.23
+  verses: '35.23'
+  title: Gada yoga
+  when:
+    yoga: {id: gada}
+  results:
+  - say: always striving to earn
+    topics: [earned_income]
+    reads: favours
+  - say: performs religious rites
+    topics: [spiritual]
+    reads: favours
+  - say: skilled in the sciences and in song
+    topics: [education]
+    reads: favours
+  - say: wealth, gold and gems
+    topics: [accumulated_wealth]
+    reads: favours
+  refs: {jha: '36.24'}
+- id: bphs.35.24
+  verses: '35.24'
+  title: Shakata yoga
+  when:
+    yoga: {id: shakata_akriti}
+  results:
+  - say: diseases; diseased or ugly nails
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: foolish
+    topics: [personality]
+    reads: against
+  refs: {jha: '36.25'}
+- id: bphs.35.25
+  verses: '35.25'
+  title: Vihaga yoga
+  when:
+    yoga: {id: vihaga}
+  results:
+  - say: fond of roaming; a messenger
+    topics: [travel, career]
+    reads: mixed
+  - say: lives by dubious dealings, shameless
+    topics: [career]
+    reads: against
+    handling: sensitive
+  - say: quarrelsome
+    topics: [disputes]
+    reads: against
+  refs: {jha: '36.26'}
+- id: bphs.35.26
+  verses: '35.26'
+  title: Sringataka yoga
+  when:
+    yoga: {id: shringataka}
+  results:
+  - say: fond of quarrels and battles
+    topics: [disputes]
+    reads: mixed
+  - say: happy; dear to those in power
+    topics: [wellbeing, career]
+    reads: favours
+  - say: a good spouse; rich
+    topics: [marriage, accumulated_wealth]
+    reads: favours
+  - say: dislikes women
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  refs: {jha: '36.27'}
+- id: bphs.35.27
+  verses: '35.27'
+  title: Hala yoga
+  when:
+    yoga: {id: hala}
+  results:
+  - say: eats much
+    topics: [personality]
+    reads: mixed
+  - say: very poor; a farmer or servant
+    topics: [accumulated_wealth, career]
+    reads: against
+  - say: miserable and restless; deserted by friends and relatives
+    topics: [wellbeing]
+    reads: against
+  refs: {jha: '36.28'}
+- id: bphs.35.28
+  verses: '35.28'
+  title: Vajra yoga
+  when:
+    all:
+    - houses_exactly:
+        of: benefics
+        houses: [1, 7]
+        all_occupied: false
+    - houses_exactly:
+        of: malefics7
+        houses: [4, 10]
+        all_occupied: false
+  results:
+  - say: happy at the start and end of life
+    topics: [wellbeing]
+    reads: favours
+  - say: brave and charming
+    topics: [personality]
+    reads: favours
+  - say: without desire or fortune
+    topics: [accumulated_wealth]
+    reads: against
+  - say: hostile
+    topics: [disputes]
+    reads: against
+  refs: {jha: '36.29'}
+- id: bphs.35.29
+  verses: '35.29'
+  title: Yava yoga
+  when:
+    all:
+    - houses_exactly:
+        of: benefics
+        houses: [4, 10]
+        all_occupied: false
+    - houses_exactly:
+        of: malefics7
+        houses: [1, 7]
+        all_occupied: false
+  results:
+  - say: keeps fasts and religious rules; does good deeds
+    topics: [spiritual]
+    reads: favours
+  - say: happiness, wealth and children in middle life
+    topics: [wellbeing, accumulated_wealth, children]
+    reads: favours
+  - say: charitable and firm
+    topics: [personality]
+    reads: favours
+  refs: {jha: '36.30'}
+- id: bphs.35.30
+  verses: '35.30'
+  title: Kamala yoga
+  when:
+    yoga: {id: kamala}
+  results:
+  - say: rich and virtuous
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: very famous and pure; does many good deeds
+    topics: [fame, spiritual]
+    reads: favours
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+  refs: {jha: '36.31'}
+- id: bphs.35.31
+  verses: '35.31'
+  title: Vapi yoga
+  when:
+    yoga: {id: vapi}
+  results:
+  - say: skilled at storing treasure
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: lasting wealth and happiness
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: enjoys beautiful things; like a ruler
+    topics: [wellbeing, career]
+    reads: favours
+  refs: {jha: '36.32'}
+- id: bphs.35.32
+  verses: '35.32'
+  title: Yupa yoga
+  when:
+    houses_exactly:
+      houses: [1, 2, 3, 4]
+  results:
+  - say: spiritual knowledge; interested in sacrifice and religious observance
+    topics: [spiritual]
+    reads: favours
+  - say: a spouse
+    topics: [marriage]
+    reads: favours
+  - say: strong and distinguished
+    topics: [personality, fame]
+    reads: favours
+  refs: {jha: '36.33'}
+- id: bphs.35.33
+  verses: '35.33'
+  title: Shara yoga
+  when:
+    houses_exactly:
+      houses: [4, 5, 6, 7]
+  results:
+  - say: makes arrows; heads a prison; earns through animals
+    topics: [career]
+    reads: mixed
+  - say: cruel and given to mean crafts
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  refs: {jha: '36.34'}
+- id: bphs.35.34
+  verses: '35.34'
+  title: Shakti yoga
+  when:
+    houses_exactly:
+      houses: [7, 8, 9, 10]
+  results:
+  - say: without wealth; unsuccessful, miserable, mean and lazy
+    topics: [accumulated_wealth, career, wellbeing]
+    reads: against
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: skilled in war; firm
+    topics: [personality]
+    reads: favours
+  refs: {jha: '36.35'}
+- id: bphs.35.35
+  verses: '35.35'
+  title: Danda yoga
+  when:
+    houses_exactly:
+      houses: [10, 11, 12, 1]
+  results:
+  - say: loss of children and spouse
+    topics: [children, marriage]
+    reads: against
+    handling: check_only
+  - say: poor and unkind; cut off from his own people
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  - say: serves mean people
+    topics: [career]
+    reads: against
+  refs: {jha: '36.36'}
+- id: bphs.35.36
+  verses: '35.36'
+  title: Nauka yoga
+  when:
+    houses_exactly:
+      houses: [1, 2, 3, 4, 5, 6, 7]
+  results:
+  - say: lives by water
+    topics: [career]
+    reads: mixed
+  - say: wealthy and famous
+    topics: [accumulated_wealth, fame]
+    reads: favours
+  - say: wicked, dirty and miserly
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  refs: {jha: '36.37'}
+- id: bphs.35.37
+  verses: '35.37'
+  title: Koota yoga
+  when:
+    houses_exactly:
+      houses: [4, 5, 6, 7, 8, 9, 10]
+  results:
+  - say: untruthful and crafty
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: heads a jail; lives in hills and forts
+    topics: [career]
+    reads: mixed
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+  refs: {jha: '36.38'}
+- id: bphs.35.38
+  verses: '35.38'
+  title: Chatra yoga
+  when:
+    houses_exactly:
+      houses: [7, 8, 9, 10, 11, 12, 1]
+  results:
+  - say: helps his own people; kind and very intelligent
+    topics: [personality]
+    reads: favours
+  - say: dear to many rulers
+    topics: [career]
+    reads: favours
+  - say: happy at the start and end of life
+    topics: [wellbeing]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  refs: {jha: '36.39'}
+- id: bphs.35.39
+  verses: '35.39'
+  title: Chapa yoga
+  when:
+    houses_exactly:
+      houses: [10, 11, 12, 1, 2, 3, 4]
+  results:
+  - say: untruthful; keeps secrets
+    topics: [personality]
+    reads: mixed
+    handling: sensitive
+  - say: given to theft
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: fond of forests
+    topics: [travel]
+    reads: mixed
+  - say: unlucky; happy in middle life
+    topics: [accumulated_wealth, wellbeing]
+    reads: mixed
+  refs: {jha: '36.40'}
+- id: bphs.35.40
+  verses: '35.40'
+  title: Ardha Chandra yoga
+  when:
+    any:
+    - houses_exactly:
+        houses: [2, 3, 4, 5, 6, 7, 8]
+    - houses_exactly:
+        houses: [3, 4, 5, 6, 7, 8, 9]
+    - houses_exactly:
+        houses: [5, 6, 7, 8, 9, 10, 11]
+    - houses_exactly:
+        houses: [6, 7, 8, 9, 10, 11, 12]
+    - houses_exactly:
+        houses: [8, 9, 10, 11, 12, 1, 2]
+    - houses_exactly:
+        houses: [9, 10, 11, 12, 1, 2, 3]
+    - houses_exactly:
+        houses: [11, 12, 1, 2, 3, 4, 5]
+    - houses_exactly:
+        houses: [12, 1, 2, 3, 4, 5, 6]
+  results:
+  - say: leads an army
+    topics: [career]
+    reads: favours
+  - say: a splendid body; strong
+    topics: [personality]
+    reads: favours
+  - say: dear to those in power
+    topics: [career]
+    reads: favours
+  - say: gems, gold and ornaments
+    topics: [accumulated_wealth]
+    reads: favours
+  refs: {jha: '36.41'}
+- id: bphs.35.41
+  verses: '35.41'
+  title: Chakra yoga
+  when:
+    houses_exactly:
+      houses: [1, 3, 5, 7, 9, 11]
+  results:
+  - say: rises to great rule
+    topics: [career]
+    reads: favours
+  refs: {jha: '36.42'}
+- id: bphs.35.42
+  verses: '35.42'
+  title: Samudra yoga
+  when:
+    houses_exactly:
+      houses: [2, 4, 6, 8, 10, 12]
+  results:
+  - say: many gems and abundant, lasting wealth
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: pleasures; dear to people
+    topics: [wellbeing, fame]
+    reads: favours
+  - say: well disposed
+    topics: [personality]
+    reads: favours
+  refs: {jha: '36.43'}
+- id: bphs.35.43
+  verses: '35.43'
+  title: Veena (Vallaki) yoga
+  when:
+    yoga: {id: vallaki}
+  results:
+  - say: fond of song, dance and music
+    topics: [personality]
+    reads: favours
+  - say: skilful, happy and wealthy
+    topics: [personality, wellbeing, accumulated_wealth]
+    reads: favours
+  - say: a leader with many servants
+    topics: [career]
+    reads: favours
+  refs: {jha: '36.44'}
+- id: bphs.35.44
+  verses: '35.44'
+  title: Daamini yoga
+  when:
+    yoga: {id: damini}
+  results:
+  - say: helps others
+    topics: [personality]
+    reads: favours
+  - say: wealth earned righteously; very affluent
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: famous and courageous
+    topics: [fame]
+    reads: favours
+  - say: many children and gems
+    topics: [children, accumulated_wealth]
+    reads: favours
+  refs: {jha: '36.45'}
+- id: bphs.35.45
+  verses: '35.45'
+  title: Pasha yoga
+  when:
+    yoga: {id: pasha}
+  results:
+  - say: risk of confinement
+    topics: [disputes]
+    reads: against
+    handling: sensitive
+  - say: skilful in work
+    topics: [career]
+    reads: favours
+  - say: deceitful and talkative
+    topics: [personality]
+    reads: against
+  - say: many servants
+    topics: [accumulated_wealth]
+    reads: favours
+  refs: {jha: '36.47'}
+- id: bphs.35.46
+  verses: '35.46'
+  title: Kedara yoga
+  when:
+    yoga: {id: kedara}
+  results:
+  - say: useful to many; a farmer
+    topics: [career]
+    reads: favours
+  - say: truthful, happy but fickle
+    topics: [personality]
+    reads: mixed
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  refs: {jha: '36.47'}
+- id: bphs.35.47
+  verses: '35.47'
+  title: Shoola yoga
+  when:
+    yoga: {id: shoola}
+  results:
+  - say: sharp and lazy
+    topics: [personality]
+    reads: mixed
+  - say: without wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: cruel
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: brave; famed in battle
+    topics: [personality, fame]
+    reads: favours
+  refs: {jha: '36.48'}
+- id: bphs.35.48
+  verses: '35.48'
+  title: Yuga yoga
+  when:
+    yoga: {id: yuga}
+  results:
+  - say: unorthodox
+    topics: [spiritual]
+    reads: mixed
+  - say: without wealth; shunned
+    topics: [accumulated_wealth, fame]
+    reads: against
+  - say: without children, mother or virtue
+    topics: [children, mother]
+    reads: against
+    handling: sensitive
+  refs: {jha: '36.49'}
+- id: bphs.35.49
+  verses: '35.49'
+  title: Gola yoga
+  when:
+    yoga: {id: gola}
+  results:
+  - say: strong
+    topics: [personality]
+    reads: favours
+  - say: without wealth, learning or intelligence
+    topics: [accumulated_wealth, education]
+    reads: against
+  - say: unclean, sorrowful and miserable
+    topics: [personality, wellbeing]
+    reads: against
+  refs: {jha: '36.50'}

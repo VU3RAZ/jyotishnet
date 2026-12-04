@@ -258,7 +258,7 @@ def match_general(ctx: Context, name: str) -> list[CardMatch]:
             continue
         st = strength(ctx, _resolve(ctx, c["strength_of"])) if "strength_of" in c else None
         w = STRENGTH_WEIGHT[st] if st else 1.0
-        m = CardMatch(c["id"], _general_refs(str(c["verses"]), editions), c["title"],
+        m = CardMatch(c["id"], _general_refs(str(c["verses"]), editions) | c.get("refs", {}), c["title"],
                       f"{short} {str(c['verses']).split('.')[0]}", st,
                       [str(x) for x in ev], notes=c.get("notes", ""))
         for r in c["results"]:
