@@ -19,8 +19,11 @@
 - The safety filter drops any sentence about death, longevity, accidents, illness or
   pregnancy, and anything about the sex of a child; technical-only topics (health)
   list factors without text. Medical, legal and financial topics carry a disclaimer.
-- Factors that depend on house numbering in a varga whose Lagna changes sign within
-  `stability_min` minutes of the recorded birth time are marked uncertain.
+- Birth-time stability (M6): the topic is ranked again on the 16 charts spread over
+  ±`stability_min` minutes of the recorded time (``stability.offsets``), and each factor
+  carries how many of them give it too (same key, subject and reading). A factor that
+  not all 16 give is marked uncertain. Notes say which varga Lagnas change sign in the
+  window.
 
 Interpretive wording is framed as traditional interpretation ("classical texts read
 ..."), never as a statement about the person.
@@ -30,6 +33,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass, field
+from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -43,6 +47,7 @@ from .constants import (EXALTATION, GRAHA_DRISHTI, GRAHA_NAMES, NATURAL_ENEMIES,
 from .dasha import running, vimshottari
 from .i18n import Join, M, graha, sign as sign_name
 from .i18n import ordinal as _ordinal
+from .stability import K, offsets
 
 TOPICS_FILE = Path(__file__).parent / "rules" / "readings" / "topics.yaml"
 GRAHAS = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"]
@@ -174,6 +179,7 @@ class Factor:
     reasons: list[str]
     facts: list[str]
     uncertain: bool = False
+    stability: int | None = None  # of the K charts over the birth window, how many give this factor
 
 
 @dataclass
@@ -183,6 +189,7 @@ class Sentence:
     claims: list[dict]
     factor: str
     uncertain: bool = False
+    stability: int | None = None
 
 
 @dataclass
@@ -196,6 +203,10 @@ class Reading:
     notes: list[str] = field(default_factory=list)
     # Current-period scope: the running mahadasha and antardasha, tied to the topic or not.
     periods: list[dict] = field(default_factory=list)
+    # Birth-time window (minutes either side) and the number of charts over it; 0 and
+    # None when stability was not computed.
+    window_min: float = 0.0
+    k: int | None = None
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -388,6 +399,17 @@ def _stability(sh: Sheet, window_min: float) -> dict[int, float | None]:
     return out
 
 
+def _factor_votes(birth: BirthData, topic: Topic, at_jd: float | None, cfg: SchoolConfig,
+                  vargas: list[int], window_min: float) -> Counter:
+    """How many of the K charts over the birth window rank each (key, subject, reading)."""
+    votes: Counter = Counter()
+    for o in offsets(window_min):
+        b = birth.shifted(o)
+        sh = Sheet(build_chart(b, cfg, vargas), b, cfg, vargas)
+        votes.update({(f.key, f.subject, f.direction) for f in rank(sh, topic, at_jd, set())})
+    return votes
+
+
 def rank(sh: Sheet, topic: Topic, at_jd: float | None, unstable: set[int]) -> list[Factor]:
     out: list[Factor] = []
     u1 = 1 in unstable
@@ -568,7 +590,7 @@ def write(sh: Sheet, topic: Topic, f: Factor) -> Sentence:
         text = M("The Vimshottari {level} of {p} runs from {a} to {b}, and {p} is tied to the topic ({links}); "
                  "classical texts associate the period of a linked lord with matters of {t} coming forward, {how}.",
                  level=level, p=name(p), a=d["start"], b=d["end"], links=Join("; ", links), t=_theme(topic), how=how)
-    return Sentence(text, list(f.facts), claims, f.key, f.uncertain)
+    return Sentence(text, list(f.facts), claims, f.key, f.uncertain, f.stability)
 
 
 # -------------------------------------------------------------------- verifier
@@ -700,6 +722,11 @@ def reading(birth: BirthData, topic_id: str, at: date | datetime | None = None,
     stab = _stability(sh, stability_min) if stability_min > 0 else {v: None for v in vargas}
     unstable = {v for v, d in stab.items() if d is not None}
     factors = rank(sh, t, at_jd, unstable)[:limit]
+    if stability_min > 0:
+        votes = _factor_votes(birth, t, at_jd, cfg, vargas, stability_min)
+        for f in factors:
+            f.stability = votes[(f.key, f.subject, f.direction)]
+            f.uncertain = f.stability < K
     by_key = {f.key: f for f in factors}
 
     sentences, dropped = [], []
@@ -741,7 +768,8 @@ def reading(birth: BirthData, topic_id: str, at: date | datetime | None = None,
                "labels": {d: t.label(d) for d in READS}},
         facts=[f for fid, f in sh.facts.items() if fid in used],
         factors=factors, sentences=sentences, dropped=dropped,
-        disclaimers=[DISCLAIMERS[t.disclaimer]] if t.disclaimer else [], notes=notes, periods=periods)
+        disclaimers=[DISCLAIMERS[t.disclaimer]] if t.disclaimer else [], notes=notes, periods=periods,
+        window_min=stability_min, k=K if stability_min > 0 else None)
 
 
 def utc_date_of(birth: BirthData, d: date) -> datetime:

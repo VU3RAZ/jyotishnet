@@ -38,16 +38,18 @@ from pathlib import Path
 
 import numpy as np
 
+from jyotishnet_engine import stability as _engine
+
 from . import synth
 
-RATING_WINDOW_MIN = {"AA": 2.0, "A": 5.0, "B": 15.0, "C": 30.0}
-K = 16
+RATING_WINDOW_MIN = _engine.RATING_WINDOW_MIN   # the app's windows (jyotishnet_engine.stability)
+K = _engine.K
 SEED = 50                       # charts for the ensemble tests (training uses 1, held-out 2)
 
 
 def offsets(window_min: float, k: int = K) -> np.ndarray:
     """Minutes from the recorded time: the midpoints of k equal slices of ±window."""
-    return -window_min + 2 * window_min * (np.arange(k) + 0.5) / k
+    return np.array(_engine.offsets(window_min, k))
 
 
 def true_offsets(seed: int, index: int, window_min: float, t: int) -> np.ndarray:

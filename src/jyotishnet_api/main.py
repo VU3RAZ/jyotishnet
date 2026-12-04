@@ -24,6 +24,7 @@ from jyotishnet_engine import (
 from jyotishnet_engine import __version__
 from jyotishnet_engine.constants import MODEL_VARGAS, SHODASHAVARGA
 from jyotishnet_engine.i18n import M, localize
+from jyotishnet_engine.stability import window_of
 from jyotishnet_engine.timeutil import jd_to_datetime, zone_warnings
 
 # Language of the text the engine writes (reading drafts, reasons, facts, yoga
@@ -72,6 +73,9 @@ class BirthIn(BaseModel):
     tz_name: str = "Asia/Kolkata"
     utc_offset_hours: float | None = None
     altitude_m: float = 0.0
+    rating: str | None = Field(None, pattern="^(AA|A|B|C)$",
+                               description="Rodden rating of the birth time: AA ±2 min, A ±5, B ±15, C ±30 "
+                                           "(the birth-time window for stability scores)")
 
     def to_birth(self) -> BirthData:
         return BirthData(self.local_datetime.replace(tzinfo=None), self.latitude, self.longitude,
@@ -380,6 +384,30 @@ def yogas_endpoint(req: YogaRequest, lang: str = Lang) -> dict:
     }, lang)
 
 
+class StabilityRequest(ChartRequest):
+    window_min: float | None = Field(None, gt=0, le=60,
+                                     description="Minutes either side; default from birth.rating "
+                                                 "(AA 2, A 5, B 15, C 30; unrated as C)")
+    yogas: bool = True
+    strong_lord: str = Field("dignity", pattern="^(dignity|shadbala)$")
+    gajakesari: str = Field("bphs", pattern="^(bphs|phaladeepika)$")
+
+
+@app.post("/v1/stability")
+def stability_endpoint(req: StabilityRequest) -> dict:
+    """Birth-time stability (M6): each conclusion at the recorded time, counted over 16
+    charts spread across the rating's window ("D9 Lagna 9/16")."""
+    from jyotishnet_engine.stability import chart_stability, unstable_count
+    from jyotishnet_engine.yogas import YogaOptions
+    window = window_of(req.birth.rating, req.window_min)
+    try:
+        st = chart_stability(req.birth.to_birth(), window, req.config.to_config(), req.vargas,
+                             req.yogas, YogaOptions(req.strong_lord, req.gajakesari))
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    return {"rating": req.birth.rating, **st, "unstable": unstable_count(st)}
+
+
 # ------------------------------------------------------------------ rectification helpers
 
 class EventIn(BaseModel):
@@ -479,9 +507,10 @@ class ReadingRequest(BaseModel):
     topic: str
     date: date_type | None = Field(None, description="Local date for the current-period scope "
                                    "(running Vimshottari periods); omit for the natal promise only")
-    stability_min: float = Field(5.0, ge=0, le=60,
-                                 description="Mark factors uncertain when the Lagna of their varga "
-                                             "changes sign within this many minutes of the birth time")
+    stability_min: float | None = Field(None, ge=0, le=60,
+                                        description="Birth-time window in minutes either side: each factor "
+                                                    "is counted over 16 charts across it (0: off). Default: "
+                                                    "from birth.rating (unrated as C, ±30)")
     limit: int = Field(12, ge=1, le=30)
 
 
@@ -502,8 +531,9 @@ def reading_endpoint(req: ReadingRequest, lang: str = Lang) -> dict:
     from jyotishnet_engine.readings import reading, utc_date_of
     birth = req.birth.to_birth()
     try:
+        window = req.stability_min if req.stability_min is not None else window_of(req.birth.rating)
         r = reading(birth, req.topic, utc_date_of(birth, req.date) if req.date else None,
-                    req.config.to_config(), req.stability_min, req.limit)
+                    req.config.to_config(), window, req.limit)
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     out = r.to_dict()
@@ -548,6 +578,7 @@ class SavedBirth(BaseModel):
     utc_offset_hours: float | None = Field(None, ge=-14, le=14)
     tz_name: str | None = None
     altitude_m: float | None = None
+    rating: str | None = Field(None, pattern="^(AA|A|B|C)$")
 
 
 class SavedEvent(BaseModel):
