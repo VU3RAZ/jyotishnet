@@ -596,7 +596,7 @@ def nature(ctx: Context, a: dict) -> Result:
 def aspected_count(ctx: Context, a: dict) -> Result:
     """At least `min` of the seven planets (other than the point) aspect the point."""
     p = _resolve(ctx, a["point"])
-    hits = [q for q in GRAHAS7 if q != p and ctx.aspects(q, p)]
+    hits = [q for q in GRAHAS7 if q != p and q not in a.get("exclude", ()) and ctx.aspects(q, p)]
     return len(hits) >= a["min"], [M("{who} aspecting {p}: {hits}", who=M("planets"), p=ctx.name(a["point"]),
                                      hits=Join(", ", codes(hits)) if hits else NONE)]
 
@@ -611,6 +611,45 @@ def exalted_count(ctx: Context, a: dict) -> Result:
     return a.get("min", 0) <= n <= a.get("max", 9), [M("exalted: {hits}", hits=Join(", ", codes(hits)) if hits else NONE)
                                                       if not a.get("moolatrikona") else
                                                       M("exalted or moolatrikona: {hits}", hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+DIGBALA_HOUSE = {"Ju": 1, "Me": 1, "Mo": 4, "Ve": 4, "Sa": 7, "Su": 10, "Ma": 10}
+
+
+@predicate
+def count_planets(ctx: Context, a: dict) -> Result:
+    """Count the planets of a group (default the seven) that pass every given test, and
+    require `min` (default 1) to `max` of them. Tests: houses, not_houses (from the
+    Lagna), dignities, retrograde, not_combust, digbala (in the house of full
+    directional strength, whole sign), aspects (the planet aspects this point)."""
+    out = []
+    for q in ctx.group(a.get("of", "grahas7")):
+        if "houses" in a and ctx.house(q) not in a["houses"]:
+            continue
+        if "not_houses" in a and ctx.house(q) in a["not_houses"]:
+            continue
+        if "dignities" in a and ctx.dignity(q) not in a["dignities"]:
+            continue
+        if a.get("retrograde") and not ctx.retrograde.get(q):
+            continue
+        if a.get("not_combust") and combust(ctx, {"planet": q})[0]:
+            continue
+        if a.get("digbala") and ctx.house(q) != DIGBALA_HOUSE.get(q):
+            continue
+        if "aspects" in a and (q == _resolve(ctx, a["aspects"]) or not ctx.aspects(q, a["aspects"])):
+            continue
+        out.append(q)
+    ok = a.get("min", 1) <= len(out) <= a.get("max", 99)
+    return ok, [M("planets that qualify: {hits}", hits=Join(", ", codes(out)) if out else NONE)]
+
+
+@predicate
+def in_nakshatra(ctx: Context, a: dict) -> Result:
+    """Point in one of `nakshatras` (0 = Ashvini .. 26 = Revati)."""
+    p = a["point"]
+    lon = ctx.degrees[_resolve(ctx, p)] if p != "La" else (ctx.lagna_degree or ctx.lagna * 30 + 15.0)
+    n = int(lon // (360.0 / 27)) % 27
+    return n in a["nakshatras"], [M("{p} in nakshatra {n}", p=ctx.name(p), n=n + 1)]
 
 
 @predicate

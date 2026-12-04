@@ -1,0 +1,1639 @@
+# Phaladeepika, chapter 6: yogas. Kapoor's translation; our wording. Yogas the engine
+# knows (rules/yogas) are used through the yoga predicate; the others are written here.
+# Mahabhagya depends on the native's sex: both forms are astrologer-only. "A good house"
+# is a kendra, trine, the 2nd or the 11th. Verse 4's count of Mahapurusha yogas, the
+# malefic part of verse 57 and verse 13 (malefic forms give reverse results) are not
+# applied; open (DECISIONS #27).
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "Yogas (ch. 6)", editions: {kapoor: 0}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys, longevity: Longevity}
+cards:
+- id: pd.6.1a
+  verses: 6.1-4
+  title: Ruchaka yoga (from the Lagna or the Moon)
+  when:
+    all:
+    - dignity:
+        planet: Ma
+        in: &id001 [exalted, own, moolatrikona]
+    - any:
+      - in_house:
+          planet: Ma
+          houses: [1, 4, 7, 10]
+      - in_house:
+          planet: Ma
+          houses: [1, 4, 7, 10]
+          from: Mo
+  results:
+  - say: a long face
+    topics: [personality]
+    reads: mixed
+  - say: wealth through daring deeds
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: brave and powerful; conquers enemies
+    topics: [personality, disputes]
+    reads: favours
+  - say: proud
+    topics: [personality]
+    reads: against
+  - say: famous; leads forces; succeeds in all ventures
+    topics: [fame, career]
+    reads: favours
+  notes: 'Verse 4: one such yoga makes one fortunate, two equal to a ruler, three a ruler and more still higher; the count
+    is not applied.'
+- id: pd.6.1b
+  verses: 6.1-4
+  title: Bhadra yoga (from the Lagna or the Moon)
+  when:
+    all:
+    - dignity:
+        planet: Me
+        in: *id001
+    - any:
+      - in_house:
+          planet: Me
+          houses: [1, 4, 7, 10]
+      - in_house:
+          planet: Me
+          houses: [1, 4, 7, 10]
+          from: Mo
+  results:
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: intelligent, pure, praised by the learned
+    topics: [personality, education]
+    reads: favours
+  - say: very rich and eloquent
+    topics: [accumulated_wealth]
+    reads: favours
+  notes: 'Verse 4: one such yoga makes one fortunate, two equal to a ruler, three a ruler and more still higher; the count
+    is not applied.'
+- id: pd.6.1c
+  verses: 6.1-4
+  title: Hamsa yoga (from the Lagna or the Moon)
+  when:
+    all:
+    - dignity:
+        planet: Ju
+        in: *id001
+    - any:
+      - in_house:
+          planet: Ju
+          houses: [1, 4, 7, 10]
+      - in_house:
+          planet: Ju
+          houses: [1, 4, 7, 10]
+          from: Mo
+  results:
+  - say: high office, respected by good people
+    topics: [career, fame]
+    reads: favours
+  - say: a fine body; fine food; virtuous
+    topics: [personality, wellbeing]
+    reads: favours
+  notes: 'Verse 4: one such yoga makes one fortunate, two equal to a ruler, three a ruler and more still higher; the count
+    is not applied.'
+- id: pd.6.1d
+  verses: 6.1-4
+  title: Malavya yoga (from the Lagna or the Moon)
+  when:
+    all:
+    - dignity:
+        planet: Ve
+        in: *id001
+    - any:
+      - in_house:
+          planet: Ve
+          houses: [1, 4, 7, 10]
+      - in_house:
+          planet: Ve
+          houses: [1, 4, 7, 10]
+          from: Mo
+  results:
+  - say: strong limbs
+    topics: [personality]
+    reads: favours
+  - say: very rich, fortunate and prosperous
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: a spouse and children
+    topics: [marriage, children]
+    reads: favours
+  - say: pleasures and good vehicles
+    topics: [wellbeing, vehicles]
+    reads: favours
+  - say: renowned and learned
+    topics: [fame, education]
+    reads: favours
+  notes: 'Verse 4: one such yoga makes one fortunate, two equal to a ruler, three a ruler and more still higher; the count
+    is not applied.'
+- id: pd.6.1e
+  verses: 6.1-4
+  title: Sasa yoga (from the Lagna or the Moon)
+  when:
+    all:
+    - dignity:
+        planet: Sa
+        in: *id001
+    - any:
+      - in_house:
+          planet: Sa
+          houses: [1, 4, 7, 10]
+      - in_house:
+          planet: Sa
+          houses: [1, 4, 7, 10]
+          from: Mo
+  results:
+  - say: acclaimed by all, with good servants; strong
+    topics: [fame, personality]
+    reads: favours
+  - say: heads a village or rules
+    topics: [career]
+    reads: favours
+  - say: wicked; liaisons; uses others' wealth
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: happy
+    topics: [wellbeing]
+    reads: favours
+  notes: 'Verse 4: one such yoga makes one fortunate, two equal to a ruler, three a ruler and more still higher; the count
+    is not applied.'
+- id: pd.6.5a
+  verses: 6.5-7
+  title: Sunapha yoga
+  when:
+    yoga: {id: sunapha}
+  results:
+  - say: self-made property; respected for intellect and riches
+    topics: [accumulated_wealth, fame]
+    reads: favours
+  - say: rises to rule or its equal
+    topics: [career]
+    reads: favours
+- id: pd.6.5b
+  verses: 6.5-7
+  title: Anapha yoga
+  when:
+    yoga: {id: anapha}
+  results:
+  - say: powerful, healthy and sweet-tempered
+    topics: [personality, health]
+    reads: favours
+  - say: famous, well dressed, content and happy
+    topics: [fame, wellbeing]
+    reads: favours
+- id: pd.6.5c
+  verses: 6.5-7
+  title: Durudhara yoga
+  when:
+    yoga: {id: durudhara}
+  results:
+  - say: comforts fit for a ruler
+    topics: [wellbeing]
+    reads: favours
+  - say: abundant wealth and vehicles
+    topics: [accumulated_wealth, vehicles]
+    reads: favours
+  - say: generous, with faithful servants
+    topics: [personality]
+    reads: favours
+- id: pd.6.5d
+  verses: 6.5-7
+  title: Kemadruma yoga
+  when:
+    yoga: {id: kemadruma}
+  results:
+  - say: obscurity and a hard life, even from a high family
+    topics: [fame, wellbeing]
+    reads: against
+  - say: poverty and menial work
+    topics: [accumulated_wealth, career]
+    reads: against
+  - say: immoral ways
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.6.8a
+  verses: 6.8-10
+  title: Subhavesi (benefics in the 2nd from the Sun)
+  when:
+    all:
+    - occupants:
+        of: benefics_no_moon
+        houses: [2]
+        from: Su
+    - occupants:
+        of: &id002 [Ma, Sa]
+        houses: [2]
+        from: Su
+        mode: none
+  results:
+  - say: good-looking, happy, meritorious and brave
+    topics: [personality]
+    reads: favours
+  - say: high standing; virtuous
+    topics: [career, personality]
+    reads: favours
+- id: pd.6.8b
+  verses: 6.8-10
+  title: Subhavasi (benefics in the 12th from the Sun)
+  when:
+    all:
+    - occupants:
+        of: benefics_no_moon
+        houses: [12]
+        from: Su
+    - occupants:
+        of: *id002
+        houses: [12]
+        from: Su
+        mode: none
+  results:
+  - say: renowned and dear to all
+    topics: [fame]
+    reads: favours
+  - say: very rich and prosperous
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: liked by those in power
+    topics: [career]
+    reads: favours
+- id: pd.6.8c
+  verses: 6.8-10
+  title: Subhobhayachari (benefics on both sides of the Sun)
+  when:
+    all:
+    - occupants:
+        of: benefics_no_moon
+        houses: [2]
+        from: Su
+    - occupants:
+        of: benefics_no_moon
+        houses: [12]
+        from: Su
+    - occupants:
+        of: *id002
+        houses: [2, 12]
+        from: Su
+        mode: none
+  results:
+  - say: attractive, soft-spoken and eloquent
+    topics: [personality]
+    reads: favours
+  - say: delights others; renowned and wealthy
+    topics: [fame, accumulated_wealth]
+    reads: favours
+- id: pd.6.8d
+  verses: 6.8-10
+  title: Papavesi (malefics in the 2nd from the Sun)
+  when:
+    all:
+    - occupants:
+        of: *id002
+        houses: [2]
+        from: Su
+    - occupants:
+        of: benefics_no_moon
+        houses: [2]
+        from: Su
+        mode: none
+  results:
+  - say: speaks badly of others unfairly; plain looks
+    topics: [personality]
+    reads: against
+  - say: low company
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.6.8e
+  verses: 6.8-10
+  title: Papavasi (malefics in the 12th from the Sun)
+  when:
+    all:
+    - occupants:
+        of: *id002
+        houses: [12]
+        from: Su
+    - occupants:
+        of: benefics_no_moon
+        houses: [12]
+        from: Su
+        mode: none
+  results:
+  - say: dishonest, harsh and abusive
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: learned in the scriptures but not virtuous
+    topics: [education, personality]
+    reads: mixed
+- id: pd.6.8f
+  verses: 6.8-10
+  title: Papobhayachari (malefics on both sides of the Sun)
+  when:
+    all:
+    - occupants:
+        of: *id002
+        houses: [2]
+        from: Su
+    - occupants:
+        of: *id002
+        houses: [12]
+        from: Su
+    - occupants:
+        of: benefics_no_moon
+        houses: [2, 12]
+        from: Su
+        mode: none
+  results:
+  - say: distress from public dishonour
+    topics: [fame, wellbeing]
+    reads: against
+  - say: without wealth or fortune
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.6.11a
+  verses: '6.11'
+  title: Subhakartari yoga
+  when:
+    yoga: {id: shubha_kartari_lagna}
+  results:
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: fearless and healthy; no enemies
+    topics: [personality, health, disputes]
+    reads: favours
+- id: pd.6.11b
+  verses: '6.11'
+  title: Papakartari yoga
+  when:
+    yoga: {id: papa_kartari_lagna}
+  results:
+  - say: miserable
+    topics: [wellbeing]
+    reads: against
+  - say: bereft of spouse and children
+    topics: [marriage, children]
+    reads: against
+    handling: sensitive
+  - say: defective limbs and short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+- id: pd.6.12
+  verses: '6.12'
+  title: Amala yoga
+  when:
+    yoga: {id: amala}
+  results:
+  - say: virtuous and religious
+    topics: [personality, spiritual]
+    reads: favours
+  - say: happy and fortunate
+    topics: [wellbeing, accumulated_wealth]
+    reads: favours
+  - say: honoured by those in power
+    topics: [career]
+    reads: favours
+  - say: amiable and always smiling
+    topics: [personality]
+    reads: favours
+- id: pd.6.14a
+  verses: 6.14-15
+  title: 'Mahabhagya yoga (a man''s chart: day birth, Lagna, Sun and Moon in odd signs)'
+  when:
+    all:
+    - day_birth: {}
+    - in_sign:
+        point: La
+        signs: [0, 2, 4, 6, 8, 10]
+    - in_sign:
+        point: Su
+        signs: [0, 2, 4, 6, 8, 10]
+    - in_sign:
+        point: Mo
+        signs: [0, 2, 4, 6, 8, 10]
+  results:
+  - say: widely popular, generous and of high repute; rises to rule (for a man's chart)
+    topics: [fame, career]
+    reads: favours
+    handling: sensitive
+  - say: a life of 80 years
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  notes: 'The yoga depends on the native''s sex, which the engine does not know: astrologer''s view only.'
+- id: pd.6.14b
+  verses: 6.14-15
+  title: 'Mahabhagya yoga (a woman''s chart: night birth, Lagna, Sun and Moon in even signs)'
+  when:
+    all:
+    - day_birth: {is: false}
+    - in_sign:
+        point: La
+        signs: [1, 3, 5, 7, 9, 11]
+    - in_sign:
+        point: Su
+        signs: [1, 3, 5, 7, 9, 11]
+    - in_sign:
+        point: Mo
+        signs: [1, 3, 5, 7, 9, 11]
+  results:
+  - say: exceedingly fortunate, of sweet manners (for a woman's chart)
+    topics: [accumulated_wealth, personality]
+    reads: favours
+    handling: sensitive
+  notes: 'The yoga depends on the native''s sex, which the engine does not know: astrologer''s view only.'
+- id: pd.6.16
+  verses: '6.16'
+  title: Kesari (Gajakesari) yoga
+  when:
+    yoga: {id: gajakesari}
+  results:
+  - say: destroys enemies like a lion
+    topics: [disputes]
+    reads: favours
+  - say: speaks to assemblies with wisdom
+    topics: [personality]
+    reads: favours
+  - say: passionate
+    topics: [personality]
+    reads: mixed
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: high repute and intelligence; achieves by own valour
+    topics: [fame, personality]
+    reads: favours
+- id: pd.6.17
+  verses: '6.17'
+  title: Sakata yoga
+  when:
+    yoga: {id: shakata}
+  results:
+  - say: luck that rises and fades by turns
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  - say: little fame; an ordinary life
+    topics: [fame]
+    reads: against
+- id: pd.6.18a
+  verses: '6.18'
+  title: Varishta yoga (the Moon in the 3/6/9/12 from the Sun)
+  when:
+    in_house:
+      planet: Mo
+      houses: [3, 6, 9, 12]
+      from: Su
+  results:
+  - say: wealth, vehicles and fame
+    topics: [accumulated_wealth, vehicles, fame]
+    reads: favours
+  - say: happiness, knowledge, modesty and generosity
+    topics: [wellbeing, education, personality]
+    reads: favours
+  notes: Kapoor's text gives only the effects; the definition (the Moon in an apoklima, panapara or kendra from the Sun) is
+    the usual reading of the verse.
+- id: pd.6.18b
+  verses: '6.18'
+  title: Sama yoga (the Moon in the 2/5/8/11 from the Sun)
+  when:
+    in_house:
+      planet: Mo
+      houses: [2, 5, 8, 11]
+      from: Su
+  results:
+  - say: moderate wealth, comfort and fame
+    topics: [accumulated_wealth, fame]
+    reads: mixed
+  notes: Kapoor's text gives only the effects; the definition (the Moon in an apoklima, panapara or kendra from the Sun) is
+    the usual reading of the verse.
+- id: pd.6.18c
+  verses: '6.18'
+  title: Adhama yoga (the Moon in the 1/4/7/10 from the Sun)
+  when:
+    in_house:
+      planet: Mo
+      houses: [1, 4, 7, 10]
+      from: Su
+  results:
+  - say: little wealth, comfort or fame
+    topics: [accumulated_wealth, fame]
+    reads: against
+  notes: Kapoor's text gives only the effects; the definition (the Moon in an apoklima, panapara or kendra from the Sun) is
+    the usual reading of the verse.
+- id: pd.6.19a
+  verses: 6.19-20
+  title: Vasumati yoga
+  when:
+    yoga: {id: vasumati}
+  results:
+  - say: stays at home
+    topics: [travel]
+    reads: mixed
+  - say: very wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.6.19b
+  verses: 6.19-20
+  title: Amala yoga (benefics in the 10th from the Lagna or Moon)
+  when:
+    any:
+    - occupants:
+        of: benefics
+        houses: [10]
+    - occupants:
+        of: benefics
+        houses: [10]
+        from: Mo
+  results:
+  - say: lands and wealth
+    topics: [property, accumulated_wealth]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: famous, prosperous and wise
+    topics: [fame, personality]
+    reads: favours
+- id: pd.6.19c
+  verses: 6.19-20
+  title: Pushkala yoga
+  when:
+    all:
+    - joined:
+        planet: lord:1
+        by: ['dispositor:Mo']
+    - in_house:
+        planet: lord:1
+        houses: [1, 4, 7, 10]
+    - aspected: {point: 'house:1', by: grahas7}
+  results:
+  - say: revered by those in power; renowned and wealthy
+    topics: [career, fame, accumulated_wealth]
+    reads: favours
+  - say: fine clothes and ornaments; fortunate
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: leads many; high status
+    topics: [career]
+    reads: favours
+  notes: The great-friend alternative and the strength of the aspecting planet are not checked; when the Lagna and Moon lords
+    are one planet the card needs it in a kendra.
+- id: pd.6.21a
+  verses: 6.21-22
+  title: Subhamala yoga (benefics in the 5th, 6th and 7th)
+  when:
+    all:
+    - occupants:
+        of: benefics
+        houses: [5]
+    - occupants:
+        of: benefics
+        houses: [6]
+    - occupants:
+        of: benefics
+        houses: [7]
+  results:
+  - say: an administrator revered by those in power
+    topics: [career]
+    reads: favours
+  - say: enjoys life; generous and helpful; devoted to kin
+    topics: [wellbeing, personality]
+    reads: favours
+  - say: brave; a virtuous spouse and children
+    topics: [personality, marriage, children]
+    reads: favours
+- id: pd.6.21b
+  verses: 6.21-23
+  title: Asubhamala yoga (malefics in the 6th, 8th and 12th)
+  when:
+    all:
+    - occupants:
+        of: malefics7
+        houses: [6]
+    - occupants:
+        of: malefics7
+        houses: [8]
+    - occupants:
+        of: malefics7
+        houses: [12]
+  results:
+  - say: wayward and unhappy
+    topics: [personality, wellbeing]
+    reads: against
+  - say: cruel, timid and ungrateful
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: unpopular and quarrelsome
+    topics: [fame, disputes]
+    reads: against
+- id: pd.6.21c
+  verses: 6.21-24
+  title: Lakshmi yoga (Venus and the 9th lord exalted or own in kendras or trines)
+  when:
+    all:
+    - dignity:
+        planet: Ve
+        in: *id001
+    - dignity:
+        planet: lord:9
+        in: *id001
+    - in_house:
+        planets: [Ve, 'lord:9']
+        houses: &id003 [1, 4, 5, 7, 9, 10]
+  results:
+  - say: a noble spouse
+    topics: [marriage]
+    reads: favours
+  - say: brilliant; protects his people
+    topics: [personality]
+    reads: favours
+  - say: very wealthy; fine vehicles
+    topics: [accumulated_wealth, vehicles]
+    reads: favours
+  - say: good health
+    topics: [health]
+    reads: favours
+  - say: generous; a capable, popular leader
+    topics: [career]
+    reads: favours
+- id: pd.6.21d
+  verses: 6.21-25
+  title: Gauri yoga (the Moon exalted or own in a kendra or trine aspected by Jupiter)
+  when:
+    all:
+    - dignity:
+        planet: Mo
+        in: *id001
+    - in_house:
+        planet: Mo
+        houses: *id003
+    - aspected:
+        point: Mo
+        by: [Ju]
+  results:
+  - say: handsome; a friend of those in power
+    topics: [personality, career]
+    reads: favours
+  - say: good qualities; children; an illustrious family
+    topics: [personality, children, fame]
+    reads: favours
+  - say: praised for success
+    topics: [fame]
+    reads: favours
+- id: pd.6.26
+  verses: 6.26-27
+  title: Saraswati yoga
+  when:
+    yoga: {id: saraswati}
+  results:
+  - say: learned, eloquent and skilled in many arts
+    topics: [education]
+    reads: favours
+  - say: wealth, fame and a good family life
+    topics: [accumulated_wealth, fame, marriage]
+    reads: favours
+  notes: Kapoor's effects for this verse are cut in the printed text; the results follow the yoga's usual reading of verse
+    27.
+- id: pd.6.28a
+  verses: 6.28-31
+  title: Srikantha yoga
+  when:
+    all:
+    - in_house:
+        planets: ['lord:1', Su, Mo]
+        houses: *id003
+    - dignity:
+        planet: lord:1
+        in: &id004 [exalted, own, moolatrikona, friend]
+    - dignity:
+        planet: Su
+        in: *id004
+    - dignity:
+        planet: Mo
+        in: *id004
+  results:
+  - say: devoted to Shiva; rigorous in rites
+    topics: [spiritual]
+    reads: favours
+  - say: liberal; a friend of the virtuous; tolerant of other faiths
+    topics: [personality]
+    reads: favours
+  - say: influential
+    topics: [fame]
+    reads: favours
+- id: pd.6.28b
+  verses: 6.28-31
+  title: Srinatha yoga
+  when:
+    all:
+    - in_house:
+        planets: [Ve, 'lord:9', Me]
+        houses: *id003
+    - dignity:
+        planet: Ve
+        in: *id004
+    - dignity:
+        planet: lord:9
+        in: *id004
+    - dignity:
+        planet: Me
+        in: *id004
+  results:
+  - say: wealthy, splendid and soft-spoken
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: devoted to Vishnu
+    topics: [spiritual]
+    reads: favours
+  - say: handsome, respected and pleasant company
+    topics: [personality, fame]
+    reads: favours
+- id: pd.6.28c
+  verses: 6.28-31
+  title: Virinchi yoga
+  when:
+    all:
+    - in_house:
+        planets: [Ju, 'lord:5', Sa]
+        houses: *id003
+    - dignity:
+        planet: Ju
+        in: *id004
+    - dignity:
+        planet: lord:5
+        in: *id004
+    - dignity:
+        planet: Sa
+        in: *id004
+  results:
+  - say: very intelligent; absorbed in spiritual knowledge
+    topics: [personality, spiritual]
+    reads: favours
+  - say: many distinguished students
+    topics: [education, fame]
+    reads: favours
+  - say: wealth, a spouse and children
+    topics: [accumulated_wealth, marriage, children]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.6.32a
+  verses: 6.32-34
+  title: Maha (parivartana) yoga
+  when:
+    yoga: {id: maha_parivartana}
+  results:
+  - say: prosperity, fine clothes and ornaments
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: honoured with authority by those in power
+    topics: [career]
+    reads: favours
+  - say: children, wealth and vehicles
+    topics: [children, accumulated_wealth, vehicles]
+    reads: favours
+- id: pd.6.32b
+  verses: 6.32-33
+  title: Kahala (parivartana) yoga
+  when:
+    yoga: {id: khala_parivartana}
+  results:
+  - say: sometimes haughty, sometimes sweet
+    topics: [personality]
+    reads: mixed
+  - say: prosperity alternating with want
+    topics: [accumulated_wealth]
+    reads: mixed
+- id: pd.6.32c
+  verses: 6.32-33
+  title: Dainya (parivartana) yoga
+  when:
+    yoga: {id: dainya_parivartana}
+  results:
+  - say: foolish; reviles others
+    topics: [personality]
+    reads: against
+  - say: troubled by enemies; harsh speech; unsteady mind
+    topics: [disputes, personality]
+    reads: against
+  - say: obstacles in all ventures
+    topics: [career]
+    reads: against
+  - say: wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.6.35
+  verses: 6.35-36
+  title: Kahala yoga (the Lagna lord's dispositor exalted or own in a kendra or trine)
+  when:
+    all:
+    - dignity:
+        planet: dispositor:lord:1
+        in: *id001
+    - in_house:
+        planet: dispositor:lord:1
+        houses: *id003
+  results:
+  - say: prosperous, noble, benevolent and kind
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: very popular
+    topics: [fame]
+    reads: favours
+- id: pd.6.36
+  verses: '6.36'
+  title: Parvata yoga
+  when:
+    yoga: {id: parvata}
+  results:
+  - say: always wealthy and happy
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+  - say: does lasting public good
+    topics: [personality, fame]
+    reads: favours
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.6.37a
+  verses: 6.37-38
+  title: Raja yoga (9th and 10th lords together in a good house)
+  when:
+    all:
+    - joined:
+        planet: lord:9
+        by: ['lord:10']
+    - in_house:
+        planet: lord:9
+        houses: &id005 [1, 2, 4, 5, 7, 9, 10, 11]
+  results:
+  - say: rises to rule or its equal, with honours
+    topics: [career, fame]
+    reads: favours
+- id: pd.6.37b
+  verses: 6.37-38
+  title: Shankha yoga (a kendra lord and a trine lord together in a good house)
+  when:
+    any:
+    - all:
+      - joined:
+          planet: lord:1
+          by: ['lord:5', 'lord:9']
+      - in_house:
+          planet: lord:1
+          houses: *id005
+    - all:
+      - joined:
+          planet: lord:4
+          by: ['lord:5', 'lord:9']
+      - in_house:
+          planet: lord:4
+          houses: *id005
+    - all:
+      - joined:
+          planet: lord:7
+          by: ['lord:5', 'lord:9']
+      - in_house:
+          planet: lord:7
+          houses: *id005
+    - all:
+      - joined:
+          planet: lord:10
+          by: ['lord:5', 'lord:9']
+      - in_house:
+          planet: lord:10
+          houses: *id005
+  results:
+  - say: every comfort and pleasure
+    topics: [wellbeing]
+    reads: favours
+- id: pd.6.39a
+  verses: 6.39-41
+  title: Vallaki (Veena), seven signs
+  when:
+    yoga: {id: vallaki}
+  results:
+  - say: fond of dance, song and music
+    topics: [personality]
+    reads: favours
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.6.39b
+  verses: 6.39-41
+  title: Dama, six signs
+  when:
+    yoga: {id: damini}
+  results:
+  - say: generous; a leader and benefactor
+    topics: [personality, career]
+    reads: favours
+- id: pd.6.39c
+  verses: 6.39-41
+  title: Pasha, five signs
+  when:
+    yoga: {id: pasha}
+  results:
+  - say: enjoys life; wealthy, of good conduct, with relatives
+    topics: [wellbeing, accumulated_wealth, personality]
+    reads: favours
+- id: pd.6.39d
+  verses: 6.39-41
+  title: Kedara, four signs
+  when:
+    yoga: {id: kedara}
+  results:
+  - say: wealth and farmland
+    topics: [accumulated_wealth, property]
+    reads: favours
+- id: pd.6.39e
+  verses: 6.39-41
+  title: Shoola, three signs
+  when:
+    yoga: {id: shoola}
+  results:
+  - say: wrathful and violent
+    topics: [personality]
+    reads: against
+  - say: poor
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.6.39f
+  verses: 6.39-41
+  title: Yuga, two signs
+  when:
+    yoga: {id: yuga}
+  results:
+  - say: unorthodox and without wealth
+    topics: [spiritual, accumulated_wealth]
+    reads: against
+- id: pd.6.39g
+  verses: 6.39-41
+  title: Gola, one sign
+  when:
+    yoga: {id: gola}
+  results:
+  - say: idle and without wealth; low company
+    topics: [personality, accumulated_wealth]
+    reads: against
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+- id: pd.6.42
+  verses: 6.42-43
+  title: Adhi yoga (benefics in the 6th, 7th and 8th from the Lagna or the Moon)
+  when:
+    any:
+    - yoga: {id: adhi}
+    - all:
+      - occupants:
+          of: benefics_no_moon
+          houses: [6, 7, 8]
+          mode: all
+  results:
+  - say: a commander, minister or ruler
+    topics: [career]
+    reads: favours
+  - say: renowned, prosperous and wealthy
+    topics: [fame, accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: many kin; victorious over enemies
+    topics: [wellbeing, disputes]
+    reads: favours
+- id: pd.6.44a
+  verses: 6.44-56
+  title: Chamara yoga (the 1st with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [1]
+      - aspected: {point: 'house:1', by: benefics}
+    - dignity:
+        planet: lord:1
+        in: *id001
+    - in_house:
+        planet: lord:1
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:1'}
+  results:
+  - say: prosperity growing like the waxing Moon
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: well behaved, wealthy, renowned; a leader
+    topics: [personality, fame, career]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.6.44b
+  verses: 6.44-56
+  title: Dhenu yoga (the 2nd with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [2]
+      - aspected: {point: 'house:2', by: benefics}
+    - dignity:
+        planet: lord:2
+        in: *id001
+    - in_house:
+        planet: lord:2
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:2'}
+  results:
+  - say: gold, wealth, grain and gems
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: great standing
+    topics: [career]
+    reads: favours
+- id: pd.6.44c
+  verses: 6.44-56
+  title: Shaurya yoga (the 3rd with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [3]
+      - aspected: {point: 'house:3', by: benefics}
+    - dignity:
+        planet: lord:3
+        in: *id001
+    - in_house:
+        planet: lord:3
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:3'}
+  results:
+  - say: devoted, brave and glorious younger siblings
+    topics: [siblings]
+    reads: favours
+  - say: loved by all and very renowned; engaged in public affairs
+    topics: [fame, career]
+    reads: favours
+- id: pd.6.44d
+  verses: 6.44-56
+  title: Jaladhi yoga (the 4th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [4]
+      - aspected: {point: 'house:4', by: benefics}
+    - dignity:
+        planet: lord:4
+        in: *id001
+    - in_house:
+        planet: lord:4
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:4'}
+  results:
+  - say: cattle, grain and a fine house
+    topics: [property, accumulated_wealth]
+    reads: favours
+  - say: an excellent spouse; gems and clothes
+    topics: [marriage, accumulated_wealth]
+    reads: favours
+  - say: lasting happiness; respected status
+    topics: [wellbeing, fame]
+    reads: favours
+  - say: public works
+    topics: [spiritual]
+    reads: favours
+- id: pd.6.44e
+  verses: 6.44-56
+  title: Chhatra yoga (the 5th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [5]
+      - aspected: {point: 'house:5', by: benefics}
+    - dignity:
+        planet: lord:5
+        in: *id001
+    - in_house:
+        planet: lord:5
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:5'}
+  results:
+  - say: a happy family life; happiness from children
+    topics: [wellbeing, children]
+    reads: favours
+  - say: wealthy, renowned and eloquent
+    topics: [accumulated_wealth, fame]
+    reads: favours
+  - say: a sharp mind; a minister
+    topics: [personality, career]
+    reads: favours
+- id: pd.6.44f
+  verses: 6.44-56
+  title: Astra yoga (the 6th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [6]
+      - aspected: {point: 'house:6', by: benefics}
+    - dignity:
+        planet: lord:6
+        in: *id001
+    - in_house:
+        planet: lord:6
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:6'}
+  results:
+  - say: conquers powerful enemies
+    topics: [disputes]
+    reads: favours
+  - say: harsh, arrogant and quarrelsome
+    topics: [personality]
+    reads: against
+  - say: a strong but scarred body
+    topics: [health]
+    reads: mixed
+    handling: check_only
+- id: pd.6.44g
+  verses: 6.44-56
+  title: Kama yoga (the 7th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [7]
+      - aspected: {point: 'house:7', by: benefics}
+    - dignity:
+        planet: lord:7
+        in: *id001
+    - in_house:
+        planet: lord:7
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:7'}
+  results:
+  - say: faithful in marriage
+    topics: [marriage]
+    reads: favours
+  - say: surpasses the father; very prosperous
+    topics: [father, accumulated_wealth]
+    reads: favours
+- id: pd.6.44h
+  verses: 6.44-56
+  title: Asura yoga (the 8th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [8]
+      - aspected: {point: 'house:8', by: benefics}
+    - dignity:
+        planet: lord:8
+        in: *id001
+    - in_house:
+        planet: lord:8
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:8'}
+  results:
+  - say: hinders others; a gossip
+    topics: [personality]
+    reads: against
+  - say: selfish and poor
+    topics: [personality, accumulated_wealth]
+    reads: against
+  - say: mean deeds and their consequences
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  notes: Kapoor names the 8th-house yoga Astra again; we call it Asura, as the Sanskrit does.
+- id: pd.6.44i
+  verses: 6.44-56
+  title: Bhagya yoga (the 9th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [9]
+      - aspected: {point: 'house:9', by: benefics}
+    - dignity:
+        planet: lord:9
+        in: *id001
+    - in_house:
+        planet: lord:9
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:9'}
+  results:
+  - say: fine vehicles and honours
+    topics: [vehicles, fame]
+    reads: favours
+  - say: always wealthy; righteous and devout
+    topics: [accumulated_wealth, spiritual]
+    reads: favours
+  - say: makes the family illustrious
+    topics: [fame]
+    reads: favours
+- id: pd.6.44j
+  verses: 6.44-56
+  title: Khyati yoga (the 10th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [10]
+      - aspected: {point: 'house:10', by: benefics}
+    - dignity:
+        planet: lord:10
+        in: *id001
+    - in_house:
+        planet: lord:10
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:10'}
+  results:
+  - say: a just ruler
+    topics: [career]
+    reads: favours
+  - say: children, friends and a spouse
+    topics: [children, wellbeing, marriage]
+    reads: favours
+  - say: very wealthy, prosperous and famous
+    topics: [accumulated_wealth, fame]
+    reads: favours
+- id: pd.6.44k
+  verses: 6.44-56
+  title: Parijata yoga (the 11th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [11]
+      - aspected: {point: 'house:11', by: benefics}
+    - dignity:
+        planet: lord:11
+        in: *id001
+    - in_house:
+        planet: lord:11
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:11'}
+  results:
+  - say: always celebrating
+    topics: [wellbeing]
+    reads: favours
+  - say: rises to rule; much stored wealth
+    topics: [career, accumulated_wealth]
+    reads: favours
+  - say: a large family; learned; auspicious works
+    topics: [wellbeing, education, spiritual]
+    reads: favours
+- id: pd.6.44l
+  verses: 6.44-56
+  title: Musala yoga (the 12th with or aspected by a benefic, its lord exalted or own in a good house, not combust)
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses: [12]
+      - aspected: {point: 'house:12', by: benefics}
+    - dignity:
+        planet: lord:12
+        in: *id001
+    - in_house:
+        planet: lord:12
+        houses: *id005
+    - not:
+        combust: {planet: 'lord:12'}
+  results:
+  - say: wealth gathered with difficulty and unstable
+    topics: [accumulated_wealth]
+    reads: against
+  - say: humiliation
+    topics: [fame]
+    reads: against
+  - say: spends only on proper things
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: dull and unsteady mind
+    topics: [personality]
+    reads: against
+- id: pd.6.57a
+  verses: 6.57-69
+  title: Ava yoga (lord of the 1st in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:1
+      houses: [6, 8, 12]
+  results:
+  - say: of no significance; unsteady position
+    topics: [fame, career]
+    reads: against
+  - say: very poor
+    topics: [accumulated_wealth]
+    reads: against
+  - say: short life and deformity
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: humiliation; bad company and conduct
+    topics: [fame, personality]
+    reads: against
+    handling: sensitive
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57b
+  verses: 6.57-69
+  title: Nisswa yoga (lord of the 2nd in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:2
+      houses: [6, 8, 12]
+  results:
+  - say: harsh speech
+    topics: [personality]
+    reads: against
+  - say: the spouse does not bear children
+    topics: [children]
+    reads: against
+    handling: sensitive
+  - say: ill-formed teeth and eyes
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: lacks intelligence, learning and power; wealth taken by enemies
+    topics: [education, accumulated_wealth]
+    reads: against
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57c
+  verses: 6.57-69
+  title: Mriti yoga (lord of the 3rd in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:3
+      houses: [6, 8, 12]
+  results:
+  - say: defeated by enemies
+    topics: [disputes]
+    reads: against
+  - say: without siblings, strength or wealth
+    topics: [siblings, accumulated_wealth]
+    reads: against
+  - say: excitable; unseemly deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57d
+  verses: 6.57-69
+  title: Kuhu yoga (lord of the 4th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:4
+      houses: [6, 8, 12]
+  results:
+  - say: without mother, vehicles, friends, comfort or home
+    topics: [mother, vehicles, wellbeing, property]
+    reads: against
+  - say: unemployed
+    topics: [career]
+    reads: against
+  - say: low liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57e
+  verses: 6.57-69
+  title: Pamara yoga (lord of the 5th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:5
+      houses: [6, 8, 12]
+  results:
+  - say: a miserable living; untruthful and deceitful
+    topics: [wellbeing, personality]
+    reads: against
+    handling: sensitive
+  - say: loss of children or none
+    topics: [children]
+    reads: against
+    handling: check_only
+  - say: no faith; a glutton
+    topics: [spiritual, personality]
+    reads: against
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57g
+  verses: 6.57-69
+  title: Dushkriti yoga (lord of the 7th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:7
+      houses: [6, 8, 12]
+  results:
+  - say: loss of the spouse
+    topics: [marriage]
+    reads: against
+    handling: check_only
+  - say: liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: venereal disease
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: punished by authority; hated by relatives; unhappy
+    topics: [disputes, wellbeing]
+    reads: against
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57i
+  verses: 6.57-69
+  title: Nirbhagya yoga (lord of the 9th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:9
+      houses: [6, 8, 12]
+  results:
+  - say: loses ancestral property
+    topics: [property, father]
+    reads: against
+  - say: disrespects elders; irreligious
+    topics: [personality, spiritual]
+    reads: against
+  - say: poor and miserable
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57j
+  verses: 6.57-69
+  title: Duryoga yoga (lord of the 10th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:10
+      houses: [6, 8, 12]
+  results:
+  - say: efforts bear no fruit; of no importance
+    topics: [career]
+    reads: against
+  - say: selfish; a traitor
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: lives away from home
+    topics: [foreign]
+    reads: mixed
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.57k
+  verses: 6.57-69
+  title: Daridra yoga (lord of the 11th in the 6th, 8th or 12th)
+  when:
+    in_house:
+      planet: lord:11
+      houses: [6, 8, 12]
+  results:
+  - say: constant debts; works like a menial
+    topics: [accumulated_wealth, career]
+    reads: against
+  - say: ailments of the ear
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: lacks good siblings; harsh speech
+    topics: [siblings, personality]
+    reads: against
+  - say: cruelty and wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  notes: Verse 57 also forms the yoga when the house is occupied or aspected by malefics; only the lord's placement is used
+    here.
+- id: pd.6.63
+  verses: '6.63'
+  title: Harsha yoga
+  when:
+    yoga: {id: harsha}
+  results:
+  - say: happiness, fortune and a strong constitution
+    topics: [wellbeing, accumulated_wealth, health]
+    reads: favours
+  - say: conquers enemies; shuns wrongdoing
+    topics: [disputes, personality]
+    reads: favours
+  - say: wealthy, famous, with friends and children
+    topics: [accumulated_wealth, fame, children]
+    reads: favours
+- id: pd.6.65
+  verses: '6.65'
+  title: Sarala yoga
+  when:
+    yoga: {id: sarala}
+  results:
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: resolute, fearless, prosperous and learned
+    topics: [personality, accumulated_wealth, education]
+    reads: favours
+  - say: children and wealth; success; victory over enemies
+    topics: [children, career, disputes]
+    reads: favours
+  - say: a great celebrity
+    topics: [fame]
+    reads: favours
+- id: pd.6.69
+  verses: '6.69'
+  title: Vimala yoga
+  when:
+    yoga: {id: vimala}
+  results:
+  - say: frugal and clever at saving
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: good conduct; happy and independent
+    topics: [personality, wellbeing]
+    reads: favours
+  - say: a respectable profession; known for good qualities
+    topics: [career, fame]
+    reads: favours
+- id: pd.6.70
+  verses: '6.70'
+  title: Lords of the 6th, 8th and 12th weak in those houses, lords of the 1st, 4th, 9th and 10th strong in kendras or trines
+  when:
+    all:
+    - in_house:
+        planets: ['lord:6', 'lord:8', 'lord:12']
+        houses: [6, 8, 12]
+    - in_house:
+        planets: ['lord:1', 'lord:4', 'lord:9', 'lord:10']
+        houses: *id003
+    - strong: {planet: 'lord:1'}
+    - strong: {planet: 'lord:10'}
+  results:
+  - say: rises to rule; fortunate, wealthy, happy and virtuous
+    topics: [career, accumulated_wealth, wellbeing, personality]
+    reads: favours
+- id: pd.6.70b
+  verses: '6.70'
+  title: Duryoga (lords of the 6th, 8th and 12th in kendras or trines, lords of the 1st, 4th, 9th and 10th in the 6th, 8th
+    or 12th)
+  when:
+    all:
+    - in_house:
+        planets: ['lord:6', 'lord:8', 'lord:12']
+        houses: *id003
+    - in_house:
+        planets: ['lord:1', 'lord:4', 'lord:9', 'lord:10']
+        houses: [6, 8, 12]
+  results:
+  - say: misfortune in the matters of the good houses
+    topics: [wellbeing, career]
+    reads: against

@@ -1,0 +1,500 @@
+# Phaladeepika, chapter 7: Raja yogas. Kapoor's translation; our wording. "King" is read
+# as high standing and authority. The verses that depend on birth in a ruling family
+# are read for anyone, with the lesser result. A bright Moon is the engine's benefic Moon.
+# Not carried over (open, DECISIONS #27): 2 (absence of every Duryoga), 12, 16, 19 and
+# 23 (Vargas and Navamsas of friends and great friends), 20a and 21a (friendship between
+# specific planets as the condition).
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "Raja yogas (ch. 7)", editions: {kapoor: 0}}
+status: draft
+cards:
+- id: pd.7.1a
+  verses: 7.1-2
+  title: Three or four planets exalted or own in kendras
+  when:
+    count_planets:
+      houses: &id001 [1, 4, 7, 10]
+      dignities: &id002 [exalted, own, moolatrikona]
+      min: 3
+      max: 4
+  results:
+  - say: high standing and wide renown, like a ruler
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.1b
+  verses: '7.1'
+  title: Five or more planets exalted or own in kendras
+  when:
+    count_planets:
+      houses: *id001
+      dignities: *id002
+      min: 5
+  results:
+  - say: rises to rule even from an ordinary family
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.3a
+  verses: '7.3'
+  title: One or two retrograde planets, not combust and not in the 6th, 8th or 12th
+  when:
+    count_planets:
+      retrograde: true
+      not_combust: true
+      not_houses: [6, 8, 12]
+      min: 1
+      max: 2
+  results:
+  - say: standing like a ruler's
+    topics: [career]
+    reads: favours
+  notes: Read as retrograde planets (the nodes not counted); the verse adds bright rays.
+- id: pd.7.3b
+  verses: '7.3'
+  title: Three or more retrograde planets, not combust and not in the 6th, 8th or 12th
+  when:
+    count_planets:
+      retrograde: true
+      not_combust: true
+      not_houses: [6, 8, 12]
+      min: 3
+  results: &id003
+  - say: rises to rule; high standing and renown
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.4
+  verses: '7.4'
+  title: Two or more planets with directional strength
+  when:
+    count_planets: {digbala: true, min: 2}
+  results:
+  - say: victorious everywhere
+    topics: [disputes, career]
+    reads: favours
+  notes: The verse speaks of one born in a ruling family; read here for anyone. Directional strength is taken by whole sign.
+- id: pd.7.5
+  verses: '7.5'
+  title: Lagna and Moon vargottama, the Lagna aspected by four planets other than the Moon
+  when:
+    all:
+    - vargottama: {point: La}
+    - vargottama: {point: Mo}
+    - aspected_count:
+        point: house:1
+        min: 4
+        exclude: [Mo]
+  results:
+  - say: rises to rule even from humble origins
+    topics: [career]
+    reads: favours
+- id: pd.7.6
+  verses: '7.6'
+  title: Lagna lord vargottama in a kendra or trine
+  when:
+    all:
+    - vargottama: {point: 'lord:1'}
+    - in_house:
+        planet: lord:1
+        houses: [1, 4, 5, 7, 9, 10]
+  results: *id003
+- id: pd.7.7a
+  verses: '7.7'
+  title: A bright Moon aspected by a planet in its own or exaltation sign
+  when:
+    all:
+    - &id004
+      nature: {planet: Mo, is: benefic}
+    - count_planets:
+        aspects: Mo
+        dignities: *id002
+  results: *id003
+- id: pd.7.7b
+  verses: '7.7'
+  title: A bright Moon in a kendra other than the Lagna
+  when:
+    all:
+    - *id004
+    - in_house:
+        planet: Mo
+        houses: [4, 7, 10]
+  results: *id003
+- id: pd.7.8a
+  verses: '7.8'
+  title: Venus in Ashvini in the Lagna aspected by three planets
+  when:
+    all:
+    - in_nakshatra:
+        point: Ve
+        nakshatras: [0]
+    - in_house:
+        planet: Ve
+        houses: [1]
+    - aspected_count: {point: Ve, min: 3}
+  results:
+  - say: powerful; overcomes enemies; rises to rule
+    topics: [career, disputes]
+    reads: favours
+- id: pd.7.8b
+  verses: '7.8'
+  title: A strong Lagna lord in the 2nd with Venus, not debilitated nor in an enemy's sign
+  when:
+    all:
+    - strong: {planet: 'lord:1'}
+    - in_house:
+        planets: ['lord:1', Ve]
+        houses: [2]
+    - not:
+        dignity:
+          planet: lord:1
+          in: [debilitated, enemy]
+  results: *id003
+- id: pd.7.9a
+  verses: '7.9'
+  title: Mars rising in Aries or Sagittarius aspected by a friend
+  when:
+    all:
+    - in_house:
+        planet: Ma
+        houses: [1]
+    - in_sign:
+        point: Ma
+        signs: [0, 8]
+    - aspected:
+        point: Ma
+        by: [Su, Mo, Ju]
+  results: *id003
+- id: pd.7.9b
+  verses: '7.9'
+  title: 9th lord in the 10th and 10th lord in the 9th
+  when:
+    related:
+      a: lord:9
+      b: lord:10
+      types: [exchange]
+  results:
+  - say: rises to rule; praised by all
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.10
+  verses: '7.10'
+  title: Sun and Moon in Sagittarius, Saturn in the Lagna, Mars exalted
+  when:
+    all:
+    - in_sign:
+        point: Su
+        signs: [8]
+    - in_sign:
+        point: Mo
+        signs: [8]
+    - in_house:
+        planet: Sa
+        houses: [1]
+    - dignity:
+        planet: Ma
+        in: [exalted]
+  results:
+  - say: very brave; feared by opponents; rises to rule
+    topics: [career, disputes]
+    reads: favours
+- id: pd.7.11
+  verses: '7.11'
+  title: A bright Moon in a Navamsa of the Sun, benefics in kendras
+  when:
+    all:
+    - *id004
+    - in_navamsa: {point: Mo, of: Su}
+    - occupants:
+        of: benefics_no_moon
+        houses: *id001
+  results: *id003
+  notes: The verse asks the benefics to be free of malefics; not checked.
+- id: pd.7.13
+  verses: '7.13'
+  title: Moon vargottama aspected by a planet, no malefic in the Lagna
+  when:
+    all:
+    - vargottama: {point: Mo}
+    - aspected_count: {point: Mo, min: 1}
+    - occupants:
+        of: malefics
+        houses: [1]
+        mode: none
+  results:
+  - say: great standing; a well-formed body
+    topics: [career, personality]
+    reads: favours
+  notes: The aspecting planet should be strong; not checked.
+- id: pd.7.14
+  verses: '7.14'
+  title: Jupiter, Mercury, Venus or the Moon in the 9th, not combust, with or aspected by another planet
+  when:
+    any:
+    - all:
+      - in_house:
+          planet: Ju
+          houses: [9]
+      - not:
+          combust: {planet: Ju}
+      - joined_or_aspected: {planet: Ju, by: grahas7}
+    - all:
+      - in_house:
+          planet: Me
+          houses: [9]
+      - not:
+          combust: {planet: Me}
+      - joined_or_aspected: {planet: Me, by: grahas7}
+    - all:
+      - in_house:
+          planet: Ve
+          houses: [9]
+      - not:
+          combust: {planet: Ve}
+      - joined_or_aspected: {planet: Ve, by: grahas7}
+    - all:
+      - in_house:
+          planet: Mo
+          houses: [9]
+      - not:
+          combust: {planet: Mo}
+      - joined_or_aspected: {planet: Mo, by: grahas7}
+  results:
+  - say: great standing; revered
+    topics: [career, fame]
+    reads: favours
+  notes: The verse asks for friendly planets; any planet is accepted here.
+- id: pd.7.15
+  verses: '7.15'
+  title: Jupiter and Venus in Pisces, Saturn exalted, a bright Moon aspected by Mars, the Sun rising in Aries
+  when:
+    all:
+    - in_sign:
+        point: Ju
+        signs: [11]
+    - in_sign:
+        point: Ve
+        signs: [11]
+    - dignity:
+        planet: Sa
+        in: [exalted]
+    - *id004
+    - aspected:
+        point: Mo
+        by: [Ma]
+    - in_house:
+        planet: Su
+        houses: [1]
+    - in_sign:
+        point: Su
+        signs: [0]
+  results:
+  - say: a ruler with great forces
+    topics: [career]
+    reads: favours
+- id: pd.7.17
+  verses: '7.17'
+  title: A bright Moon vargottama
+  when:
+    all:
+    - *id004
+    - vargottama: {point: Mo}
+  results:
+  - say: powerful and highly renowned
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.18
+  verses: '7.18'
+  title: Jupiter and the Moon in kendras aspected by Venus, no planet debilitated
+  when:
+    all:
+    - in_house:
+        planets: [Ju, Mo]
+        houses: *id001
+    - any:
+      - aspected:
+          point: Ju
+          by: [Ve]
+      - aspected:
+          point: Mo
+          by: [Ve]
+    - count_planets:
+        dignities: [debilitated]
+        min: 0
+        max: 0
+  results:
+  - say: unequalled fame
+    topics: [fame]
+    reads: favours
+- id: pd.7.20b
+  verses: '7.20'
+  title: Jupiter in the Lagna, not in Capricorn
+  when:
+    all:
+    - in_house:
+        planet: Ju
+        houses: [1]
+    - not:
+        in_sign:
+          point: Ju
+          signs: [9]
+  results: *id003
+- id: pd.7.20c
+  verses: '7.20'
+  title: A strong Lagna lord in a kendra
+  when:
+    all:
+    - strong: {planet: 'lord:1'}
+    - in_house:
+        planet: lord:1
+        houses: *id001
+  results: *id003
+- id: pd.7.20d
+  verses: '7.20'
+  title: A strong Mercury in a kendra aspected by Jupiter
+  when:
+    all:
+    - strong: {planet: Me}
+    - in_house:
+        planet: Me
+        houses: *id001
+    - aspected:
+        point: Me
+        by: [Ju]
+  results:
+  - say: influential; those in power follow his advice
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.21b
+  verses: '7.21'
+  title: The Sun in its own Navamsa and the Moon in its own sign
+  when:
+    all:
+    - in_navamsa: {point: Su, own: true}
+    - in_sign:
+        point: Mo
+        signs: [3]
+  results: *id003
+- id: pd.7.22a
+  verses: '7.22'
+  title: A bright Moon in Pisces aspected by a friend
+  when:
+    all:
+    - *id004
+    - in_sign:
+        point: Mo
+        signs: [11]
+    - aspected:
+        point: Mo
+        by: [Su, Me]
+  results:
+  - say: pre-eminent; delights the world
+    topics: [career, fame]
+    reads: favours
+- id: pd.7.22b
+  verses: '7.22'
+  title: A bright Moon exalted
+  when:
+    all:
+    - *id004
+    - dignity:
+        planet: Mo
+        in: [exalted]
+  results:
+  - say: generous, charitable and praiseworthy; high standing
+    topics: [personality, career, fame]
+    reads: favours
+- id: pd.7.24a
+  verses: '7.24'
+  title: Malefics in the 3rd, 6th and 11th from the Lagna, the Moon or the Lagna lord
+  when:
+    any:
+    - occupants:
+        of: malefics7
+        houses: [3, 6, 11]
+        from: La
+        mode: all
+    - occupants:
+        of: malefics7
+        houses: [3, 6, 11]
+        from: Mo
+        mode: all
+    - occupants:
+        of: malefics7
+        houses: [3, 6, 11]
+        from: lord:1
+        mode: all
+  results: *id003
+  notes: Read as every malefic among the seven planets in the 3rd, 6th or 11th.
+- id: pd.7.24b
+  verses: '7.24'
+  title: Mars and Mercury in the 2nd
+  when:
+    in_house:
+      planets: [Ma, Me]
+      houses: [2]
+  results: *id003
+- id: pd.7.24c
+  verses: '7.24'
+  title: Sun and Venus together in the 4th
+  when:
+    in_house:
+      planets: [Su, Ve]
+      houses: [4]
+  results: *id003
+- id: pd.7.24d
+  verses: '7.24'
+  title: Mars in the 10th, Saturn in the 11th, Jupiter in the Lagna
+  when:
+    all:
+    - in_house:
+        planet: Ma
+        houses: [10]
+    - in_house:
+        planet: Sa
+        houses: [11]
+    - in_house:
+        planet: Ju
+        houses: [1]
+  results: *id003
+- id: pd.7.25
+  verses: '7.25'
+  title: A lord of the 11th, 9th or 2nd in a kendra from the Moon, Jupiter lord of the 2nd, 5th or 11th
+  when:
+    all:
+    - any:
+      - in_house:
+          planet: lord:11
+          houses: *id001
+          from: Mo
+      - in_house:
+          planet: lord:9
+          houses: *id001
+          from: Mo
+      - in_house:
+          planet: lord:2
+          houses: *id001
+          from: Mo
+    - any:
+      - in_sign:
+          point: house:2
+          signs: [8, 11]
+      - in_sign:
+          point: house:5
+          signs: [8, 11]
+      - in_sign:
+          point: house:11
+          signs: [8, 11]
+  results:
+  - say: great standing and wealth
+    topics: [career, accumulated_wealth]
+    reads: favours
+- id: pd.7.26
+  verses: 7.26-30
+  title: Neecha Bhanga Raja yoga
+  when:
+    yoga: {id: neecha_bhanga}
+  results:
+  - say: rises to great standing; virtuous, powerful, famous and wealthy
+    topics: [career, fame, accumulated_wealth]
+    reads: favours
+  notes: The engine's Neecha Bhanga rule; verses 26-30 give five ways it is formed.
