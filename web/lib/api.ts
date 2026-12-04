@@ -332,15 +332,17 @@ export type ClassicalResult = {
   handling: "show" | "sensitive" | "check_only"; weight: number; cancelled_by: string | null;
 };
 export type ClassicalMatch = {
-  card: string; refs: Record<string, string>; lord: string; lord_of: number; in_house: number;
-  strength: "full" | "middling" | "little"; evidence: string[]; results: ClassicalResult[]; notes: string;
+  card: string; refs: Record<string, string>; title: string; book: string;
+  /** BPHS 24 cards only: the lord, its house and the house it is in. */
+  lord?: string; lord_of?: number; in_house?: number;
+  strength: "full" | "middling" | "little" | null; evidence: string[]; results: ClassicalResult[]; notes: string;
   /** The verse from the private corpus on this computer (Santhanam's English, Jha's Sanskrit). */
   verse: { translation: string; notes: string; sanskrit: string; label: string } | null;
 };
 export type Classical = {
   source: { text: string; section: string; editions: Record<string, number> }; status: string;
   principles: { id: string; say: string }[]; matches: ClassicalMatch[];
-  used: { card: string; say: string; weight: number }[];
+  used: { card: string; say: string; weight: number; topics: string[] }[];
   corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm: { endpoint: string };
 };
 export type ClassicalWriting = {
@@ -350,7 +352,8 @@ export type ClassicalWriting = {
 };
 export const classical = {
   cards: (birth: Birth, astrologer: boolean) => post<Classical>("/v1/classical", { birth, astrologer }),
-  write: (birth: Birth, signal?: AbortSignal) => post<ClassicalWriting>("/v1/classical/reading", { birth }, signal),
+  write: (birth: Birth, topic: string | null, signal?: AbortSignal) =>
+    post<ClassicalWriting & { empty: boolean }>("/v1/classical/reading", { birth, ...(topic ? { topic } : {}) }, signal),
 };
 
 // Transit verse cards (Phaladeepika ch. 26) for the transit moment, and the LLM write-up.

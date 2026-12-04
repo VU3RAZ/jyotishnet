@@ -105,14 +105,15 @@ def build_prompt(used: list[dict]) -> str:
     lines = ["Chart facts (for context only; do not add to them):"]
     seen = set()
     for u in used:
-        key = (u["lord"], u["lord_of"])
+        key = u.get("title") or (u["lord"], u["lord_of"])
         if key not in seen:
             seen.add(key)
-            lines.append(f"- {NAMES[u['lord']]} rules house {u['lord_of']} and is placed in house {u['in_house']}.")
+            lines.append(f"- {NAMES[u['lord']]} rules house {u['lord_of']} and is placed in house {u['in_house']}."
+                         if "lord" in u else f"- {u['title']}.")
     return "\n".join(lines + _statements(used, names))
 
 
-CARD = r"(?:bphs\.\d+\.\d+|pd\.\d+\.[A-Z][a-z]\.\d+)"
+CARD = r"(?:bphs\.\d+\.\d+[a-z]?|pd\.\d+\.(?:[A-Z][a-z]\.\d+|\d+[a-z]?))"
 CITE = re.compile(rf"\[({CARD}(?:\s*,\s*{CARD})*)\]")
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{4})\b")
 FORBIDDEN = re.compile(r"\b(death|die|dies|died|dying|lifespan|life span|longevity|illness|ill|disease|diseases|"

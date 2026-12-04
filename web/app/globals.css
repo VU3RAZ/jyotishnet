@@ -938,3 +938,5 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .transit-verses { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
 .classical-card.dormant { opacity: 0.7; }
 .acting.now, .acting.later { color: var(--leaf); }
+.classical-book > summary { cursor: pointer; font-weight: 600; margin: 0.4rem 0; }
+.classical-book > .classical-card { margin-bottom: 0.6rem; }

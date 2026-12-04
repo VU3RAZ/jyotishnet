@@ -188,10 +188,105 @@ def for_reading(matches: list[Match]) -> list[dict]:
     for m in matches:
         for r in m.results:
             if r.handling == "show" and r.cancelled_by is None and not technical & set(r.topics):
-                out.append({"card": m.card, "refs": m.refs, "say": r.say, "topics": r.topics,
-                            "reads": r.reads, "weight": r.weight, "lord": m.lord,
-                            "lord_of": m.lord_of, "in_house": m.in_house})
+                u = {"card": m.card, "refs": m.refs, "say": r.say, "topics": r.topics,
+                     "reads": r.reads, "weight": r.weight, "title": card_title(m)}
+                if isinstance(m, Match):
+                    u |= {"lord": m.lord, "lord_of": m.lord_of, "in_house": m.in_house}
+                out.append(u)
     return out
+
+
+# ------------------------------------------------------------- general cards (all chapters)
+#
+# A rule file with `format: general` holds cards whose condition is written in the yoga
+# condition language (yogas.evaluate: in_house, occupants, dignity, aspected, joined,
+# related, yoga, all / any / not, ...):
+#
+#   - id: bphs.13.5            book.chapter.verse, a letter for a second card of a verse
+#     verses: "5"              as printed in the first edition of source.editions
+#     title: Lord of the 2nd in a kendra with a benefic     our wording of the condition
+#     when: {...}              the condition
+#     unless: {...}            optional: the card does not hold when this holds
+#     strength_of: lord:2      optional: results weighed by this planet's strength
+#                              (full / half / a quarter, as BPHS 24.145-148); else full
+#     results: [{say, topics, reads, handling, if, unless}]   as the bhavesha cards
+#
+# The file's `kind` says what it is matched against: chart (the birth chart; default),
+# transit or period (other modules).
+
+@dataclass
+class CardMatch:
+    card: str
+    refs: dict[str, str]
+    title: str
+    book: str                  # "BPHS 13" (chapter as in the first edition)
+    strength: str | None
+    evidence: list[str]
+    results: list[Result] = field(default_factory=list)
+    notes: str = ""
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def rule_files(kind: str = "chart") -> list[str]:
+    """Names of the general card files of one kind, in file order."""
+    out = []
+    for f in sorted(RULES.glob("*.yaml")):
+        head = yaml.safe_load(f.read_text(encoding="utf-8").split("\ncards:", 1)[0]) or {}
+        if head.get("format") == "general" and head.get("kind", "chart") == kind:
+            out.append(f.stem)
+    return out
+
+
+def _general_refs(verses: str, editions: dict) -> dict[str, str]:
+    """verses "13.5" (chapter.verse in the first edition); editions map each edition to the
+    offset of its chapter numbers from the first (BPHS: Jha = Santhanam + 1 here)."""
+    ch, v = verses.split(".", 1)
+    return {ed: f"{int(ch) + off}.{v}" for ed, off in editions.items()}
+
+
+def match_general(ctx: Context, name: str) -> list[CardMatch]:
+    from .yogas import _resolve, evaluate
+    data = load(name)
+    editions = data["source"]["editions"]
+    short = data["source"].get("short", data["source"]["text"])
+    out = []
+    for c in data["cards"]:
+        ok, ev = evaluate(c["when"], ctx)
+        if not ok or ("unless" in c and evaluate(c["unless"], ctx)[0]):
+            continue
+        st = strength(ctx, _resolve(ctx, c["strength_of"])) if "strength_of" in c else None
+        w = STRENGTH_WEIGHT[st] if st else 1.0
+        m = CardMatch(c["id"], _general_refs(str(c["verses"]), editions), c["title"],
+                      f"{short} {str(c['verses']).split('.')[0]}", st,
+                      [str(x) for x in ev], notes=c.get("notes", ""))
+        for r in c["results"]:
+            if "if" in r and not evaluate(r["if"], ctx)[0]:
+                continue
+            if "unless" in r and evaluate(r["unless"], ctx)[0]:
+                continue
+            m.results.append(Result(r["say"], list(r["topics"]), r["reads"], r["handling"], w))
+        if m.results:
+            out.append(m)
+    return out
+
+
+def match_all(chart_or_ctx: Chart | Context) -> list:
+    """Every chart card of every book that holds: the bhavesha chapter (Match) and the
+    general files (CardMatch), in that order."""
+    ctx = chart_or_ctx if isinstance(chart_or_ctx, Context) else Context.from_chart(chart_or_ctx)
+    out: list = list(match(ctx))
+    for name in rule_files("chart"):
+        out += match_general(ctx, name)
+    return out
+
+
+def card_title(m) -> str:
+    if isinstance(m, CardMatch):
+        return m.title
+    from .i18n import ordinal
+    return f"Lord of the {ordinal(m.lord_of)} ({m.lord}) in the {ordinal(m.in_house)}"
 
 
 # ------------------------------------------------------------- private corpus (optional)
@@ -226,14 +321,14 @@ def verse_text(refs: dict[str, str]) -> dict | None:
     if not vs or not s:
         return None
     ch, v = s.split(".", 1)
-    for key in (f"santhanam:{s}",):
-        if key in vs:
-            return vs[key]
+    if f"santhanam:{s}" in vs:
+        return vs[f"santhanam:{s}"]
+    first = int(v.split("-")[0])
     # a verse inside a range record ("24.145" in "24.145-148")
     for k, r in vs.items():
         if k.startswith(f"santhanam:{ch}.") and "-" in r["label"]:
-            a, b = r["label"].replace("½", "").split("-")
-            if a.isdigit() and b.isdigit() and int(a) <= int(v) <= int(b):
+            a, b = r["label"].replace("½", "").split("-")[:2]
+            if a.isdigit() and b.isdigit() and int(a) <= first <= int(b):
                 return r
     return None
 

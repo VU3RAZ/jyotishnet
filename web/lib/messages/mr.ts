@@ -556,4 +556,6 @@ export const MR: Record<string, string> = {
   "weight": "भार",
   "{n} bindus": "{n} बिंदू",
   "{planet} in house {n} from the Moon": "{planet} चंद्रापासून {n} भावात",
+  "All topics": "सर्व विषय",
+  "No result for this topic.": "या विषयासाठी कोणतेही फळ नाही.",
 };

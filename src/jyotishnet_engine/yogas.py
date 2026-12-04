@@ -139,6 +139,10 @@ class Context:
     def sign_of(self, point: str) -> int:
         if point == "La":
             return self.lagna
+        if point.startswith("house:"):
+            return (self.lagna + int(point[6:]) - 1) % 12
+        if point.startswith("dispositor:"):
+            return self.signs[SIGN_LORD[self.sign_of(point[11:])]]
         if point.startswith("lord:"):
             return self.signs[self.lord(int(point[5:]))]
         return self.signs[point]
@@ -209,11 +213,19 @@ class Context:
             return M("Lagna")
         if point.startswith("lord:"):
             return M("{n} lord ({p})", n=ordinal(int(point[5:])), p=Code(self.lord(int(point[5:]))))
+        if point.startswith("house:"):
+            return M("the {n} house", n=ordinal(int(point[6:])))
+        if point.startswith("dispositor:"):
+            return M("dispositor of {p} ({d})", p=self.name(point[11:]), d=Code(SIGN_LORD[self.sign_of(point[11:])]))
         return Code(point)
 
 
 def _resolve(ctx: Context, point: str) -> str:
-    return ctx.lord(int(point[5:])) if point.startswith("lord:") else point
+    if point.startswith("lord:"):
+        return ctx.lord(int(point[5:]))
+    if point.startswith("dispositor:"):                 # lord of the sign the planet is in
+        return SIGN_LORD[ctx.signs[_resolve(ctx, point[11:])]]
+    return point
 
 
 # ------------------------------------------------------------------ predicates
@@ -476,6 +488,8 @@ def strong(ctx: Context, a: dict) -> Result:
 def combust(ctx: Context, a: dict) -> Result:
     """The planet within its combustion orb of the Sun."""
     p = _resolve(ctx, a["planet"])
+    if p not in COMBUST_ORB:                     # the Sun itself and the nodes are never combust
+        return False, [M("{p} cannot be combust", p=ctx.name(a["planet"]))]
     orb = (COMBUST_ORB_RETRO if ctx.retrograde.get(p) else COMBUST_ORB).get(p, COMBUST_ORB[p])
     sep = abs((ctx.degrees[p] - ctx.degrees["Su"] + 180.0) % 360.0 - 180.0)
     return sep < orb, [M("{p} {sep:.1f} deg from the Sun (combust within {orb:g})", p=ctx.name(a["planet"]),
@@ -490,6 +504,61 @@ def joined_or_aspected(ctx: Context, a: dict) -> Result:
     hits = [q for q in grp if ctx.signs[q] == ctx.signs[p] or ctx.aspects(q, p)]
     return bool(hits), [M("{who} with or aspecting {p}: {hits}", who=ctx.label(a["by"]), p=ctx.name(a["planet"]),
                           hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+@predicate
+def aspected(ctx: Context, a: dict) -> Result:
+    """A planet of the group (other than the point itself) aspects the point (a planet,
+    lord:N or house:N); mode "any" (default) or "none"."""
+    p = _resolve(ctx, a["point"])
+    hits = [q for q in ctx.group(a["by"]) if q != p and ctx.aspects(q, p)]
+    ok = bool(hits) if a.get("mode", "any") == "any" else not hits
+    return ok, [M("{who} aspecting {p}: {hits}", who=ctx.label(a["by"]), p=ctx.name(a["point"]),
+                  hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+@predicate
+def joined(ctx: Context, a: dict) -> Result:
+    """A planet of the group (other than the planet itself) in the same sign as the planet;
+    mode "any" (default) or "none"."""
+    p = _resolve(ctx, a["planet"])
+    hits = [q for q in ctx.group(a["by"]) if q != p and ctx.signs[q] == ctx.signs[p]]
+    ok = bool(hits) if a.get("mode", "any") == "any" else not hits
+    return ok, [M("{who} with {p}: {hits}", who=ctx.label(a["by"]), p=ctx.name(a["planet"]),
+                  hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+@predicate
+def yoga(ctx: Context, a: dict) -> Result:
+    """One of the yoga rules (rules/yogas) holds and is not cancelled."""
+    r = next((r for r in load_rules() if r.id == a["id"]), None)
+    if r is None:
+        raise ValueError(f"unknown yoga {a['id']!r}")
+    ok, ev = evaluate(r.when, ctx)
+    if ok and r.cancelled_by and evaluate(r.cancelled_by, ctx)[0]:
+        return False, [M("{y} cancelled", y=M(r.name))]
+    return ok, [M("{y} yoga", y=M(r.name))] + (ev if ok else [])
+
+
+@predicate
+def nature(ctx: Context, a: dict) -> Result:
+    """The planet (or lord:N) is a natural benefic or malefic (Moon and Mercury as in Context)."""
+    p = _resolve(ctx, a["planet"])
+    ben = p in ctx.benefics
+    return ben == (a["is"] == "benefic"), [M("{p} a natural benefic", p=ctx.name(a["planet"])) if ben
+                                         else M("{p} a natural malefic", p=ctx.name(a["planet"]))]
+
+
+SIGNS_OF_MODALITY = {"movable": (0, 3, 6, 9), "fixed": (1, 4, 7, 10), "dual": (2, 5, 8, 11)}
+
+
+@predicate
+def in_sign(ctx: Context, a: dict) -> Result:
+    """The point (a planet, La, lord:N, house:N) is in one of `signs` (0 = Aries) or of a
+    `modality` (movable, fixed, dual)."""
+    sg = ctx.sign_of(a["point"])
+    ok = sg in (a["signs"] if "signs" in a else SIGNS_OF_MODALITY[a["modality"]])
+    return ok, [M("{p} in {s}", p=ctx.name(a["point"]), s=sign_name(sg))]
 
 
 @predicate

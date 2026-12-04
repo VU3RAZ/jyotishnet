@@ -1,0 +1,902 @@
+# BPHS, effects of the twelve houses (Santhanam chapters 12-23 = Jha 13-24).
+# Verse cards in the general format (jyotishnet_engine.classical, "general cards"):
+# conditions in the yoga condition language; `say` is our own short wording, never
+# the translation; topics, reads and handling as in bphs_24_bhavesha.yaml.
+# Handling here: illness, injury, longevity, deaths of relatives, early death: check_only;
+# childlessness, plural marriage, conduct, adoption: sensitive; the sex or number of
+# sons or daughters and statements on parentage: never.
+# Left out (needs data the engine's chart context does not carry yet): Navamsa
+# conditions (12.10, 13.11, 15.10-14 third case, 16.10, 20.5, 21.16, 23.1-4 and 23.5-6 in
+# part), Mandi (16.9 in part, 16.23), the limbs by decanate (12.12-15), twins (12.9).
+# OCR gaps in Santhanam (verses missing from the corpus, to fill from Jha's Sanskrit):
+# 14.1, 14.3-6, 17.7 onward, 18.2 and 18.7 onward, 19.14 onward, 20.31, 21.1-3, 21.19-21, 22.11 onward.
+# Santhanam prints "5th lord" in 15.3 (4th-house verse): kept as printed, to check in Jha.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Effects of the houses (ch. 12-23)",
+         editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys, birth: Circumstances of birth,
+              longevity: Longevity}
+cards:
+# ---------------------------------------------------------------- 12: the 1st house
+- id: bphs.12.1a
+  verses: "12.1-2"
+  title: Lagna lord with a malefic or in the 6th, 8th or 12th
+  when: {any: [{joined: {planet: "lord:1", by: malefics}}, {in_house: {planet: "lord:1", houses: [6, 8, 12]}}]}
+  strength_of: "lord:1"
+  results:
+  - {say: less physical well-being, topics: [health], reads: against}
+- id: bphs.12.1b
+  verses: "12.1-2"
+  title: Lagna lord in a kendra
+  when: {in_house: {planet: "lord:1", houses: [1, 4, 7, 10]}}
+  strength_of: "lord:1"
+  results:
+  - {say: bodily comfort at all times, topics: [health], reads: favours}
+- id: bphs.12.1c
+  verses: "12.1-2"
+  title: Lagna lord debilitated, combust or in an enemy's sign
+  when: {any: [{dignity: {planet: "lord:1", in: [debilitated, enemy]}}, {combust: {planet: "lord:1"}}]}
+  results:
+  - {say: illness, topics: [health], reads: against, handling: check_only}
+- id: bphs.12.1d
+  verses: "12.1-2"
+  title: A benefic in a kendra or trine
+  when: {occupants: {of: benefics, houses: [1, 4, 5, 7, 9, 10]}}
+  results:
+  - {say: illnesses clear up, topics: [health], reads: favours}
+- id: bphs.12.3
+  verses: "12.3"
+  title: Lagna or Moon with or aspected by a malefic, no benefic aspect
+  when:
+    any:
+    - all:
+      - any: [{occupants: {of: malefics, houses: [1]}}, {aspected: {point: "house:1", by: malefics}}]
+      - {aspected: {point: "house:1", by: benefics, mode: none}}
+    - all:
+      - {joined_or_aspected: {planet: Mo, by: malefics}}
+      - {aspected: {point: Mo, by: benefics, mode: none}}
+  results:
+  - {say: poor bodily health, topics: [health], reads: against, handling: check_only}
+- id: bphs.12.4a
+  verses: "12.4"
+  title: A benefic in the Lagna
+  when: {occupants: {of: benefics, houses: [1]}}
+  results:
+  - {say: a pleasing appearance, topics: [personality], reads: favours}
+- id: bphs.12.4b
+  verses: "12.4"
+  title: A malefic in the Lagna
+  when: {occupants: {of: malefics, houses: [1]}}
+  results:
+  - {say: a less pleasing appearance, topics: [personality], reads: against}
+- id: bphs.12.4c
+  verses: "12.4"
+  title: The Lagna with or aspected by a benefic
+  when: {any: [{occupants: {of: benefics, houses: [1]}}, {aspected: {point: "house:1", by: benefics}}]}
+  results:
+  - {say: bodily well-being, topics: [health], reads: favours}
+- id: bphs.12.5a
+  verses: "12.5-7"
+  title: Lagna lord, Mercury, Jupiter or Venus in a kendra or trine
+  when: {any: [{in_house: {planet: "lord:1", houses: [1, 4, 5, 7, 9, 10]}},
+               {occupants: {of: [Me, Ju, Ve], houses: [1, 4, 5, 7, 9, 10]}}]}
+  results:
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+  - {say: wealth, topics: [accumulated_wealth], reads: favours}
+  - {say: intelligence, topics: [personality], reads: favours}
+  - {say: favour of those in power, topics: [career], reads: favours}
+- id: bphs.12.5b
+  verses: "12.5-7"
+  title: Lagna lord in a movable sign, aspected by a benefic
+  when: {all: [{in_sign: {point: "lord:1", modality: movable}}, {aspected: {point: "lord:1", by: benefics}}]}
+  results:
+  - {say: fame, topics: [fame], reads: favours}
+  - {say: wealth and many pleasures, topics: [accumulated_wealth], reads: favours}
+  - {say: bodily comfort, topics: [health], reads: favours}
+- id: bphs.12.5c
+  verses: "12.5-7"
+  title: Mercury, Jupiter or Venus in a kendra, or in the Lagna with the Moon
+  when: {occupants: {of: [Me, Ju, Ve], houses: [1, 4, 7, 10]}}
+  results:
+  - {say: marks of good fortune, topics: [fame], reads: favours}
+- id: bphs.12.8
+  verses: "12.8"
+  title: Aries, Taurus or Leo rising with Saturn or Mars in the Lagna
+  when: {all: [{in_sign: {point: La, signs: [0, 1, 4]}}, {occupants: {of: [Sa, Ma], houses: [1]}}]}
+  results:
+  - {say: born with the cord around a limb, topics: [birth], reads: against, handling: check_only}
+# ---------------------------------------------------------------- 13: the 2nd house
+- id: bphs.13.1a
+  verses: "13.1-2"
+  title: 2nd lord in the 2nd, a kendra or a trine
+  when: {in_house: {planet: "lord:2", houses: [1, 2, 4, 5, 7, 9, 10]}}
+  strength_of: "lord:2"
+  results:
+  - {say: wealth grows, topics: [accumulated_wealth], reads: favours}
+- id: bphs.13.1b
+  verses: "13.1-2"
+  title: 2nd lord in the 6th, 8th or 12th
+  when: {in_house: {planet: "lord:2", houses: [6, 8, 12]}}
+  strength_of: "lord:2"
+  results:
+  - {say: finances decline, topics: [accumulated_wealth], reads: against}
+- id: bphs.13.1c
+  verses: "13.1-2"
+  title: A benefic in the 2nd
+  when: {occupants: {of: benefics, houses: [2]}}
+  results:
+  - {say: wealth, topics: [accumulated_wealth], reads: favours}
+- id: bphs.13.1d
+  verses: "13.1-2"
+  title: A malefic in the 2nd
+  when: {occupants: {of: malefics, houses: [2]}}
+  results:
+  - {say: wealth is lost, topics: [accumulated_wealth], reads: against}
+- id: bphs.13.3
+  verses: "13.3"
+  title: Jupiter in the 2nd as its lord, or Jupiter with Mars
+  when: {any: [{all: [{in_house: {planet: Ju, houses: [2]}}, {dignity: {planet: Ju, in: [own, moolatrikona]}}]},
+               {conjunct: {planets: [Ju, Ma]}}]}
+  results:
+  - {say: wealth, topics: [accumulated_wealth], reads: favours}
+- id: bphs.13.4
+  verses: "13.4"
+  title: Lords of the 2nd and 11th exchanged, or together in a kendra or trine
+  when:
+    any:
+    - all: [{in_house: {planet: "lord:2", houses: [11]}}, {in_house: {planet: "lord:11", houses: [2]}}]
+    - all: [{conjunct: {planets: ["lord:2", "lord:11"]}}, {in_house: {planet: "lord:2", houses: [1, 4, 5, 7, 9, 10]}}]
+  results:
+  - {say: wealth is acquired, topics: [accumulated_wealth], reads: favours}
+- id: bphs.13.5
+  verses: "13.5"
+  title: 2nd lord in a kendra with the 11th lord in a trine from it, or with Jupiter and Venus
+  when:
+    all:
+    - {in_house: {planet: "lord:2", houses: [1, 4, 7, 10]}}
+    - any:
+      - {in_house: {planet: "lord:11", houses: [1, 5, 9], from: "lord:2"}}
+      - all: [{joined_or_aspected: {planet: "lord:2", by: [Ju]}}, {joined_or_aspected: {planet: "lord:2", by: [Ve]}}]
+  results:
+  - {say: wealth, topics: [accumulated_wealth], reads: favours}
+- id: bphs.13.6a
+  verses: "13.6-7"
+  title: Lords of the 2nd and 11th in evil houses, a malefic in the 2nd
+  when: {all: [{in_house: {planet: "lord:2", houses: [6, 8, 12]}}, {in_house: {planet: "lord:11", houses: [6, 8, 12]}},
+               {occupants: {of: malefics, houses: [2]}}]}
+  results:
+  - {say: poverty, topics: [accumulated_wealth], reads: against}
+- id: bphs.13.6b
+  verses: "13.6-7"
+  title: Lords of the 2nd and 11th both combust or both with malefics
+  when:
+    any:
+    - all: [{combust: {planet: "lord:2"}}, {combust: {planet: "lord:11"}}]
+    - all: [{joined: {planet: "lord:2", by: malefics}}, {joined: {planet: "lord:11", by: malefics}}]
+  results:
+  - {say: hardship and want from early life, topics: [accumulated_wealth], reads: against}
+- id: bphs.13.8
+  verses: "13.8"
+  title: Lords of the 2nd and 11th in the 6th, 8th or 12th, Mars in the 11th, Rahu in the 2nd
+  when: {all: [{in_house: {planet: "lord:2", houses: [6, 8, 12]}}, {in_house: {planet: "lord:11", houses: [6, 8, 12]}},
+               {in_house: {planet: Ma, houses: [11]}}, {in_house: {planet: Ra, houses: [2]}}]}
+  results:
+  - {say: loss of wealth through penalties from authorities, topics: [accumulated_wealth, disputes], reads: against}
+- id: bphs.13.9
+  verses: "13.9"
+  title: Jupiter in the 11th, Venus in the 2nd, a benefic in the 12th, 2nd lord with a benefic
+  when: {all: [{in_house: {planet: Ju, houses: [11]}}, {in_house: {planet: Ve, houses: [2]}},
+               {occupants: {of: benefics, houses: [12]}}, {joined: {planet: "lord:2", by: benefics}}]}
+  results:
+  - {say: spending on religious and charitable causes, topics: [spiritual], reads: favours}
+- id: bphs.13.10
+  verses: "13.10"
+  title: 2nd lord in its own sign or exalted
+  when: {dignity: {planet: "lord:2", in: [own, moolatrikona, exalted]}}
+  results:
+  - {say: cares for his people and helps others, topics: [personality], reads: favours}
+  - {say: fame, topics: [fame], reads: favours}
+- id: bphs.13.12a
+  verses: "13.12"
+  title: 2nd lord strong
+  when: {strong: {planet: "lord:2"}}
+  results:
+  - {say: beautiful eyes, topics: [personality], reads: favours}
+- id: bphs.13.12b
+  verses: "13.12"
+  title: 2nd lord in the 6th, 8th or 12th
+  when: {in_house: {planet: "lord:2", houses: [6, 8, 12]}}
+  results:
+  - {say: trouble with the eyes, topics: [health], reads: against, handling: check_only}
+- id: bphs.13.13
+  verses: "13.13"
+  title: The 2nd house and its lord with malefics
+  when: {all: [{occupants: {of: malefics, houses: [2]}}, {joined: {planet: "lord:2", by: malefics}}]}
+  results:
+  - {say: untruthful and given to gossip, topics: [personality], reads: against, handling: sensitive}
+  - {say: ailments of wind, topics: [health], reads: against, handling: check_only}
+# ---------------------------------------------------------------- 14: the 3rd house
+- id: bphs.14.2
+  verses: "14.2"
+  title: 3rd lord with Mars aspecting the 3rd, or both in the 3rd
+  when:
+    any:
+    - {in_house: {planets: ["lord:3", Ma], houses: [3]}}
+    - all: [{conjunct: {planets: ["lord:3", Ma]}}, {aspected: {point: "house:3", by: [Ma]}}]
+  results:
+  - {say: good results for siblings and courage, topics: [siblings], reads: favours}
+- id: bphs.14.7
+  verses: "14.7-11"
+  title: Mars with Rahu, 3rd lord debilitated
+  when: {all: [{conjunct: {planets: [Ma, Ra]}}, {dignity: {planet: "lord:3", in: [debilitated]}}]}
+  results:
+  - {say: loss of younger siblings, topics: [siblings], reads: against, handling: check_only}
+- id: bphs.14.12
+  verses: "14.12-13"
+  title: The Moon alone in the 3rd
+  when: {all: [{in_house: {planet: Mo, houses: [3]}}, {joined: {planet: Mo, by: grahas9, mode: none}}]}
+  results:
+  - {say: younger brothers (aspect of male planets) or sisters (aspect of Venus), topics: [siblings], reads: mixed,
+     handling: check_only}
+- id: bphs.14.14a
+  verses: "14.14"
+  title: The Sun in the 3rd
+  when: {in_house: {planet: Su, houses: [3]}}
+  results:
+  - {say: loss of elder siblings, topics: [siblings], reads: against, handling: check_only}
+- id: bphs.14.14b
+  verses: "14.14"
+  title: Saturn in the 3rd
+  when: {in_house: {planet: Sa, houses: [3]}}
+  results:
+  - {say: loss of younger siblings, topics: [siblings], reads: against, handling: check_only}
+- id: bphs.14.14c
+  verses: "14.14"
+  title: Mars in the 3rd
+  when: {in_house: {planet: Ma, houses: [3]}}
+  results:
+  - {say: loss of elder and younger siblings, topics: [siblings], reads: against, handling: check_only}
+# ---------------------------------------------------------------- 15: the 4th house
+- id: bphs.15.2
+  verses: "15.2"
+  title: 4th lord or Lagna lord in the 4th, aspected by a benefic
+  when: {all: [{any: [{in_house: {planet: "lord:4", houses: [4]}}, {in_house: {planet: "lord:1", houses: [4]}}]},
+               {aspected: {point: "house:4", by: benefics}}]}
+  results:
+  - {say: full comfort of home, topics: [property], reads: favours}
+- id: bphs.15.3
+  verses: "15.3"
+  title: 5th lord (as printed) in its own sign or exalted
+  when: {dignity: {planet: "lord:5", in: [own, moolatrikona, exalted]}}
+  notes: Santhanam prints the 5th lord in a 4th-house verse; check against Jha.
+  results:
+  - {say: comforts of land, vehicles, houses and music, topics: [property, vehicles], reads: favours}
+- id: bphs.15.4
+  verses: "15.4"
+  title: 10th lord with the 4th lord in a kendra or trine
+  when: {all: [{conjunct: {planets: ["lord:10", "lord:4"]}}, {in_house: {planet: "lord:4", houses: [1, 4, 5, 7, 9, 10]}}]}
+  results:
+  - {say: fine houses, topics: [property], reads: favours}
+- id: bphs.15.5
+  verses: "15.5"
+  title: Mercury in the Lagna, the 4th lord a benefic aspected by another benefic
+  when: {all: [{in_house: {planet: Me, houses: [1]}}, {nature: {planet: "lord:4", is: benefic}},
+               {aspected: {point: "lord:4", by: benefics}}]}
+  results:
+  - {say: honoured by relatives, topics: [fame], reads: favours}
+- id: bphs.15.6
+  verses: "15.6"
+  title: A benefic in the 4th, its lord exalted, the Moon strong
+  when: {all: [{occupants: {of: benefics, houses: [4]}}, {dignity: {planet: "lord:4", in: [exalted]}}, {strong: {planet: Mo}}]}
+  results:
+  - {say: long-lived mother, topics: [mother], reads: favours, handling: check_only}
+- id: bphs.15.7
+  verses: "15.7"
+  title: 4th lord and Venus in kendras, Mercury exalted
+  when: {all: [{in_house: {planet: "lord:4", houses: [1, 4, 7, 10]}}, {in_house: {planet: Ve, houses: [1, 4, 7, 10]}},
+               {dignity: {planet: Me, in: [exalted]}}]}
+  results:
+  - {say: a happy mother, topics: [mother], reads: favours}
+- id: bphs.15.8
+  verses: "15.8"
+  title: Sun in the 4th, Moon and Saturn in the 9th, Mars in the 11th
+  when: {all: [{in_house: {planet: Su, houses: [4]}}, {in_house: {planets: [Mo, Sa], houses: [9]}}, {in_house: {planet: Ma, houses: [11]}}]}
+  results:
+  - {say: cattle and livestock, topics: [property], reads: favours}
+- id: bphs.15.9
+  verses: "15.9"
+  title: A movable 4th, its lord with Mars in the 6th or 8th
+  when: {all: [{in_sign: {point: "house:4", modality: movable}}, {conjunct: {planets: ["lord:4", Ma]}},
+               {in_house: {planet: "lord:4", houses: [6, 8]}}]}
+  results:
+  - {say: a defect of speech, topics: [health], reads: against, handling: check_only}
+- id: bphs.15.10a
+  verses: "15.10-14"
+  title: 4th lord debilitated or in the 11th, Venus in the 12th
+  when: {all: [{nature: {planet: "lord:1", is: benefic}},
+               {any: [{dignity: {planet: "lord:4", in: [debilitated]}}, {in_house: {planet: "lord:4", houses: [11]}}]},
+               {in_house: {planet: Ve, houses: [12]}}]}
+  results:
+  - {say: vehicles in the 12th year, topics: [vehicles], reads: favours}
+- id: bphs.15.10b
+  verses: "15.10-14"
+  title: Sun in the 4th, its lord exalted with Venus
+  when: {all: [{in_house: {planet: Su, houses: [4]}}, {dignity: {planet: "lord:4", in: [exalted]}}, {conjunct: {planets: ["lord:4", Ve]}}]}
+  results:
+  - {say: vehicles in the 32nd year, topics: [vehicles], reads: favours}
+- id: bphs.15.10d
+  verses: "15.10-14"
+  title: Lords of the 4th and 11th exchanged
+  when: {all: [{in_house: {planet: "lord:4", houses: [11]}}, {in_house: {planet: "lord:11", houses: [4]}}]}
+  results:
+  - {say: vehicles in the 12th year, topics: [vehicles], reads: favours}
+- id: bphs.15.10e
+  verses: "15.10-14"
+  title: A benefic with the 4th house and its lord
+  when: {all: [{occupants: {of: benefics, houses: [4]}}, {joined_or_aspected: {planet: "lord:4", by: benefics}}]}
+  results:
+  - {say: good fortune with vehicles, topics: [vehicles], reads: favours}
+- id: bphs.15.10f
+  verses: "15.10-14"
+  title: A malefic with the 4th house and its lord
+  when: {all: [{occupants: {of: malefics, houses: [4]}}, {joined_or_aspected: {planet: "lord:4", by: malefics}}]}
+  results:
+  - {say: trouble with vehicles, topics: [vehicles], reads: against}
+# ---------------------------------------------------------------- 16: the 5th house
+- id: bphs.16.1a
+  verses: "16.1-3"
+  title: Lords of the Lagna and 5th in own signs, kendras or trines
+  when:
+    all:
+    - any: [{dignity: {planet: "lord:1", in: [own, moolatrikona]}}, {in_house: {planet: "lord:1", houses: [1, 4, 5, 7, 9, 10]}}]
+    - any: [{dignity: {planet: "lord:5", in: [own, moolatrikona]}}, {in_house: {planet: "lord:5", houses: [1, 4, 5, 7, 9, 10]}}]
+  results:
+  - {say: happiness through children, topics: [children], reads: favours}
+- id: bphs.16.1b
+  verses: "16.1-3"
+  title: 5th lord in the 6th, 8th or 12th
+  when: {in_house: {planet: "lord:5", houses: [6, 8, 12]}}
+  results:
+  - {say: no children, topics: [children], reads: against, handling: sensitive}
+- id: bphs.16.1c
+  verses: "16.1-3"
+  title: 5th lord combust or with malefics, and weak
+  when: {all: [{any: [{combust: {planet: "lord:5"}}, {joined: {planet: "lord:5", by: malefics}}]}, {not: {strong: {planet: "lord:5"}}}]}
+  results:
+  - {say: no children, or loss of children, topics: [children], reads: against, handling: check_only}
+- id: bphs.16.4
+  verses: "16.4"
+  title: 5th lord in the 6th, Lagna lord with Mars
+  when: {all: [{in_house: {planet: "lord:5", houses: [6]}}, {conjunct: {planets: ["lord:1", Ma]}}]}
+  results:
+  - {say: loss of the first child, topics: [children], reads: against, handling: check_only}
+- id: bphs.16.5
+  verses: "16.5"
+  title: 5th lord debilitated in the 6th, 8th or 12th, Mercury and Ketu in the 5th
+  when: {all: [{dignity: {planet: "lord:5", in: [debilitated]}}, {in_house: {planet: "lord:5", houses: [6, 8, 12]}},
+               {in_house: {planets: [Me, Ke], houses: [5]}}]}
+  results:
+  - {say: one child only, topics: [children], reads: against, handling: sensitive}
+- id: bphs.16.6
+  verses: "16.6"
+  title: 5th lord debilitated and not aspecting the 5th, Saturn and Mercury in the 5th
+  when: {all: [{dignity: {planet: "lord:5", in: [debilitated]}}, {aspected: {point: "house:5", by: ["lord:5"], mode: none}},
+               {in_house: {planets: [Sa, Me], houses: [5]}}]}
+  results:
+  - {say: one child only, topics: [children], reads: against, handling: sensitive}
+- id: bphs.16.7
+  verses: "16.7"
+  title: 9th lord in the Lagna, 5th lord debilitated, Ketu and Mercury in the 5th
+  when: {all: [{in_house: {planet: "lord:9", houses: [1]}}, {dignity: {planet: "lord:5", in: [debilitated]}},
+               {in_house: {planets: [Ke, Me], houses: [5]}}]}
+  results:
+  - {say: children after much difficulty, topics: [children], reads: against}
+- id: bphs.16.8
+  verses: "16.8"
+  title: 5th lord in the 6th, 8th or 12th, in an enemy's sign or debilitated
+  when: {any: [{in_house: {planet: "lord:5", houses: [6, 8, 12]}}, {dignity: {planet: "lord:5", in: [enemy, debilitated]}}]}
+  notes: Santhanam also reads "or in the 5th itself"; not applied (it contradicts 16.16), to check in Jha.
+  results:
+  - {say: children with difficulty, topics: [children], reads: against}
+- id: bphs.16.9
+  verses: "16.9"
+  title: The 5th a sign of Saturn or Mercury, with or aspected by Saturn
+  when: {all: [{in_sign: {point: "house:5", signs: [2, 5, 9, 10]}},
+               {any: [{in_house: {planet: Sa, houses: [5]}}, {aspected: {point: "house:5", by: [Sa]}}]}]}
+  notes: The verse also asks for Mandi there; not applied.
+  results:
+  - {say: adopted children, topics: [children], reads: mixed, handling: sensitive}
+- id: bphs.16.11
+  verses: "16.11"
+  title: Six planets in the 5th, its lord in the 12th, Moon and Lagna strong
+  when: {all: [{occupants: {of: grahas9, houses: [5], min: 6}}, {in_house: {planet: "lord:5", houses: [12]}}, {strong: {planet: Mo}}]}
+  results:
+  - {say: an adopted child, topics: [children], reads: mixed, handling: sensitive}
+- id: bphs.16.12
+  verses: "16.12"
+  title: 5th lord strong, the 5th aspected by strong Mercury, Jupiter and Venus
+  when: {all: [{strong: {planet: "lord:5"}}, {aspected: {point: "house:5", by: [Me]}}, {aspected: {point: "house:5", by: [Ju]}},
+               {aspected: {point: "house:5", by: [Ve]}}]}
+  results:
+  - {say: many children, topics: [children], reads: favours}
+- id: bphs.16.13
+  verses: "16.13"
+  title: 5th lord with the Moon
+  when: {conjunct: {planets: ["lord:5", Mo]}}
+  results:
+  - {say: the sex of children, topics: [children], reads: mixed, handling: never}
+- id: bphs.16.14
+  verses: "16.14-15"
+  title: Combinations on parentage
+  when: {all: [{in_sign: {point: "lord:5", modality: movable}}, {in_house: {planet: Sa, houses: [5]}}, {conjunct: {planets: [Ra, Mo]}}]}
+  results:
+  - {say: a statement on parentage, topics: [children], reads: against, handling: never}
+- id: bphs.16.16
+  verses: "16.16"
+  title: 5th lord exalted, in the 2nd, 5th or 9th, or with or aspected by Jupiter
+  when: {any: [{dignity: {planet: "lord:5", in: [exalted]}}, {in_house: {planet: "lord:5", houses: [2, 5, 9]}},
+               {joined_or_aspected: {planet: "lord:5", by: [Ju]}}]}
+  strength_of: "lord:5"
+  results:
+  - {say: children, topics: [children], reads: favours}
+- id: bphs.16.17
+  verses: "16.17"
+  title: Three or four malefics in the 5th, its lord debilitated, no benefic there
+  when: {all: [{occupants: {of: malefics, houses: [5], min: 3}}, {dignity: {planet: "lord:5", in: [debilitated]}},
+               {occupants: {of: benefics, houses: [5], mode: none}}]}
+  results:
+  - {say: children of poor conduct, topics: [children], reads: against, handling: sensitive}
+- id: bphs.16.18
+  verses: "16.18"
+  title: Jupiter in the 5th, its lord with Venus
+  when: {all: [{in_house: {planet: Ju, houses: [5]}}, {conjunct: {planets: ["lord:5", Ve]}}]}
+  results:
+  - {say: a child in the 32nd or 33rd year, topics: [children], reads: favours}
+- id: bphs.16.19
+  verses: "16.19"
+  title: 5th lord in a kendra with Jupiter
+  when: {all: [{in_house: {planet: "lord:5", houses: [1, 4, 7, 10]}}, {conjunct: {planets: ["lord:5", Ju]}}]}
+  results:
+  - {say: a child at 30 or 36, topics: [children], reads: favours}
+- id: bphs.16.20
+  verses: "16.20"
+  title: Jupiter in the 9th, Venus in the 9th from Jupiter with the Lagna lord
+  when: {all: [{in_house: {planet: Ju, houses: [9]}}, {in_house: {planet: Ve, houses: [9], from: Ju}}, {conjunct: {planets: [Ve, "lord:1"]}}]}
+  results:
+  - {say: a child at 40, topics: [children], reads: favours}
+- id: bphs.16.21
+  verses: "16.21-22"
+  title: Rahu in the 5th, its lord with a malefic, Jupiter debilitated
+  when: {all: [{in_house: {planet: Ra, houses: [5]}}, {joined: {planet: "lord:5", by: malefics}}, {dignity: {planet: Ju, in: [debilitated]}}]}
+  results:
+  - {say: loss of a child, topics: [children], reads: against, handling: check_only}
+- id: bphs.16.24
+  verses: "16.24-32"
+  title: Combinations for the number of sons
+  when: {all: [{in_house: {planet: Ju, houses: [5, 9]}}, {strong: {planet: "lord:5"}}, {in_house: {planet: "lord:2", houses: [10]}}]}
+  results:
+  - {say: the number of sons, topics: [children], reads: mixed, handling: never}
+# ---------------------------------------------------------------- 17: the 6th house
+- id: bphs.17.2
+  verses: "17.2"
+  title: 6th lord in the 6th, the Lagna or the 8th
+  when: {in_house: {planet: "lord:6", houses: [6, 1, 8]}}
+  results:
+  - {say: sores or bruises on the body, topics: [health], reads: against, handling: check_only}
+- id: bphs.17.6
+  verses: "17.6"
+  title: Lagna lord in a sign of Mars or Mercury, aspected by Mercury
+  when: {all: [{in_sign: {point: "lord:1", signs: [0, 7, 2, 5]}}, {aspected: {point: "lord:1", by: [Me]}}]}
+  results:
+  - {say: ailments of the face, topics: [health], reads: against, handling: check_only}
+# ---------------------------------------------------------------- 18: the 7th house
+- id: bphs.18.1
+  verses: "18.1"
+  title: 7th lord in its own sign or exalted
+  when: {dignity: {planet: "lord:7", in: [own, moolatrikona, exalted]}}
+  results:
+  - {say: full happiness through marriage, topics: [marriage], reads: favours}
+- id: bphs.18.4a
+  verses: "18.4-5"
+  title: 7th lord strong, with or aspected by a benefic
+  when: {all: [{strong: {planet: "lord:7"}}, {joined_or_aspected: {planet: "lord:7", by: benefics}}]}
+  results:
+  - {say: wealth, honour, happiness and good fortune, topics: [accumulated_wealth, fame], reads: favours}
+- id: bphs.18.4b
+  verses: "18.4-5"
+  title: 7th lord debilitated, combust or in an enemy's sign
+  when: {any: [{dignity: {planet: "lord:7", in: [debilitated, enemy]}}, {combust: {planet: "lord:7"}}]}
+  results:
+  - {say: an ailing spouse, topics: [marriage], reads: against, handling: check_only}
+  - {say: more than one marriage, topics: [marriage], reads: against, handling: sensitive}
+- id: bphs.18.6
+  verses: "18.6"
+  title: 7th lord in a sign of Saturn or Venus aspected by a benefic, or exalted
+  when: {any: [{all: [{in_sign: {point: "lord:7", signs: [1, 6, 9, 10]}}, {aspected: {point: "lord:7", by: benefics}}]},
+               {dignity: {planet: "lord:7", in: [exalted]}}]}
+  results:
+  - {say: more than one marriage, topics: [marriage], reads: mixed, handling: sensitive}
+# ---------------------------------------------------------------- 19: the 8th house (longevity: check only)
+- id: bphs.19.1
+  verses: "19.1"
+  title: 8th lord in a kendra
+  when: {in_house: {planet: "lord:8", houses: [1, 4, 7, 10]}}
+  results:
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+- id: bphs.19.2
+  verses: "19.2"
+  title: 8th lord in the 8th with the Lagna lord or a malefic
+  when: {all: [{in_house: {planet: "lord:8", houses: [8]}},
+               {any: [{conjunct: {planets: ["lord:8", "lord:1"]}}, {joined: {planet: "lord:8", by: malefics}}]}]}
+  results:
+  - {say: short life, topics: [longevity], reads: against, handling: check_only}
+- id: bphs.19.4a
+  verses: "19.4-7"
+  title: 6th lord in the 12th, or 6th and 12th lords in their own houses
+  when: {any: [{in_house: {planet: "lord:6", houses: [12]}},
+               {all: [{in_house: {planet: "lord:6", houses: [6]}}, {in_house: {planet: "lord:12", houses: [12]}}]}]}
+  results:
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+- id: bphs.19.4b
+  verses: "19.4-7"
+  title: Lords of the Lagna, 8th and 10th and Saturn in kendras, trines or the 11th
+  when: {in_house: {planets: ["lord:1", "lord:8", "lord:10", Sa], houses: [1, 4, 5, 7, 9, 10, 11]}}
+  results:
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+- id: bphs.19.8a
+  verses: "19.8-13"
+  title: Lagna lord weak, 8th lord in a kendra
+  when: {all: [{not: {strong: {planet: "lord:1"}}}, {in_house: {planet: "lord:8", houses: [1, 4, 7, 10]}}]}
+  results:
+  - {say: a span of 20 to 32 years, topics: [longevity], reads: against, handling: check_only}
+- id: bphs.19.8b
+  verses: "19.8-13"
+  title: 8th lord debilitated, a malefic in the 8th, Lagna lord weak
+  when: {all: [{dignity: {planet: "lord:8", in: [debilitated]}}, {occupants: {of: malefics, houses: [8]}}, {not: {strong: {planet: "lord:1"}}}]}
+  results:
+  - {say: short life, topics: [longevity], reads: against, handling: check_only}
+# ---------------------------------------------------------------- 20: the 9th house
+- id: bphs.20.1a
+  verses: "20.1-2"
+  title: 9th lord strong in the 9th
+  when: {all: [{in_house: {planet: "lord:9", houses: [9]}}, {strong: {planet: "lord:9"}}]}
+  results:
+  - {say: good fortune, topics: [accumulated_wealth], reads: favours}
+- id: bphs.20.1b
+  verses: "20.1-2"
+  title: Jupiter in the 9th, its lord in a kendra, Lagna lord strong
+  when: {all: [{in_house: {planet: Ju, houses: [9]}}, {in_house: {planet: "lord:9", houses: [1, 4, 7, 10]}}, {strong: {planet: "lord:1"}}]}
+  results:
+  - {say: great good fortune, topics: [accumulated_wealth], reads: favours}
+- id: bphs.20.3
+  verses: "20.3"
+  title: 9th lord strong, Venus in the 9th, Jupiter in a kendra
+  when: {all: [{strong: {planet: "lord:9"}}, {in_house: {planet: Ve, houses: [9]}}, {in_house: {planet: Ju, houses: [1, 4, 7, 10]}}]}
+  results:
+  - {say: a fortunate father, topics: [father], reads: favours}
+- id: bphs.20.4
+  verses: "20.4"
+  title: 9th lord debilitated, Mars in the 2nd or 4th from the 9th
+  when: {all: [{dignity: {planet: "lord:9", in: [debilitated]}}, {in_house: {planet: Ma, houses: [2, 4], from: "house:9"}}]}
+  results:
+  - {say: a father of modest means, topics: [father], reads: against}
+- id: bphs.20.6
+  verses: "20.6"
+  title: 9th lord in a kendra aspected by Jupiter
+  when: {all: [{in_house: {planet: "lord:9", houses: [1, 4, 7, 10]}}, {aspected: {point: "lord:9", by: [Ju]}}]}
+  results:
+  - {say: a father of high standing, topics: [father], reads: favours}
+- id: bphs.20.7
+  verses: "20.7"
+  title: 9th lord in the 10th, 10th lord aspected by a benefic
+  when: {all: [{in_house: {planet: "lord:9", houses: [10]}}, {aspected: {point: "lord:10", by: benefics}}]}
+  results:
+  - {say: a rich and well-known father, topics: [father], reads: favours}
+- id: bphs.20.8a
+  verses: "20.8-9"
+  title: Sun exalted, 9th lord in the 11th
+  when: {all: [{dignity: {planet: Su, in: [exalted]}}, {in_house: {planet: "lord:9", houses: [11]}}]}
+  results:
+  - {say: virtuous and favoured by those in power, topics: [personality, career], reads: favours}
+  - {say: devoted to the father, topics: [father], reads: favours}
+- id: bphs.20.8b
+  verses: "20.8-9"
+  title: Sun in a trine, 9th lord in the 7th with or aspected by Jupiter
+  when: {all: [{in_house: {planet: Su, houses: [1, 5, 9]}}, {in_house: {planet: "lord:9", houses: [7]}},
+               {joined_or_aspected: {planet: "lord:9", by: [Ju]}}]}
+  results:
+  - {say: devoted to the father, topics: [father], reads: favours}
+- id: bphs.20.10
+  verses: "20.10"
+  title: Lords of the 2nd and 9th exchanged
+  when: {all: [{in_house: {planet: "lord:9", houses: [2]}}, {in_house: {planet: "lord:2", houses: [9]}}]}
+  results:
+  - {say: fortune, vehicles and fame after the 32nd year, topics: [accumulated_wealth, vehicles, fame], reads: favours}
+- id: bphs.20.11
+  verses: "20.11"
+  title: Lagna lord in the 9th with the 6th lord
+  when: {all: [{in_house: {planet: "lord:1", houses: [9]}}, {conjunct: {planets: ["lord:1", "lord:6"]}}]}
+  results:
+  - {say: friction between the native and the father, topics: [father], reads: against}
+- id: bphs.20.12
+  verses: "20.12"
+  title: Lords of the 10th and 3rd weak, 9th lord debilitated or combust
+  when: {all: [{not: {strong: {planet: "lord:10"}}}, {not: {strong: {planet: "lord:3"}}},
+               {any: [{dignity: {planet: "lord:9", in: [debilitated]}}, {combust: {planet: "lord:9"}}]}]}
+  results:
+  - {say: poverty, topics: [accumulated_wealth], reads: against}
+- id: bphs.20.13
+  verses: "20.13-25"
+  title: Sun in the 8th, 8th lord in the 9th
+  when: {all: [{in_house: {planet: Su, houses: [8]}}, {in_house: {planet: "lord:8", houses: [9]}}]}
+  results:
+  - {say: loss of the father in the first year, topics: [father], reads: against, handling: check_only}
+- id: bphs.20.13b
+  verses: "20.13-25"
+  title: 9th and 12th lords exchanged
+  when: {all: [{in_house: {planet: "lord:9", houses: [12]}}, {in_house: {planet: "lord:12", houses: [9]}}]}
+  results:
+  - {say: loss of the father in the 44th year, topics: [father], reads: against, handling: check_only}
+- id: bphs.20.26
+  verses: "20.26"
+  title: Venus exalted with the 9th lord, Saturn in the 3rd
+  when: {all: [{dignity: {planet: Ve, in: [exalted]}}, {conjunct: {planets: [Ve, "lord:9"]}}, {in_house: {planet: Sa, houses: [3]}}]}
+  results:
+  - {say: abundant fortune, topics: [accumulated_wealth], reads: favours}
+- id: bphs.20.27a
+  verses: "20.27-28"
+  title: Jupiter in the 9th, its lord in a kendra
+  when: {all: [{in_house: {planet: Ju, houses: [9]}}, {in_house: {planet: "lord:9", houses: [1, 4, 7, 10]}}]}
+  results:
+  - {say: abundant fortune after the 20th year, topics: [accumulated_wealth], reads: favours}
+- id: bphs.20.27b
+  verses: "20.27-28"
+  title: Mercury exalted, 9th lord in the 9th
+  when: {all: [{dignity: {planet: Me, in: [exalted]}}, {in_house: {planet: "lord:9", houses: [9]}}]}
+  results:
+  - {say: abundant fortune after the 36th year, topics: [accumulated_wealth], reads: favours}
+- id: bphs.20.29
+  verses: "20.29"
+  title: Lords of the Lagna and 9th exchanged, Jupiter in the 7th
+  when: {all: [{in_house: {planet: "lord:1", houses: [9]}}, {in_house: {planet: "lord:9", houses: [1]}}, {in_house: {planet: Ju, houses: [7]}}]}
+  results:
+  - {say: gains of wealth and vehicles, topics: [accumulated_wealth, vehicles], reads: favours}
+- id: bphs.20.30
+  verses: "20.30"
+  title: Rahu in the 5th, its dispositor in the 8th, 9th lord debilitated
+  when: {all: [{in_house: {planet: Ra, houses: [5]}}, {in_house: {planet: "dispositor:Ra", houses: [8]}},
+               {dignity: {planet: "lord:9", in: [debilitated]}}]}
+  results:
+  - {say: lack of fortune, topics: [accumulated_wealth], reads: against}
+# ---------------------------------------------------------------- 21: the 10th house
+- id: bphs.21.4a
+  verses: "21.4"
+  title: 10th lord with a benefic or in a good house
+  when: {any: [{joined: {planet: "lord:10", by: benefics}}, {in_house: {planet: "lord:10", houses: [1, 2, 4, 5, 7, 9, 10, 11]}}]}
+  strength_of: "lord:10"
+  results:
+  - {say: gains through those in power and through business, topics: [career, earned_income], reads: favours}
+- id: bphs.21.4b
+  verses: "21.4"
+  title: 10th lord with a malefic in the 6th, 8th or 12th
+  when: {all: [{joined: {planet: "lord:10", by: malefics}}, {in_house: {planet: "lord:10", houses: [6, 8, 12]}}]}
+  strength_of: "lord:10"
+  results:
+  - {say: losses through those in power and in business, topics: [career, earned_income], reads: against}
+- id: bphs.21.5
+  verses: "21.5"
+  title: Malefics in both the 10th and the 11th
+  when: {all: [{occupants: {of: malefics, houses: [10]}}, {occupants: {of: malefics, houses: [11]}}]}
+  results:
+  - {say: wrongful deeds that harm his own people, topics: [personality], reads: against, handling: sensitive}
+- id: bphs.21.6
+  verses: "21.6"
+  title: 10th lord in the 8th with Rahu
+  when: {all: [{in_house: {planet: "lord:10", houses: [8]}}, {conjunct: {planets: ["lord:10", Ra]}}]}
+  results:
+  - {say: hostility, folly and wrongful deeds, topics: [personality], reads: against, handling: sensitive}
+- id: bphs.21.7
+  verses: "21.7"
+  title: Saturn, Mars and the 10th lord in the 7th, the 7th lord with a malefic
+  when: {all: [{in_house: {planets: [Sa, Ma, "lord:10"], houses: [7]}}, {joined: {planet: "lord:7", by: malefics}}]}
+  results:
+  - {say: given to sensual pleasure and appetite, topics: [personality], reads: against, handling: sensitive}
+- id: bphs.21.8a
+  verses: "21.8-10"
+  title: 10th lord exalted with Jupiter, 9th lord in the 10th
+  when: {all: [{dignity: {planet: "lord:10", in: [exalted]}}, {conjunct: {planets: ["lord:10", Ju]}}, {in_house: {planet: "lord:9", houses: [10]}}]}
+  results:
+  - {say: honour, wealth and valour, topics: [fame, accumulated_wealth], reads: favours}
+- id: bphs.21.8b
+  verses: "21.8-10"
+  title: 11th lord in the 10th and 10th lord in the Lagna, or the two together in a kendra
+  when:
+    any:
+    - all: [{in_house: {planet: "lord:11", houses: [10]}}, {in_house: {planet: "lord:10", houses: [1]}}]
+    - all: [{conjunct: {planets: ["lord:10", "lord:11"]}}, {in_house: {planet: "lord:10", houses: [1, 4, 7, 10]}}]
+  results:
+  - {say: a happy life, topics: [wellbeing], reads: favours}
+- id: bphs.21.8c
+  verses: "21.8-10"
+  title: 10th lord strong in Pisces with Jupiter
+  when: {all: [{in_sign: {point: "lord:10", signs: [11]}}, {conjunct: {planets: ["lord:10", Ju]}}, {strong: {planet: "lord:10"}}]}
+  results:
+  - {say: fine clothes, ornaments and happiness, topics: [accumulated_wealth, wellbeing], reads: favours}
+- id: bphs.21.11
+  verses: "21.11"
+  title: Rahu, the Sun, Saturn and Mars in the 11th
+  when: {in_house: {planets: [Ra, Su, Sa, Ma], houses: [11]}}
+  results:
+  - {say: loss of employment, topics: [career], reads: against}
+- id: bphs.21.12
+  verses: "21.12"
+  title: Jupiter in Pisces with Venus, Lagna lord strong, Moon exalted
+  when: {all: [{in_sign: {point: Ju, signs: [11]}}, {conjunct: {planets: [Ju, Ve]}}, {strong: {planet: "lord:1"}},
+               {dignity: {planet: Mo, in: [exalted]}}]}
+  results:
+  - {say: learning and wealth, topics: [education, accumulated_wealth], reads: favours}
+- id: bphs.21.13
+  verses: "21.13"
+  title: 10th lord in the 11th, 11th lord in the Lagna, Venus in the 10th
+  when: {all: [{in_house: {planet: "lord:10", houses: [11]}}, {in_house: {planet: "lord:11", houses: [1]}}, {in_house: {planet: Ve, houses: [10]}}]}
+  results:
+  - {say: precious stones, topics: [accumulated_wealth], reads: favours}
+- id: bphs.21.14
+  verses: "21.14"
+  title: 10th lord exalted in a kendra or trine, with or aspected by Jupiter
+  when: {all: [{dignity: {planet: "lord:10", in: [exalted]}}, {in_house: {planet: "lord:10", houses: [1, 4, 5, 7, 9, 10]}},
+               {joined_or_aspected: {planet: "lord:10", by: [Ju]}}]}
+  results:
+  - {say: worthy deeds, topics: [career], reads: favours}
+- id: bphs.21.15
+  verses: "21.15"
+  title: 10th lord in the Lagna with the Lagna lord, the Moon in a kendra or trine
+  when: {all: [{in_house: {planet: "lord:10", houses: [1]}}, {conjunct: {planets: ["lord:10", "lord:1"]}},
+               {in_house: {planet: Mo, houses: [1, 4, 5, 7, 9, 10]}}]}
+  results:
+  - {say: drawn to good deeds, topics: [career, personality], reads: favours}
+- id: bphs.21.17
+  verses: "21.17"
+  title: 10th lord in the 8th, 8th lord in the 10th with a malefic
+  when: {all: [{in_house: {planet: "lord:10", houses: [8]}}, {in_house: {planet: "lord:8", houses: [10]}}, {joined: {planet: "lord:8", by: malefics}}]}
+  results:
+  - {say: wrongful deeds, topics: [personality], reads: against, handling: sensitive}
+- id: bphs.21.18
+  verses: "21.18"
+  title: 10th lord debilitated, malefics in the 10th and the 7th
+  when: {all: [{dignity: {planet: "lord:10", in: [debilitated]}}, {occupants: {of: malefics, houses: [10]}}, {occupants: {of: malefics, houses: [7]}}]}
+  results:
+  - {say: obstacles in work, topics: [career], reads: against}
+# ---------------------------------------------------------------- 22: the 11th house
+- id: bphs.22.2a
+  verses: "22.2"
+  title: 11th lord in the 11th, a kendra or a trine
+  when: {in_house: {planet: "lord:11", houses: [11, 1, 4, 5, 7, 9, 10]}}
+  strength_of: "lord:11"
+  results:
+  - {say: many gains, topics: [earned_income], reads: favours}
+- id: bphs.22.2b
+  verses: "22.2"
+  title: 11th lord exalted
+  when: {dignity: {planet: "lord:11", in: [exalted]}}
+  results:
+  - {say: many gains, topics: [earned_income], reads: favours}
+- id: bphs.22.3
+  verses: "22.3"
+  title: 11th lord in the 2nd, 2nd lord in a kendra with Jupiter
+  when: {all: [{in_house: {planet: "lord:11", houses: [2]}}, {in_house: {planet: "lord:2", houses: [1, 4, 7, 10]}}, {conjunct: {planets: ["lord:2", Ju]}}]}
+  results:
+  - {say: great gains, topics: [earned_income], reads: favours}
+- id: bphs.22.4
+  verses: "22.4"
+  title: 11th lord in the 3rd, a benefic in the 11th
+  when: {all: [{in_house: {planet: "lord:11", houses: [3]}}, {occupants: {of: benefics, houses: [11]}}]}
+  results:
+  - {say: a large gain in the 36th year, topics: [earned_income], reads: favours}
+- id: bphs.22.5
+  verses: "22.5"
+  title: 11th lord with a benefic in a kendra or trine
+  when: {all: [{joined: {planet: "lord:11", by: benefics}}, {in_house: {planet: "lord:11", houses: [1, 4, 5, 7, 9, 10]}}]}
+  results:
+  - {say: a gain in the 40th year, topics: [earned_income], reads: favours}
+- id: bphs.22.6
+  verses: "22.6"
+  title: Jupiter in the 11th, the Moon in the 2nd, Venus in the 9th
+  when: {all: [{in_house: {planet: Ju, houses: [11]}}, {in_house: {planet: Mo, houses: [2]}}, {in_house: {planet: Ve, houses: [9]}}]}
+  results:
+  - {say: great wealth, topics: [earned_income, accumulated_wealth], reads: favours}
+- id: bphs.22.7
+  verses: "22.7"
+  title: Jupiter, Mercury and the Moon in the 9th
+  when: {in_house: {planets: [Ju, Me, Mo], houses: [9]}}
+  results:
+  - {say: wealth, grain, fortune and jewels, topics: [accumulated_wealth], reads: favours}
+- id: bphs.22.8
+  verses: "22.8"
+  title: Lords of the Lagna and 11th exchanged
+  when: {all: [{in_house: {planet: "lord:11", houses: [1]}}, {in_house: {planet: "lord:1", houses: [11]}}]}
+  results:
+  - {say: a gain in the 33rd year, topics: [earned_income], reads: favours}
+- id: bphs.22.9
+  verses: "22.9"
+  title: Lords of the 2nd and 11th exchanged
+  when: {all: [{in_house: {planet: "lord:11", houses: [2]}}, {in_house: {planet: "lord:2", houses: [11]}}]}
+  results:
+  - {say: abundant fortune after marriage, topics: [accumulated_wealth], reads: favours}
+- id: bphs.22.10
+  verses: "22.10"
+  title: Lords of the 3rd and 11th exchanged
+  when: {all: [{in_house: {planet: "lord:11", houses: [3]}}, {in_house: {planet: "lord:3", houses: [11]}}]}
+  results:
+  - {say: wealth through siblings and fine ornaments, topics: [siblings, accumulated_wealth], reads: favours}
+# ---------------------------------------------------------------- 23: the 12th house
+- id: bphs.23.1a
+  verses: "23.1-4"
+  title: 12th lord with a benefic, in its own sign or exalted, or a benefic in the 12th
+  when: {any: [{joined: {planet: "lord:12", by: benefics}}, {dignity: {planet: "lord:12", in: [own, moolatrikona, exalted]}},
+               {occupants: {of: benefics, houses: [12]}}]}
+  results:
+  - {say: spending on good causes, topics: [spiritual], reads: favours}
+- id: bphs.23.1b
+  verses: "23.1-4"
+  title: The Moon as 12th lord, exalted, in its own sign, or in the 11th, 9th or 5th
+  when: {all: [{in_sign: {point: La, signs: [4]}},
+               {any: [{dignity: {planet: Mo, in: [exalted, own]}}, {in_house: {planet: Mo, houses: [11, 9, 5]}}]}]}
+  results:
+  - {say: fine houses, beds and comforts, topics: [property, wellbeing], reads: favours}
+  - {say: learning and fine clothes, topics: [education, accumulated_wealth], reads: favours}
+- id: bphs.23.5a
+  verses: "23.5-6"
+  title: 12th lord in the 6th or 8th
+  when: {in_house: {planet: "lord:12", houses: [6, 8]}}
+  results:
+  - {say: little happiness from the spouse, topics: [marriage], reads: against}
+  - {say: troubled by expenses, topics: [earned_income], reads: against}
+- id: bphs.23.5b
+  verses: "23.5-6"
+  title: 12th lord in a kendra or trine
+  when: {in_house: {planet: "lord:12", houses: [1, 4, 5, 7, 9, 10]}}
+  results:
+  - {say: marriage, topics: [marriage], reads: favours}
+- id: bphs.23.9
+  verses: "23.9"
+  title: Rahu in the 12th with Mars, Saturn and the Sun, or the 12th lord with the Sun
+  when: {any: [{in_house: {planets: [Ra, Ma, Sa, Su], houses: [12]}}, {conjunct: {planets: ["lord:12", Su]}}]}
+  results:
+  - {say: a hard fate after this life, topics: [spiritual], reads: against, handling: sensitive}
+- id: bphs.23.10
+  verses: "23.10"
+  title: A benefic in the 12th, its lord exalted or with or aspected by a benefic
+  when: {all: [{occupants: {of: benefics, houses: [12]}},
+               {any: [{dignity: {planet: "lord:12", in: [exalted]}}, {joined_or_aspected: {planet: "lord:12", by: benefics}}]}]}
+  results:
+  - {say: final liberation, topics: [spiritual], reads: favours}
+- id: bphs.23.11
+  verses: "23.11"
+  title: The 12th and its lord with and aspected by malefics
+  when: {all: [{occupants: {of: malefics, houses: [12]}}, {aspected: {point: "house:12", by: malefics}},
+               {joined: {planet: "lord:12", by: malefics}}]}
+  results:
+  - {say: wandering from land to land, topics: [foreign, travel], reads: mixed}
+- id: bphs.23.12
+  verses: "23.12"
+  title: The 12th and its lord with and aspected by benefics
+  when: {all: [{occupants: {of: benefics, houses: [12]}}, {aspected: {point: "house:12", by: benefics}},
+               {joined: {planet: "lord:12", by: benefics}}]}
+  results:
+  - {say: travel within his own country, topics: [travel], reads: mixed}
+- id: bphs.23.13
+  verses: "23.13"
+  title: Saturn or Mars in the 12th, not aspected by a benefic
+  when: {all: [{occupants: {of: [Sa, Ma], houses: [12]}}, {aspected: {point: "house:12", by: benefics, mode: none}}]}
+  results:
+  - {say: earnings by wrongful means, topics: [earned_income, personality], reads: against, handling: sensitive}
+- id: bphs.23.14
+  verses: "23.14"
+  title: Lagna lord in the 12th, 12th lord in the Lagna with Venus
+  when: {all: [{in_house: {planet: "lord:1", houses: [12]}}, {in_house: {planet: "lord:12", houses: [1]}}, {conjunct: {planets: ["lord:12", Ve]}}]}
+  results:
+  - {say: spending on religious causes, topics: [spiritual], reads: favours}

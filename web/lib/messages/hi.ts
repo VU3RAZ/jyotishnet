@@ -556,4 +556,6 @@ export const HI: Record<string, string> = {
   "weight": "भार",
   "{n} bindus": "{n} बिंदु",
   "{planet} in house {n} from the Moon": "{planet} चंद्र से {n} भाव में",
+  "All topics": "सभी विषय",
+  "No result for this topic.": "इस विषय के लिए कोई फल नहीं।",
 };

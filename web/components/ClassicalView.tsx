@@ -9,6 +9,7 @@ import { grahaName, topicName } from "@/lib/vocab";
 const READS = { favours: "supports", against: "obstructs", mixed: "mixed" } as const;
 const READS_LABEL = { favours: N("favours the native"), against: N("against the native"), mixed: N("mixed") };
 const STRENGTH = { full: N("full strength"), middling: N("half strength"), little: N("a quarter of its strength") };
+const EDITION: Record<string, string> = { santhanam: "Santhanam", jha: "Jha", kapoor: "Kapoor" };
 export const anchor = (card: string) => `card-${card.replace(/\./g, "-")}`;
 export const verseNo = (card: string) => card.split(".").slice(1).join(".");   // "bphs.24.10" -> "24.10"
 
@@ -50,10 +51,12 @@ function Card({ m, technical, names, lit }: { m: ClassicalMatch; technical: Set<
   return (
     <article id={anchor(m.card)} className={`classical-card${lit ? " focus" : ""}`}>
       <header>
-        <strong>{t("Lord of house {h} ({lord}) in house {n}", { h: m.lord_of, lord: grahaName(m.lord), n: m.in_house })}</strong>
-        <span className="muted"> · {t(STRENGTH[m.strength])}</span>
+        <strong>{m.lord && m.lord_of && m.in_house
+          ? t("Lord of house {h} ({lord}) in house {n}", { h: m.lord_of, lord: grahaName(m.lord), n: m.in_house })
+          : m.title}</strong>
+        {m.strength && <span className="muted"> · {t(STRENGTH[m.strength])}</span>}
         <span className="refs muted small">
-          {" "}· BPHS {Object.entries(m.refs).map(([ed, r]) => `${r} (${ed === "santhanam" ? "Santhanam" : "Jha"})`).join(", ")}
+          {" "}· {m.book.split(" ")[0]} {Object.entries(m.refs).map(([ed, r]) => `${r} (${EDITION[ed] ?? ed})`).join(", ")}
         </span>
       </header>
       <p className="muted small evidence">{m.evidence.join("; ")}</p>
@@ -77,13 +80,14 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
   birth: Birth; data: Classical | null; loading: boolean;
   astrologer: boolean; onAstrologer: (v: boolean) => void;
 }) {
-  const [writing, setWriting] = useState<ClassicalWriting | null>(null);
+  const [writing, setWriting] = useState<(ClassicalWriting & { empty: boolean }) | null>(null);
   const [writeFor, setWriteFor] = useState<string>("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
+  const [topic, setTopic] = useState<string>("");
   const abort = useRef<AbortController | null>(null);
-  const birthKey = JSON.stringify(birth);
+  const birthKey = JSON.stringify([birth, topic]);
   const technical = new Set(data?.technical_topics ?? []);
 
   async function write() {
@@ -92,7 +96,7 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
     abort.current = ac;
     setBusy(true); setError(null); setWriting(null);
     try {
-      setWriting(await classical.write(birth, ac.signal));
+      setWriting(await classical.write(birth, topic || null, ac.signal));
       setWriteFor(birthKey);
     } catch (e) {
       if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e));
@@ -102,7 +106,9 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
   }
   function cancel() { abort.current?.abort(); setBusy(false); }
 
-  const cards = [...(data?.matches ?? [])].sort((a, b) => a.lord_of - b.lord_of);
+  const cards = data?.matches ?? [];
+  const books = Array.from(new Set(cards.map((m) => m.book)));
+  const topicsUsed = Array.from(new Set((data?.used ?? []).flatMap((u) => u.topics)));
   const stale = writing && writeFor !== birthKey;
 
   return (
@@ -121,6 +127,13 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
           {t("The model sees only the results a reading may use and must cite a verse in every sentence; the checks below are the engine's. It takes about a minute.")}
         </p>
         <div className="classical-actions">
+          <label className="field inline">
+            <span>{t("Topic")}</span>
+            <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+              <option value="">{t("All topics")}</option>
+              {topicsUsed.map((x) => <option key={x} value={x}>{topicName(x, data?.topic_names[x] ?? x)}</option>)}
+            </select>
+          </label>
           <button type="button" onClick={write} disabled={busy || !data}>
             {writing ? t("Write again") : t("Write the reading")}
           </button>
@@ -131,7 +144,7 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
         {writing && (
           <>
             {stale && <p className="disclaimer">{t("Written for an earlier birth time; write again for this one.")}</p>}
-            {writing.check.problems.length === 0
+            {writing.empty ? <p className="muted">{t("No result for this topic.")}</p> : writing.check.problems.length === 0
               ? <p className="checks-ok small">{t("Checks passed: {n} sentences, each citing a verse that holds for this chart.", { n: writing.check.sentences })}</p>
               : (
                 <div className="disclaimer">
@@ -139,7 +152,7 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
                   <ul>{writing.check.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
                 </div>
               )}
-            <Written text={writing.text} onCite={setLit} />
+            {!writing.empty && <Written text={writing.text} onCite={setLit} />}
             <p className="source muted small">
               {t("Model: {model}, {s} s", { model: (writing.meta.model ?? "").split("/").pop() ?? "", s: writing.meta.seconds })}
             </p>
@@ -151,7 +164,13 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
         <h3 id="classical-cards-h">{t("Verses that hold ({n})", { n: cards.length })}</h3>
         {!data ? <p className="muted">{loading ? t("Checking the verses…") : t("No reading yet.")}</p> : (
           <div className="classical-cards">
-            {cards.map((m) => <Card key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
+            {books.map((b) => (
+              <details key={b} className="classical-book" open={books.length <= 3}>
+                <summary>{b} <span className="muted small">({cards.filter((m) => m.book === b).length})</span></summary>
+                {cards.filter((m) => m.book === b).map((m) =>
+                  <Card key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
+              </details>
+            ))}
           </div>
         )}
         {data && (
