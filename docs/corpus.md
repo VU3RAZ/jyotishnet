@@ -33,16 +33,32 @@ English meaning, references by edition, chapter and verse.
 
 ## Sanskrit text
 
-The verses are public domain; we need a clean digital edition.
+The verses are public domain; the project is for private study, and the
+editions below are used from the private corpus only.
 
-- sanskritdocuments.org has all 97 chapters (ITRANS, transliterated by Ahto
-  Jarve), with the same chapter-24 numbering as Santhanam. Its terms forbid
-  bulk download and use in apps or AI models without written permission, so it
-  is not used unless the user obtains that permission.
-- Alternatives: archive.org scans of printed Sanskrit editions (would need
-  Devanagari OCR and proofreading).
+- **Primary: Dev Chandra Jha, Chaukhamba (Kashi Sanskrit Series 220), with the
+  Sudha Hindi commentary.** archive.org OCR text (Devanagari). Its readings are
+  closest to Santhanam's; chapters are numbered one higher for Santhanam 11-64
+  and 84-97, the same for 66-83 (`tools/corpus/bphs_chapter_map.yaml`; rows
+  marked "check" are uncertain).
+  `python tools/corpus/parse_sanskrit_jha.py JHA_djvu.txt --out ~/jyotish-corpus/bphs`
+  writes `jha.jsonl` (3,360 verses in 91 chapters; Hindi commentary left out).
+  The OCR has letter errors (ल/र/क confusions such as "रग्नेशे" for
+  "लग्नेशे"); proofread a verse before it goes on a card.
+- `python tools/corpus/join_bphs.py --corpus ~/jyotish-corpus/bphs` writes
+  `bphs.jsonl`: each Santhanam record with the Jha reference and Sanskrit,
+  marked aligned where both editions end the chapter at the same verse. First
+  run: 999 of 1,444 records in aligned chapters, 873 with complete Sanskrit;
+  chapter 24 = Jha 25, both 148 verses, verse by verse.
+- Other editions downloaded for variant readings (archive.org OCR): Ganesh
+  Datt Pathak (another recension: e.g. lords in houses is its chapter 13 and
+  reads "सहजे षष्ठे", 3rd or 6th), Tara Chandra Shastri and Kamakhya Prasad
+  Sharma, Suresh Chandra Mishra.
+- sanskritdocuments.org (all 97 chapters, ITRANS, numbering as Santhanam):
+  its terms forbid automated or bulk download, so it is not fetched by tools.
+  The user may download its files by hand for study and put them in the corpus.
 
-## Other classics (downloaded for private study; status by edition)
+## Other classics (in ~/jyotish-corpus/sources; status by edition)
 
 | Text | Edition | Status |
 |---|---|---|
