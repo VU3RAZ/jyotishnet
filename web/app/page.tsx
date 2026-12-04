@@ -13,7 +13,7 @@ import { PanchangaPanel } from "@/components/PanchangaPanel";
 import { LibraryPanel } from "@/components/LibraryPanel";
 import { DEFAULT_CANVAS, VargaCanvas } from "@/components/VargaCanvas";
 import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT_RANGES } from "@/components/TimeRibbon";
-import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical,
+import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical, transitVerses,
   SavedChart, Stability, YogaOptions } from "@/lib/api";
 import { StabilityBadge } from "@/components/StabilityBadge";
 import { VargaEvidence, VargaLanes } from "@/components/VargaEvidence";
@@ -23,6 +23,7 @@ import { AnalysisTabs, TabId } from "@/components/AnalysisTabs";
 import { YogaView } from "@/components/YogaView";
 import { ReadingScope, ReadingView, Verdict } from "@/components/ReadingView";
 import { ClassicalView } from "@/components/ClassicalView";
+import { TransitVersesView } from "@/components/TransitVersesView";
 import { AshtakavargaView } from "@/components/AshtakavargaView";
 import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
@@ -190,6 +191,8 @@ export default function Workbench() {
   const transitAt: Birth = rectify ? { ...birth, local_datetime: `${eventDate}T12:00:00` } : moving;
   const gochara = useLive(tab === "transits" ? JSON.stringify([subject, transitAt]) : null,
     () => analysis.transits(subject, transitAt), 250);
+  const tverses = useLive(tab === "transits" ? JSON.stringify([subject, transitAt.local_datetime.slice(0, 10), astrologerView]) : null,
+    () => transitVerses.cards(subject, transitAt, astrologerView), 250);
   const dashas = useLive(tab === "dashas" ? JSON.stringify([subject, dashaSystem]) : null,
     () => analysis.dashas(subject, dashaSystem), 250);
   // Readings: the current-period scope uses the event date (rectify) or the ribbon's date (transit).
@@ -418,7 +421,7 @@ export default function Workbench() {
       )}
 
       <AnalysisTabs tab={tab} onTab={setTab}
-        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading || verses.loading}>
+        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading || verses.loading || tverses.loading}>
         {tab === "positions" && (
           <div className="details">
             {chart && (
@@ -471,6 +474,10 @@ export default function Workbench() {
         {tab === "transits" && (gochara.data
           ? <GocharaView tr={gochara.data} when={rectify ? t("the event date ({date})", { date: prettyDate(`${eventDate}T12:00:00Z`) }) : transitAt.local_datetime.replace("T", " ")} />
           : <p className="muted">{t("Working out transits…")}</p>)}
+        {tab === "transits" && (
+          <TransitVersesView birth={subject} transit={transitAt} data={tverses.data ?? null} loading={tverses.loading}
+            astrologer={astrologerView} onAstrologer={setAstrologerView} />
+        )}
         {tab === "dashas" && (dashas.data
           ? <DashaTimeline system={dashaSystem} onSystem={setDashaSystem} periods={dashas.data.periods}
               applicable={dashas.data.applicable} birthIso={birthUtc} refIso={refUtc}

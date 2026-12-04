@@ -64,3 +64,30 @@ def test_reading_model_unreachable(monkeypatch):
     monkeypatch.setenv("JYOTISHNET_LLM_URL", "http://127.0.0.1:9/v1")
     r = client.post("/v1/classical/reading", json=BIRTH)
     assert r.status_code == 503 and "not reachable" in r.json()["detail"]
+
+
+TRANSIT = {**BIRTH, "transit": {"local_datetime": "2026-12-04T12:00:00", "latitude": 21.64, "longitude": 69.6,
+                                "utc_offset_hours": 5.5}}
+
+
+def test_transit_cards():
+    d = client.post("/v1/classical/transits", json=TRANSIT).json()
+    assert d["date"] == "2026-12-04" and d["source"]["editions"] == {"kapoor": 26}
+    assert [m["planet"] for m in d["matches"]] == ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"]
+    assert {m["acting"] for m in d["matches"]} <= {"now", "later", "past", "never"}
+    assert {r["handling"] for m in d["matches"] for r in m["results"]} == {"show"}
+    assert d["topic_names"]["travel"] == "Journeys"
+    more = client.post("/v1/classical/transits", json={**TRANSIT, "astrologer": True}).json()
+    assert "check_only" in {r["handling"] for m in more["matches"] for r in m["results"]}
+
+
+def test_transit_reading_checks_dates(monkeypatch):
+    import jyotishnet_engine.classical_writer as w
+
+    def fake_ask(endpoint, system, user, timeout=900, max_tokens=4096):
+        assert "Transits on 2026-12-04" in user and "Month YYYY" in system
+        card = user.split("\n- pd.")[1].split(" |")[0]
+        return f"## Topic\nThe texts indicate it in March 2031 [pd.{card}].", {"seconds": 0.1}
+    monkeypatch.setattr(w, "ask", fake_ask)
+    d = client.post("/v1/classical/transits/reading", json={**TRANSIT, "timing": "whole_stay"}).json()
+    assert any(p.startswith("a date not in the transit facts (March 2031)") for p in d["check"]["problems"])

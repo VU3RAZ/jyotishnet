@@ -352,3 +352,24 @@ export const classical = {
   cards: (birth: Birth, astrologer: boolean) => post<Classical>("/v1/classical", { birth, astrologer }),
   write: (birth: Birth, signal?: AbortSignal) => post<ClassicalWriting>("/v1/classical/reading", { birth }, signal),
 };
+
+// Transit verse cards (Phaladeepika ch. 26) for the transit moment, and the LLM write-up.
+export type TransitVerseMatch = {
+  card: string; refs: Record<string, string>; planet: string; house: number; sign: number; good: boolean;
+  dignity: string; bindus: number | null; retrograde: boolean; entered: string; leaves: string;
+  active_now: boolean; active_spans: [string, string][]; acting: "now" | "later" | "past" | "never";
+  evidence: string[]; results: (Omit<ClassicalResult, "cancelled_by"> & { cancelled_by: string | null })[]; notes: string;
+  verse: { translation: string; notes: string; label: string } | null;
+};
+export type TransitVerses = {
+  source: { text: string; section: string; editions: Record<string, number> }; status: string;
+  principles: { id: string; say: string }[]; date: string; matches: TransitVerseMatch[];
+  used: { card: string; say: string; weight: number }[];
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>;
+};
+export const transitVerses = {
+  cards: (birth: Birth, transit: Birth, astrologer: boolean) =>
+    post<TransitVerses>("/v1/classical/transits", { birth, transit, astrologer }),
+  write: (birth: Birth, transit: Birth, signal?: AbortSignal) =>
+    post<ClassicalWriting & { empty: boolean }>("/v1/classical/transits/reading", { birth, transit }, signal),
+};

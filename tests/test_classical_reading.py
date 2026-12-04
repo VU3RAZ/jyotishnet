@@ -31,3 +31,8 @@ def test_weight_must_be_kept():
     assert ok["problems"] == []
     bad = T.check("To a moderate degree, honour [bphs.24.10]. Learned [bphs.24.97].", used)
     assert [p.split(":")[0] for p in bad["problems"]] == ["weight full stated as half", "weight half stated as full"]
+
+
+def test_no_talk_about_the_instructions():
+    r = T.check("Honour is indicated, plainly, as the statement has full weight [bphs.24.10].", USED)
+    assert any(p.startswith("writes about the instructions ['statement', 'weight']") for p in r["problems"])

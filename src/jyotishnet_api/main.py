@@ -607,6 +607,74 @@ def classical_reading_endpoint(req: ChartRequest) -> dict:
     return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url}
 
 
+class ClassicalTransitRequest(BaseModel):
+    birth: BirthIn
+    transit: BirthIn = Field(description="The transit moment (usually at the birth place)")
+    config: ConfigIn = ConfigIn()
+    astrologer: bool = Field(False, description="Also list sensitive and check-only results")
+    timing: str = Field("verse25", pattern="^(verse25|whole_stay)$",
+                        description="verse25: a reading keeps a planet while it acts or will act in "
+                                    "its sign (Phaladeepika 26.25); whole_stay: all")
+    include_moon: bool = False
+
+
+def _transit_matches(req: ClassicalTransitRequest):
+    from jyotishnet_engine import classical_transits as ct
+    cfg = req.config.to_config()
+    try:
+        natal = build_chart(req.birth.to_birth(), cfg, [1])
+        tr = build_chart(req.transit.to_birth(), cfg, [1])
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    date = req.transit.local_datetime.date().isoformat()
+    ms = ct.match(natal, tr, cfg)
+    return ms, date, ct.for_reading(ms, date, req.include_moon, req.timing)
+
+
+@app.post("/v1/classical/transits")
+def classical_transits_endpoint(req: ClassicalTransitRequest) -> dict:
+    """Phaladeepika ch. 26 transit cards for the transit moment: each planet's house
+    from the natal Moon, the chapter's rules applied, the results a reading may use,
+    and, when the private corpus is on this computer, the verses."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine import classical_transits as ct
+    from jyotishnet_engine.readings import topics
+    ms, date, used = _transit_matches(req)
+    data = classical.load(ct.RULES)
+    out = []
+    for m in ms:
+        d = m.to_dict()
+        d["results"] = [r for r in d["results"] if r["handling"] == "show"
+                        or (req.astrologer and r["handling"] in ("sensitive", "check_only"))]
+        d["acting"] = ct.acting(m, date)
+        d["verse"] = classical.kapoor_verse(m.refs["kapoor"])
+        out.append(d)
+    return {"source": data["source"], "status": data["status"], "principles": data.get("principles", []),
+            "date": date, "matches": out, "used": used, "corpus": any(d["verse"] for d in out),
+            "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
+            "topic_names": {t.id: t.name for t in topics().values()} | data.get("topic_names", {})}
+
+
+@app.post("/v1/classical/transits/reading")
+def classical_transits_reading_endpoint(req: ClassicalTransitRequest) -> dict:
+    """The transit reading for the date, written by the local LLM from the matched
+    results only and checked (citations, weights, dates, forbidden content)."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine import classical_transits as ct
+    from jyotishnet_engine.classical_writer import write_transits
+    _, date, used = _transit_matches(req)
+    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
+    if not used:
+        return {"text": "", "check": {"sentences": 0, "problems": [], "cited": [], "coverage": 1.0, "uncited": []},
+                "meta": {"seconds": 0}, "endpoint": url, "empty": True}
+    try:
+        w = write_transits(used, date, url, classical.load(ct.RULES).get("topic_names"),
+                           timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
+    except OSError as e:
+        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+    return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False}
+
+
 class FeedbackIn(BaseModel):
     topic: str = Field(min_length=1, max_length=60)
     factor: str = Field(min_length=1, max_length=120)

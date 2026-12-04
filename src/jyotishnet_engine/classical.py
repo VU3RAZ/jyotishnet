@@ -236,3 +236,19 @@ def verse_text(refs: dict[str, str]) -> dict | None:
             if a.isdigit() and b.isdigit() and int(a) <= int(v) <= int(b):
                 return r
     return None
+
+
+def kapoor_verse(ref: str) -> dict | None:
+    """Phaladeepika in Kapoor's translation from the private corpus ("26.22-23": the
+    record holding verse 22 of chapter 26); None when the corpus is not here."""
+    vs = _verses(str(corpus_dir() / "phaladeepika" / "kapoor.jsonl"))
+    if not vs:
+        return None
+    ch, v = ref.split(".", 1)
+    first = int(v.split("-")[0])
+    for k, r in vs.items():
+        if k.startswith(f"kapoor:{ch}."):
+            a, _, b = r["label"].partition("-")
+            if int(a) <= first <= int(b or a):
+                return r
+    return None

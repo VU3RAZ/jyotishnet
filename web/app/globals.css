@@ -935,3 +935,6 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .classical-card .verse summary { cursor: pointer; font-size: var(--step--1); color: var(--muted); }
 .classical-card .verse p { margin: 0.3rem 0; max-width: 70ch; }
 .classical-card .sanskrit { font-size: 1.05em; }
+.transit-verses { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.classical-card.dormant { opacity: 0.7; }
+.acting.now, .acting.later { color: var(--leaf); }

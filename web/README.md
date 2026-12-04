@@ -62,6 +62,12 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   `http://localhost:18889/v1`) to write the reading from the matched results only;
   the engine checks every sentence (a citation of a verse that holds, its weight, no
   forbidden content) and shows the result. Takes about a minute.
+- **Transit verses** (Transits tab, pilot): for the ribbon's date, each planet's
+  transit through the houses from the natal Moon as Phaladeepika ch. 26 gives it
+  (Kapoor's translation), with the chapter's rules applied: vedha, aspects, dignity,
+  combustion, the planet's own Ashtakavarga bindus, and when in the sign it acts
+  (verse 25), shown as dates. "Write the transit reading" asks the local model as
+  above; the engine also checks that every month it names is one the engine gave it.
 - **Saved charts and notes**: save the chart on screen, find saved charts by name,
   reopen them, keep dated notes and the life events with each one (listed in the
   panel, with a count per chart), delete them. The last saved chart opened comes

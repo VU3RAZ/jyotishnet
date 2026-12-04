@@ -58,6 +58,20 @@ editions below are used from the private corpus only.
   its terms forbid automated or bulk download, so it is not fetched by tools.
   The user may download its files by hand for study and put them in the corpus.
 
+## Phaladeepika: G. S. Kapoor's translation
+
+- Mantreswara, *Phaladeepika*, English translation, commentary and notes by
+  G. S. Kapoor (Ranjan). Under copyright: private study, cited by reference only.
+- Input: the text layer of the PDF in `sources/gh-astrology-books`
+  (`pdftotext -layout`); no OCR needed.
+- `python tools/corpus/parse_phaladeepika_kapoor.py kapoor.txt --out ~/jyotish-corpus/phaladeepika`
+  writes `kapoor.jsonl` (one record per verse or group: id such as
+  `kapoor:26.22-23`, chapter, label, text, the translator's notes apart, flags).
+  First run (4 Dec 2026): 757 records in 28 chapters; chapters 23 and 26
+  (Ashtakavarga, transits) checked verse by verse. Kapoor prints verse 26.25 as
+  "30" (flagged, kept as printed); numbered table rows are kept inside their verse.
+- Used by the transit cards (`rules/classical/phaladeepika_26_gochara.yaml`).
+
 ## Other classics (in ~/jyotish-corpus/sources; status by edition)
 
 | Text | Edition | Status |

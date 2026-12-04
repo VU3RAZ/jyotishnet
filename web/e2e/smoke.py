@@ -130,6 +130,10 @@ async def main() -> int:
                 await page.click(".reading-kind button:has-text('Ranked factors')")
                 await page.wait_for_selector(".reading-factors tbody tr")
                 await step("classical verses", 600)
+            if tab == "Transits":
+                # Transit verses (Phaladeepika): one card per planet; the model is not called here.
+                await page.wait_for_function("document.querySelectorAll('.transit-verses .classical-card').length === 9")
+                await page.wait_for_selector(".transit-verses .acting")
             if tab == "Strengths":
                 await page.wait_for_selector("caption:has-text('Bhava bala')", state="attached")
                 await page.wait_for_selector("caption:has-text('Vimshopaka')", state="attached")

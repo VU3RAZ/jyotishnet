@@ -1,0 +1,1201 @@
+# Phaladeepika (Mantreswara), chapter 26: effects of transits (gochara), with the
+# Ashtakavarga rule of chapter 23, verses 9-11. Edition: G. S. Kapoor's English
+# translation (chapter and verse numbers as there). Verse cards for the interpretation
+# engine (docs/corpus.md): the engine evaluates each card; `say` is our own short
+# wording, not the translation; the edition's text stays in the private corpus.
+#
+# when:    {planet, house}  the transiting planet in the house counted from the natal
+#          Moon's sign (verse 1: the Moon's Lagna is the one for transits).
+# good:    the house is one where the planet gives good results (verse 2).
+# results: as the BPHS cards (topics, reads, handling); topics "wellbeing" and "travel"
+#          are named below (not reading topics of their own).
+# The engine (jyotishnet_engine.classical_transits) applies, to each result:
+#   - vedha (verses 3-8), from transits.gochara: a good house obstructed by a planet in
+#     its vedha house gives no good results;
+#   - aspects among the transiting planets (verse 30): a benefic's aspect cancels a bad
+#     result; a malefic's or a natural enemy's aspect cancels a good one;
+#   - own sign or exaltation (verse 31): no bad results, good ones in full;
+#   - debilitation, an enemy's sign or combustion (verse 32): good results lost, bad
+#     ones in full;
+#   - the planet's own Ashtakavarga bindus in the sign (verse 41; ch. 23, 9-11): 5 or
+#     more cancel bad results; the weight of the rest follows the bindus (open
+#     decision: good 5+ full, 4 half, 3 or fewer a quarter; bad 2 or fewer full, 3
+#     half, 4 a quarter); the nodes have no Ashtakavarga and count half;
+#   - verse 25 (printed as "30" in Kapoor): Mars and the Sun act in the first decanate
+#     of a sign, Jupiter and Venus in the second, the Moon and Saturn in the third,
+#     Mercury and Rahu throughout (Ketu: not stated, taken as throughout).
+# Not carried over (later): the nakshatra transits (26-29, 35-40), lattas and the
+# Sarvatobhadra chakra (42-48; the latter quoted by the translator from Horaratna),
+# danger verses 33-34 (check-only), remedies (49-50).
+# Status: draft until the user's Jyotish reviewer signs it off.
+source: {text: Phaladeepika, section: "Transits of the planets (ch. 26)", editions: {kapoor: 26}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys}
+principles:
+- {id: pd.26.1, say: "Transits are judged from the natal Moon's sign."}
+- {id: pd.26.25, say: "Mars and the Sun act in the first decanate of a sign, Jupiter and Venus in the second, the Moon and Saturn in the third; Mercury and Rahu throughout."}
+- {id: pd.26.30-32, say: "A benefic's aspect removes a planet's bad results, a malefic's or an enemy's aspect its good ones; own sign or exaltation removes bad results and gives good ones in full; debilitation, an enemy's sign or combustion takes the good away and makes the bad severe."}
+- {id: pd.26.41, say: "A planet transiting a sign where it has many bindus in its own Ashtakavarga gives good results, even in the 6th, 8th or 12th."}
+- {id: pd.23.11, say: "Bindus in the sign transited: 1 loss, 2 expenditure, 3 fear, 4 the wished-for aim achieved, 5 happiness through the spouse, 6 gain of wealth or property, 7 high position, 8 the full good."}
+cards:
+- id: pd.26.Su.1
+  verses: 26.9-11
+  when: {planet: Su, house: 1}
+  good: false
+  results:
+  - say: fatigue and tiring journeys
+    topics: [travel]
+    reads: against
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: short temper
+    topics: [personality]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Su.2
+  verses: 26.9-11
+  when: {planet: Su, house: 2}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: unhappiness and obstinacy
+    topics: [wellbeing]
+    reads: against
+  - say: being deceived by others
+    topics: [disputes]
+    reads: against
+- id: pd.26.Su.3
+  verses: 26.9-11
+  when: {planet: Su, house: 3}
+  good: true
+  results:
+  - say: a new position
+    topics: [career]
+    reads: favours
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+  - say: enemies overcome
+    topics: [disputes]
+    reads: favours
+- id: pd.26.Su.4
+  verses: 26.9-11
+  when: {planet: Su, house: 4}
+  good: false
+  results:
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: obstacles to marital pleasures
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.26.Su.5
+  verses: 26.9-11
+  when: {planet: Su, house: 5}
+  good: false
+  results:
+  - say: distress of mind
+    topics: [wellbeing]
+    reads: against
+  - say: ill health
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: humiliation
+    topics: [fame]
+    reads: against
+- id: pd.26.Su.6
+  verses: 26.9-11
+  when: {planet: Su, house: 6}
+  good: true
+  results:
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+  - say: enemies overcome
+    topics: [disputes]
+    reads: favours
+  - say: sorrows and worries removed
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Su.7
+  verses: 26.9-11
+  when: {planet: Su, house: 7}
+  good: false
+  results:
+  - say: tiring journeys
+    topics: [travel]
+    reads: against
+  - say: stomach and bowel trouble
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: humiliation
+    topics: [fame]
+    reads: against
+- id: pd.26.Su.8
+  verses: 26.9-11
+  when: {planet: Su, house: 8}
+  good: false
+  results:
+  - say: fear
+    topics: [wellbeing]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: quarrels
+    topics: [disputes]
+    reads: against
+  - say: displeasure of those in authority
+    topics: [career]
+    reads: against
+  - say: suffering from heat
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Su.9
+  verses: 26.9-11
+  when: {planet: Su, house: 9}
+  good: false
+  results:
+  - say: danger
+    topics: [wellbeing]
+    reads: against
+    handling: check_only
+  - say: humiliation
+    topics: [fame]
+    reads: against
+  - say: separation from close relatives and low spirits
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Su.10
+  verses: 26.9-11
+  when: {planet: Su, house: 10}
+  good: true
+  results:
+  - say: success in a great undertaking
+    topics: [career]
+    reads: favours
+- id: pd.26.Su.11
+  verses: 26.9-11
+  when: {planet: Su, house: 11}
+  good: true
+  results:
+  - say: a new position and honour
+    topics: [career, fame]
+    reads: favours
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+- id: pd.26.Su.12
+  verses: 26.9-11
+  when: {planet: Su, house: 12}
+  good: false
+  results:
+  - say: sorrow
+    topics: [wellbeing]
+    reads: against
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: quarrels with friends
+    topics: [disputes]
+    reads: against
+  - say: fever
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Mo.1
+  verses: '26.12'
+  when: {planet: Mo, house: 1}
+  good: true
+  results:
+  - say: a rise of fortune
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Mo.2
+  verses: '26.12'
+  when: {planet: Mo, house: 2}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Mo.3
+  verses: '26.12'
+  when: {planet: Mo, house: 3}
+  good: true
+  results:
+  - say: success
+    topics: [career]
+    reads: favours
+- id: pd.26.Mo.4
+  verses: '26.12'
+  when: {planet: Mo, house: 4}
+  good: false
+  results:
+  - say: fear
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Mo.5
+  verses: '26.12'
+  when: {planet: Mo, house: 5}
+  good: false
+  results:
+  - say: sorrow
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Mo.6
+  verses: '26.12'
+  when: {planet: Mo, house: 6}
+  good: true
+  results:
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+- id: pd.26.Mo.7
+  verses: '26.12'
+  when: {planet: Mo, house: 7}
+  good: true
+  results:
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Mo.8
+  verses: '26.12'
+  when: {planet: Mo, house: 8}
+  good: false
+  results:
+  - say: troublesome events
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Mo.9
+  verses: '26.12'
+  when: {planet: Mo, house: 9}
+  good: false
+  results:
+  - say: sickness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Mo.10
+  verses: '26.12'
+  when: {planet: Mo, house: 10}
+  good: true
+  results:
+  - say: ambitions fulfilled
+    topics: [career]
+    reads: favours
+- id: pd.26.Mo.11
+  verses: '26.12'
+  when: {planet: Mo, house: 11}
+  good: true
+  results:
+  - say: joy
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Mo.12
+  verses: '26.12'
+  when: {planet: Mo, house: 12}
+  good: false
+  results:
+  - say: expenditure
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ma.1
+  verses: 26.13-16
+  when: {planet: Ma, house: 1}
+  good: false
+  results:
+  - say: low spirits and separation from relatives
+    topics: [wellbeing]
+    reads: against
+  - say: disorders of blood, bile and heat
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ma.2
+  verses: 26.13-16
+  when: {planet: Ma, house: 2}
+  good: false
+  results:
+  - say: fear
+    topics: [wellbeing]
+    reads: against
+  - say: harsh words exchanged
+    topics: [disputes]
+    reads: against
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ma.3
+  verses: 26.13-16
+  when: {planet: Ma, house: 3}
+  good: true
+  results:
+  - say: success in all undertakings
+    topics: [career]
+    reads: favours
+  - say: gold ornaments and the happiness they bring
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.26.Ma.4
+  verses: 26.13-16
+  when: {planet: Ma, house: 4}
+  good: false
+  results:
+  - say: loss of position
+    topics: [career]
+    reads: against
+  - say: stomach trouble
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: sorrow through relatives
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Ma.5
+  verses: 26.13-16
+  when: {planet: Ma, house: 5}
+  good: false
+  results:
+  - say: fever
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: needless desires
+    topics: [personality]
+    reads: against
+  - say: worry about children
+    topics: [children]
+    reads: against
+  - say: quarrels with relatives
+    topics: [disputes]
+    reads: against
+- id: pd.26.Ma.6
+  verses: 26.13-16
+  when: {planet: Ma, house: 6}
+  good: true
+  results:
+  - say: strife ends and enemies withdraw
+    topics: [disputes]
+    reads: favours
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+  - say: victory, gain of wealth and success in all undertakings
+    topics: [career, earned_income]
+    reads: favours
+- id: pd.26.Ma.7
+  verses: 26.13-16
+  when: {planet: Ma, house: 7}
+  good: false
+  results:
+  - say: misunderstanding with the spouse
+    topics: [marriage]
+    reads: against
+  - say: eye and stomach trouble
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ma.8
+  verses: 26.13-16
+  when: {planet: Ma, house: 8}
+  good: false
+  results:
+  - say: fever and anaemia
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: loss of wealth and honour
+    topics: [earned_income, fame]
+    reads: against
+- id: pd.26.Ma.9
+  verses: 26.13-16
+  when: {planet: Ma, house: 9}
+  good: false
+  results:
+  - say: humiliation and loss of wealth
+    topics: [fame, earned_income]
+    reads: against
+  - say: weakness of the body
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ma.10
+  verses: 26.13-16
+  when: {planet: Ma, house: 10}
+  good: false
+  results:
+  - say: misconduct
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: failure in efforts and exhaustion
+    topics: [career]
+    reads: against
+- id: pd.26.Ma.11
+  verses: 26.13-16
+  when: {planet: Ma, house: 11}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: freedom from illness
+    topics: [health]
+    reads: favours
+  - say: more landed property
+    topics: [property]
+    reads: favours
+- id: pd.26.Ma.12
+  verses: 26.13-16
+  when: {planet: Ma, house: 12}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: illness from heat
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Me.1
+  verses: '26.17'
+  when: {planet: Me, house: 1}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Me.2
+  verses: '26.17'
+  when: {planet: Me, house: 2}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Me.3
+  verses: '26.17'
+  when: {planet: Me, house: 3}
+  good: false
+  results:
+  - say: fear of enemies
+    topics: [disputes]
+    reads: against
+- id: pd.26.Me.4
+  verses: '26.17'
+  when: {planet: Me, house: 4}
+  good: true
+  results:
+  - say: wealth comes in
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Me.5
+  verses: '26.17'
+  when: {planet: Me, house: 5}
+  good: false
+  results:
+  - say: quarrels with spouse and children
+    topics: [marriage, children]
+    reads: against
+- id: pd.26.Me.6
+  verses: '26.17'
+  when: {planet: Me, house: 6}
+  good: true
+  results:
+  - say: success
+    topics: [career]
+    reads: favours
+- id: pd.26.Me.7
+  verses: '26.17'
+  when: {planet: Me, house: 7}
+  good: false
+  results:
+  - say: misunderstandings
+    topics: [disputes]
+    reads: against
+- id: pd.26.Me.8
+  verses: '26.17'
+  when: {planet: Me, house: 8}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: the birth of a child
+    topics: [children]
+    reads: favours
+- id: pd.26.Me.9
+  verses: '26.17'
+  when: {planet: Me, house: 9}
+  good: false
+  results:
+  - say: undertakings come to nothing
+    topics: [career]
+    reads: against
+- id: pd.26.Me.10
+  verses: '26.17'
+  when: {planet: Me, house: 10}
+  good: true
+  results:
+  - say: happiness all round
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Me.11
+  verses: '26.17'
+  when: {planet: Me, house: 11}
+  good: true
+  results:
+  - say: growing prosperity
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Me.12
+  verses: '26.17'
+  when: {planet: Me, house: 12}
+  good: false
+  results:
+  - say: fear of humiliation
+    topics: [fame]
+    reads: against
+- id: pd.26.Ju.1
+  verses: 26.18-20
+  when: {planet: Ju, house: 1}
+  good: false
+  results:
+  - say: leaving one's home place
+    topics: [travel]
+    reads: against
+  - say: heavy expenditure
+    topics: [earned_income]
+    reads: against
+  - say: hostility towards others
+    topics: [disputes]
+    reads: against
+- id: pd.26.Ju.2
+  verses: 26.18-20
+  when: {planet: Ju, house: 2}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: domestic happiness
+    topics: [wellbeing]
+    reads: favours
+  - say: influence over others
+    topics: [fame]
+    reads: favours
+- id: pd.26.Ju.3
+  verses: 26.18-20
+  when: {planet: Ju, house: 3}
+  good: false
+  results:
+  - say: loss of position and obstacles in business
+    topics: [career]
+    reads: against
+  - say: separation from friends
+    topics: [wellbeing]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ju.4
+  verses: 26.18-20
+  when: {planet: Ju, house: 4}
+  good: false
+  results:
+  - say: sorrow through relatives
+    topics: [wellbeing]
+    reads: against
+  - say: humiliation
+    topics: [fame]
+    reads: against
+  - say: danger from animals
+    topics: [wellbeing]
+    reads: against
+    handling: check_only
+- id: pd.26.Ju.5
+  verses: 26.18-20
+  when: {planet: Ju, house: 5}
+  good: true
+  results:
+  - say: the birth of children
+    topics: [children]
+    reads: favours
+  - say: the company of noble people
+    topics: [fame]
+    reads: favours
+  - say: favour of those in authority
+    topics: [career]
+    reads: favours
+- id: pd.26.Ju.6
+  verses: 26.18-20
+  when: {planet: Ju, house: 6}
+  good: false
+  results:
+  - say: trouble from enemies and cousins
+    topics: [disputes]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ju.7
+  verses: 26.18-20
+  when: {planet: Ju, house: 7}
+  good: true
+  results:
+  - say: a journey for an auspicious purpose
+    topics: [travel]
+    reads: favours
+  - say: happiness with the spouse
+    topics: [marriage]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+- id: pd.26.Ju.8
+  verses: 26.18-20
+  when: {planet: Ju, house: 8}
+  good: false
+  results:
+  - say: tiring journeys
+    topics: [travel]
+    reads: against
+  - say: misfortune and misery
+    topics: [wellbeing]
+    reads: against
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ju.9
+  verses: 26.18-20
+  when: {planet: Ju, house: 9}
+  good: true
+  results:
+  - say: prosperity all round
+    topics: [earned_income, wellbeing]
+    reads: favours
+- id: pd.26.Ju.10
+  verses: 26.18-20
+  when: {planet: Ju, house: 10}
+  good: false
+  results:
+  - say: setbacks to property and position
+    topics: [property, career]
+    reads: against
+  - say: harm to children
+    topics: [children]
+    reads: against
+    handling: check_only
+- id: pd.26.Ju.11
+  verses: 26.18-20
+  when: {planet: Ju, house: 11}
+  good: true
+  results:
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: a new position and honour
+    topics: [career, fame]
+    reads: favours
+- id: pd.26.Ju.12
+  verses: 26.18-20
+  when: {planet: Ju, house: 12}
+  good: false
+  results:
+  - say: grief
+    topics: [wellbeing]
+    reads: against
+  - say: worry over property
+    topics: [property]
+    reads: against
+- id: pd.26.Ve.1
+  verses: '26.21'
+  when: {planet: Ve, house: 1}
+  good: true
+  results:
+  - say: enjoyments of every kind
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ve.2
+  verses: '26.21'
+  when: {planet: Ve, house: 2}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Ve.3
+  verses: '26.21'
+  when: {planet: Ve, house: 3}
+  good: true
+  results:
+  - say: prosperity
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Ve.4
+  verses: '26.21'
+  when: {planet: Ve, house: 4}
+  good: true
+  results:
+  - say: more happiness and friends
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ve.5
+  verses: '26.21'
+  when: {planet: Ve, house: 5}
+  good: true
+  results:
+  - say: the birth of children
+    topics: [children]
+    reads: favours
+- id: pd.26.Ve.6
+  verses: '26.21'
+  when: {planet: Ve, house: 6}
+  good: false
+  results:
+  - say: accidents
+    topics: [wellbeing]
+    reads: against
+    handling: check_only
+- id: pd.26.Ve.7
+  verses: '26.21'
+  when: {planet: Ve, house: 7}
+  good: false
+  results:
+  - say: trouble to the spouse
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.26.Ve.8
+  verses: '26.21'
+  when: {planet: Ve, house: 8}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Ve.9
+  verses: '26.21'
+  when: {planet: Ve, house: 9}
+  good: true
+  results:
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ve.10
+  verses: '26.21'
+  when: {planet: Ve, house: 10}
+  good: false
+  results:
+  - say: quarrels
+    topics: [disputes]
+    reads: against
+- id: pd.26.Ve.11
+  verses: '26.21'
+  when: {planet: Ve, house: 11}
+  good: true
+  results:
+  - say: safety
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ve.12
+  verses: '26.21'
+  when: {planet: Ve, house: 12}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Sa.1
+  verses: 26.22-23
+  when: {planet: Sa, house: 1}
+  good: false
+  results:
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: funeral rites
+    topics: [wellbeing]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.2
+  verses: 26.22-23
+  when: {planet: Sa, house: 2}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: loss of children
+    topics: [children]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.3
+  verses: 26.22-23
+  when: {planet: Sa, house: 3}
+  good: true
+  results:
+  - say: a position or employment
+    topics: [career]
+    reads: favours
+  - say: gain of wealth and servants
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Sa.4
+  verses: 26.22-23
+  when: {planet: Sa, house: 4}
+  good: false
+  results:
+  - say: loss of spouse and relatives
+    topics: [marriage]
+    reads: against
+    handling: check_only
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Sa.5
+  verses: 26.22-23
+  when: {planet: Sa, house: 5}
+  good: false
+  results:
+  - say: dwindling wealth
+    topics: [earned_income]
+    reads: against
+  - say: confusion of mind
+    topics: [wellbeing]
+    reads: against
+  - say: loss of children
+    topics: [children]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.6
+  verses: 26.22-23
+  when: {planet: Sa, house: 6}
+  good: true
+  results:
+  - say: happiness all round
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Sa.7
+  verses: 26.22-23
+  when: {planet: Sa, house: 7}
+  good: false
+  results:
+  - say: suffering to the spouse
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: danger on journeys
+    topics: [travel]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.8
+  verses: 26.22-23
+  when: {planet: Sa, house: 8}
+  good: false
+  results:
+  - say: loss of children
+    topics: [children]
+    reads: against
+    handling: check_only
+  - say: loss of friends, cattle and wealth
+    topics: [wellbeing, earned_income]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.9
+  verses: 26.22-23
+  when: {planet: Sa, house: 9}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+  - say: obstacles to good deeds
+    topics: [spiritual]
+    reads: against
+  - say: death of an elder like a father
+    topics: [father]
+    reads: against
+    handling: check_only
+  - say: lasting sorrow
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Sa.10
+  verses: 26.22-23
+  when: {planet: Sa, house: 10}
+  good: false
+  results:
+  - say: wrongful deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: loss of honour
+    topics: [fame]
+    reads: against
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Sa.11
+  verses: 26.22-23
+  when: {planet: Sa, house: 11}
+  good: true
+  results:
+  - say: happiness of every kind
+    topics: [wellbeing]
+    reads: favours
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+  - say: rare honour
+    topics: [fame]
+    reads: favours
+- id: pd.26.Sa.12
+  verses: 26.22-23
+  when: {planet: Sa, house: 12}
+  good: false
+  results:
+  - say: business that brings no gain
+    topics: [career]
+    reads: against
+  - say: loss of wealth through enemies
+    topics: [earned_income, disputes]
+    reads: against
+  - say: illness of spouse and children
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ra.1
+  verses: '26.24'
+  when: {planet: Ra, house: 1}
+  good: false
+  results:
+  - say: sickness or death
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ra.2
+  verses: '26.24'
+  when: {planet: Ra, house: 2}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ra.3
+  verses: '26.24'
+  when: {planet: Ra, house: 3}
+  good: true
+  results:
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ra.4
+  verses: '26.24'
+  when: {planet: Ra, house: 4}
+  good: false
+  results:
+  - say: sorrow
+    topics: [wellbeing]
+    reads: against
+- id: pd.26.Ra.5
+  verses: '26.24'
+  when: {planet: Ra, house: 5}
+  good: false
+  results:
+  - say: financial loss
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ra.6
+  verses: '26.24'
+  when: {planet: Ra, house: 6}
+  good: true
+  results:
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ra.7
+  verses: '26.24'
+  when: {planet: Ra, house: 7}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ra.8
+  verses: '26.24'
+  when: {planet: Ra, house: 8}
+  good: false
+  results:
+  - say: danger to life
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.26.Ra.9
+  verses: '26.24'
+  when: {planet: Ra, house: 9}
+  good: false
+  results:
+  - say: loss of wealth
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ra.10
+  verses: '26.24'
+  when: {planet: Ra, house: 10}
+  good: true
+  results:
+  - say: gain of wealth
+    topics: [earned_income]
+    reads: favours
+- id: pd.26.Ra.11
+  verses: '26.24'
+  when: {planet: Ra, house: 11}
+  good: true
+  results:
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+- id: pd.26.Ra.12
+  verses: '26.24'
+  when: {planet: Ra, house: 12}
+  good: false
+  results:
+  - say: expenditure
+    topics: [earned_income]
+    reads: against
+- id: pd.26.Ke.1
+  verses: '26.2'
+  when: {planet: Ke, house: 1}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.2
+  verses: '26.2'
+  when: {planet: Ke, house: 2}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.3
+  verses: '26.2'
+  when: {planet: Ke, house: 3}
+  good: true
+  results:
+  - say: a favourable transit
+    topics: [wellbeing]
+    reads: favours
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.4
+  verses: '26.2'
+  when: {planet: Ke, house: 4}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.5
+  verses: '26.2'
+  when: {planet: Ke, house: 5}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.6
+  verses: '26.2'
+  when: {planet: Ke, house: 6}
+  good: true
+  results:
+  - say: a favourable transit
+    topics: [wellbeing]
+    reads: favours
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.7
+  verses: '26.2'
+  when: {planet: Ke, house: 7}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.8
+  verses: '26.2'
+  when: {planet: Ke, house: 8}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.9
+  verses: '26.2'
+  when: {planet: Ke, house: 9}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.10
+  verses: '26.2'
+  when: {planet: Ke, house: 10}
+  good: true
+  results:
+  - say: a favourable transit
+    topics: [wellbeing]
+    reads: favours
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.11
+  verses: '26.2'
+  when: {planet: Ke, house: 11}
+  good: true
+  results:
+  - say: a favourable transit
+    topics: [wellbeing]
+    reads: favours
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).
+- id: pd.26.Ke.12
+  verses: '26.2'
+  when: {planet: Ke, house: 12}
+  good: false
+  results:
+  - say: an unfavourable transit
+    topics: [wellbeing]
+    reads: against
+  notes: Mantreswara gives no house effects for Ketu, only its good houses (verse 2).

@@ -9,12 +9,12 @@ import { grahaName, topicName } from "@/lib/vocab";
 const READS = { favours: "supports", against: "obstructs", mixed: "mixed" } as const;
 const READS_LABEL = { favours: N("favours the native"), against: N("against the native"), mixed: N("mixed") };
 const STRENGTH = { full: N("full strength"), middling: N("half strength"), little: N("a quarter of its strength") };
-const anchor = (card: string) => `card-${card.replace(/\./g, "-")}`;
-const verseNo = (card: string) => card.split(".").slice(1).join(".");   // "bphs.24.10" -> "24.10"
+export const anchor = (card: string) => `card-${card.replace(/\./g, "-")}`;
+export const verseNo = (card: string) => card.split(".").slice(1).join(".");   // "bphs.24.10" -> "24.10"
 
-/** The model's text: "## Heading" lines and paragraphs; [bphs.24.10, ...] become links to the cards. */
-function Written({ text, onCite }: { text: string; onCite: (card: string) => void }) {
-  const cite = (s: string): ReactNode[] => s.split(/(\[bphs\.[\d.,\s bphs]+\])/g).map((part, i) => {
+/** The model's text: "## Heading" lines and paragraphs; [bphs.24.10, pd.26.Sa.3, ...] become links to the cards. */
+export function Written({ text, onCite }: { text: string; onCite: (card: string) => void }) {
+  const cite = (s: string): ReactNode[] => s.split(/(\[(?:bphs|pd)\.[\w.,\s]+\])/g).map((part, i) => {
     const m = part.match(/^\[(.*)\]$/);
     if (!m) return <Fragment key={i}>{part}</Fragment>;
     return <Fragment key={i}>{" "}{m[1].split(",").map((id) => id.trim()).map((id) => (
