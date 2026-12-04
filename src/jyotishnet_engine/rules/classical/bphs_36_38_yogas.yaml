@@ -301,4 +301,4 @@ cards:
   title: Vesi, Vosi or Ubhayachari formed by malefics
   when: {all: [{any: [{yoga: {id: vesi}}, {yoga: {id: vosi}}, {yoga: {id: ubhayachari}}]}, {occupants: {of: malefics7, houses: [2, 12], from: Su}}]}
   results:
-  - {say: the opposite of the yoga's good results, topics: [personality, wellbeing], reads: against}
+  - {say: unpleasant manners and little good fortune, topics: [personality, wellbeing], reads: against}

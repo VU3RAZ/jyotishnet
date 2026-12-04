@@ -1,0 +1,52 @@
+# BPHS chapter 79 (Santhanam; Jha 79): yogas for renunciation (pravrajya). Santhanam
+# lacks verses 2-3: written from Jha's Sanskrit. The verses name the orders of the
+# planets (Shaiva, Buddhist and so on); the cards speak only of an inclination to
+# renunciation and spiritual life. Handling: show; the reading must not predict that
+# the native will leave home. Not carried over: verse 5 (the Sun's order when the others
+# are combust), 9-10 (planetary war), 12-13 (dasa order).
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Renunciation (ch. 79)", editions: {santhanam: 0, jha: 0}}
+status: draft
+cards:
+- id: bphs.79.2
+  verses: "79.2-4"
+  title: Four or more planets together in one sign
+  when: {all: [{same_sign_count: {min: 4}}, {not: {count_planets: {of: [Mo, Ma, Me, Ju, Ve, Sa], not_combust: true, min: 0, max: 2}}}]}
+  notes: The verse asks the planets to be strong; verse 4 says combust planets give reverence without initiation. Read as four or more in one sign with at least three not combust.
+  results:
+  - {say: a strong inclination to renunciation and spiritual life, topics: [spiritual], reads: mixed}
+- id: bphs.79.6
+  verses: "79.6"
+  title: The Moon's dispositor, unaspected, aspects Saturn
+  when: {all: [{aspected: {point: "dispositor:Mo", by: grahas7, mode: none}}, {aspected: {point: Sa, by: ["dispositor:Mo"]}}]}
+  results:
+  - {say: an inclination to renunciation, topics: [spiritual], reads: mixed}
+- id: bphs.79.7
+  verses: "79.7"
+  title: The Moon's dispositor weak and aspected only by Saturn
+  when: {all: [{not: {strong: {planet: "dispositor:Mo"}}}, {aspected: {point: "dispositor:Mo", by: [Sa]}},
+               {aspected: {point: "dispositor:Mo", by: [Su, Mo, Ma, Me, Ju, Ve], mode: none}}]}
+  results:
+  - {say: an inclination to austere renunciation, topics: [spiritual], reads: mixed}
+- id: bphs.79.8
+  verses: "79.8"
+  title: The Moon in a Navamsa of Saturn or Mars aspected by Saturn
+  when: {all: [{in_navamsa: {point: Mo, of: [Sa, Ma]}}, {aspected: {point: Mo, by: [Sa]}}]}
+  notes: The verse also accepts a decanate of Saturn; not checked.
+  results:
+  - {say: an inclination to austere renunciation, topics: [spiritual], reads: mixed}
+- id: bphs.79.14
+  verses: "79.14"
+  title: Jupiter, the Moon and the Lagna aspected by Saturn, Jupiter in the 9th
+  when: {all: [{in_house: {planet: Ju, houses: [9]}}, {aspected: {point: Ju, by: [Sa]}}, {aspected: {point: Mo, by: [Sa]}}, {aspected: {point: "house:1", by: [Sa]}}]}
+  notes: The verse adds a raja yoga in the chart; not checked.
+  results:
+  - {say: may found or lead a spiritual school, topics: [spiritual, fame], reads: favours}
+- id: bphs.79.15
+  verses: "79.15"
+  title: Saturn in the 9th, aspected by no planet
+  when: {all: [{in_house: {planet: Sa, houses: [9]}}, {aspected: {point: Sa, by: grahas7, mode: none}}]}
+  results:
+  - {say: an inclination to renunciation, topics: [spiritual], reads: mixed}

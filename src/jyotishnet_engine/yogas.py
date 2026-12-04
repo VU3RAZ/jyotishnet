@@ -617,6 +617,15 @@ DIGBALA_HOUSE = {"Ju": 1, "Me": 1, "Mo": 4, "Ve": 4, "Sa": 7, "Su": 10, "Ma": 10
 
 
 @predicate
+def same_sign_count(ctx: Context, a: dict) -> Result:
+    """At least `min` planets of the group (default the seven) together in one sign."""
+    grp = ctx.group(a.get("of", "grahas7"))
+    best = max(({ctx.signs[q] for q in grp}), key=lambda sg: sum(ctx.signs[q] == sg for q in grp))
+    there = [q for q in grp if ctx.signs[q] == best]
+    return len(there) >= a["min"], [M("together in {s}: {hits}", s=sign_name(best), hits=Join(", ", codes(there)))]
+
+
+@predicate
 def count_planets(ctx: Context, a: dict) -> Result:
     """Count the planets of a group (default the seven) that pass every given test, and
     require `min` (default 1) to `max` of them. Tests: houses, not_houses (from the

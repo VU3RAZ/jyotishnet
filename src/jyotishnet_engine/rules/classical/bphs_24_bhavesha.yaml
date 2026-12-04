@@ -373,7 +373,7 @@ cards:
 - id: bphs.24.58
   when: {lord_of: 5, in_house: 10}
   results:
-  - {say: "a Raja yoga: high position, pleasures and great fame", topics: [career, fame], reads: favours}
+  - {say: "high position, pleasures and great fame", topics: [career, fame], reads: favours}
 - id: bphs.24.59
   when: {lord_of: 5, in_house: 11}
   results:

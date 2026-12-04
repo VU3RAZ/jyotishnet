@@ -21,7 +21,7 @@ cards:
   when: {any: [{related: {a: "karaka:AK", b: "karaka:PK", same_planet_counts: false}}, {related: {a: "lord:1", b: "lord:5", same_planet_counts: false}}]}
   notes: Full, half or a quarter by the strength of the relation (verse 5); counted in full here.
   results:
-  - {say: a raja yoga, authority and standing, topics: [career, fame], reads: favours}
+  - {say: authority and high standing, topics: [career, fame], reads: favours}
 - id: bphs.39.6
   verses: "39.6-7"
   title: Maharaja yoga (Lagna and 5th lords exchanged; Atmakaraka and Putrakaraka in the Lagna or 5th, strong, aspected by benefics)
@@ -38,7 +38,7 @@ cards:
   when: {all: [{in_house: {planets: ["lord:1", "karaka:AK"], houses: [1, 5, 7]}},
                {any: [{joined_or_aspected: {planet: "lord:1", by: benefics}}, {joined_or_aspected: {planet: "karaka:AK", by: benefics}}]}]}
   results:
-  - {say: a raja yoga, authority and comforts, topics: [career, wellbeing], reads: favours}
+  - {say: authority and comforts, topics: [career, wellbeing], reads: favours}
 - id: bphs.39.11
   verses: "39.11"
   title: Venus in the Karakamsa, 5th from it, the Lagna or Arudha Lagna, with or aspected by Jupiter or the Moon
@@ -59,14 +59,14 @@ cards:
                {all: [{aspected: {point: "house:1", by: [Sa]}}, {aspected: {point: HL, by: [Sa]}}, {aspected: {point: GL, by: [Sa]}}]}]}
   notes: Read as one planet aspecting all three lagnas; Santhanam's wording ("even a single planet aspects ... or ...") could be read more loosely.
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.16
   verses: "39.16"
   title: The Moon and a benefic in the Arudha Lagna, Jupiter in the 2nd
   when: {all: [{in_house: {planet: Mo, houses: [1], from: AL}}, {occupants: {of: benefics_no_moon, houses: [1], from: AL}}, {in_house: {planet: Ju, houses: [2]}}]}
   notes: The verse also asks for aspects from exalted or own-sign planets on both places; not checked.
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.17
   verses: "39.17"
   title: Benefics in the Lagna, 2nd and 4th, a malefic in the 3rd
@@ -93,20 +93,20 @@ cards:
     - any: [{dignity: {planet: "lord:8", in: [debilitated, enemy]}}, {combust: {planet: "lord:8"}}]
     - any: [{dignity: {planet: "lord:12", in: [debilitated, enemy]}}, {combust: {planet: "lord:12"}}]
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.21a
   verses: "39.21"
   title: 10th lord in its own or exaltation sign aspecting the Lagna
   when: {all: [{dignity: {planet: "lord:10", in: [exalted, own, moolatrikona]}}, {aspected: {point: "house:1", by: ["lord:10"]}}]}
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.21b
   verses: "39.21"
   title: Benefics in the kendras
   when: {occupants: {of: benefics_no_moon, houses: [1, 4, 7, 10], min: 2}}
   notes: '"Benefics in angles": read as at least two of Mercury, Jupiter and Venus in kendras.'
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.22
   verses: "39.22"
   title: Atmakaraka in a benefic sign or Navamsa, with benefics in kendras from it
@@ -142,7 +142,7 @@ cards:
     - all: [{dignity: {planet: "lord:8", in: [debilitated]}}, {aspected: {point: "house:1", by: ["lord:8"]}}]
     - all: [{dignity: {planet: "lord:12", in: [debilitated]}}, {aspected: {point: "house:1", by: ["lord:12"]}}]
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.35
   verses: "39.35"
   title: 4th and 10th lords exchanged, aspected by the 5th and 9th lords
@@ -178,7 +178,7 @@ cards:
   title: The Moon and Venus in mutual 3rd and 11th, aspected
   when: {all: [{in_house: {planet: Ve, houses: [3, 11], from: Mo}}, {any: [{aspected: {point: Mo, by: grahas7}}, {aspected: {point: Ve, by: grahas7}}]}]}
   results:
-  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+  - {say: authority and high standing, topics: [career], reads: favours}
 - id: bphs.39.42
   verses: "39.42"
   title: A strong Moon vargottama aspected by four or more planets

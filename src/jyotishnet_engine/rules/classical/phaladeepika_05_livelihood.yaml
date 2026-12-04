@@ -1,0 +1,245 @@
+# Phaladeepika, chapter 5: the sources of wealth and of livelihood. Kapoor's translation;
+# our wording, with old occupations put in present-day terms where it is plain
+# (service under a king: service under those in power). Fraud, theft, gambling and
+# spying in Kapoor's lists are left out of the wording. Status: draft until the user's
+# Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "Livelihood (ch. 5)", editions: {kapoor: 0}}
+status: draft
+cards:
+- id: pd.5.1a
+  verses: '5.1'
+  title: Sun in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Su
+        houses: [10]
+    - in_house:
+        planet: Su
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through the father
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1b
+  verses: '5.1'
+  title: Moon in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Mo
+        houses: [10]
+    - in_house:
+        planet: Mo
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through the mother
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1c
+  verses: '5.1'
+  title: Mars in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Ma
+        houses: [10]
+    - in_house:
+        planet: Ma
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through rivals or opponents
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1d
+  verses: '5.1'
+  title: Mercury in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Me
+        houses: [10]
+    - in_house:
+        planet: Me
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through friends
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1e
+  verses: '5.1'
+  title: Jupiter in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Ju
+        houses: [10]
+    - in_house:
+        planet: Ju
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through siblings
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1f
+  verses: '5.1'
+  title: Venus in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Ve
+        houses: [10]
+    - in_house:
+        planet: Ve
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through the spouse
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.1g
+  verses: '5.1'
+  title: Saturn in the 10th from the Lagna or the Moon
+  when:
+    any:
+    - in_house:
+        planet: Sa
+        houses: [10]
+    - in_house:
+        planet: Sa
+        houses: [10]
+        from: Mo
+  notes: The verse takes the stronger of the Lagna and the Moon; both are accepted here.
+  results:
+  - say: wealth through employees or servants
+    topics: [earned_income]
+    reads: favours
+- id: pd.5.2
+  verses: '5.2'
+  title: 10th lord in a Navamsa of Sun
+  when:
+    in_navamsa: {point: 'lord:10', of: Su}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from orchards, mantras, wool, medicines, metals, or service under those in power
+    topics: [career]
+    reads: mixed
+- id: pd.5.3
+  verses: '5.3'
+  title: 10th lord in a Navamsa of Moon
+  when:
+    in_navamsa: {point: 'lord:10', of: Mo}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from water products, farming and cattle, pilgrimage, service under a woman, or cloth
+    topics: [career]
+    reads: mixed
+- id: pd.5.4
+  verses: '5.4'
+  title: 10th lord in a Navamsa of Mars
+  when:
+    in_navamsa: {point: 'lord:10', of: Ma}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from metals, arms and soldiering, cooking, land, gold, or risky ventures
+    topics: [career]
+    reads: mixed
+- id: pd.5.5
+  verses: '5.5'
+  title: 10th lord in a Navamsa of Mercury
+  when:
+    in_navamsa: {point: 'lord:10', of: Me}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from writing, poetry, clerical work, astrology, scriptures and mantras, or priesthood
+    topics: [career]
+    reads: mixed
+- id: pd.5.6
+  verses: '5.6'
+  title: 10th lord in a Navamsa of Jupiter
+  when:
+    in_navamsa: {point: 'lord:10', of: Ju}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from teaching and scholarship, temples and religious bodies, or patronage of those in power
+    topics: [career]
+    reads: mixed
+- id: pd.5.7
+  verses: '5.7'
+  title: 10th lord in a Navamsa of Venus
+  when:
+    in_navamsa: {point: 'lord:10', of: Ve}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from music and dance, cattle and horses, silver, scents, dairy, ornaments and fine cloth, or poetry
+    topics: [career]
+    reads: mixed
+- id: pd.5.8
+  verses: '5.8'
+  title: 10th lord in a Navamsa of Saturn
+  when:
+    in_navamsa: {point: 'lord:10', of: Sa}
+  notes: Verse 1 compares the 10th lords from the Lagna, Moon and Sun; the Lagna's is used here.
+  results:
+  - say: a living from roots and fruits, hard labour, servants, coarse grain, carrying loads, sculpture or woodwork
+    topics: [career]
+    reads: mixed
+- id: pd.5.9a
+  verses: '5.9'
+  title: The 10th occupied or aspected by its own lord
+  when:
+    any:
+    - in_house:
+        planet: lord:10
+        houses: [10]
+    - aspected:
+        point: house:10
+        by: ['lord:10']
+  results:
+  - say: earns in the homeland
+    topics: [foreign]
+    reads: mixed
+- id: pd.5.9b
+  verses: '5.9'
+  title: The 10th occupied or aspected by other planets, not its lord
+  when:
+    all:
+    - any:
+      - occupants:
+          houses: [10]
+      - aspected: {point: 'house:10', by: grahas7}
+    - not:
+        any:
+        - in_house:
+            planet: lord:10
+            houses: [10]
+        - aspected:
+            point: house:10
+            by: ['lord:10']
+  results:
+  - say: earns away from the homeland
+    topics: [foreign, earned_income]
+    reads: mixed
+- id: pd.5.9c
+  verses: '5.9'
+  title: 10th lord strong
+  when:
+    strong: {planet: 'lord:10'}
+  notes: The verse speaks of the strength of the Navamsa lord; the 10th lord's strength is used here.
+  results:
+  - say: earnings come without obstacle or great effort
+    topics: [earned_income]
+    reads: favours

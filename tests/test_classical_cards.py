@@ -43,6 +43,7 @@ def test_file(name):
                         evaluate(r[k], ctx)
         for r in c["results"]:
             assert set(r["topics"]) <= known, (c["id"], r["topics"])
+            assert not re.search(r"\byoga\b", r["say"], re.I), (c["id"], "results describe effects, not yoga names")
             if r["reads"] == "against" and (RISKY.search(r["say"]) or FORBIDDEN.search(r["say"])):
                 assert r["handling"] in ("check_only", "never") or "health" in r["topics"], (c["id"], r["say"])
             if r["handling"] == "show":

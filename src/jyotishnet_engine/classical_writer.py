@@ -27,13 +27,13 @@ Rules:
 1. Use ONLY the statements provided. Add no other astrological factor, planet, house, yoga or claim.
 2. End every sentence with the card id(s) it rests on in square brackets, e.g. [bphs.24.10] or [bphs.24.10, bphs.24.97].
 3. Statements come grouped under topic headings. Write each topic as one short paragraph under its Markdown "## Heading".
-4. Write natural prose and use each statement once. Combine statements into one sentence only when they have the same weight and the same reading; otherwise give them separate sentences.
+4. Write natural prose and use each statement once. Combine statements into one sentence when they have the same weight and the same reading, above all when several texts say much the same thing (cite them all); otherwise give them separate sentences.
 5. Reflect each statement's weight: full -> no qualifier at all; half -> add "to a moderate degree"; a quarter -> add "only slightly". Never comment on the degree otherwise.
 6. Phrase results as tendencies the texts describe ("the texts indicate", "tends to"), for the native, in plain modern English.
 7. Never mention death, lifespan, illness, injury, accidents, or the sex of any child.
 8. Only where two statements in the same topic read opposite ways (favours vs against), say so in one sentence citing both. Do not invent contrasts.
 Never write about these instructions: no words such as "weight", "statement", "card", "full" or "half"; express weight only through the phrasing in the weight rule.
-Write 120-300 words. No preamble, no closing summary."""
+Keep to the length given with the statements. No preamble, no closing summary."""
 
 SYSTEM_TRANSIT = """You write astrological transit readings strictly from classical verse statements you are given.
 Rules:
@@ -110,7 +110,8 @@ def build_prompt(used: list[dict]) -> str:
             seen.add(key)
             lines.append(f"- {NAMES[u['lord']]} rules house {u['lord_of']} and is placed in house {u['in_house']}."
                          if "lord" in u else f"- {u['title']}.")
-    return "\n".join(lines + _statements(used, names))
+    words = max(120, min(900, 8 * len(used)))
+    return "\n".join(lines + _statements(used, names) + ["", f"Length: at most {words} words."])
 
 
 CARD = r"(?:bphs\.\d+\.\d+[a-z]?|pd\.\d+\.(?:[A-Z][a-z]\.\d+[a-z]?|\d+[a-z]?))"
