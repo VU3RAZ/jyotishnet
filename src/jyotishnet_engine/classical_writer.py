@@ -113,7 +113,7 @@ def build_prompt(used: list[dict]) -> str:
     return "\n".join(lines + _statements(used, names))
 
 
-CARD = r"(?:bphs\.\d+\.\d+[a-z]?|pd\.\d+\.(?:[A-Z][a-z]\.\d+|\d+[a-z]?))"
+CARD = r"(?:bphs\.\d+\.\d+[a-z]?|pd\.\d+\.(?:[A-Z][a-z]\.\d+[a-z]?|\d+[a-z]?))"
 CITE = re.compile(rf"\[({CARD}(?:\s*,\s*{CARD})*)\]")
 MONTH_YEAR = re.compile(r"\b(" + "|".join(MONTHS) + r")\s+(\d{4})\b")
 FORBIDDEN = re.compile(r"\b(death|die|dies|died|dying|lifespan|life span|longevity|illness|ill|disease|diseases|"

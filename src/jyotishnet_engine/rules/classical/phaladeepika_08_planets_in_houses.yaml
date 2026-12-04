@@ -1,0 +1,1975 @@
+# Phaladeepika (Mantreswara), chapter 8: the Sun and the other planets in the twelve
+# houses. Edition: G. S. Kapoor's English translation. Verse cards in the general
+# format; `say` is our own short wording, not the translation.
+# Handling: illness, injury, eyesight, longevity, deaths and loss of relatives:
+# check_only; childlessness, relations outside marriage, conduct: sensitive.
+# Verse 34 (a planet gives its house's results in full when its degree in its sign
+# equals the Lagna's) and verse 35 are not applied yet: every result counts in full
+# (open, DECISIONS #27). Rahu like Saturn and Ketu like Mars (verse 34) are not applied.
+# The Moon in the Lagna (verse 5): bright and waning cards, by the engine's Moon benefic setting.
+# Not from Mantreswara: Kapoor's notes (Manglik dosha, Brihat Jataka on Saturn) are not used.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "Planets in the houses (ch. 8)", editions: {kapoor: 0}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys, longevity: Longevity}
+cards:
+- id: pd.8.Su.1
+  verses: 8.1-4
+  title: Sun in the 1st house
+  when:
+    in_house:
+      planet: Su
+      houses: [1]
+  results:
+  - say: little hair, tall and lean
+    topics: [personality]
+    reads: mixed
+  - say: idle yet impetuous and quick-tempered
+    topics: [personality]
+    reads: against
+  - say: harsh, impatient and brave
+    topics: [personality]
+    reads: mixed
+  - say: trouble with the eyes
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.1a
+  verses: 8.1-4
+  title: Sun in the Lagna in Cancer or Aries
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [1]
+    - in_sign:
+        point: La
+        signs: [3, 0]
+  results:
+  - say: disease of the eyes
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.1b
+  verses: 8.1-4
+  title: Sun in the Lagna in Leo
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [1]
+    - in_sign:
+        point: La
+        signs: [4]
+  results:
+  - say: night blindness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.1c
+  verses: 8.1-4
+  title: Sun in the Lagna in Libra
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [1]
+    - in_sign:
+        point: La
+        signs: [6]
+  results:
+  - say: little wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: loss of children
+    topics: [children]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.2
+  verses: 8.1-4
+  title: Sun in the 2nd house
+  when:
+    in_house:
+      planet: Su
+      houses: [2]
+  results:
+  - say: little learning
+    topics: [education]
+    reads: against
+  - say: shameless
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: a stammer
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.3
+  verses: 8.1-4
+  title: Sun in the 3rd house
+  when:
+    in_house:
+      planet: Su
+      houses: [3]
+  results:
+  - say: powerful, brave, wealthy and generous
+    topics: [personality, accumulated_wealth]
+    reads: favours
+  - say: at odds with kinsmen
+    topics: [siblings]
+    reads: against
+- id: pd.8.Su.4
+  verses: 8.1-4
+  title: Sun in the 4th house
+  when:
+    in_house:
+      planet: Su
+      houses: [4]
+  results:
+  - say: without comfort, relatives, land, friends or home
+    topics: [wellbeing, property]
+    reads: against
+  - say: government service
+    topics: [career]
+    reads: mixed
+  - say: squanders ancestral property
+    topics: [property]
+    reads: against
+- id: pd.8.Su.5
+  verses: 8.1-4
+  title: Sun in the 5th house
+  when:
+    in_house:
+      planet: Su
+      houses: [5]
+  results:
+  - say: quick-tempered
+    topics: [personality]
+    reads: against
+  - say: little happiness, wealth or children
+    topics: [wellbeing, accumulated_wealth, children]
+    reads: against
+  - say: intelligent
+    topics: [education]
+    reads: favours
+  - say: wanders in forests
+    topics: [travel]
+    reads: mixed
+- id: pd.8.Su.6
+  verses: 8.1-4
+  title: Sun in the 6th house
+  when:
+    in_house:
+      planet: Su
+      houses: [6]
+  results:
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+  - say: renown and praiseworthy qualities
+    topics: [fame]
+    reads: favours
+  - say: wealth
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: overcomes enemies
+    topics: [disputes]
+    reads: favours
+- id: pd.8.Su.7
+  verses: 8.1-4
+  title: Sun in the 7th house
+  when:
+    in_house:
+      planet: Su
+      houses: [7]
+  results:
+  - say: displeasure of those in power
+    topics: [career]
+    reads: against
+  - say: a deformity of the body
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: no wife
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: humiliation
+    topics: [fame]
+    reads: against
+- id: pd.8.Su.8
+  verses: 8.1-4
+  title: Sun in the 8th house
+  when:
+    in_house:
+      planet: Su
+      houses: [8]
+  results:
+  - say: loss of wealth and friends
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: weak eyesight
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Su.9
+  verses: 8.1-4
+  title: Sun in the 9th house
+  when:
+    in_house:
+      planet: Su
+      houses: [9]
+  results:
+  - say: loss of the father
+    topics: [father]
+    reads: against
+    handling: check_only
+  - say: children and relatives remain
+    topics: [children]
+    reads: favours
+  - say: respect for gods and the learned
+    topics: [spiritual]
+    reads: favours
+- id: pd.8.Su.10
+  verses: 8.1-4
+  title: Sun in the 10th house
+  when:
+    in_house:
+      planet: Su
+      houses: [10]
+  results:
+  - say: children and vehicles
+    topics: [children, vehicles]
+    reads: favours
+  - say: praised for good conduct
+    topics: [fame]
+    reads: favours
+  - say: intelligence, wealth, strength and fame
+    topics: [personality, accumulated_wealth, fame]
+    reads: favours
+  - say: rises to rule
+    topics: [career]
+    reads: favours
+- id: pd.8.Su.11
+  verses: 8.1-4
+  title: Sun in the 11th house
+  when:
+    in_house:
+      planet: Su
+      houses: [11]
+  results:
+  - say: great wealth
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: rises to rule with lasting happiness
+    topics: [career, wellbeing]
+    reads: favours
+- id: pd.8.Su.12
+  verses: 8.1-4
+  title: Sun in the 12th house
+  when:
+    in_house:
+      planet: Su
+      houses: [12]
+  results:
+  - say: friction with the father
+    topics: [father]
+    reads: against
+  - say: weak eyesight
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: little wealth or children
+    topics: [accumulated_wealth, children]
+    reads: against
+- id: pd.8.Mo.1a
+  verses: 8.5-7
+  title: A bright Moon in the Lagna
+  when:
+    all:
+    - in_house:
+        planet: Mo
+        houses: [1]
+    - nature: {planet: Mo, is: benefic}
+  results:
+  - say: a strong body, fearless, powerful and wealthy
+    topics: [personality, accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Mo.1b
+  verses: 8.5-7
+  title: A waning Moon in the Lagna
+  when:
+    all:
+    - in_house:
+        planet: Mo
+        houses: [1]
+    - nature: {planet: Mo, is: malefic}
+  results:
+  - say: a weak body, timid and without wealth
+    topics: [personality, accumulated_wealth]
+    reads: against
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+- id: pd.8.Mo.2
+  verses: 8.5-7
+  title: Moon in the 2nd house
+  when:
+    in_house:
+      planet: Mo
+      houses: [2]
+  results:
+  - say: learned, sweet-spoken and wealthy
+    topics: [education, accumulated_wealth]
+    reads: favours
+  - say: a defect of a limb
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: sensuous
+    topics: [personality]
+    reads: mixed
+- id: pd.8.Mo.3
+  verses: 8.5-7
+  title: Moon in the 3rd house
+  when:
+    in_house:
+      planet: Mo
+      houses: [3]
+  results:
+  - say: brothers
+    topics: [siblings]
+    reads: favours
+  - say: powerful but very miserly
+    topics: [personality]
+    reads: mixed
+  - say: lustful
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.8.Mo.4
+  verses: 8.5-7
+  title: Moon in the 4th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [4]
+  results:
+  - say: happy, generous, good friends
+    topics: [wellbeing, personality]
+    reads: favours
+  - say: vehicles
+    topics: [vehicles]
+    reads: favours
+  - say: high repute
+    topics: [fame]
+    reads: favours
+- id: pd.8.Mo.5
+  verses: 8.5-7
+  title: Moon in the 5th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [5]
+  results:
+  - say: graceful and brilliant
+    topics: [personality]
+    reads: favours
+  - say: good children
+    topics: [children]
+    reads: favours
+  - say: rises to be a minister
+    topics: [career]
+    reads: favours
+- id: pd.8.Mo.6
+  verses: 8.5-7
+  title: Moon in the 6th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [6]
+  results:
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: dull
+    topics: [personality]
+    reads: against
+  - say: stomach ailments
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: humiliation
+    topics: [fame]
+    reads: against
+- id: pd.8.Mo.7
+  verses: 8.5-7
+  title: Moon in the 7th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [7]
+  results:
+  - say: good looks
+    topics: [personality]
+    reads: favours
+  - say: a faithful and distinguished wife
+    topics: [marriage]
+    reads: favours
+- id: pd.8.Mo.8
+  verses: 8.5-7
+  title: Moon in the 8th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [8]
+  results:
+  - say: sickly and short-lived
+    topics: [longevity]
+    reads: against
+    handling: check_only
+- id: pd.8.Mo.9
+  verses: 8.5-7
+  title: Moon in the 9th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [9]
+  results:
+  - say: wealthy and virtuous
+    topics: [accumulated_wealth, spiritual]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+- id: pd.8.Mo.10
+  verses: 8.5-7
+  title: Moon in the 10th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [10]
+  results:
+  - say: victory over enemies
+    topics: [disputes]
+    reads: favours
+  - say: success in all ventures
+    topics: [career]
+    reads: favours
+  - say: pious and a support of good people
+    topics: [spiritual]
+    reads: favours
+- id: pd.8.Mo.11
+  verses: 8.5-7
+  title: Moon in the 11th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [11]
+  results:
+  - say: high-minded and wealthy
+    topics: [personality, accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: children and servants
+    topics: [children]
+    reads: favours
+- id: pd.8.Mo.12
+  verses: 8.5-7
+  title: Moon in the 12th house
+  when:
+    in_house:
+      planet: Mo
+      houses: [12]
+  results:
+  - say: idle and unhappy
+    topics: [personality, wellbeing]
+    reads: against
+  - say: humiliation and enmity
+    topics: [fame, disputes]
+    reads: against
+- id: pd.8.Ma.1
+  verses: 8.8-10
+  title: Mars in the 1st house
+  when:
+    in_house:
+      planet: Ma
+      houses: [1]
+  results:
+  - say: harsh but brave
+    topics: [personality]
+    reads: mixed
+  - say: short life and bruises on the body
+    topics: [longevity]
+    reads: against
+    handling: check_only
+- id: pd.8.Ma.2
+  verses: 8.8-10
+  title: Mars in the 2nd house
+  when:
+    in_house:
+      planet: Ma
+      houses: [2]
+  results:
+  - say: plain looks and awkward speech
+    topics: [personality]
+    reads: against
+  - say: little wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: serves lowly people
+    topics: [career]
+    reads: against
+- id: pd.8.Ma.3
+  verses: 8.8-10
+  title: Mars in the 3rd house
+  when:
+    in_house:
+      planet: Ma
+      houses: [3]
+  results:
+  - say: capable, powerful, happy and brave, not easily subdued
+    topics: [personality]
+    reads: favours
+  - say: little happiness from brothers
+    topics: [siblings]
+    reads: against
+- id: pd.8.Ma.4
+  verses: 8.8-10
+  title: Mars in the 4th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [4]
+  results:
+  - say: without mother, friends, comfort, vehicles or land
+    topics: [mother, wellbeing, vehicles, property]
+    reads: against
+- id: pd.8.Ma.5
+  verses: 8.8-10
+  title: Mars in the 5th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [5]
+  results:
+  - say: no children
+    topics: [children]
+    reads: against
+    handling: sensitive
+  - say: many setbacks
+    topics: [wellbeing]
+    reads: against
+  - say: a gossip of little judgement
+    topics: [personality]
+    reads: against
+- id: pd.8.Ma.6
+  verses: 8.8-10
+  title: Mars in the 6th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [6]
+  results:
+  - say: wealthy and generous
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: overcomes enemies
+    topics: [disputes]
+    reads: favours
+  - say: splendour like a ruler's
+    topics: [fame]
+    reads: favours
+  - say: very sensuous
+    topics: [personality]
+    reads: mixed
+    handling: sensitive
+- id: pd.8.Ma.7
+  verses: 8.8-10
+  title: Mars in the 7th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [7]
+  results:
+  - say: undesirable deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: early loss of the wife
+    topics: [marriage]
+    reads: against
+    handling: check_only
+- id: pd.8.Ma.8
+  verses: 8.8-10
+  title: Mars in the 8th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [8]
+  results:
+  - say: an ailing body
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: loss of wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: reviled by others
+    topics: [fame]
+    reads: against
+- id: pd.8.Ma.9
+  verses: 8.8-10
+  title: Mars in the 9th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [9]
+  results:
+  - say: enmity even when in favour
+    topics: [disputes]
+    reads: against
+  - say: loss of the father's happiness
+    topics: [father]
+    reads: against
+    handling: check_only
+  - say: oppresses others
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ma.10
+  verses: 8.8-10
+  title: Mars in the 10th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [10]
+  results:
+  - say: harsh by nature yet charitable
+    topics: [personality]
+    reads: mixed
+  - say: like a ruler, brave and praised by the great
+    topics: [career, fame]
+    reads: favours
+- id: pd.8.Ma.11
+  verses: 8.8-10
+  title: Mars in the 11th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [11]
+  results:
+  - say: powerful, wealthy, brave, of good conduct and happy
+    topics: [personality, accumulated_wealth, wellbeing]
+    reads: favours
+- id: pd.8.Ma.12
+  verses: 8.8-10
+  title: Mars in the 12th house
+  when:
+    in_house:
+      planet: Ma
+      houses: [12]
+  results:
+  - say: a gossip and harsh
+    topics: [personality]
+    reads: against
+  - say: without a wife
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: mean by nature
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: trouble with the eyes
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Me.1
+  verses: 8.11-13
+  title: Mercury in the 1st house
+  when:
+    in_house:
+      planet: Me
+      houses: [1]
+  results:
+  - say: learned in all the sciences and soft-spoken
+    topics: [education, personality]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Me.2
+  verses: 8.11-13
+  title: Mercury in the 2nd house
+  when:
+    in_house:
+      planet: Me
+      houses: [2]
+  results:
+  - say: lives by the intellect
+    topics: [career]
+    reads: favours
+  - say: writes poetry and speaks well
+    topics: [education, personality]
+    reads: favours
+  - say: fine food
+    topics: [wellbeing]
+    reads: favours
+- id: pd.8.Me.3
+  verses: 8.11-13
+  title: Mercury in the 3rd house
+  when:
+    in_house:
+      planet: Me
+      houses: [3]
+  results:
+  - say: brave
+    topics: [personality]
+    reads: favours
+  - say: a middling span of life
+    topics: [longevity]
+    reads: mixed
+    handling: check_only
+  - say: good siblings
+    topics: [siblings]
+    reads: favours
+  - say: fatigue and low spirits
+    topics: [wellbeing]
+    reads: against
+- id: pd.8.Me.4
+  verses: 8.11-13
+  title: Mercury in the 4th house
+  when:
+    in_house:
+      planet: Me
+      houses: [4]
+  results:
+  - say: learned and witty
+    topics: [education, personality]
+    reads: favours
+  - say: friends, wealth and happiness
+    topics: [wellbeing, accumulated_wealth]
+    reads: favours
+- id: pd.8.Me.5
+  verses: 8.11-13
+  title: Mercury in the 5th house
+  when:
+    in_house:
+      planet: Me
+      houses: [5]
+  results:
+  - say: learned, happy and courageous
+    topics: [education, wellbeing]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: versed in mantras
+    topics: [spiritual]
+    reads: favours
+- id: pd.8.Me.6
+  verses: 8.11-13
+  title: Mercury in the 6th house
+  when:
+    in_house:
+      planet: Me
+      houses: [6]
+  results:
+  - say: idle and harsh of speech, stubborn in argument
+    topics: [personality]
+    reads: against
+  - say: overcomes enemies
+    topics: [disputes]
+    reads: favours
+- id: pd.8.Me.7
+  verses: 8.11-13
+  title: Mercury in the 7th house
+  when:
+    in_house:
+      planet: Me
+      houses: [7]
+  results:
+  - say: learned and well dressed
+    topics: [education, personality]
+    reads: favours
+  - say: greatness
+    topics: [fame]
+    reads: favours
+  - say: a wealthy wife
+    topics: [marriage]
+    reads: favours
+- id: pd.8.Me.8
+  verses: 8.11-13
+  title: Mercury in the 8th house
+  when:
+    in_house:
+      planet: Me
+      houses: [8]
+  results:
+  - say: widely renowned
+    topics: [fame]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: supports the family; a leader
+    topics: [career, fame]
+    reads: favours
+- id: pd.8.Me.9
+  verses: 8.11-13
+  title: Mercury in the 9th house
+  when:
+    in_house:
+      planet: Me
+      houses: [9]
+  results:
+  - say: learned, wealthy, religious and virtuous
+    topics: [education, accumulated_wealth, spiritual]
+    reads: favours
+  - say: speaks freely
+    topics: [personality]
+    reads: mixed
+- id: pd.8.Me.10
+  verses: 8.11-13
+  title: Mercury in the 10th house
+  when:
+    in_house:
+      planet: Me
+      houses: [10]
+  results:
+  - say: learned, powerful, wise, happy and true to his word
+    topics: [education, personality, wellbeing]
+    reads: favours
+  - say: success in all ventures from the start
+    topics: [career]
+    reads: favours
+- id: pd.8.Me.11
+  verses: 8.11-13
+  title: Mercury in the 11th house
+  when:
+    in_house:
+      planet: Me
+      houses: [11]
+  results:
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: true to his word
+    topics: [personality]
+    reads: favours
+  - say: very wealthy and happy, with servants
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+- id: pd.8.Me.12
+  verses: 8.11-13
+  title: Mercury in the 12th house
+  when:
+    in_house:
+      planet: Me
+      houses: [12]
+  results:
+  - say: poor and helpless
+    topics: [accumulated_wealth]
+    reads: against
+  - say: idle and harsh
+    topics: [personality]
+    reads: against
+  - say: little education
+    topics: [education]
+    reads: against
+  - say: humiliation
+    topics: [fame]
+    reads: against
+- id: pd.8.Ju.1
+  verses: 8.14-16
+  title: Jupiter in the 1st house
+  when:
+    in_house:
+      planet: Ju
+      houses: [1]
+  results:
+  - say: handsome and attractive
+    topics: [personality]
+    reads: favours
+  - say: virtuous and fearless
+    topics: [personality]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: divine grace
+    topics: [spiritual]
+    reads: favours
+- id: pd.8.Ju.2
+  verses: 8.14-16
+  title: Jupiter in the 2nd house
+  when:
+    in_house:
+      planet: Ju
+      houses: [2]
+  results:
+  - say: learned and wealthy
+    topics: [education, accumulated_wealth]
+    reads: favours
+  - say: a fine face and eloquent speech
+    topics: [personality]
+    reads: favours
+  - say: fine food
+    topics: [wellbeing]
+    reads: favours
+- id: pd.8.Ju.3
+  verses: 8.14-16
+  title: Jupiter in the 3rd house
+  when:
+    in_house:
+      planet: Ju
+      houses: [3]
+  results:
+  - say: sinful and miserly
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: humiliation
+    topics: [fame]
+    reads: against
+  - say: a brother who rises to honour
+    topics: [siblings]
+    reads: favours
+- id: pd.8.Ju.4
+  verses: 8.14-16
+  title: Jupiter in the 4th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [4]
+  results:
+  - say: happy, living with mother, friends, children and servants
+    topics: [wellbeing, mother]
+    reads: favours
+  - say: plenty of grain
+    topics: [property]
+    reads: favours
+- id: pd.8.Ju.5
+  verses: 8.14-16
+  title: Jupiter in the 5th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [5]
+  results:
+  - say: distress through children
+    topics: [children]
+    reads: against
+  - say: learned; a minister
+    topics: [education, career]
+    reads: favours
+- id: pd.8.Ju.6
+  verses: 8.14-16
+  title: Jupiter in the 6th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [6]
+  results:
+  - say: destroys enemies
+    topics: [disputes]
+    reads: favours
+  - say: idle and humiliated
+    topics: [personality, fame]
+    reads: against
+  - say: clever and versed in mantras
+    topics: [personality, spiritual]
+    reads: favours
+- id: pd.8.Ju.7
+  verses: 8.14-16
+  title: Jupiter in the 7th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [7]
+  results:
+  - say: a decent wife and children
+    topics: [marriage, children]
+    reads: favours
+  - say: handsome and more generous than the father
+    topics: [personality]
+    reads: favours
+- id: pd.8.Ju.8
+  verses: 8.14-16
+  title: Jupiter in the 8th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [8]
+  results:
+  - say: poor and helpless, living through menial work
+    topics: [accumulated_wealth, career]
+    reads: against
+  - say: mean deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Ju.9
+  verses: 8.14-16
+  title: Jupiter in the 9th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [9]
+  results:
+  - say: wealth and children
+    topics: [accumulated_wealth, children]
+    reads: favours
+  - say: fame and eagerness for virtuous and religious deeds
+    topics: [fame, spiritual]
+    reads: favours
+  - say: a minister
+    topics: [career]
+    reads: favours
+- id: pd.8.Ju.10
+  verses: 8.14-16
+  title: Jupiter in the 10th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [10]
+  results:
+  - say: very wealthy and favoured by those in power
+    topics: [accumulated_wealth, career]
+    reads: favours
+  - say: high repute and virtue
+    topics: [fame]
+    reads: favours
+- id: pd.8.Ju.11
+  verses: 8.14-16
+  title: Jupiter in the 11th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [11]
+  results:
+  - say: wealthy and fearless
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: vehicles
+    topics: [vehicles]
+    reads: favours
+- id: pd.8.Ju.12
+  verses: 8.14-16
+  title: Jupiter in the 12th house
+  when:
+    in_house:
+      planet: Ju
+      houses: [12]
+  results:
+  - say: enmity, and abusive speech
+    topics: [disputes, personality]
+    reads: against
+  - say: no children
+    topics: [children]
+    reads: against
+    handling: sensitive
+  - say: sinful and idle
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: serves others
+    topics: [career]
+    reads: against
+- id: pd.8.Ve.1
+  verses: 8.17-19
+  title: Venus in the 1st house
+  when:
+    in_house:
+      planet: Ve
+      houses: [1]
+  results:
+  - say: a beautiful and attractive body
+    topics: [personality]
+    reads: favours
+  - say: happiness
+    topics: [wellbeing]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Ve.2
+  verses: 8.17-19
+  title: Venus in the 2nd house
+  when:
+    in_house:
+      planet: Ve
+      houses: [2]
+  results:
+  - say: a poet
+    topics: [education]
+    reads: favours
+  - say: riches of many kinds
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.8.Ve.3
+  verses: 8.17-19
+  title: Venus in the 3rd house
+  when:
+    in_house:
+      planet: Ve
+      houses: [3]
+  results:
+  - say: miserly and unpopular
+    topics: [personality]
+    reads: against
+  - say: without wealth, happiness or wife
+    topics: [accumulated_wealth, wellbeing, marriage]
+    reads: against
+- id: pd.8.Ve.4
+  verses: 8.17-19
+  title: Venus in the 4th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [4]
+  results:
+  - say: good vehicles, a fine house, ornaments, clothes and scents
+    topics: [vehicles, property, accumulated_wealth]
+    reads: favours
+- id: pd.8.Ve.5
+  verses: 8.17-19
+  title: Venus in the 5th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [5]
+  results:
+  - say: wealth, influence and renown like a ruler's
+    topics: [accumulated_wealth, fame]
+    reads: favours
+  - say: learned
+    topics: [education]
+    reads: favours
+  - say: happiness from children
+    topics: [children]
+    reads: favours
+- id: pd.8.Ve.6
+  verses: 8.17-19
+  title: Venus in the 6th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [6]
+  results:
+  - say: no enemies
+    topics: [disputes]
+    reads: favours
+  - say: little wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: illicit affairs without happiness
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ve.7
+  verses: 8.17-19
+  title: Venus in the 7th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [7]
+  results:
+  - say: a faithful and beautiful wife
+    topics: [marriage]
+    reads: favours
+  - say: may lose the wife
+    topics: [marriage]
+    reads: against
+    handling: check_only
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: intrigues with others
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ve.8
+  verses: 8.17-19
+  title: Venus in the 8th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [8]
+  results:
+  - say: wealthy and a landowner
+    topics: [accumulated_wealth, property]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Ve.9
+  verses: 8.17-19
+  title: Venus in the 9th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [9]
+  results:
+  - say: fortune through those in power
+    topics: [accumulated_wealth, career]
+    reads: favours
+  - say: wife, children and friends
+    topics: [marriage, children, wellbeing]
+    reads: favours
+- id: pd.8.Ve.10
+  verses: 8.17-19
+  title: Venus in the 10th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [10]
+  results:
+  - say: virtuous deeds
+    topics: [spiritual]
+    reads: favours
+  - say: happiness from friends, great honour and high standing
+    topics: [wellbeing, fame, career]
+    reads: favours
+- id: pd.8.Ve.11
+  verses: 8.17-19
+  title: Venus in the 11th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [11]
+  results:
+  - say: wealthy, with every kind of happiness
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+  - say: relations with others' spouses
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ve.12
+  verses: 8.17-19
+  title: Venus in the 12th house
+  when:
+    in_house:
+      planet: Ve
+      houses: [12]
+  results:
+  - say: many lovers
+    topics: [marriage]
+    reads: mixed
+    handling: sensitive
+  - say: rich and prosperous
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.8.Sa.1a
+  verses: 8.20-24
+  title: Saturn in the Lagna, exalted or in its own sign
+  when:
+    all:
+    - in_house:
+        planet: Sa
+        houses: [1]
+    - dignity:
+        planet: Sa
+        in: [exalted, own, moolatrikona]
+  results:
+  - say: equal to a ruler; head of a town
+    topics: [career, fame]
+    reads: favours
+- id: pd.8.Sa.1b
+  verses: 8.20-24
+  title: Saturn in the Lagna, not exalted nor in its own sign
+  when:
+    all:
+    - in_house:
+        planet: Sa
+        houses: [1]
+    - not:
+        dignity:
+          planet: Sa
+          in: [exalted, own, moolatrikona]
+  results:
+  - say: sorrow from childhood
+    topics: [wellbeing]
+    reads: against
+  - say: poverty, shabby and inactive
+    topics: [accumulated_wealth, personality]
+    reads: against
+- id: pd.8.Sa.2
+  verses: 8.20-24
+  title: Saturn in the 2nd house
+  when:
+    in_house:
+      planet: Sa
+      houses: [2]
+  results:
+  - say: an unattractive face
+    topics: [personality]
+    reads: against
+  - say: strays from the right path and lacks wealth
+    topics: [personality, accumulated_wealth]
+    reads: against
+  - say: leaves home late in life and then gains wealth, vehicles and comforts
+    topics: [foreign, accumulated_wealth, vehicles]
+    reads: favours
+- id: pd.8.Sa.3
+  verses: 8.20-24
+  title: Saturn in the 3rd house
+  when:
+    in_house:
+      planet: Sa
+      houses: [3]
+  results:
+  - say: very intelligent, wise and generous
+    topics: [personality]
+    reads: favours
+  - say: lives with the wife
+    topics: [marriage]
+    reads: favours
+  - say: idle and unhappy
+    topics: [personality, wellbeing]
+    reads: against
+- id: pd.8.Sa.4
+  verses: 8.20-24
+  title: Saturn in the 4th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [4]
+  results:
+  - say: without home, respect or mother
+    topics: [property, fame, mother]
+    reads: against
+  - say: sickly in childhood
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: unhappy
+    topics: [wellbeing]
+    reads: against
+- id: pd.8.Sa.5
+  verses: 8.20-24
+  title: Saturn in the 5th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [5]
+  results:
+  - say: mean-spirited
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: without learning, children, wealth or happiness
+    topics: [education, children, accumulated_wealth, wellbeing]
+    reads: against
+  - say: wanders aimlessly
+    topics: [travel]
+    reads: against
+- id: pd.8.Sa.6
+  verses: 8.20-24
+  title: Saturn in the 6th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [6]
+  results:
+  - say: a glutton, arrogant
+    topics: [personality]
+    reads: against
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: vanquishes enemies
+    topics: [disputes]
+    reads: favours
+- id: pd.8.Sa.7
+  verses: 8.20-24
+  title: Saturn in the 7th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [7]
+  results:
+  - say: relations with women of doubtful character
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: poor, a wanderer and unhappy
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+- id: pd.8.Sa.8
+  verses: 8.20-24
+  title: Saturn in the 8th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [8]
+  results:
+  - say: unclean and harsh, avoided by friends
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: piles
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: lacks wealth and goes hungry
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.8.Sa.9
+  verses: 8.20-24
+  title: Saturn in the 9th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [9]
+  results:
+  - say: without fortune, wealth, children or father
+    topics: [accumulated_wealth, children, father]
+    reads: against
+  - say: irreligious and wicked
+    topics: [spiritual]
+    reads: against
+    handling: sensitive
+- id: pd.8.Sa.10
+  verses: 8.20-24
+  title: Saturn in the 10th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [10]
+  results:
+  - say: rises to rule or near it; brave and renowned
+    topics: [career, fame]
+    reads: favours
+  - say: farming
+    topics: [career]
+    reads: mixed
+- id: pd.8.Sa.11
+  verses: 8.20-24
+  title: Saturn in the 11th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [11]
+  results:
+  - say: good health
+    topics: [health]
+    reads: favours
+  - say: lasting income and wealth
+    topics: [earned_income, accumulated_wealth]
+    reads: favours
+- id: pd.8.Sa.12
+  verses: 8.20-24
+  title: Saturn in the 12th house
+  when:
+    in_house:
+      planet: Sa
+      houses: [12]
+  results:
+  - say: impudent and dull
+    topics: [personality]
+    reads: against
+  - say: poor and childless
+    topics: [accumulated_wealth, children]
+    reads: against
+    handling: sensitive
+  - say: a defect of a limb
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: defeated by enemies
+    topics: [disputes]
+    reads: against
+- id: pd.8.Ra.1
+  verses: 8.25-27
+  title: Rahu in the 1st house
+  when:
+    in_house:
+      planet: Ra
+      houses: [1]
+  results:
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: wealthy and strong
+    topics: [accumulated_wealth, personality]
+    reads: favours
+  - say: ailments of the head and face
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ra.2
+  verses: 8.25-27
+  title: Rahu in the 2nd house
+  when:
+    in_house:
+      planet: Ra
+      houses: [2]
+  results:
+  - say: insincere, double-edged speech
+    topics: [personality]
+    reads: against
+  - say: ailments of the mouth or face
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: tender-hearted, angry yet happy
+    topics: [personality]
+    reads: mixed
+  - say: wealth through those in power
+    topics: [accumulated_wealth]
+    reads: favours
+- id: pd.8.Ra.3
+  verses: 8.25-27
+  title: Rahu in the 3rd house
+  when:
+    in_house:
+      planet: Ra
+      houses: [3]
+  results:
+  - say: proud and strong-willed
+    topics: [personality]
+    reads: mixed
+  - say: at odds with siblings
+    topics: [siblings]
+    reads: against
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+- id: pd.8.Ra.4
+  verses: 8.25-27
+  title: Rahu in the 4th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [4]
+  results:
+  - say: short life
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: seldom happy
+    topics: [wellbeing]
+    reads: against
+- id: pd.8.Ra.5
+  verses: 8.25-27
+  title: Rahu in the 5th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [5]
+  results:
+  - say: a nasal voice and hard heart
+    topics: [personality]
+    reads: against
+  - say: childless
+    topics: [children]
+    reads: against
+    handling: sensitive
+  - say: stomach pain
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ra.6
+  verses: 8.25-27
+  title: Rahu in the 6th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [6]
+  results:
+  - say: troubled by enemies
+    topics: [disputes]
+    reads: against
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: an ailment of the anus
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ra.7
+  verses: 8.25-27
+  title: Rahu in the 7th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [7]
+  results:
+  - say: independent but unwise
+    topics: [personality]
+    reads: mixed
+  - say: wastes money on women
+    topics: [accumulated_wealth]
+    reads: against
+    handling: sensitive
+  - say: loss of the wife and impotence
+    topics: [marriage]
+    reads: against
+    handling: check_only
+- id: pd.8.Ra.8
+  verses: 8.25-27
+  title: Rahu in the 8th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [8]
+  results:
+  - say: miserable
+    topics: [wellbeing]
+    reads: against
+  - say: rheumatism
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: impure deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ra.9
+  verses: 8.25-27
+  title: Rahu in the 9th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [9]
+  results:
+  - say: harsh speech and unrighteous deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: heads a clan, town or village
+    topics: [career, fame]
+    reads: favours
+- id: pd.8.Ra.10
+  verses: 8.25-27
+  title: Rahu in the 10th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [10]
+  results:
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: works for others
+    topics: [career]
+    reads: mixed
+  - say: fearless and famous
+    topics: [personality, fame]
+    reads: favours
+  - say: neglects rightful duties
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ra.11
+  verses: 8.25-27
+  title: Rahu in the 11th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [11]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: an ailment of the ear
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ra.12
+  verses: 8.25-27
+  title: Rahu in the 12th house
+  when:
+    in_house:
+      planet: Ra
+      houses: [12]
+  results:
+  - say: a spendthrift
+    topics: [accumulated_wealth]
+    reads: against
+  - say: sinful deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: dropsy and similar ailments
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ke.1
+  verses: 8.28-33
+  title: Ketu in the 1st house
+  when:
+    in_house:
+      planet: Ke
+      houses: [1]
+  results:
+  - say: ungrateful, unhappy and a gossip
+    topics: [personality]
+    reads: against
+  - say: bad company and loss of standing
+    topics: [fame, career]
+    reads: against
+    handling: sensitive
+  - say: a deformity of the body
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ke.2
+  verses: 8.28-33
+  title: Ketu in the 2nd house
+  when:
+    in_house:
+      planet: Ke
+      houses: [2]
+  results:
+  - say: little learning and harsh speech
+    topics: [education, personality]
+    reads: against
+  - say: depends on others for food
+    topics: [accumulated_wealth]
+    reads: against
+- id: pd.8.Ke.3
+  verses: 8.28-33
+  title: Ketu in the 3rd house
+  when:
+    in_house:
+      planet: Ke
+      houses: [3]
+  results:
+  - say: long life
+    topics: [longevity]
+    reads: favours
+    handling: check_only
+  - say: powerful and renowned
+    topics: [personality, fame]
+    reads: favours
+  - say: happy with the wife, good food
+    topics: [marriage, wellbeing]
+    reads: favours
+  - say: loss of a brother
+    topics: [siblings]
+    reads: against
+    handling: check_only
+- id: pd.8.Ke.4
+  verses: 8.28-33
+  title: Ketu in the 4th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [4]
+  results:
+  - say: lives in another's house; loses land, mother and happiness
+    topics: [property, mother, wellbeing]
+    reads: against
+  - say: leaves the homeland
+    topics: [foreign]
+    reads: against
+- id: pd.8.Ke.5
+  verses: 8.28-33
+  title: Ketu in the 5th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [5]
+  results:
+  - say: no children
+    topics: [children]
+    reads: against
+    handling: sensitive
+  - say: malicious and troubled by unseen forces
+    topics: [personality, wellbeing]
+    reads: against
+    handling: sensitive
+- id: pd.8.Ke.6
+  verses: 8.28-33
+  title: Ketu in the 6th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [6]
+  results:
+  - say: generous, firm and renowned, with high authority
+    topics: [personality, fame, career]
+    reads: favours
+  - say: vanquishes enemies; wishes fulfilled
+    topics: [disputes, wellbeing]
+    reads: favours
+- id: pd.8.Ke.7
+  verses: 8.28-33
+  title: Ketu in the 7th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [7]
+  results:
+  - say: humiliation
+    topics: [fame]
+    reads: against
+  - say: bad company and separation from the wife
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: ailments of the bowels and loss of potency
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.8.Ke.8
+  verses: 8.28-33
+  title: Ketu in the 8th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [8]
+  results:
+  - say: separation from loved ones
+    topics: [wellbeing]
+    reads: against
+  - say: quarrelsome
+    topics: [disputes]
+    reads: against
+  - say: short life and weapon injury
+    topics: [longevity]
+    reads: against
+    handling: check_only
+  - say: ventures fail
+    topics: [career]
+    reads: against
+- id: pd.8.Ke.9
+  verses: 8.28-33
+  title: Ketu in the 9th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [9]
+  results:
+  - say: sinful and unrighteous deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: loss of the father
+    topics: [father]
+    reads: against
+    handling: check_only
+  - say: unfortunate and poor; speaks badly of others
+    topics: [accumulated_wealth, personality]
+    reads: against
+- id: pd.8.Ke.10
+  verses: 8.28-33
+  title: Ketu in the 10th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [10]
+  results:
+  - say: obstacles to good deeds
+    topics: [spiritual]
+    reads: against
+  - say: impure and wicked deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: very bold and famed for valour
+    topics: [personality, fame]
+    reads: favours
+- id: pd.8.Ke.11
+  verses: 8.28-33
+  title: Ketu in the 11th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [11]
+  results:
+  - say: accumulates wealth
+    topics: [accumulated_wealth]
+    reads: favours
+  - say: good qualities, enjoyment and luxury
+    topics: [personality, wellbeing]
+    reads: favours
+  - say: success in all undertakings
+    topics: [career]
+    reads: favours
+- id: pd.8.Ke.12
+  verses: 8.28-33
+  title: Ketu in the 12th house
+  when:
+    in_house:
+      planet: Ke
+      houses: [12]
+  results:
+  - say: secret wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: squanders and destroys wealth
+    topics: [accumulated_wealth]
+    reads: against
+  - say: trouble with the eyes
+    topics: [health]
+    reads: against
+    handling: check_only

@@ -164,8 +164,8 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
         <h3 id="classical-cards-h">{t("Verses that hold ({n})", { n: cards.length })}</h3>
         {!data ? <p className="muted">{loading ? t("Checking the verses…") : t("No reading yet.")}</p> : (
           <div className="classical-cards">
-            {books.map((b) => (
-              <details key={b} className="classical-book" open={books.length <= 3}>
+            {books.map((b, i) => (
+              <details key={b} className="classical-book" open={i === 0 || books.length <= 3}>
                 <summary>{b} <span className="muted small">({cards.filter((m) => m.book === b).length})</span></summary>
                 {cards.filter((m) => m.book === b).map((m) =>
                   <Card key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}

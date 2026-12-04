@@ -1,0 +1,387 @@
+# Phaladeepika, chapter 9: the twelve rising signs (verses 1-12; by verse 13 the same
+# holds for the Moon's sign) and a planet exalted (14). Kapoor's translation; our wording.
+# Verses 15-19 (own, friendly, enemy and debilitation signs, combustion) give results in
+# the planet's dasa: they belong with the period cards. Verse 20 (retrograde as exalted,
+# vargottama as own sign) is not applied yet.
+# Handling: the number or sex of sons: never; conduct and liaisons: sensitive.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "The rising signs (ch. 9)", editions: {kapoor: 0}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys}
+cards:
+- id: pd.9.1
+  verses: '9.1'
+  title: Aries rising, or the Moon in Aries (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [0]
+    - in_sign:
+        point: Mo
+        signs: [0]
+  results:
+  - say: round eyes, weak knees, bruised limbs; eats sparingly
+    topics: [personality]
+    reads: mixed
+  - say: forceful, restless and passionate; wary of water
+    topics: [personality]
+    reads: mixed
+  - say: untruthful
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.9.2
+  verses: '9.2'
+  title: Taurus rising, or the Moon in Taurus (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [1]
+    - in_sign:
+        point: Mo
+        signs: [1]
+  results:
+  - say: full thighs and a broad face; marks on back, face or sides
+    topics: [personality]
+    reads: mixed
+  - say: farming
+    topics: [career]
+    reads: mixed
+  - say: happy in middle and later life
+    topics: [wellbeing]
+    reads: favours
+  - say: fond of the young
+    topics: [marriage]
+    reads: mixed
+    handling: sensitive
+  - say: generous, forgiving and enduring
+    topics: [personality]
+    reads: favours
+  - say: cattle
+    topics: [property]
+    reads: favours
+- id: pd.9.3
+  verses: '9.3'
+  title: Gemini rising, or the Moon in Gemini (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [2]
+    - in_sign:
+        point: Mo
+        signs: [2]
+  results:
+  - say: dark eyes, curly hair, thick neck, raised nose
+    topics: [personality]
+    reads: mixed
+  - say: many friends; fond of company of women
+    topics: [personality]
+    reads: mixed
+  - say: intelligent and perceptive; fond of music and dance
+    topics: [personality, education]
+    reads: favours
+  - say: likes staying indoors
+    topics: [personality]
+    reads: mixed
+- id: pd.9.4
+  verses: '9.4'
+  title: Cancer rising, or the Moon in Cancer (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [3]
+    - in_sign:
+        point: Mo
+        signs: [3]
+  results:
+  - say: guided by the spouse
+    topics: [marriage]
+    reads: mixed
+  - say: thick neck, short and stout; walks fast
+    topics: [personality]
+    reads: mixed
+  - say: many friends and houses; wealthy
+    topics: [property, accumulated_wealth]
+    reads: favours
+  - say: intelligent; fond of water sports
+    topics: [personality]
+    reads: favours
+  - say: few sons
+    topics: [children]
+    reads: mixed
+    handling: never
+  - say: devious
+    topics: [personality]
+    reads: against
+    handling: sensitive
+- id: pd.9.5
+  verses: '9.5'
+  title: Leo rising, or the Moon in Leo (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [4]
+    - in_sign:
+        point: Mo
+        signs: [4]
+  results:
+  - say: reddish eyes, large chin, broad face
+    topics: [personality]
+    reads: mixed
+  - say: proud, powerful, brave and firm; devoted to the mother
+    topics: [personality, mother]
+    reads: favours
+  - say: fond of forests and hills
+    topics: [travel]
+    reads: mixed
+  - say: angered by trifles
+    topics: [personality]
+    reads: against
+- id: pd.9.6
+  verses: '9.6'
+  title: Virgo rising, or the Moon in Virgo (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [5]
+    - in_sign:
+        point: Mo
+        signs: [5]
+  results:
+  - say: truthful and kind of speech; modest eyes; quickly liked
+    topics: [personality]
+    reads: favours
+  - say: learned in the sciences
+    topics: [education]
+    reads: favours
+  - say: makes use of others' homes and wealth
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: sloping shoulders
+    topics: [personality]
+    reads: mixed
+  - say: few sons
+    topics: [children]
+    reads: mixed
+    handling: never
+- id: pd.9.7
+  verses: '9.7'
+  title: Libra rising, or the Moon in Libra (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [6]
+    - in_sign:
+        point: Mo
+        signs: [6]
+  results:
+  - say: reveres gods and the learned
+    topics: [spiritual]
+    reads: favours
+  - say: active, lean and tall
+    topics: [personality]
+    reads: mixed
+  - say: skilled in trade, patient, ambitious
+    topics: [career]
+    reads: favours
+  - say: often two names
+    topics: [personality]
+    reads: mixed
+  - say: few children
+    topics: [children]
+    reads: against
+  - say: fond of travel
+    topics: [travel]
+    reads: mixed
+  - say: brave, unsparing and fair in argument
+    topics: [personality]
+    reads: mixed
+- id: pd.9.8
+  verses: '9.8'
+  title: Scorpio rising, or the Moon in Scorpio (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [7]
+    - in_sign:
+        point: Mo
+        signs: [7]
+  results:
+  - say: rounded thighs, broad chest, wide eyes
+    topics: [personality]
+    reads: mixed
+  - say: illness from an early age
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: separated from parents and teacher
+    topics: [mother, wellbeing]
+    reads: against
+  - say: harsh deeds
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: honoured by those in power
+    topics: [career, fame]
+    reads: favours
+- id: pd.9.9
+  verses: '9.9'
+  title: Sagittarius rising, or the Moon in Sagittarius (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [8]
+    - in_sign:
+        point: Mo
+        signs: [8]
+  results:
+  - say: long face and neck, large nose and ears, short
+    topics: [personality]
+    reads: mixed
+  - say: always busy; eloquent and self-sacrificing
+    topics: [personality]
+    reads: favours
+  - say: courageous; overcomes enemies
+    topics: [disputes]
+    reads: favours
+  - say: wealthy and favoured by those in power
+    topics: [accumulated_wealth, career]
+    reads: favours
+  - say: won over by kindness
+    topics: [personality]
+    reads: mixed
+- id: pd.9.10
+  verses: '9.10'
+  title: Capricorn rising, or the Moon in Capricorn (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [9]
+    - in_sign:
+        point: Mo
+        signs: [9]
+  results:
+  - say: weak lower limbs, but vigorous
+    topics: [personality]
+    reads: mixed
+  - say: takes advice; idle
+    topics: [personality]
+    reads: mixed
+  - say: unconventional liaisons
+    topics: [marriage]
+    reads: against
+    handling: sensitive
+  - say: outwardly religious
+    topics: [spiritual]
+    reads: against
+    handling: sensitive
+  - say: fond of travel
+    topics: [travel]
+    reads: mixed
+  - say: fortunate but shameless
+    topics: [accumulated_wealth, personality]
+    reads: mixed
+  - say: ailments of wind
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: pd.9.11
+  verses: '9.11'
+  title: Aquarius rising, or the Moon in Aquarius (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [10]
+    - in_sign:
+        point: Mo
+        signs: [10]
+  results:
+  - say: secret wrongdoing
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: little wealth; covets others' money; finances rise and fall
+    topics: [accumulated_wealth]
+    reads: against
+  - say: endures long journeys
+    topics: [travel]
+    reads: mixed
+  - say: able to hurt others
+    topics: [personality]
+    reads: against
+    handling: sensitive
+  - say: fond of scents and flowers
+    topics: [personality]
+    reads: mixed
+- id: pd.9.12
+  verses: '9.12'
+  title: Pisces rising, or the Moon in Pisces (verse 13)
+  when:
+    any:
+    - in_sign:
+        point: La
+        signs: [11]
+    - in_sign:
+        point: Mo
+        signs: [11]
+  results:
+  - say: a beautiful, well-formed body and attractive eyes
+    topics: [personality]
+    reads: favours
+  - say: learned and grateful
+    topics: [education, personality]
+    reads: favours
+  - say: content with spouse and fortune
+    topics: [marriage, wellbeing]
+    reads: favours
+  - say: gains from produce of the sea
+    topics: [earned_income]
+    reads: favours
+  - say: overcomes enemies
+    topics: [disputes]
+    reads: favours
+- id: pd.9.14
+  verses: '9.14'
+  title: A planet exalted
+  when:
+    any:
+    - dignity:
+        planet: Su
+        in: [exalted]
+    - dignity:
+        planet: Mo
+        in: [exalted]
+    - dignity:
+        planet: Ma
+        in: [exalted]
+    - dignity:
+        planet: Me
+        in: [exalted]
+    - dignity:
+        planet: Ju
+        in: [exalted]
+    - dignity:
+        planet: Ve
+        in: [exalted]
+    - dignity:
+        planet: Sa
+        in: [exalted]
+  notes: Kapoor notes one exalted planet alone is not enough; the reviewer may want a stronger condition.
+  results:
+  - say: praise from those in power, treasure and excellent qualities
+    topics: [fame, accumulated_wealth, personality]
+    reads: favours

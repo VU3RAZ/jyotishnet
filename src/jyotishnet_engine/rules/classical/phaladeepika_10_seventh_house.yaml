@@ -1,0 +1,174 @@
+# Phaladeepika, chapter 10: the 7th house (Kalatra bhava). Kapoor's translation; our
+# wording. Most verses speak of the loss of the wife: check_only; plural marriage,
+# liaisons and being without wife or children: sensitive. The engine does not know the
+# native's sex: the verses written for a man's chart are read as about the spouse.
+# Left out: verse 5 in part (hermaphrodite planet and counting wives), 6 (counting
+# women), 8 in part (a woman's chart), 11-12 (the wife's Moon sign and direction),
+# 13-14 (timing of marriage by dasa and transit: for the period cards), the Navamsa
+# and Varga parts of 4, 5 and 11.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Phaladeepika, short: Phaladeepika, section: "The 7th house (ch. 10)", editions: {kapoor: 0}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind}
+cards:
+- id: pd.10.1a
+  verses: "10.1"
+  title: The 5th with or aspected by benefics or its own lord
+  when: {any: [{occupants: {of: benefics, houses: [5]}}, {aspected: {point: "house:5", by: benefics}},
+               {in_house: {planet: "lord:5", houses: [5]}}, {aspected: {point: "house:5", by: ["lord:5"]}}]}
+  results:
+  - {say: the matters of children flourish, topics: [children], reads: favours}
+- id: pd.10.1b
+  verses: "10.1"
+  title: The 7th with or aspected by benefics or its own lord
+  when: {any: [{occupants: {of: benefics, houses: [7]}}, {aspected: {point: "house:7", by: benefics}},
+               {in_house: {planet: "lord:7", houses: [7]}}, {aspected: {point: "house:7", by: ["lord:7"]}}]}
+  results:
+  - {say: the matters of marriage flourish, topics: [marriage], reads: favours}
+- id: pd.10.1c
+  verses: "10.1"
+  title: Malefics in the 12th, 4th and 8th, or Venus hemmed in, with or aspected by malefics
+  when: {any: [{all: [{occupants: {of: malefics, houses: [12]}}, {occupants: {of: malefics, houses: [4]}}, {occupants: {of: malefics, houses: [8]}}]},
+               {kartari: {of_point: Ve, by: malefics}}, {joined_or_aspected: {planet: Ve, by: malefics}}]}
+  results:
+  - {say: loss of the wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.2a
+  verses: "10.2"
+  title: 7th lord in the 5th
+  when: {in_house: {planet: "lord:7", houses: [5]}}
+  results:
+  - {say: loss of the wife, or no son, topics: [marriage, children], reads: against, handling: check_only}
+- id: pd.10.2b
+  verses: "10.2"
+  title: 5th or 8th lord in the 7th
+  when: {any: [{in_house: {planet: "lord:5", houses: [7]}}, {in_house: {planet: "lord:8", houses: [7]}}]}
+  results:
+  - {say: loss of the wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.2c
+  verses: "10.2"
+  title: A weak Moon in the 5th, malefics in the Lagna, 7th and 12th
+  when: {all: [{in_house: {planet: Mo, houses: [5]}}, {nature: {planet: Mo, is: malefic}},
+               {occupants: {of: malefics, houses: [1]}}, {occupants: {of: malefics, houses: [7]}}, {occupants: {of: malefics, houses: [12]}}]}
+  results:
+  - {say: without wife and children, topics: [marriage, children], reads: against, handling: sensitive}
+- id: pd.10.2d
+  verses: "10.2"
+  title: Sun and Rahu in the 7th
+  when: {in_house: {planets: [Su, Ra], houses: [7]}}
+  results:
+  - {say: loss of wealth through liaisons, topics: [accumulated_wealth, marriage], reads: against, handling: sensitive}
+- id: pd.10.3a
+  verses: "10.3"
+  title: In the 7th, Venus in Scorpio, Mercury in Taurus, Jupiter in Capricorn, or Saturn or Mars in Pisces
+  when:
+    any:
+    - all: [{in_house: {planet: Ve, houses: [7]}}, {in_sign: {point: Ve, signs: [7]}}]
+    - all: [{in_house: {planet: Me, houses: [7]}}, {in_sign: {point: Me, signs: [1]}}]
+    - all: [{in_house: {planet: Ju, houses: [7]}}, {in_sign: {point: Ju, signs: [9]}}]
+    - all: [{in_house: {planet: Sa, houses: [7]}}, {in_sign: {point: Sa, signs: [11]}}]
+    - all: [{in_house: {planet: Ma, houses: [7]}}, {in_sign: {point: Ma, signs: [11]}}]
+  results:
+  - {say: loss of the wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.3b
+  verses: "10.3"
+  title: Mars and Saturn in the 7th in Cancer
+  when: {all: [{in_house: {planets: [Ma, Sa], houses: [7]}}, {in_sign: {point: "house:7", signs: [3]}}]}
+  results:
+  - {say: a beautiful wife of good character, topics: [marriage], reads: favours}
+- id: pd.10.4a
+  verses: "10.4"
+  title: The 7th or its lord afflicted by malefics, debilitated, in an enemy's sign or combust
+  when: {any: [{occupants: {of: malefics, houses: [7]}}, {aspected: {point: "house:7", by: malefics}},
+               {kartari: {of_point: "lord:7", by: malefics}}, {joined_or_aspected: {planet: "lord:7", by: malefics}},
+               {dignity: {planet: "lord:7", in: [debilitated, enemy]}}, {combust: {planet: "lord:7"}}]}
+  results:
+  - {say: deprived of the wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.4b
+  verses: "10.4"
+  title: Venus with a malefic in the 7th, 5th or 9th
+  when: {all: [{joined: {planet: Ve, by: malefics}}, {in_house: {planet: Ve, houses: [7, 5, 9]}}]}
+  results:
+  - {say: loss of the wife or a disabled wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.4c
+  verses: "10.4"
+  title: Venus aspected by Mars or Saturn
+  when: {aspected: {point: Ve, by: [Ma, Sa]}}
+  results:
+  - {say: liaisons outside marriage, topics: [marriage], reads: against, handling: sensitive}
+- id: pd.10.5a
+  verses: "10.5"
+  title: Mars and Saturn in the 7th from Venus and the Moon
+  when: {all: [{in_house: {planets: [Ma, Sa], houses: [7], from: Ve}}, {in_house: {planets: [Ma, Sa], houses: [7], from: Mo}}]}
+  results:
+  - {say: without wife and children, topics: [marriage, children], reads: against, handling: sensitive}
+- id: pd.10.5b
+  verses: "10.5"
+  title: 7th lord and Venus in dual signs
+  when: {all: [{in_sign: {point: "lord:7", modality: dual}}, {in_sign: {point: Ve, modality: dual}}]}
+  results:
+  - {say: two marriages, topics: [marriage], reads: mixed, handling: sensitive}
+- id: pd.10.6a
+  verses: "10.6"
+  title: 7th lord a strong benefic
+  when: {all: [{nature: {planet: "lord:7", is: benefic}}, {strong: {planet: "lord:7"}}]}
+  results:
+  - {say: a wife of good character who bears children, topics: [marriage, children], reads: favours}
+- id: pd.10.6b
+  verses: "10.6"
+  title: 7th lord a malefic in the 7th
+  when: {all: [{nature: {planet: "lord:7", is: malefic}}, {in_house: {planet: "lord:7", houses: [7]}}]}
+  results:
+  - {say: a good wife, topics: [marriage], reads: favours}
+- id: pd.10.6c
+  verses: "10.6"
+  title: Benefics in the 7th
+  when: {occupants: {of: benefics, houses: [7]}}
+  notes: Not when the benefic rules the 6th, 8th or 12th; the engine does not check this yet.
+  results:
+  - {say: good results for marriage, topics: [marriage], reads: favours}
+- id: pd.10.7a
+  verses: "10.7"
+  title: The 2nd and 7th with or aspected by malefics
+  when: {all: [{any: [{occupants: {of: malefics, houses: [2]}}, {aspected: {point: "house:2", by: malefics}}]},
+               {any: [{occupants: {of: malefics, houses: [7]}}, {aspected: {point: "house:7", by: malefics}}]}]}
+  results:
+  - {say: loss of the wife, topics: [marriage], reads: against, handling: check_only}
+- id: pd.10.7b
+  verses: "10.7"
+  title: The 2nd and 7th with or aspected by benefics
+  when: {all: [{any: [{occupants: {of: benefics, houses: [2]}}, {aspected: {point: "house:2", by: benefics}}]},
+               {any: [{occupants: {of: benefics, houses: [7]}}, {aspected: {point: "house:7", by: benefics}}]}]}
+  results:
+  - {say: good fortune and comfort for the couple, topics: [marriage], reads: favours}
+- id: pd.10.8
+  verses: "10.8"
+  title: Moon and Saturn together in the 7th
+  when: {in_house: {planets: [Mo, Sa], houses: [7]}}
+  results:
+  - {say: a second marriage, or being without wife or children, topics: [marriage, children], reads: against, handling: sensitive}
+- id: pd.10.9
+  verses: "10.9"
+  title: 7th an even sign, its lord and Venus in even signs, 5th and 7th lords strong and not combust
+  when: {all: [{in_sign: {point: "house:7", signs: [1, 3, 5, 7, 9, 11]}}, {in_sign: {point: "lord:7", signs: [1, 3, 5, 7, 9, 11]}},
+               {in_sign: {point: Ve, signs: [1, 3, 5, 7, 9, 11]}}, {strong: {planet: "lord:5"}}, {strong: {planet: "lord:7"}},
+               {not: {combust: {planet: "lord:5"}}}, {not: {combust: {planet: "lord:7"}}}]}
+  results:
+  - {say: blessed with wife and children, topics: [marriage, children], reads: favours}
+- id: pd.10.10
+  verses: "10.10"
+  title: Lords of the 2nd, 7th and 12th in kendras or trines aspected by Jupiter, benefics around the 7th lord
+  when: {all: [{in_house: {planets: ["lord:2", "lord:7", "lord:12"], houses: [1, 4, 5, 7, 9, 10]}},
+               {aspected: {point: "lord:7", by: [Ju]}},
+               {occupants: {of: benefics, houses: [2, 7, 11], from: "lord:7"}}]}
+  results:
+  - {say: happy, with wife and children, topics: [marriage, children, wellbeing], reads: favours}
+- id: pd.10.15
+  verses: "10.15"
+  title: 7th lord debilitated, in an enemy's sign, combust or aspected by a malefic, and a malefic on the 7th
+  when: {all: [{any: [{dignity: {planet: "lord:7", in: [debilitated, enemy]}}, {combust: {planet: "lord:7"}},
+                      {aspected: {point: "lord:7", by: malefics}}]},
+               {any: [{occupants: {of: malefics, houses: [7]}}, {aspected: {point: "house:7", by: malefics}}]}]}
+  results:
+  - {say: loss of the wife, topics: [marriage], reads: against, handling: check_only}

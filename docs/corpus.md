@@ -71,6 +71,10 @@ editions below are used from the private corpus only.
   (Ashtakavarga, transits) checked verse by verse. Kapoor prints verse 26.25 as
   "30" (flagged, kept as printed); numbered table rows are kept inside their verse.
 - Used by the transit cards (`rules/classical/phaladeepika_26_gochara.yaml`).
+- Used by the chart cards for chapters 8, 9 and 10 as well. In chapter 8 the parser files
+  the rest of a verse group under the notes when Kapoor's note comes first (for
+  example 8.1-4 continues the Sun in houses 9-12 after the note on the 8th); the cards
+  were written from both fields, and only Mantreswara's text was used.
 
 ## Other classics (in ~/jyotish-corpus/sources; status by edition)
 
