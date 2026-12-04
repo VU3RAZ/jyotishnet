@@ -918,3 +918,20 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 @media (max-width: 760px) {
   .ribbon-grid, .lane { grid-template-columns: 1fr; gap: 0.2rem; }
 }
+
+/* Classical verses (Readings tab) */
+.reading-kind { justify-self: start; flex-wrap: wrap; max-width: 100%; margin-bottom: 0.75rem; }
+.classical-view .field.check { display: flex; gap: 0.5rem; align-items: center; }
+.classical-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+.classical-written h4 { margin: 0.9rem 0 0.25rem; font-size: var(--step-0); }
+.classical-written p { margin: 0 0 0.4rem; max-width: 70ch; }
+.checks-ok { color: var(--leaf); margin: 0.4rem 0; }
+.classical-cards { display: grid; gap: 0.75rem; }
+.classical-card { border-left: 2px solid var(--rule); padding: 0.35rem 0 0.35rem 0.75rem; scroll-margin-top: 4rem; }
+.classical-card.focus { background: var(--saffron-wash); border-left-color: var(--saffron, var(--line)); }
+.classical-card .evidence { margin: 0.15rem 0 0.3rem; }
+.classical-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.25rem; }
+.classical-results li.cancelled .say { text-decoration: line-through; color: var(--muted); }
+.classical-card .verse summary { cursor: pointer; font-size: var(--step--1); color: var(--muted); }
+.classical-card .verse p { margin: 0.3rem 0; max-width: 70ch; }
+.classical-card .sanskrit { font-size: 1.05em; }

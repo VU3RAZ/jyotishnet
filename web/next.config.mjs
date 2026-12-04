@@ -10,6 +10,8 @@ export default STATIC
   ? { reactStrictMode: true, output: "export", distDir: "out" }
   : {
       reactStrictMode: true,
+      // The classical reading waits on a local language model (about a minute).
+      experimental: { proxyTimeout: 10 * 60 * 1000 },
       async rewrites() {
         return [{ source: "/api/:path*", destination: `${API_URL}/:path*` }];
       },

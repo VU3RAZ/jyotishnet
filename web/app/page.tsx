@@ -13,7 +13,7 @@ import { PanchangaPanel } from "@/components/PanchangaPanel";
 import { LibraryPanel } from "@/components/LibraryPanel";
 import { DEFAULT_CANVAS, VargaCanvas } from "@/components/VargaCanvas";
 import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT_RANGES } from "@/components/TimeRibbon";
-import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic,
+import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical,
   SavedChart, Stability, YogaOptions } from "@/lib/api";
 import { StabilityBadge } from "@/components/StabilityBadge";
 import { VargaEvidence, VargaLanes } from "@/components/VargaEvidence";
@@ -22,6 +22,7 @@ import { EventPanel } from "@/components/EventPanel";
 import { AnalysisTabs, TabId } from "@/components/AnalysisTabs";
 import { YogaView } from "@/components/YogaView";
 import { ReadingScope, ReadingView, Verdict } from "@/components/ReadingView";
+import { ClassicalView } from "@/components/ClassicalView";
 import { AshtakavargaView } from "@/components/AshtakavargaView";
 import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
@@ -92,6 +93,8 @@ export default function Workbench() {
   const [readingTopic, setReadingTopic] = useState("career");
   const [readingScope, setReadingScope] = useState<ReadingScope>("period");
   const [verdicts, setVerdicts] = useState<Record<string, Verdict>>({});
+  const [readingKind, setReadingKind] = useState<"rules" | "verses">("rules");
+  const [astrologerView, setAstrologerView] = useState(false);
 
   useEffect(() => { btr.events().then((r) => setRules(r.events)).catch(() => {}); }, []);
   useEffect(() => { readings.topics().then((r) => setReadingTopics(r.topics)).catch(() => {}); }, []);
@@ -194,6 +197,8 @@ export default function Workbench() {
   const reading = useLive(tab === "readings"
     ? JSON.stringify([subject, readingTopic, readingScope === "period" ? readingDate : null, lang]) : null,
   () => readings.reading(subject, readingTopic, readingScope === "period" ? readingDate : null), 250);
+  const verses = useLive(tab === "readings" && readingKind === "verses"
+    ? JSON.stringify([subject, astrologerView]) : null, () => classical.cards(subject, astrologerView), 250);
   const verdictKey = (factor: string) => `${name}|${readingTopic}|${factor}`;
   function giveVerdict(factor: string, verdict: Verdict) {
     setVerdicts((v) => ({ ...v, [verdictKey(factor)]: verdict }));
@@ -413,7 +418,7 @@ export default function Workbench() {
       )}
 
       <AnalysisTabs tab={tab} onTab={setTab}
-        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading}>
+        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading || verses.loading}>
         {tab === "positions" && (
           <div className="details">
             {chart && (
@@ -437,6 +442,16 @@ export default function Workbench() {
           ? <YogaView yogas={yogas.data.yogas} options={yogaOptions} onOptions={setYogaOptions} stab={stab} />
           : <p className="muted">{t("Finding yogas…")}</p>)}
         {tab === "readings" && (
+          <div className="segmented quiet reading-kind" role="group" aria-label={t("Kind of reading")}>
+            <button type="button" aria-pressed={readingKind === "rules"} onClick={() => setReadingKind("rules")}>{t("Ranked factors by topic")}</button>
+            <button type="button" aria-pressed={readingKind === "verses"} onClick={() => setReadingKind("verses")}>{t("Classical verses (BPHS)")}</button>
+          </div>
+        )}
+        {tab === "readings" && readingKind === "verses" && (
+          <ClassicalView birth={subject} data={verses.data ?? null} loading={verses.loading}
+            astrologer={astrologerView} onAstrologer={setAstrologerView} />
+        )}
+        {tab === "readings" && readingKind === "rules" && (
           <ReadingView topics={readingTopics} topic={readingTopic} onTopic={setReadingTopic}
             scope={readingScope} onScope={setReadingScope} dateLabel={prettyDate(`${readingDate}T12:00:00Z`)}
             reading={reading.data ?? null} loading={reading.loading}

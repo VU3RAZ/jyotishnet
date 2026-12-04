@@ -192,3 +192,47 @@ def for_reading(matches: list[Match]) -> list[dict]:
                             "reads": r.reads, "weight": r.weight, "lord": m.lord,
                             "lord_of": m.lord_of, "in_house": m.in_house})
     return out
+
+
+# ------------------------------------------------------------- private corpus (optional)
+
+def corpus_dir() -> Path:
+    """The private corpus folder (docs/corpus.md): JYOTISHNET_CORPUS or ~/jyotish-corpus."""
+    import os
+    return Path(os.environ.get("JYOTISHNET_CORPUS", Path.home() / "jyotish-corpus")).expanduser()
+
+
+@lru_cache(maxsize=4)
+def _verses(path: str) -> dict[str, dict]:
+    import json
+    p = Path(path)
+    if not p.exists():
+        return {}
+    out = {}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            out[r["id"]] = {"translation": r.get("text", ""), "notes": r.get("notes", ""),
+                            "sanskrit": r.get("sanskrit", ""), "label": r.get("label", "")}
+    return out
+
+
+def verse_text(refs: dict[str, str]) -> dict | None:
+    """The verse as the editions in the private corpus give it (Santhanam's English and
+    notes, Jha's Sanskrit), for the astrologer's own study; None when the corpus is not
+    on this computer. Never packaged or committed: the corpus stays outside the repo."""
+    vs = _verses(str(corpus_dir() / "bphs" / "bphs.jsonl"))
+    s = refs.get("santhanam")
+    if not vs or not s:
+        return None
+    ch, v = s.split(".", 1)
+    for key in (f"santhanam:{s}",):
+        if key in vs:
+            return vs[key]
+    # a verse inside a range record ("24.145" in "24.145-148")
+    for k, r in vs.items():
+        if k.startswith(f"santhanam:{ch}.") and "-" in r["label"]:
+            a, b = r["label"].replace("½", "").split("-")
+            if a.isdigit() and b.isdigit() and int(a) <= int(v) <= int(b):
+                return r
+    return None

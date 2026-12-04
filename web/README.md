@@ -50,6 +50,18 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   varga Lagna that changes sign within 5 minutes of the birth time are marked
   uncertain. Accept or reject each factor; the choices are kept in the local chart
   store as future training labels. All topics are drafts awaiting expert review.
+- **Classical verses** (Readings tab, pilot): the verses of BPHS on the effects of the
+  house lords (Santhanam ch. 24, Jha ch. 25) whose conditions hold for the chart, each
+  with the evidence, the lord's strength (full, half or a quarter, verses 145-148),
+  our short wording of its results and any result cancelled by the planet's other
+  lordship (verse 146). An astrologer's view adds the results kept out of readings
+  (sensitive, check only); the sex of a child is never shown. When the private corpus
+  is on this computer (`JYOTISHNET_CORPUS`, default `~/jyotish-corpus`), each card
+  opens the verse (Sanskrit and translation). "Write the reading" asks a local
+  language model (`JYOTISHNET_LLM_URL`, an OpenAI-compatible server; default
+  `http://localhost:18889/v1`) to write the reading from the matched results only;
+  the engine checks every sentence (a citation of a verse that holds, its weight, no
+  forbidden content) and shows the result. Takes about a minute.
 - **Saved charts and notes**: save the chart on screen, find saved charts by name,
   reopen them, keep dated notes and the life events with each one (listed in the
   panel, with a count per chart), delete them. The last saved chart opened comes

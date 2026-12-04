@@ -325,3 +325,30 @@ export const readings = {
   feedback: (f: { topic: string; factor: string; verdict: "accept" | "reject"; chart_id: number | null; birth: Birth }) =>
     post<{ id: number }>("/v1/reading/feedback", f),
 };
+
+// Classical verse cards (pilot: BPHS, effects of the house lords) and the LLM write-up.
+export type ClassicalResult = {
+  say: string; topics: string[]; reads: "favours" | "against" | "mixed";
+  handling: "show" | "sensitive" | "check_only"; weight: number; cancelled_by: string | null;
+};
+export type ClassicalMatch = {
+  card: string; refs: Record<string, string>; lord: string; lord_of: number; in_house: number;
+  strength: "full" | "middling" | "little"; evidence: string[]; results: ClassicalResult[]; notes: string;
+  /** The verse from the private corpus on this computer (Santhanam's English, Jha's Sanskrit). */
+  verse: { translation: string; notes: string; sanskrit: string; label: string } | null;
+};
+export type Classical = {
+  source: { text: string; section: string; editions: Record<string, number> }; status: string;
+  principles: { id: string; say: string }[]; matches: ClassicalMatch[];
+  used: { card: string; say: string; weight: number }[];
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm: { endpoint: string };
+};
+export type ClassicalWriting = {
+  text: string; endpoint: string;
+  check: { sentences: number; problems: string[]; cited: string[]; coverage: number; uncited: string[] };
+  meta: { seconds: number; model?: string; finish?: string };
+};
+export const classical = {
+  cards: (birth: Birth, astrologer: boolean) => post<Classical>("/v1/classical", { birth, astrologer }),
+  write: (birth: Birth, signal?: AbortSignal) => post<ClassicalWriting>("/v1/classical/reading", { birth }, signal),
+};

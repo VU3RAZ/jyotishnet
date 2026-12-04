@@ -119,6 +119,17 @@ async def main() -> int:
                 await page.select_option(".reading-options select", "marriage")
                 await page.wait_for_selector(".draft li .cite")
                 await step("reading marriage", 900)
+                # Classical verses: the cards that hold, the astrologer's view; the model is not called here.
+                await page.click(".reading-kind button:has-text('Classical verses')")
+                await page.wait_for_selector(".classical-card")
+                n_show = await page.locator(".classical-results li").count()
+                await page.check(".classical-view input[type=checkbox]")
+                await page.wait_for_function(f"document.querySelectorAll('.classical-results li').length > {n_show}")
+                await page.wait_for_selector(".classical-results .tag:has-text('astrologer only')")
+                await page.uncheck(".classical-view input[type=checkbox]")
+                await page.click(".reading-kind button:has-text('Ranked factors')")
+                await page.wait_for_selector(".reading-factors tbody tr")
+                await step("classical verses", 600)
             if tab == "Strengths":
                 await page.wait_for_selector("caption:has-text('Bhava bala')", state="attached")
                 await page.wait_for_selector("caption:has-text('Vimshopaka')", state="attached")

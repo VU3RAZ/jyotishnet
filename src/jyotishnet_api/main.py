@@ -557,6 +557,56 @@ def reading_endpoint(req: ReadingRequest, lang: str = Lang) -> dict:
     return localize(out, lang)
 
 
+# ------------------------------------------------------------- classical verses (pilot)
+
+class ClassicalRequest(ChartRequest):
+    astrologer: bool = Field(False, description="Also list sensitive and check-only results "
+                                                 "(never: the sex of a child, not listed at all)")
+
+
+@app.post("/v1/classical")
+def classical_endpoint(req: ClassicalRequest) -> dict:
+    """BPHS verse cards (lords in houses) that hold for the chart, with the results a
+    reading may use and, when the private corpus is on this computer, the verses."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine.readings import topics
+    birth, cfg = req.birth.to_birth(), req.config.to_config()
+    ms = classical.match(build_chart(birth, cfg, [1]))
+    data = classical.load()
+    out = []
+    for m in ms:
+        d = m.to_dict()
+        d["results"] = [r for r in d["results"] if r["handling"] == "show"
+                        or (req.astrologer and r["handling"] in ("sensitive", "check_only"))]
+        d["verse"] = classical.verse_text(m.refs)
+        out.append(d)
+    return {"source": data["source"], "status": data["status"], "principles": data.get("principles", []),
+            "matches": out, "used": classical.for_reading(ms),
+            "corpus": any(d["verse"] for d in out),
+            "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
+            "topic_names": {t.id: t.name for t in topics().values()},
+            "llm": {"endpoint": os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)}}
+
+
+DEFAULT_LLM_URL = "http://localhost:18889/v1"
+
+
+@app.post("/v1/classical/reading")
+def classical_reading_endpoint(req: ChartRequest) -> dict:
+    """A reading written by a local LLM (JYOTISHNET_LLM_URL, an OpenAI-compatible server)
+    from the matched results only, with the checker's report."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine.classical_writer import write
+    birth, cfg = req.birth.to_birth(), req.config.to_config()
+    used = classical.for_reading(classical.match(build_chart(birth, cfg, [1])))
+    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
+    try:
+        w = write(used, url, timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
+    except OSError as e:
+        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+    return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url}
+
+
 class FeedbackIn(BaseModel):
     topic: str = Field(min_length=1, max_length=60)
     factor: str = Field(min_length=1, max_length=120)

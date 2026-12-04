@@ -1,14 +1,6 @@
-"""Checker of the LLM-written classical reading (tools/classical_reading.py)."""
+"""Checker of the LLM-written classical reading (jyotishnet_engine.classical_writer)."""
 
-import importlib.util
-import sys
-from pathlib import Path
-
-spec = importlib.util.spec_from_file_location(
-    "classical_reading", Path(__file__).parents[1] / "tools/classical_reading.py")
-T = importlib.util.module_from_spec(spec)
-sys.modules["classical_reading"] = T
-spec.loader.exec_module(T)
+from jyotishnet_engine import classical_writer as T
 
 USED = [{"card": "bphs.24.10", "say": "self-earned wealth"}, {"card": "bphs.24.97", "say": "learned"}]
 
