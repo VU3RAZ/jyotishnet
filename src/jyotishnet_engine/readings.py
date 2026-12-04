@@ -758,8 +758,9 @@ def reading(birth: BirthData, topic_id: str, at: date | datetime | None = None,
         notes.append(M(t.note))
     for v, d in stab.items():
         if d is not None:
-            notes.append(M("The D{v} Lagna changes sign {d:.1f} min from the recorded birth time: factors that "
-                           "count houses in D{v} are marked uncertain.", v=v, d=d))
+            notes.append(M("The D{v} Lagna changes sign {d:.1f} min from the recorded birth time. A factor "
+                           "marked n/16 is given by only n of the 16 charts across ±{w:g} min.", v=v, d=d,
+                           w=stability_min))
     notes.append(M("A high rank means important to examine for this topic, not that something will happen."))
     used = {fid for f in factors for fid in f.facts} | {fid for fid in sh.facts if fid.startswith(("lagna.", "stability."))}
     return Reading(

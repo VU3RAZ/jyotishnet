@@ -160,7 +160,7 @@
 "The 8th lord in the 6th, 8th or 12th.": "अष्टमेश षष्ठ, अष्टम किंवा द्वादश स्थानात."
 "The 9th and 10th lords in conjunction, mutual aspect or exchange, or one planet lording both.": "नवमेश व दशमेश यांची युती, परस्पर दृष्टी किंवा राशी परिवर्तन, किंवा एकच ग्रह दोन्हींचा स्वामी."
 "The 9th lord in own sign or exaltation, placed in a kendra or trikona, and the Lagna lord strong.": "नवमेश स्वराशीत किंवा उच्चीत, केंद्रात किंवा त्रिकोणात, आणि लग्नेश बलवान."
-"The D{v} Lagna changes sign {d:.1f} min from the recorded birth time: factors that count houses in D{v} are marked uncertain.": "D{v} चे लग्न नोंदवलेल्या जन्मवेळेपासून {d:.1f} मिनिटांवर राशी बदलते: D{v} मध्ये स्थाने मोजणारे घटक अनिश्चित म्हणून चिन्हांकित आहेत."
+"The D{v} Lagna changes sign {d:.1f} min from the recorded birth time. A factor marked n/16 is given by only n of the 16 charts across ±{w:g} min.": "D{v} चे लग्न नोंदवलेल्या जन्मवेळेपासून {d:.1f} मिनिटांवर राशी बदलते. n/16 ने चिन्हांकित घटक ±{w:g} मिनिटांतील 16 पैकी फक्त n कुंडल्यांत येतो."
 "The D{v} Lagna changes sign {d:.1f} min from the recorded time within ±{w:g} min.": "D{v} चे लग्न ±{w:g} मिनिटांच्या आत, नोंदवलेल्या वेळेपासून {d:.1f} मिनिटांवर राशी बदलते."
 "The D{v} Lagna is {s}.": "D{v} चे लग्न {s} आहे."
 "The D{v} Lagna keeps its sign within ±{w:g} min.": "D{v} चे लग्न ±{w:g} मिनिटांच्या आत राशी बदलत नाही."

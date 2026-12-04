@@ -12,7 +12,10 @@ export type Birth = {
   latitude: number;
   longitude: number;
   utc_offset_hours: number;
+  /** Rodden rating of the birth time: the window for stability scores (unrated: as C). */
+  rating?: Rating;
 };
+export type Rating = "AA" | "A" | "B" | "C";
 
 export type Point = {
   code: string;
@@ -213,7 +216,21 @@ export type Vimshopaka = {
 export type YogaOptions = { strong_lord: "dignity" | "shadbala"; gajakesari: "bphs" | "phaladeepika" };
 export const DEFAULT_YOGA_OPTIONS: YogaOptions = { strong_lord: "dignity", gajakesari: "bphs" };
 
+/** One conclusion at the recorded time and how many of the K charts over the birth window agree. */
+export type Vote<T = number> = { value: T; count: number; others?: Record<string, number> };
+export type Stability = {
+  rating: Rating | null; window_min: number; k: number;
+  lagna: Record<string, Vote>;                          // varga ("1", "9", …) -> Lagna sign
+  grahas: Record<string, Record<string, Vote>>;         // graha -> varga -> sign
+  dignity: Record<string, Vote<string | null>>;
+  yogas: Record<string, Vote<boolean>>;                 // formed (present, not cancelled)
+  unstable: { lagna: number; grahas: number; yogas: number };
+};
+
 export const analysis = {
+  /** Birth-time stability (M6): every conclusion counted over 16 charts across the rating's window. */
+  stability: (birth: Birth, options: YogaOptions = DEFAULT_YOGA_OPTIONS) =>
+    post<Stability>("/v1/stability", { birth, ...options }),
   panchanga: (birth: Birth) => post<Panchanga>("/v1/panchanga", { birth }),
   yogas: (birth: Birth, options: YogaOptions = DEFAULT_YOGA_OPTIONS) =>
     post<{ yogas: Yoga[] }>(lang("/v1/yogas"), { birth, include_absent: true, ...options }),
@@ -265,14 +282,18 @@ export type ReadingFactor = {
   key: string; role: string; subject: string; varga: number;
   direction: "supports" | "obstructs" | "mixed"; weight: number; score: number;
   reasons: string[]; facts: string[]; uncertain: boolean;
+  /** How many of the k charts over the birth window rank this factor too (null: not computed). */
+  stability: number | null;
 };
-export type ReadingSentence = { text: string; cites: string[]; factor: string; uncertain: boolean };
+export type ReadingSentence = { text: string; cites: string[]; factor: string; uncertain: boolean; stability: number | null };
 export type Reading = {
   topic: ReadingTopic & { source: { text: string; section: string }; status: string };
   facts: ReadingFact[]; factors: ReadingFactor[]; sentences: ReadingSentence[];
   dropped: { text: string | null; reason: string }[]; disclaimers: string[]; notes: string[]; note: string;
   /** Current-period scope only: the running mahadasha and antardasha, with how each is tied to the topic. */
   periods: ReadingPeriod[];
+  /** Birth-time window (minutes either side) and the number of charts over it. */
+  window_min: number; k: number | null;
 };
 export type ReadingPeriod = {
   level: number; lord: string; start: string; end: string; tied: string[]; factor: string | null;

@@ -14,7 +14,8 @@ import { LibraryPanel } from "@/components/LibraryPanel";
 import { DEFAULT_CANVAS, VargaCanvas } from "@/components/VargaCanvas";
 import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT_RANGES } from "@/components/TimeRibbon";
 import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic,
-  SavedChart, YogaOptions } from "@/lib/api";
+  SavedChart, Stability, YogaOptions } from "@/lib/api";
+import { StabilityBadge } from "@/components/StabilityBadge";
 import { VimshopakaView } from "@/components/VimshopakaView";
 import { EventPanel } from "@/components/EventPanel";
 import { AnalysisTabs, TabId } from "@/components/AnalysisTabs";
@@ -35,6 +36,21 @@ import { eventName, grahaName, signName, term } from "@/lib/vocab";
 import type { ChartStyle } from "@/components/ChartFigure";
 
 type Mode = "rectify" | "transit";
+
+const signOf = (v: string) => signName(Number(v));
+
+/** One line on how much of the chart holds across the birth-time window. */
+function StabilityLine({ stab }: { stab: Stability }) {
+  const u = stab.unstable;
+  return (
+    <p className="muted small stab-line" title={t("Each conclusion is checked on 16 charts spread across this window. Where they do not all agree it is marked with how many do, e.g. 9/16: then it holds over about that share of the window.")}>
+      {u.lagna + u.grahas + u.yogas === 0
+        ? t("Birth time ±{w} min: every Lagna, placement and yoga holds across the window.", { w: stab.window_min })
+        : t("Birth time ±{w} min: {l} of the 16 varga Lagnas, {g} graha placements in the vargas and {y} yogas change within the window (marked n/16).",
+          { w: stab.window_min, l: u.lagna, g: u.grahas, y: u.yogas })}
+    </p>
+  );
+}
 
 function degreesOf(c: Chart): Record<string, number> {
   return Object.fromEntries(GRAHA_ORDER.filter((k) => c.grahas[k]).map((k) => [k, c.grahas[k].degree]));
@@ -145,6 +161,12 @@ export default function Workbench() {
   // Analysis views follow the chart on the ribbon in rectify mode, the birth chart in transit mode.
   const subject = rectify ? moving : birth;
   const subjectKey = JSON.stringify(subject);
+  // Birth-time stability (M6): the subject chart at 16 times across its rating's window.
+  // Badges show only for the chart they were computed for (not while the ribbon moves on).
+  const stabKey = JSON.stringify([subject, yogaOptions]);
+  const stabLive = useLive(stabKey, () => analysis.stability(subject, yogaOptions)
+    .then((r) => ({ ...r, key: stabKey })), 250);
+  const stab: Stability | null = stabLive.data?.key === stabKey ? stabLive.data : null;
   const yogas = useLive(tab === "yogas" ? JSON.stringify([subject, yogaOptions, lang]) : null,
     () => analysis.yogas(subject, yogaOptions), 200);
   const av = useLive(tab === "ashtakavarga" ? subjectKey : null, () => analysis.ashtakavarga(subject), 200);
@@ -254,16 +276,19 @@ export default function Workbench() {
                 </span>
               )}
             </p>
+            {stab && <StabilityLine stab={stab} />}
             {shown && (
               <dl className="key-facts">
                 <div>
                   <dt>{grahaName("La")}</dt>
-                  <dd className="kf-main">{signName(shown.lagna.sign)} {dms(shown.lagna.degree)}</dd>
+                  <dd className="kf-main">{signName(shown.lagna.sign)} {dms(shown.lagna.degree)}
+                    {stab && <StabilityBadge vote={stab.lagna["1"]} k={stab.k} windowMin={stab.window_min} name={signOf} />}</dd>
                   <dd>{term(shown.lagna.nakshatra)}</dd>
                 </div>
                 <div>
                   <dt>{grahaName("Mo")}</dt>
-                  <dd className="kf-main">{signName(shown.grahas.Mo.sign)} {dms(shown.grahas.Mo.degree)}</dd>
+                  <dd className="kf-main">{signName(shown.grahas.Mo.sign)} {dms(shown.grahas.Mo.degree)}
+                    {stab && <StabilityBadge vote={stab.grahas.Mo["1"]} k={stab.k} windowMin={stab.window_min} name={signOf} />}</dd>
                   <dd>{term(shown.grahas.Mo.nakshatra)} {shown.grahas.Mo.pada}</dd>
                 </div>
                 {running.length > 1 && (
@@ -290,7 +315,7 @@ export default function Workbench() {
                 setName(n); setBirth(b); setOffset(0);
               }} />
           </details>
-          {shown && <GrahaList chart={shown} />}
+          {shown && <GrahaList chart={shown} stab={stab} />}
         </aside>
         <div className="sky">
         <nav className="mode-bar" aria-label={t("What the slider moves")}>
@@ -330,12 +355,14 @@ export default function Workbench() {
         <section className="charts" aria-live="off">
           {left && (
             <ChartCard title={mode === "rectify" ? t("Rasi (D1)") : t("Birth chart (D1)")} style={style}
-              lagnaSign={left.lagnaSign} bySign={left.bySign} degrees={left.degrees} centre={t("Rasi")} />
+              lagnaSign={left.lagnaSign} bySign={left.bySign} degrees={left.degrees} centre={t("Rasi")}
+              badge={stab && <StabilityBadge vote={stab.lagna["1"]} k={stab.k} windowMin={stab.window_min} name={signOf} />} />
           )}
           {right && (
             mode === "rectify" ? (
               <ChartCard title={`D${varga}`} style={style} lagnaSign={right.lagnaSign} bySign={right.bySign}
-                varga={varga} onVarga={setVarga} centre={`D${varga}`} />
+                varga={varga} onVarga={setVarga} centre={`D${varga}`}
+                badge={stab && <StabilityBadge vote={stab.lagna[String(varga)]} k={stab.k} windowMin={stab.window_min} name={signOf} />} />
             ) : (
               <ChartCard title={t("Transits over the birth chart")} style={style} lagnaSign={right.lagnaSign}
                 bySign={right.bySign} note={prettyDate(toUtcIso(momentMs, birth.utc_offset_hours) + "Z")}
@@ -368,7 +395,7 @@ export default function Workbench() {
             {chart && (
               <div className="table-wrap">
                 <h2>{mode === "rectify" ? t("Positions at this birth time") : t("Transit positions")}</h2>
-                <PlanetTable chart={chart} varga={varga} />
+                <PlanetTable chart={chart} varga={varga} stab={rectify ? stab : null} />
                 <SpecialPoints chart={chart} />
                 <JaiminiPoints chart={chart} />
                 {panchanga.data && <PanchangaPanel p={panchanga.data} />}
@@ -380,10 +407,10 @@ export default function Workbench() {
           </div>
         )}
         {tab === "vargas" && (
-          <VargaCanvas chart={canvas.data ?? null} vargas={canvasVargas} onVargas={setCanvasVargas} style={style} />
+          <VargaCanvas chart={canvas.data ?? null} vargas={canvasVargas} onVargas={setCanvasVargas} style={style} stab={stab} />
         )}
         {tab === "yogas" && (yogas.data
-          ? <YogaView yogas={yogas.data.yogas} options={yogaOptions} onOptions={setYogaOptions} />
+          ? <YogaView yogas={yogas.data.yogas} options={yogaOptions} onOptions={setYogaOptions} stab={stab} />
           : <p className="muted">{t("Finding yogas…")}</p>)}
         {tab === "readings" && (
           <ReadingView topics={readingTopics} topic={readingTopic} onTopic={setReadingTopic}

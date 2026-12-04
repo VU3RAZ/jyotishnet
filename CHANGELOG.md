@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Birth-time stability badges (M6).** The birth form takes the time's accuracy as a
+  Rodden rating (AA ±2 min, A ±5, B ±15, C ±30; not rated counts as C, saved with the
+  chart). Each conclusion is checked on 16 charts across that window, and where they do
+  not all agree it carries a badge with how many do ("4/16"): the Lagna of each chart
+  and of the varga canvas, signs in the graha and position tables, yogas (plus the yogas
+  that form only elsewhere in the window), and each reading factor and sentence. A line
+  under the birth details counts what changes. On 20,000 test charts per rating a badge
+  of n/16 was right about n/16 of the time (docs/runs/ensemble-1). `POST /v1/stability`.
+
 ## 1.1.0: desktop program, Hindi and Marathi, classical rectification rules
 
 - **The Pothi look (prototype).** The workbench is restyled after the design direction

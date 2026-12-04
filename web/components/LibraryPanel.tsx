@@ -26,7 +26,8 @@ function eventCount(events: LifeEvent[]): string {
 
 const sameBirth = (a: Birth, b: Birth) =>
   a.local_datetime === b.local_datetime && a.latitude === b.latitude &&
-  a.longitude === b.longitude && a.utc_offset_hours === b.utc_offset_hours;
+  a.longitude === b.longitude && a.utc_offset_hours === b.utc_offset_hours &&
+  (a.rating ?? "") === (b.rating ?? "");
 
 export function LibraryPanel({ name, birth, events, savedId, eventNames, onOpen, onSaved, onForget }: Props) {
   const [charts, setCharts] = useState<SavedChart[] | null>(null);

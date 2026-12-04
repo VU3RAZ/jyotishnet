@@ -50,6 +50,15 @@ async def main() -> int:
         await page.wait_for_selector("dialog.about:not([open])", state="attached")
         await step("about box")
 
+        # Birth-time stability (M6): the summary line and n/16 badges; the rating sets the window.
+        await page.wait_for_selector(".stab-line:has-text('±30 min')")
+        await page.wait_for_selector(".chart-card .stab-badge")
+        await open_birth_form(page)
+        await page.select_option(".birth-form label:has-text('Time accuracy') select", "AA")
+        await page.click(".birth-form button[type=submit]")
+        await page.wait_for_selector(".stab-line:has-text('±2 min')")
+        await step("birth-time stability")
+
         for style in ["South Indian", "North Indian"]:
             for v in VARGAS:
                 await page.select_option(".varga-pick select", v)

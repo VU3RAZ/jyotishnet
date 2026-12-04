@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { ChartFigure, ChartStyle } from "./ChartFigure";
 import { Placement, VARGAS } from "@/lib/jyotish";
 import { t } from "@/lib/i18n";
@@ -19,11 +19,13 @@ type Props = {
   centre: string;
   highlight?: string | null;
   onHighlight?: (code: string | null, pin: boolean) => void;
+  /** Birth-time stability of this chart's Lagna (M6). */
+  badge?: ReactNode;
 };
 
 /** A chart with its heading; flashes planets whose sign changed since the last render. */
 export function ChartCard({ title, lagnaSign, bySign, degrees, style, varga, onVarga, note, centre,
-  highlight, onHighlight }: Props) {
+  highlight, onHighlight, badge }: Props) {
   const prev = useRef<{ lagna: number; signOf: Record<string, number> } | null>(null);
   const [flash, setFlash] = useState<Set<string>>(new Set());
   const [flashKey, setFlashKey] = useState(0);
@@ -59,6 +61,7 @@ export function ChartCard({ title, lagnaSign, bySign, degrees, style, varga, onV
         ) : (
           <h2>{title}</h2>
         )}
+        {badge}
         {note && <span className="chart-note">{note}</span>}
       </figcaption>
       <ChartFigure style={style} lagnaSign={lagnaSign} bySign={bySign} degrees={degrees}

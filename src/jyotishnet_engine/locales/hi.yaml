@@ -160,7 +160,7 @@
 "The 8th lord in the 6th, 8th or 12th.": "अष्टमेश षष्ठ, अष्टम या द्वादश में।"
 "The 9th and 10th lords in conjunction, mutual aspect or exchange, or one planet lording both.": "नवमेश और दशमेश की युति, परस्पर दृष्टि या राशि परिवर्तन, या एक ही ग्रह दोनों का स्वामी।"
 "The 9th lord in own sign or exaltation, placed in a kendra or trikona, and the Lagna lord strong.": "नवमेश स्वराशि या उच्च में, केंद्र या त्रिकोण में स्थित, और लग्नेश बलवान।"
-"The D{v} Lagna changes sign {d:.1f} min from the recorded birth time: factors that count houses in D{v} are marked uncertain.": "D{v} का लग्न दर्ज जन्म समय से {d:.1f} मिनट पर राशि बदलता है: D{v} में भाव गिनने वाले कारक अनिश्चित चिह्नित हैं।"
+"The D{v} Lagna changes sign {d:.1f} min from the recorded birth time. A factor marked n/16 is given by only n of the 16 charts across ±{w:g} min.": "D{v} का लग्न दर्ज जन्म समय से {d:.1f} मिनट पर राशि बदलता है। n/16 से चिह्नित कारक ±{w:g} मिनट की 16 कुंडलियों में से केवल n में आता है।"
 "The D{v} Lagna changes sign {d:.1f} min from the recorded time within ±{w:g} min.": "D{v} का लग्न ±{w:g} मिनट के भीतर, दर्ज समय से {d:.1f} मिनट पर राशि बदलता है।"
 "The D{v} Lagna is {s}.": "D{v} का लग्न {s} है।"
 "The D{v} Lagna keeps its sign within ±{w:g} min.": "D{v} का लग्न ±{w:g} मिनट के भीतर अपनी राशि नहीं बदलता।"

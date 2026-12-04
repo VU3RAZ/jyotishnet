@@ -2,9 +2,18 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { api, Birth } from "@/lib/api";
+import { api, Birth, Rating } from "@/lib/api";
 import { PRESETS } from "@/lib/presets";
-import { getLang, t } from "@/lib/i18n";
+import { getLang, N, t } from "@/lib/i18n";
+
+// Rodden ratings: where the birth time comes from sets how far it may be off (M6).
+const RATINGS: { id: Rating | ""; label: string }[] = [
+  { id: "", label: N("Not rated (±30 min, as C)") },
+  { id: "AA", label: N("AA: birth record (±2 min)") },
+  { id: "A", label: N("A: from memory or a family (±5 min)") },
+  { id: "B", label: N("B: biography (±15 min)") },
+  { id: "C", label: N("C: approximate or rounded (±30 min)") },
+];
 
 /** `preset`: true when a preset was picked (another person), false for an edit of this one. */
 type Props = { name: string; birth: Birth; onSubmit: (name: string, b: Birth, preset: boolean) => void };
@@ -16,6 +25,7 @@ export function BirthForm({ name, birth, onSubmit }: Props) {
   const [lat, setLat] = useState(String(birth.latitude));
   const [lon, setLon] = useState(String(birth.longitude));
   const [tz, setTz] = useState(String(birth.utc_offset_hours));
+  const [rating, setRating] = useState<Rating | "">(birth.rating ?? "");
   const [error, setError] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
   const lang = getLang();            // warnings come back in the interface language
@@ -46,6 +56,7 @@ export function BirthForm({ name, birth, onSubmit }: Props) {
     setLat(String(p.birth.latitude));
     setLon(String(p.birth.longitude));
     setTz(String(p.birth.utc_offset_hours));
+    setRating(p.birth.rating ?? "");
     setError("");
     onSubmit(p.name, p.birth, true);
   }
@@ -64,6 +75,7 @@ export function BirthForm({ name, birth, onSubmit }: Props) {
     setError("");
     onSubmit(draftName || t("Untitled chart"), {
       local_datetime: `${date}T${hms}`, latitude: la, longitude: lo, utc_offset_hours: off,
+      ...(rating ? { rating } : {}),
     }, false);
   }
 
@@ -88,6 +100,12 @@ export function BirthForm({ name, birth, onSubmit }: Props) {
         <input inputMode="decimal" value={lon} onChange={(e) => setLon(e.target.value)} /></label>
       <label className="field narrow"><span>{t("UTC offset (h)")}</span>
         <input inputMode="decimal" value={tz} onChange={(e) => setTz(e.target.value)} /></label>
+      <label className="field wide" title={t("How far the recorded time may be off. Conclusions are checked on 16 charts across this window and marked when they do not all agree.")}>
+        <span>{t("Time accuracy")}</span>
+        <select value={rating} onChange={(e) => setRating(e.target.value as Rating | "")}>
+          {RATINGS.map((r) => <option key={r.id} value={r.id}>{t(r.label)}</option>)}
+        </select>
+      </label>
       <button type="submit" className="primary">{t("Cast chart")}</button>
       {error && <p className="form-error" role="alert">{error}</p>}
       {warnings.length > 0 && (
