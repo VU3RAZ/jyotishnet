@@ -29,7 +29,7 @@ desktop = ["pywebview>=5"]
 where = ["src"]
 
 [tool.setuptools.package-data]
-jyotishnet_engine = ["rules/*.yaml", "rules/yogas/*.yaml", "rules/readings/*.yaml", "locales/*.yaml"]
+jyotishnet_engine = ["rules/*.yaml", "rules/yogas/*.yaml", "rules/readings/*.yaml", "rules/classical/*.yaml", "locales/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

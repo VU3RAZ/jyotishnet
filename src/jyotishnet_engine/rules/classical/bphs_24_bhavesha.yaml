@@ -1,0 +1,871 @@
+# BPHS, "Effects of the bhava lords": the lord of each house placed in each house.
+# Santhanam (Ranjan, 1984) chapter 24 = Dev Chandra Jha (Chaukhamba) chapter 25;
+# verse numbers agree in both (148 verses). Verse cards for the interpretation
+# engine (docs/corpus.md): the condition is evaluated by the engine; `say` is our
+# own short wording of the verse, not a translation; the editions' text stays in
+# the private corpus.
+#
+# when:    {lord_of: H, in_house: N}  houses counted from the Lagna, whole sign.
+# results: each {say, topics, reads, handling, if, unless}
+#   topics:   ids in rules/readings/topics.yaml; "longevity" is not a topic (check-only)
+#   reads:    favours | against | mixed (for the native)
+#   handling: show (default) | sensitive (astrologer's view only: plural marriage,
+#             conduct, childlessness, outdated social statements) | check_only (death,
+#             longevity, illness, injury, accidents: never a prediction, only checked
+#             against recorded events) | never (sex of a child: not shown at all)
+#   if / unless (on a result or the card), all keys must hold:
+#     lord_nature: malefic | benefic        the lord itself (natural, Moon and Mercury as yogas.py)
+#     related_to:  malefic | benefic        a planet of the group (not the lord) in the lord's sign or aspecting it
+#     joined_with: malefic | benefic | <code> in the lord's sign
+#     also_related_to / also_joined_with    the same, a second group (a mapping cannot repeat a key)
+#     aspected_by: malefic | benefic
+#     house_has:   malefic | benefic        in the house where the lord sits, other than the lord
+#     lord_dignity: [exalted, moolatrikona, own, debilitated, other]
+#     lord_strong: true                     exalted, moolatrikona or own sign
+#     lord_weak:   true                     debilitated
+# Verses 145-148 (the principle card) are applied by jyotishnet_engine.classical:
+# strength scales a result (full, half, quarter), and a planet ruling two houses gives
+# both cards; opposite readings on the same topic cancel.
+# Status: draft until the user's Jyotish reviewer signs it off.
+
+source:
+  text: Brihat Parashara Hora Shastra
+  section: Effects of the bhava lords
+  editions: {santhanam: 24, jha: 25}
+status: draft
+
+cards:
+# ---------------------------------------------------------------- 1st lord (1-12)
+- id: bphs.24.1
+  when: {lord_of: 1, in_house: 1}
+  results:
+  - {say: "good health and physical vigour", topics: [health, personality], reads: favours}
+  - {say: "intelligent but restless", topics: [personality], reads: mixed}
+  - {say: "two marriages or relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+- id: bphs.24.2
+  when: {lord_of: 1, in_house: 2}
+  results:
+  - {say: "gains, learning, contentment, good qualities", topics: [earned_income, education, personality], reads: favours}
+  - {say: "religious and honoured", topics: [spiritual, fame], reads: favours}
+  - {say: "many wives", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.3
+  when: {lord_of: 1, in_house: 3}
+  results:
+  - {say: "courage like a lion's", topics: [personality], reads: favours}
+  - {say: "wealth of every kind, honour, intelligence and happiness", topics: [accumulated_wealth, fame], reads: favours}
+  - {say: "two wives", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.4
+  when: {lord_of: 1, in_house: 4}
+  results:
+  - {say: "happiness from father and mother", topics: [father, mother], reads: favours}
+  - {say: "many brothers", topics: [siblings], reads: favours}
+  - {say: "virtuous and charming", topics: [personality], reads: favours}
+  - {say: "strong desires", topics: [personality], reads: mixed, handling: sensitive}
+- id: bphs.24.5
+  when: {lord_of: 1, in_house: 5}
+  results:
+  - {say: "moderate happiness from children", topics: [children], reads: mixed}
+  - {say: "loss of the first child", topics: [children], reads: against, handling: check_only}
+  - {say: "honoured and favoured by those in power", topics: [fame, career], reads: favours}
+  - {say: "quick to anger", topics: [personality], reads: against}
+- id: bphs.24.6
+  when: {lord_of: 1, in_house: 6}
+  results:
+  - {say: "trouble from enemies", topics: [disputes], reads: against, if: {related_to: malefic}}
+  - {say: "bodily distress", topics: [health], reads: against, handling: check_only, if: {related_to: malefic}}
+  notes: Santhanam adds "if there is no benefic aspect" to the trouble from enemies; Jha's reading
+    has the malefic condition only.
+- id: bphs.24.7
+  when: {lord_of: 1, in_house: 7}
+  results:
+  - {say: "the spouse may not live long", topics: [marriage], reads: against, handling: check_only, if: {lord_nature: malefic}}
+  - {say: "wandering, want and low spirits", topics: [personality, accumulated_wealth], reads: against, if: {lord_nature: benefic}}
+  - {say: "may rise to high (royal) status", topics: [career, fame], reads: favours, if: {lord_strong: true}}
+  notes: Jha lists the outcomes as alternatives (detached, a traveller, poor, or a king).
+- id: bphs.24.8
+  when: {lord_of: 1, in_house: 8}
+  results:
+  - {say: "accomplished in learning", topics: [education], reads: favours}
+  - {say: "prone to illness", topics: [health], reads: against, handling: check_only}
+  - {say: "anger, gambling, dishonesty", topics: [personality], reads: against, handling: sensitive}
+  - {say: "relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+- id: bphs.24.9
+  when: {lord_of: 1, in_house: 9}
+  results:
+  - {say: "fortunate, popular, devout, skilful and eloquent", topics: [spiritual, fame, personality], reads: favours}
+  - {say: "blessed with spouse, children and wealth", topics: [marriage, children, accumulated_wealth], reads: favours}
+- id: bphs.24.10
+  when: {lord_of: 1, in_house: 10}
+  results:
+  - {say: "happiness from the father", topics: [father], reads: favours}
+  - {say: "honour from those in power and fame among people", topics: [career, fame], reads: favours}
+  - {say: "self-earned wealth", topics: [earned_income], reads: favours}
+- id: bphs.24.11
+  when: {lord_of: 1, in_house: 11}
+  results:
+  - {say: "constant gains", topics: [earned_income], reads: favours}
+  - {say: "good qualities and fame", topics: [fame, personality], reads: favours}
+  - {say: "many wives", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.12
+  when: {lord_of: 1, in_house: 12}
+  results:
+  - {say: "little bodily comfort", topics: [health], reads: against, handling: check_only, unless: {related_to: benefic}}
+  - {say: "fruitless spending", topics: [accumulated_wealth], reads: against, unless: {related_to: benefic}}
+  - {say: "quick to anger", topics: [personality], reads: against, unless: {related_to: benefic}}
+
+# ---------------------------------------------------------------- 2nd lord (13-24)
+- id: bphs.24.13
+  when: {lord_of: 2, in_house: 1}
+  results:
+  - {say: "children and wealth", topics: [children, accumulated_wealth], reads: favours}
+  - {say: "at odds with the family, hard-hearted", topics: [personality], reads: against}
+  - {say: "works for others", topics: [career], reads: mixed}
+  - {say: "strong desires", topics: [personality], reads: mixed, handling: sensitive}
+- id: bphs.24.14
+  when: {lord_of: 2, in_house: 2}
+  results:
+  - {say: "wealthy and proud", topics: [accumulated_wealth, personality], reads: favours}
+  - {say: "two or more wives", topics: [marriage], reads: mixed, handling: sensitive}
+  - {say: "may lack children", topics: [children], reads: against, handling: sensitive}
+- id: bphs.24.15
+  when: {lord_of: 2, in_house: 3}
+  results:
+  - {say: "brave, wise and virtuous", topics: [personality], reads: favours, if: {related_to: benefic}}
+  - {say: "miserly, with strong desires", topics: [personality], reads: mixed, handling: sensitive, if: {related_to: benefic}}
+  - {say: "departs from religious tradition", topics: [spiritual], reads: against, if: {related_to: malefic}}
+- id: bphs.24.16
+  when: {lord_of: 2, in_house: 4}
+  results:
+  - {say: "wealth of every kind", topics: [accumulated_wealth, property], reads: favours}
+  - {say: "status equal to a king's", topics: [career, fame], reads: favours, if: {lord_dignity: [exalted], joined_with: Ju}}
+- id: bphs.24.17
+  when: {lord_of: 2, in_house: 5}
+  results:
+  - {say: "wealthy; the children too are intent on earning", topics: [accumulated_wealth, children], reads: favours}
+- id: bphs.24.18
+  when: {lord_of: 2, in_house: 6}
+  results:
+  - {say: "gains wealth through enemies", topics: [accumulated_wealth, disputes], reads: favours, if: {joined_with: benefic}, unless: {joined_with: malefic}}
+  - {say: "loses wealth through enemies", topics: [accumulated_wealth, disputes], reads: against, if: {joined_with: malefic}, unless: {joined_with: benefic}}
+  - {say: "wealth through enemies both gained and lost (benefic and malefic together)", topics: [accumulated_wealth, disputes], reads: mixed, if: {joined_with: benefic, also_joined_with: malefic}}
+  - {say: "injury to the legs", topics: [health], reads: against, handling: check_only, if: {joined_with: malefic}}
+- id: bphs.24.19
+  when: {lord_of: 2, in_house: 7}
+  results:
+  - {say: "works as a physician", topics: [career], reads: favours}
+  - {say: "relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+  - {say: "the spouse's conduct is questioned", topics: [marriage], reads: against, handling: sensitive, if: {related_to: malefic}}
+- id: bphs.24.20
+  when: {lord_of: 2, in_house: 8}
+  results:
+  - {say: "abundant land and wealth", topics: [property, accumulated_wealth], reads: favours}
+  - {say: "limited happiness in marriage", topics: [marriage], reads: against}
+  - {say: "little happiness from the elder brother", topics: [siblings], reads: against}
+- id: bphs.24.21
+  when: {lord_of: 2, in_house: 9}
+  results:
+  - {say: "wealthy, diligent and skilful", topics: [accumulated_wealth, career], reads: favours}
+  - {say: "sickly in childhood, healthy later", topics: [health], reads: mixed, handling: check_only}
+  - {say: "pilgrimages and religious observance", topics: [spiritual], reads: favours}
+- id: bphs.24.22
+  when: {lord_of: 2, in_house: 10}
+  results:
+  - {say: "honoured, learned and wealthy", topics: [fame, education, accumulated_wealth], reads: favours}
+  - {say: "little happiness from children", topics: [children], reads: against}
+  - {say: "many wives, strong desires", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.23
+  when: {lord_of: 2, in_house: 11}
+  results:
+  - {say: "wealth of every kind, diligent, honoured and famous", topics: [accumulated_wealth, fame], reads: favours}
+- id: bphs.24.24
+  when: {lord_of: 2, in_house: 12}
+  results:
+  - {say: "adventurous", topics: [personality], reads: mixed}
+  - {say: "short of wealth, eyeing the wealth of others", topics: [accumulated_wealth], reads: against}
+  - {say: "little happiness from the eldest child", topics: [children], reads: against}
+
+# ---------------------------------------------------------------- 3rd lord (25-36)
+- id: bphs.24.25
+  when: {lord_of: 3, in_house: 1}
+  results:
+  - {say: "self-made wealth", topics: [earned_income], reads: favours}
+  - {say: "devout, brave and intelligent", topics: [personality, spiritual], reads: favours}
+  - {say: "little formal learning", topics: [education], reads: against}
+- id: bphs.24.26
+  when: {lord_of: 3, in_house: 2}
+  results:
+  - {say: "stout, lacking courage and effort, discontented", topics: [personality], reads: against}
+  - {say: "covets the wealth and spouses of others", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.27
+  when: {lord_of: 3, in_house: 3}
+  results:
+  - {say: "happiness through brothers and sisters", topics: [siblings], reads: favours}
+  - {say: "wealth and children, cheerful and very happy", topics: [accumulated_wealth, children, personality], reads: favours}
+- id: bphs.24.28
+  when: {lord_of: 3, in_house: 4}
+  results:
+  - {say: "happy, wealthy and intelligent", topics: [personality, accumulated_wealth], reads: favours}
+  - {say: "a difficult spouse", topics: [marriage], reads: against}
+- id: bphs.24.29
+  when: {lord_of: 3, in_house: 5}
+  results:
+  - {say: "children and virtue", topics: [children, personality], reads: favours}
+  - {say: "a harsh, formidable spouse", topics: [marriage], reads: against, if: {related_to: malefic}}
+- id: bphs.24.30
+  when: {lord_of: 3, in_house: 6}
+  results:
+  - {say: "hostile to brothers and sisters", topics: [siblings], reads: against}
+  - {say: "affluent", topics: [accumulated_wealth], reads: favours}
+  - {say: "cool towards the maternal uncle, dear to the maternal aunt", topics: [mother], reads: mixed}
+- id: bphs.24.31
+  when: {lord_of: 3, in_house: 7}
+  results:
+  - {say: "drawn to government service", topics: [career], reads: favours}
+  - {say: "unhappy in boyhood, happy late in life", topics: [personality], reads: mixed}
+- id: bphs.24.32
+  when: {lord_of: 3, in_house: 8}
+  results:
+  - {say: "lives by serving others; dishonest", topics: [career, personality], reads: against, handling: sensitive}
+  - {say: "the place of death (at a ruler's gate)", topics: [longevity], reads: against, handling: check_only}
+- id: bphs.24.33
+  when: {lord_of: 3, in_house: 9}
+  results:
+  - {say: "little happiness from the father", topics: [father], reads: against}
+  - {say: "fortune through the spouse", topics: [marriage, accumulated_wealth], reads: favours}
+  - {say: "happiness from children", topics: [children], reads: favours}
+- id: bphs.24.34
+  when: {lord_of: 3, in_house: 10}
+  results:
+  - {say: "every kind of happiness and self-made wealth", topics: [earned_income, personality], reads: favours}
+  - {say: "keeps bad company", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.35
+  when: {lord_of: 3, in_house: 11}
+  results:
+  - {say: "steady gains in trade", topics: [earned_income, career], reads: favours}
+  - {say: "intelligent though unlettered", topics: [education], reads: mixed}
+  - {say: "adventurous; serves others", topics: [career], reads: mixed}
+- id: bphs.24.36
+  when: {lord_of: 3, in_house: 12}
+  results:
+  - {say: "spends on wrong deeds", topics: [accumulated_wealth], reads: against}
+  - {say: "a difficult father", topics: [father], reads: against}
+  - {say: "fortune through a woman or the wife", topics: [marriage], reads: favours}
+
+# ---------------------------------------------------------------- 4th lord (37-48)
+- id: bphs.24.37
+  when: {lord_of: 4, in_house: 1}
+  results:
+  - {say: "learning and virtue", topics: [education, personality], reads: favours}
+  - {say: "ornaments, land and vehicles", topics: [property, vehicles], reads: favours}
+  - {say: "happiness from the mother", topics: [mother], reads: favours}
+- id: bphs.24.38
+  when: {lord_of: 4, in_house: 2}
+  results:
+  - {say: "pleasures, wealth of every kind, family life and honour", topics: [accumulated_wealth, fame], reads: favours}
+  - {say: "adventurous and shrewd", topics: [personality], reads: mixed}
+- id: bphs.24.39
+  when: {lord_of: 4, in_house: 3}
+  results:
+  - {say: "brave, generous and virtuous, with servants", topics: [personality], reads: favours}
+  - {say: "self-earned wealth", topics: [earned_income], reads: favours}
+  - {say: "free from disease", topics: [health], reads: favours}
+- id: bphs.24.40
+  when: {lord_of: 4, in_house: 4}
+  results:
+  - {say: "a minister's position", topics: [career], reads: favours}
+  - {say: "wealth, skill, honour, learning and happiness", topics: [accumulated_wealth, education, fame], reads: favours}
+  - {say: "devoted to the spouse", topics: [marriage], reads: favours}
+- id: bphs.24.41
+  when: {lord_of: 4, in_house: 5}
+  results:
+  - {say: "happy, liked by all, devout, honoured", topics: [personality, spiritual, fame], reads: favours}
+  - {say: "self-earned wealth", topics: [earned_income], reads: favours}
+- id: bphs.24.42
+  when: {lord_of: 4, in_house: 6}
+  results:
+  - {say: "little happiness from the mother", topics: [mother], reads: against}
+  - {say: "quick to anger, deceitful", topics: [personality], reads: against, handling: sensitive}
+  - {say: "independent in action", topics: [personality], reads: mixed}
+- id: bphs.24.43
+  when: {lord_of: 4, in_house: 7}
+  results:
+  - {say: "highly educated", topics: [education], reads: favours}
+  - {say: "gives up the inheritance", topics: [property, father], reads: against}
+  - {say: "silent in assemblies", topics: [personality], reads: against}
+- id: bphs.24.44
+  when: {lord_of: 4, in_house: 8}
+  results:
+  - {say: "lacks home comforts", topics: [property], reads: against}
+  - {say: "little happiness from the parents", topics: [mother, father], reads: against}
+  - {say: "weak in virility", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.45
+  when: {lord_of: 4, in_house: 9}
+  results:
+  - {say: "liked by all, devout, virtuous, honoured, happy in every way", topics: [personality, spiritual, fame], reads: favours}
+- id: bphs.24.46
+  when: {lord_of: 4, in_house: 10}
+  results:
+  - {say: "honours from those in power", topics: [career, fame], reads: favours}
+  - {say: "skilled in chemistry (alchemy)", topics: [career], reads: favours}
+  - {say: "enjoys life yet masters the senses", topics: [personality, spiritual], reads: favours}
+- id: bphs.24.47
+  when: {lord_of: 4, in_house: 11}
+  results:
+  - {say: "fear of a hidden disease", topics: [health], reads: against, handling: check_only}
+  - {say: "generous, virtuous, charitable and helpful", topics: [personality], reads: favours}
+- id: bphs.24.48
+  when: {lord_of: 4, in_house: 12}
+  results:
+  - {say: "lacks home comforts", topics: [property], reads: against}
+  - {say: "vices, folly and indolence", topics: [personality], reads: against}
+
+# ---------------------------------------------------------------- 5th lord (49-60)
+- id: bphs.24.49
+  when: {lord_of: 5, in_house: 1}
+  results:
+  - {say: "learned", topics: [education], reads: favours}
+  - {say: "happiness from children", topics: [children], reads: favours}
+  - {say: "miserly and crooked, takes what belongs to others", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.50
+  when: {lord_of: 5, in_house: 2}
+  results:
+  - {say: "many children and wealth", topics: [children, accumulated_wealth], reads: favours}
+  - {say: "head of a family, honoured, attached to the spouse, famous", topics: [fame, marriage], reads: favours}
+- id: bphs.24.51
+  when: {lord_of: 5, in_house: 3}
+  results:
+  - {say: "attached to brothers and sisters", topics: [siblings], reads: favours}
+  - {say: "a gossip and a miser", topics: [personality], reads: against}
+  - {say: "always busy with his own work", topics: [personality], reads: mixed}
+- id: bphs.24.52
+  when: {lord_of: 5, in_house: 4}
+  results:
+  - {say: "happiness, the mother's affection, wealth and intelligence", topics: [mother, accumulated_wealth, education], reads: favours}
+  - {say: "a ruler, minister or teacher", topics: [career], reads: favours}
+- id: bphs.24.53
+  when: {lord_of: 5, in_house: 5}
+  results:
+  - {say: "children", topics: [children], reads: favours, if: {related_to: benefic}, unless: {related_to: malefic}}
+  - {say: "no children", topics: [children], reads: against, handling: sensitive, if: {related_to: malefic}, unless: {related_to: benefic}}
+  - {say: "both benefic and malefic influence: the verse's two outcomes are in balance", topics: [children], reads: mixed, if: {related_to: benefic, also_related_to: malefic}}
+- id: bphs.24.54
+  when: {lord_of: 5, in_house: 6}
+  results:
+  - {say: "children who turn hostile, or an adopted child", topics: [children], reads: against, handling: sensitive}
+  - {say: "loss of children", topics: [children], reads: against, handling: check_only}
+- id: bphs.24.55
+  when: {lord_of: 5, in_house: 7}
+  results:
+  - {say: "honoured and very religious", topics: [fame, spiritual], reads: favours}
+  - {say: "happiness from children", topics: [children], reads: favours}
+  - {say: "helpful to others", topics: [personality], reads: favours}
+- id: bphs.24.56
+  when: {lord_of: 5, in_house: 8}
+  results:
+  - {say: "little happiness from children", topics: [children], reads: against}
+  - {say: "cough and lung trouble", topics: [health], reads: against, handling: check_only}
+  - {say: "quick to anger, unhappy", topics: [personality], reads: against}
+- id: bphs.24.57
+  when: {lord_of: 5, in_house: 9}
+  results:
+  - {say: "princely status", topics: [career, fame], reads: favours}
+  - {say: "writes books, famous, a credit to the family", topics: [education, fame], reads: favours}
+- id: bphs.24.58
+  when: {lord_of: 5, in_house: 10}
+  results:
+  - {say: "a Raja yoga: high position, pleasures and great fame", topics: [career, fame], reads: favours}
+- id: bphs.24.59
+  when: {lord_of: 5, in_house: 11}
+  results:
+  - {say: "learned, popular, an author, very skilful", topics: [education, fame], reads: favours}
+  - {say: "many children and wealth", topics: [children, accumulated_wealth], reads: favours}
+- id: bphs.24.60
+  when: {lord_of: 5, in_house: 12}
+  results:
+  - {say: "little happiness from his own children; an adopted child", topics: [children], reads: against, handling: sensitive}
+
+# ---------------------------------------------------------------- 6th lord (61-72)
+- id: bphs.24.61
+  when: {lord_of: 6, in_house: 1}
+  results:
+  - {say: "prone to illness", topics: [health], reads: against, handling: check_only}
+  - {say: "famous, rich, honoured, bold and virtuous", topics: [fame, accumulated_wealth], reads: favours}
+  - {say: "at odds with his own people", topics: [disputes], reads: against}
+- id: bphs.24.62
+  when: {lord_of: 6, in_house: 2}
+  results:
+  - {say: "bold and famous among his kin", topics: [fame], reads: favours}
+  - {say: "lives in other countries or places", topics: [foreign], reads: mixed}
+  - {say: "happy, a skilled speaker", topics: [personality], reads: favours}
+- id: bphs.24.63
+  when: {lord_of: 6, in_house: 3}
+  results:
+  - {say: "quick to anger, lacking courage", topics: [personality], reads: against}
+  - {say: "hostile to brothers and sisters", topics: [siblings], reads: against}
+  - {say: "disobedient servants", topics: [career], reads: against}
+- id: bphs.24.64
+  when: {lord_of: 6, in_house: 4}
+  results:
+  - {say: "little happiness from the mother", topics: [mother], reads: against}
+  - {say: "intelligent and very rich", topics: [accumulated_wealth], reads: favours}
+  - {say: "a gossip, jealous and restless", topics: [personality], reads: against}
+- id: bphs.24.65
+  when: {lord_of: 6, in_house: 5}
+  results:
+  - {say: "finances rise and fall", topics: [accumulated_wealth], reads: mixed}
+  - {say: "enmity with children and friends", topics: [children], reads: against}
+  - {say: "happy, self-interested yet kind", topics: [personality], reads: mixed}
+- id: bphs.24.66
+  when: {lord_of: 6, in_house: 6}
+  results:
+  - {say: "enmity with his kin, friendship with others", topics: [disputes], reads: mixed}
+  - {say: "moderate wealth and comfort", topics: [accumulated_wealth], reads: mixed}
+- id: bphs.24.67
+  when: {lord_of: 6, in_house: 7}
+  results:
+  - {say: "little happiness from marriage", topics: [marriage], reads: against}
+  - {say: "famous, virtuous, honoured, bold and wealthy", topics: [fame, accumulated_wealth], reads: favours}
+- id: bphs.24.68
+  when: {lord_of: 6, in_house: 8}
+  results:
+  - {say: "prone to illness", topics: [health], reads: against, handling: check_only}
+  - {say: "quarrelsome, covets the wealth of others", topics: [personality, disputes], reads: against}
+  - {say: "relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+- id: bphs.24.69
+  when: {lord_of: 6, in_house: 9}
+  results:
+  - {say: "trade in wood and stone", topics: [career], reads: mixed}
+  - {say: "professional fortunes rise and fall", topics: [career], reads: mixed}
+  notes: Santhanam notes the word for stone can also mean poison.
+- id: bphs.24.70
+  when: {lord_of: 6, in_house: 10}
+  results:
+  - {say: "well known among his people, a gifted speaker", topics: [fame], reads: favours}
+  - {say: "not respectful to the father", topics: [father], reads: against}
+  - {say: "happy in other countries", topics: [foreign], reads: favours}
+- id: bphs.24.71
+  when: {lord_of: 6, in_house: 11}
+  results:
+  - {say: "gains wealth through enemies", topics: [earned_income, disputes], reads: favours}
+  - {say: "virtuous and bold", topics: [personality], reads: favours}
+  - {say: "somewhat less happiness from children", topics: [children], reads: against}
+- id: bphs.24.72
+  when: {lord_of: 6, in_house: 12}
+  results:
+  - {say: "spends on vices", topics: [accumulated_wealth], reads: against}
+  - {say: "hostile to the learned, cruel to living beings", topics: [personality], reads: against, handling: sensitive}
+
+# ---------------------------------------------------------------- 7th lord (73-84)
+- id: bphs.24.73
+  when: {lord_of: 7, in_house: 1}
+  results:
+  - {say: "skilful but lacking courage", topics: [personality], reads: mixed}
+  - {say: "relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+  - {say: "wind (vata) disorders", topics: [health], reads: against, handling: check_only}
+- id: bphs.24.74
+  when: {lord_of: 7, in_house: 2}
+  results:
+  - {say: "wealth through the spouse", topics: [marriage, accumulated_wealth], reads: favours}
+  - {say: "procrastinating", topics: [personality], reads: against}
+  - {say: "many wives", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.75
+  when: {lord_of: 7, in_house: 3}
+  results:
+  - {say: "loss of children; a son survives only with difficulty", topics: [children], reads: against, handling: check_only}
+  - {say: "birth of a daughter", topics: [children], reads: mixed, handling: never}
+- id: bphs.24.76
+  when: {lord_of: 7, in_house: 4}
+  results:
+  - {say: "the spouse is independent of him", topics: [marriage], reads: mixed}
+  - {say: "truthful, intelligent and religious", topics: [personality, spiritual], reads: favours}
+  - {say: "dental trouble", topics: [health], reads: against, handling: check_only}
+- id: bphs.24.77
+  when: {lord_of: 7, in_house: 5}
+  results:
+  - {say: "honoured, virtuous, cheerful and wealthy", topics: [fame, personality, accumulated_wealth], reads: favours}
+- id: bphs.24.78
+  when: {lord_of: 7, in_house: 6}
+  results:
+  - {say: "a sickly spouse", topics: [marriage], reads: against, handling: check_only}
+  - {say: "friction with the spouse, anger, unhappiness", topics: [marriage, personality], reads: against}
+- id: bphs.24.79
+  when: {lord_of: 7, in_house: 7}
+  results:
+  - {say: "happiness through the spouse", topics: [marriage], reads: favours}
+  - {say: "courageous, skilful and intelligent", topics: [personality], reads: favours}
+  - {say: "wind (vata) disorders", topics: [health], reads: against, handling: check_only}
+- id: bphs.24.80
+  when: {lord_of: 7, in_house: 8}
+  results:
+  - {say: "little happiness in marriage; an unruly spouse", topics: [marriage], reads: against}
+  - {say: "the spouse troubled by illness", topics: [marriage], reads: against, handling: check_only}
+- id: bphs.24.81
+  when: {lord_of: 7, in_house: 9}
+  results:
+  - {say: "devoted to his own spouse", topics: [marriage], reads: favours}
+  - {say: "many undertakings", topics: [career], reads: favours}
+  - {say: "union with many women", topics: [marriage], reads: mixed, handling: sensitive}
+- id: bphs.24.82
+  when: {lord_of: 7, in_house: 10}
+  results:
+  - {say: "a disobedient spouse", topics: [marriage], reads: against}
+  - {say: "religious, with wealth and children", topics: [spiritual, accumulated_wealth, children], reads: favours}
+- id: bphs.24.83
+  when: {lord_of: 7, in_house: 11}
+  results:
+  - {say: "gains through the spouse", topics: [marriage, earned_income], reads: favours}
+  - {say: "less happiness from children", topics: [children], reads: against}
+  - {say: "daughters", topics: [children], reads: mixed, handling: never}
+- id: bphs.24.84
+  when: {lord_of: 7, in_house: 12}
+  results:
+  - {say: "poverty and miserliness", topics: [accumulated_wealth], reads: against}
+  - {say: "livelihood connected with clothing", topics: [career], reads: mixed}
+  - {say: "a spendthrift spouse", topics: [marriage], reads: against}
+
+# ---------------------------------------------------------------- 8th lord (85-96)
+- id: bphs.24.85
+  when: {lord_of: 8, in_house: 1}
+  results:
+  - {say: "little bodily comfort; wounds", topics: [health], reads: against, handling: check_only}
+  - {say: "hostile to the gods and the religious", topics: [spiritual], reads: against}
+- id: bphs.24.86
+  when: {lord_of: 8, in_house: 2}
+  results:
+  - {say: "little bodily vigour", topics: [health], reads: against, handling: check_only}
+  - {say: "little wealth; what is lost is not regained", topics: [accumulated_wealth], reads: against}
+- id: bphs.24.87
+  when: {lord_of: 8, in_house: 3}
+  results:
+  - {say: "little happiness from brothers and sisters", topics: [siblings], reads: against}
+  - {say: "indolent, without servants or strength", topics: [personality], reads: against}
+- id: bphs.24.88
+  when: {lord_of: 8, in_house: 4}
+  results:
+  - {say: "loss of the mother in childhood", topics: [mother], reads: against, handling: check_only}
+  - {say: "without house, land or comfort", topics: [property], reads: against}
+  - {say: "betrays friends", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.89
+  when: {lord_of: 8, in_house: 5}
+  results:
+  - {say: "slow-witted", topics: [education], reads: against}
+  - {say: "few children", topics: [children], reads: against}
+  - {say: "long life", topics: [longevity], reads: favours, handling: check_only}
+  - {say: "wealthy", topics: [accumulated_wealth], reads: favours}
+- id: bphs.24.90
+  when: {lord_of: 8, in_house: 6}
+  results:
+  - {say: "overcomes enemies", topics: [disputes], reads: favours}
+  - {say: "illness", topics: [health], reads: against, handling: check_only}
+  - {say: "danger from snakes and water in childhood", topics: [health], reads: against, handling: check_only}
+- id: bphs.24.91
+  when: {lord_of: 8, in_house: 7}
+  results:
+  - {say: "two wives", topics: [marriage], reads: mixed, handling: sensitive}
+  - {say: "a downfall in business", topics: [career], reads: against, if: {joined_with: malefic}}
+- id: bphs.24.92
+  when: {lord_of: 8, in_house: 8}
+  results:
+  - {say: "long life", topics: [longevity], reads: favours, handling: check_only, unless: {lord_weak: true}}
+  - {say: "medium life", topics: [longevity], reads: mixed, handling: check_only, if: {lord_weak: true}}
+  - {say: "dishonest and blameworthy, blames others", topics: [personality], reads: against, handling: sensitive, if: {lord_weak: true}}
+- id: bphs.24.93
+  when: {lord_of: 8, in_house: 9}
+  results:
+  - {say: "abandons his religion", topics: [spiritual], reads: against}
+  - {say: "a difficult spouse", topics: [marriage], reads: against}
+  - {say: "takes the wealth of others", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.94
+  when: {lord_of: 8, in_house: 10}
+  unless: {aspected_by: benefic}
+  results:
+  - {say: "little happiness from the father", topics: [father], reads: against}
+  - {say: "a gossip", topics: [personality], reads: against}
+  - {say: "without a steady livelihood", topics: [career], reads: against}
+  notes: The verse says these evils do not mature when a benefic aspects (the card's `unless`).
+- id: bphs.24.95
+  when: {lord_of: 8, in_house: 11}
+  results:
+  - {say: "short of wealth", topics: [accumulated_wealth], reads: against, if: {joined_with: malefic}}
+  - {say: "unhappy in boyhood, happy later", topics: [personality], reads: mixed, if: {joined_with: malefic}}
+  - {say: "long life", topics: [longevity], reads: favours, handling: check_only, if: {joined_with: benefic}}
+- id: bphs.24.96
+  when: {lord_of: 8, in_house: 12}
+  results:
+  - {say: "spends on wrong deeds", topics: [accumulated_wealth], reads: against}
+  - {say: "short life (more so with a malefic in the 12th)", topics: [longevity], reads: against, handling: check_only}
+
+# ---------------------------------------------------------------- 9th lord (97-108)
+- id: bphs.24.97
+  when: {lord_of: 9, in_house: 1}
+  results:
+  - {say: "fortunate, honoured by those in power and by the public", topics: [fame, career], reads: favours}
+  - {say: "virtuous, charming and learned", topics: [personality, education], reads: favours}
+- id: bphs.24.98
+  when: {lord_of: 9, in_house: 2}
+  results:
+  - {say: "a scholar, liked by all, wealthy", topics: [education, accumulated_wealth], reads: favours}
+  - {say: "happiness from spouse and children", topics: [marriage, children], reads: favours}
+- id: bphs.24.99
+  when: {lord_of: 9, in_house: 3}
+  results:
+  - {say: "happiness from brothers and sisters", topics: [siblings], reads: favours}
+  - {say: "wealthy, virtuous and charming", topics: [accumulated_wealth, personality], reads: favours}
+- id: bphs.24.100
+  when: {lord_of: 9, in_house: 4}
+  results:
+  - {say: "houses, vehicles and comfort", topics: [property, vehicles], reads: favours}
+  - {say: "wealth of every kind", topics: [accumulated_wealth], reads: favours}
+  - {say: "devoted to the mother", topics: [mother], reads: favours}
+- id: bphs.24.101
+  when: {lord_of: 9, in_house: 5}
+  results:
+  - {say: "children and prosperity", topics: [children, accumulated_wealth], reads: favours}
+  - {say: "devoted to elders, bold, charitable and learned", topics: [personality, education], reads: favours}
+- id: bphs.24.102
+  when: {lord_of: 9, in_house: 6}
+  results:
+  - {say: "meagre prosperity", topics: [accumulated_wealth], reads: against}
+  - {say: "little happiness from maternal relatives", topics: [mother], reads: against}
+  - {say: "troubled by enemies", topics: [disputes], reads: against}
+- id: bphs.24.103
+  when: {lord_of: 9, in_house: 7}
+  results:
+  - {say: "happiness after marriage", topics: [marriage], reads: favours}
+  - {say: "virtuous and famous", topics: [fame], reads: favours}
+- id: bphs.24.104
+  when: {lord_of: 9, in_house: 8}
+  results:
+  - {say: "lacks prosperity", topics: [accumulated_wealth], reads: against}
+  - {say: "no happiness from the elder brother", topics: [siblings], reads: against}
+- id: bphs.24.105
+  when: {lord_of: 9, in_house: 9}
+  results:
+  - {say: "abundant fortune, virtue and good looks", topics: [accumulated_wealth, personality], reads: favours}
+  - {say: "much happiness from brothers and sisters", topics: [siblings], reads: favours}
+- id: bphs.24.106
+  when: {lord_of: 9, in_house: 10}
+  results:
+  - {say: "a ruler or equal to one, a minister or a commander", topics: [career, fame], reads: favours}
+  - {say: "virtuous and liked by all", topics: [personality], reads: favours}
+- id: bphs.24.107
+  when: {lord_of: 9, in_house: 11}
+  results:
+  - {say: "gains that grow day by day", topics: [earned_income], reads: favours}
+  - {say: "devoted to elders, virtuous and meritorious", topics: [personality], reads: favours}
+- id: bphs.24.108
+  when: {lord_of: 9, in_house: 12}
+  results:
+  - {say: "loss of fortune; poorer through entertaining guests", topics: [accumulated_wealth], reads: against}
+  - {say: "spends on auspicious acts", topics: [spiritual], reads: favours}
+
+# ---------------------------------------------------------------- 10th lord (109-120)
+- id: bphs.24.109
+  when: {lord_of: 10, in_house: 1}
+  results:
+  - {say: "learned, famous, a poet", topics: [education, fame], reads: favours}
+  - {say: "illness in childhood, happiness later", topics: [health], reads: mixed, handling: check_only}
+  - {say: "wealth that grows day by day", topics: [accumulated_wealth], reads: favours}
+- id: bphs.24.110
+  when: {lord_of: 10, in_house: 2}
+  results:
+  - {say: "wealthy, virtuous, charitable, honoured by those in power", topics: [accumulated_wealth, career, fame], reads: favours}
+  - {say: "happiness from the father", topics: [father], reads: favours}
+- id: bphs.24.111
+  when: {lord_of: 10, in_house: 3}
+  results:
+  - {say: "happiness from brothers and servants", topics: [siblings], reads: favours}
+  - {say: "brave, virtuous, eloquent and truthful", topics: [personality], reads: favours}
+- id: bphs.24.112
+  when: {lord_of: 10, in_house: 4}
+  results:
+  - {say: "happy and caring for the mother", topics: [mother], reads: favours}
+  - {say: "vehicles, land and houses", topics: [vehicles, property], reads: favours}
+  - {say: "virtuous and wealthy", topics: [accumulated_wealth], reads: favours}
+- id: bphs.24.113
+  when: {lord_of: 10, in_house: 5}
+  results:
+  - {say: "learning of every kind", topics: [education], reads: favours}
+  - {say: "cheerful, wealthy, with children", topics: [accumulated_wealth, children], reads: favours}
+- id: bphs.24.114
+  when: {lord_of: 10, in_house: 6}
+  results:
+  - {say: "little happiness from the father", topics: [father], reads: against}
+  - {say: "skilful but short of wealth", topics: [accumulated_wealth], reads: against}
+  - {say: "troubled by enemies", topics: [disputes], reads: against}
+- id: bphs.24.115
+  when: {lord_of: 10, in_house: 7}
+  results:
+  - {say: "happiness from the spouse", topics: [marriage], reads: favours}
+  - {say: "virtuous, truthful and righteous, eloquent, high-minded", topics: [personality, spiritual], reads: favours}
+  notes: Santhanam's English is lost in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.116
+  when: {lord_of: 10, in_house: 8}
+  results:
+  - {say: "lacking good works", topics: [career, spiritual], reads: against}
+  - {say: "long life", topics: [longevity], reads: favours, handling: check_only}
+  - {say: "inclined to harm others", topics: [personality], reads: against, handling: sensitive}
+- id: bphs.24.117
+  when: {lord_of: 10, in_house: 9}
+  results:
+  - {say: "royal status, or equal to it", topics: [career, fame], reads: favours}
+  - {say: "wealth and children", topics: [accumulated_wealth, children], reads: favours}
+- id: bphs.24.118
+  when: {lord_of: 10, in_house: 10}
+  results:
+  - {say: "skilful in all work, brave, truthful, devoted to elders", topics: [career, personality], reads: favours}
+- id: bphs.24.119
+  when: {lord_of: 10, in_house: 11}
+  results:
+  - {say: "wealth, happiness and children", topics: [accumulated_wealth, children], reads: favours}
+  - {say: "virtuous, truthful and cheerful", topics: [personality], reads: favours}
+- id: bphs.24.120
+  when: {lord_of: 10, in_house: 12}
+  results:
+  - {say: "expenses through those in power", topics: [accumulated_wealth, career], reads: against}
+  - {say: "fear of enemies", topics: [disputes], reads: against}
+  - {say: "anxious despite being skilful", topics: [personality], reads: against}
+
+# ---------------------------------------------------------------- 11th lord (121-132)
+- id: bphs.24.121
+  when: {lord_of: 11, in_house: 1}
+  results:
+  - {say: "sincere, rich, happy, even-minded, a poet and eloquent", topics: [personality, accumulated_wealth], reads: favours}
+  - {say: "constant gains", topics: [earned_income], reads: favours}
+- id: bphs.24.122
+  when: {lord_of: 11, in_house: 2}
+  results:
+  - {say: "wealth and accomplishments of every kind", topics: [accumulated_wealth], reads: favours}
+  - {say: "charitable, religious and happy", topics: [spiritual, personality], reads: favours}
+- id: bphs.24.123
+  when: {lord_of: 11, in_house: 3}
+  results:
+  - {say: "happiness from brothers and sisters", topics: [siblings], reads: favours}
+  - {say: "skilful in all work", topics: [career], reads: favours}
+  - {say: "fear, and colic pain", topics: [health], reads: against, handling: check_only}
+  notes: Santhanam's English is lost in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.124
+  when: {lord_of: 11, in_house: 4}
+  results:
+  - {say: "gains from the mother's side", topics: [mother, earned_income], reads: favours}
+  - {say: "comfort of land and house", topics: [property], reads: favours}
+  - {say: "fond of pilgrimage", topics: [spiritual], reads: favours}
+  notes: Santhanam's English is cut off in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.125
+  when: {lord_of: 11, in_house: 5}
+  results:
+  - {say: "children who are happy, educated and virtuous", topics: [children], reads: favours}
+  - {say: "religious and happy", topics: [spiritual], reads: favours}
+- id: bphs.24.126
+  when: {lord_of: 11, in_house: 6}
+  results:
+  - {say: "illness", topics: [health], reads: against, handling: check_only}
+  - {say: "harsh in nature", topics: [personality], reads: against}
+  - {say: "lives in other lands", topics: [foreign], reads: mixed}
+  - {say: "troubled by enemies", topics: [disputes], reads: against}
+- id: bphs.24.127
+  when: {lord_of: 11, in_house: 7}
+  results:
+  - {say: "gains through the spouse's relatives", topics: [marriage, earned_income], reads: favours}
+  - {say: "generous and virtuous", topics: [personality], reads: favours}
+  - {say: "guided by the spouse", topics: [marriage], reads: mixed}
+- id: bphs.24.128
+  when: {lord_of: 11, in_house: 8}
+  results:
+  - {say: "setbacks in undertakings", topics: [career], reads: against}
+  - {say: "long life", topics: [longevity], reads: favours, handling: check_only}
+  - {say: "the spouse dies first", topics: [marriage], reads: against, handling: check_only}
+- id: bphs.24.129
+  when: {lord_of: 11, in_house: 9}
+  results:
+  - {say: "fortunate, skilful, truthful, honoured by those in power, affluent", topics: [accumulated_wealth, fame, career], reads: favours}
+- id: bphs.24.130
+  when: {lord_of: 11, in_house: 10}
+  results:
+  - {say: "honoured by those in power", topics: [career, fame], reads: favours}
+  - {say: "virtuous, religious, intelligent, truthful and self-controlled", topics: [personality, spiritual], reads: favours}
+- id: bphs.24.131
+  when: {lord_of: 11, in_house: 11}
+  results:
+  - {say: "gains in every undertaking", topics: [earned_income], reads: favours}
+  - {say: "good learning and happiness; prosperity that grows daily", topics: [education, accumulated_wealth], reads: favours}
+  notes: Santhanam's English is lost in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.132
+  when: {lord_of: 11, in_house: 12}
+  results:
+  - {say: "spends on good deeds", topics: [spiritual], reads: favours}
+  - {say: "friends among foreigners", topics: [foreign], reads: mixed}
+  - {say: "many wives", topics: [marriage], reads: mixed, handling: sensitive}
+
+# ---------------------------------------------------------------- 12th lord (133-144)
+- id: bphs.24.133
+  when: {lord_of: 12, in_house: 1}
+  results:
+  - {say: "a spendthrift, short of wealth and learning", topics: [accumulated_wealth, education], reads: against}
+  - {say: "weak constitution, phlegm (kapha) disorders", topics: [health], reads: against, handling: check_only}
+- id: bphs.24.134
+  when: {lord_of: 12, in_house: 2}
+  results:
+  - {say: "spends on auspicious deeds, religious", topics: [spiritual], reads: favours}
+  - {say: "sweet speech, good qualities and happiness", topics: [personality], reads: favours}
+- id: bphs.24.135
+  when: {lord_of: 12, in_house: 3}
+  results:
+  - {say: "little happiness from brothers and sisters", topics: [siblings], reads: against}
+  - {say: "self-absorbed, hostile to others", topics: [personality], reads: against}
+  notes: Santhanam's English is lost in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.136
+  when: {lord_of: 12, in_house: 4}
+  results:
+  - {say: "little happiness from the mother", topics: [mother], reads: against}
+  - {say: "without land, vehicles or house", topics: [property, vehicles], reads: against}
+  notes: Santhanam's English is lost in the OCR; worded from Jha's Sanskrit.
+- id: bphs.24.137
+  when: {lord_of: 12, in_house: 5}
+  results:
+  - {say: "without children or learning", topics: [children, education], reads: against, handling: sensitive}
+  - {say: "spends and goes on pilgrimage for the sake of a child", topics: [spiritual, children], reads: mixed}
+- id: bphs.24.138
+  when: {lord_of: 12, in_house: 6}
+  results:
+  - {say: "enmity with his own people", topics: [disputes], reads: against}
+  - {say: "quick to anger, unhappy", topics: [personality], reads: against}
+  - {say: "relationships outside marriage", topics: [marriage], reads: against, handling: sensitive}
+- id: bphs.24.139
+  when: {lord_of: 12, in_house: 7}
+  results:
+  - {say: "expenses on account of the spouse; little happiness in marriage", topics: [marriage], reads: against}
+  - {say: "short of learning and strength", topics: [education], reads: against}
+- id: bphs.24.140
+  when: {lord_of: 12, in_house: 8}
+  results:
+  - {say: "constant gains", topics: [earned_income], reads: favours}
+  - {say: "pleasant speech and good qualities", topics: [personality], reads: favours}
+  - {say: "a medium span of life", topics: [longevity], reads: mixed, handling: check_only}
+- id: bphs.24.141
+  when: {lord_of: 12, in_house: 9}
+  results:
+  - {say: "disrespects elders, hostile even to friends, self-seeking", topics: [personality], reads: against}
+- id: bphs.24.142
+  when: {lord_of: 12, in_house: 10}
+  results:
+  - {say: "expenses through those in power", topics: [accumulated_wealth, career], reads: against}
+  - {say: "only moderate happiness from the father", topics: [father], reads: mixed}
+- id: bphs.24.143
+  when: {lord_of: 12, in_house: 11}
+  results:
+  - {say: "losses; occasional gains through others", topics: [accumulated_wealth, earned_income], reads: against}
+  - {say: "brought up by others", topics: [personality], reads: against}
+- id: bphs.24.144
+  when: {lord_of: 12, in_house: 12}
+  results:
+  - {say: "heavy expenditure", topics: [accumulated_wealth], reads: against}
+  - {say: "little bodily comfort", topics: [health], reads: against, handling: check_only}
+  - {say: "irritable and spiteful", topics: [personality], reads: against}
+
+principles:
+- id: bphs.24.145-148
+  say: >-
+    Judge these effects by the lord's strength: full, half or a quarter of the result for full,
+    middling or little strength. A planet ruling two houses gives the results of both lordships;
+    where the two are opposite, they cancel, and where they differ, both come to pass.
