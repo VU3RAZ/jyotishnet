@@ -483,7 +483,10 @@ export const MR: Record<string, string> = {
   "no single best sign": "एकच सर्वोत्तम राशी नाही",
   "the Lagna does not change in the window": "या कालावधीत लग्न बदलत नाही",
   "unlikely by chance": "योगायोगाने होणे कठीण",
-  "Each cell: the share of the window in which the varga's Lagna is in that sign, and the mean event score out of the maximum. Underlined: the best-scoring sign; framed: the sign at the recorded time. Hover a cell for its times and the dasha lords on each event date.": "प्रत्येक कप्प्यात: कालावधीचा तो भाग ज्यात वर्गाचे लग्न त्या राशीत आहे, आणि घटनांचे सरासरी गुण कमाल गुणांपैकी. अधोरेखित: सर्वाधिक गुणांची राशी; चौकटीत: नोंदलेल्या वेळेची राशी. कप्प्यावर माउस ठेवल्यास त्याच्या वेळा आणि प्रत्येक घटना तारखेचे दशा स्वामी दिसतात.",
   "Missing: {list}": "दिलेली नाही: {list}",
   "No event type is judged from this varga": "या वर्गावरून कोणतीही घटना तपासली जात नाही",
+  "Upper number, e.g. 24%: the share of the ±{w} min window in which this varga's Lagna is in this sign. From the birth time alone, the chance that this is the right Lagna.": "वरची संख्या, उदा. 24%: ±{w} मिनिटांच्या कालावधीचा तो भाग ज्यात या वर्गाचे लग्न या राशीत आहे. केवळ जन्मवेळेवरून, हे योग्य लग्न असण्याची शक्यता.",
+  "Lower number, e.g. 1.00/1.5: how well the events judged from this varga fit with the Lagna in this sign (mean score), out of the most possible: 1.5 for each event (antardasha lord linked 1, mahadasha lord 0.5).": "खालची संख्या, उदा. 1.00/1.5: या वर्गावरून तपासलेल्या घटना लग्न या राशीत असताना किती जुळतात (सरासरी गुण), कमाल शक्य गुणांपैकी: प्रत्येक घटनेचे 1.5 (अंतर्दशा स्वामी जोडलेला 1, महादशा स्वामी 0.5).",
+  "Framed cell: the sign at the recorded birth time.": "चौकटीतील कप्पा: नोंदलेल्या जन्मवेळेची राशी.",
+  "Red underlined score: the best fit in the row. Hover a cell for its times and the dasha lords on each event date.": "लाल अधोरेखित गुण: ओळीतील सर्वोत्तम मेळ. कप्प्यावर माउस ठेवल्यास त्याच्या वेळा आणि प्रत्येक घटना तारखेचे दशा स्वामी दिसतात.",
 };

@@ -319,7 +319,7 @@ export default function Workbench() {
                 setName(n); setBirth(b); setOffset(0);
               }} />
           </details>
-          {shown && <GrahaList chart={shown} stab={stab} />}
+          {shown && <GrahaList chart={shown} />}
         </aside>
         <div className="sky">
         <nav className="mode-bar" aria-label={t("What the slider moves")}>

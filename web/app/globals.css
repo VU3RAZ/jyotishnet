@@ -785,8 +785,11 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
   gap: 2.25rem; align-items: start;
 }
 .bench-body > * { min-width: 0; }
-.native { display: grid; gap: 1.25rem; }
-.native .key-facts { max-width: none; }
+.native { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }  /* children never widen the column */
+.native .key-facts { max-width: none; grid-template-columns: repeat(3, minmax(0, auto)); }
+/* In the narrow left column a long sign and degree (and its n/16 badge) wrap, not overflow. */
+.native .key-facts dd.kf-main { white-space: normal; }
+.native .key-facts > div { padding-right: 0.9rem; }
 .sky { display: grid; gap: 1.1rem; }
 .sky .charts { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
 
@@ -812,6 +815,9 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .graha-list .num { text-align: right; padding-right: 0; }
 .graha-list td:nth-child(4), .graha-list th:nth-child(4) { padding-left: 0.9rem; }
 .graha-list .lagna-row th { color: var(--sindoor); }
+/* Long nakshatra names and dignity tags wrap instead of pushing the column under the charts. */
+.graha-list td:nth-child(2), .graha-list td:nth-child(4) { white-space: normal; }
+.graha-list { overflow-x: auto; }
 .graha-list .dig.own { color: var(--leaf); }
 
 @media (max-width: 1100px) {
@@ -875,3 +881,9 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .varga-evidence-table td.judged .missing { color: var(--sindoor); font-style: italic; }
 .varga-evidence-table th .sig { font-weight: 400; font-size: var(--step--1); }
 .varga-evidence-table th .sig.unlikely-by-chance { color: var(--leaf); font-weight: 600; }
+.varga-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; max-width: 90ch; font-size: var(--step--1); }
+.varga-legend li { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
+.varga-legend .share, .varga-legend .score, .varga-legend .legend-cell { text-align: center; font-variant-numeric: tabular-nums; }
+.varga-legend .score { color: var(--muted); }
+.varga-legend .score.best { color: var(--sindoor); font-weight: 600; text-decoration: underline; text-decoration-color: var(--haldi); }
+.varga-legend .legend-cell.recorded { justify-self: center; padding: 0 0.6rem; outline: 1.5px solid var(--saffron); border-radius: 4px; }

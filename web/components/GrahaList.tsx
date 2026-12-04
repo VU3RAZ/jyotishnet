@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 "use client";
 
-import { Chart, Stability } from "@/lib/api";
-import { StabilityBadge } from "./StabilityBadge";
+import { Chart } from "@/lib/api";
 import { GRAHA_ORDER, dms } from "@/lib/jyotish";
 import { t } from "@/lib/i18n";
 import { grahaName, retroMark, signName, term } from "@/lib/vocab";
 
 /** The native's grahas at a glance, beside the charts: sign, degree, nakshatra, house. */
-export function GrahaList({ chart, stab }: { chart: Chart; stab?: Stability | null }) {
+export function GrahaList({ chart }: { chart: Chart }) {
   const rows = [{ ...chart.lagna, code: "La" }, ...GRAHA_ORDER.map((c) => chart.grahas[c]).filter(Boolean)];
   return (
     <section className="graha-list" aria-labelledby="graha-list-h">
@@ -33,8 +32,6 @@ export function GrahaList({ chart, stab }: { chart: Chart; stab?: Stability | nu
               </th>
               <td>
                 {signName(p.sign)}
-                {stab && <StabilityBadge vote={p.code === "La" ? stab.lagna["1"] : stab.grahas[p.code]?.["1"]}
-                  k={stab.k} windowMin={stab.window_min} name={(v) => signName(Number(v))} />}
                 {p.dignity === "exalted" && <span className="dig exalted"> {t("exalted")}</span>}
                 {p.dignity === "debilitated" && <span className="dig debilitated"> {t("debilitated")}</span>}
                 {p.dignity === "own" && <span className="dig own"> {t("own")}</span>}

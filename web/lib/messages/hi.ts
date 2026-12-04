@@ -483,7 +483,10 @@ export const HI: Record<string, string> = {
   "no single best sign": "कोई एक श्रेष्ठ राशि नहीं",
   "the Lagna does not change in the window": "इस अवधि में लग्न नहीं बदलता",
   "unlikely by chance": "संयोग से होना कठिन",
-  "Each cell: the share of the window in which the varga's Lagna is in that sign, and the mean event score out of the maximum. Underlined: the best-scoring sign; framed: the sign at the recorded time. Hover a cell for its times and the dasha lords on each event date.": "हर खाने में: अवधि का वह भाग जिसमें वर्ग का लग्न उस राशि में है, और घटनाओं का औसत अंक अधिकतम में से। रेखांकित: सबसे अधिक अंक वाली राशि; घेरे में: दर्ज समय की राशि। खाने पर माउस रखें तो उसके समय और हर घटना तिथि पर दशा स्वामी दिखते हैं।",
   "Missing: {list}": "नहीं दी गई: {list}",
   "No event type is judged from this varga": "इस वर्ग से कोई घटना नहीं आँकी जाती",
+  "Upper number, e.g. 24%: the share of the ±{w} min window in which this varga's Lagna is in this sign. From the birth time alone, the chance that this is the right Lagna.": "ऊपर की संख्या, जैसे 24%: ±{w} मिनट की अवधि का वह भाग जिसमें इस वर्ग का लग्न इस राशि में है। केवल जन्म समय से, इसके सही लग्न होने की संभावना।",
+  "Lower number, e.g. 1.00/1.5: how well the events judged from this varga fit with the Lagna in this sign (mean score), out of the most possible: 1.5 for each event (antardasha lord linked 1, mahadasha lord 0.5).": "नीचे की संख्या, जैसे 1.00/1.5: इस वर्ग से आँकी गई घटनाएँ लग्न इस राशि में होने पर कितनी मेल खाती हैं (औसत अंक), अधिकतम संभव में से: हर घटना के 1.5 (अंतर्दशा स्वामी जुड़ा 1, महादशा स्वामी 0.5)।",
+  "Framed cell: the sign at the recorded birth time.": "घेरे वाला खाना: दर्ज जन्म समय की राशि।",
+  "Red underlined score: the best fit in the row. Hover a cell for its times and the dasha lords on each event date.": "लाल रेखांकित अंक: पंक्ति में सबसे अच्छा मेल। खाने पर माउस रखें तो उसके समय और हर घटना तिथि पर दशा स्वामी दिखते हैं।",
 };

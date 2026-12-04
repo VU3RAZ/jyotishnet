@@ -38,9 +38,12 @@ export function VargaEvidence({ fit, loading, eventNames }: {
       <p className="muted">
         {t("Within ±{w} min of the recorded time each varga's Lagna can fall in several signs. Each event is judged from its own varga (marriage D9, children D7, career D10, property D4, siblings D3, vehicles D16, spiritual D20, education D24, parents D12; every event in D1): the antardasha lord running on its date scores 1 if it lords or occupies the event's house counted from that Lagna, the mahadasha lord 0.5. These are the draft R1 links, not stated in BPHS.", { w: fit.window_min })}
       </p>
-      <p className="muted">
-        {t("Each cell: the share of the window in which the varga's Lagna is in that sign, and the mean event score out of the maximum. Underlined: the best-scoring sign; framed: the sign at the recorded time. Hover a cell for its times and the dasha lords on each event date.")}
-      </p>
+      <ul className="varga-legend">
+        <li><span className="share">24%</span> {t("Upper number, e.g. 24%: the share of the ±{w} min window in which this varga's Lagna is in this sign. From the birth time alone, the chance that this is the right Lagna.", { w: fit.window_min })}</li>
+        <li><span className="score">1.00/1.5</span> {t("Lower number, e.g. 1.00/1.5: how well the events judged from this varga fit with the Lagna in this sign (mean score), out of the most possible: 1.5 for each event (antardasha lord linked 1, mahadasha lord 0.5).")}</li>
+        <li><span className="legend-cell recorded">Li</span> {t("Framed cell: the sign at the recorded birth time.")}</li>
+        <li><span className="score best">1.50/1.5</span> {t("Red underlined score: the best fit in the row. Hover a cell for its times and the dasha lords on each event date.")}</li>
+      </ul>
       <div className="table-wrap">
         <table className="varga-evidence-table">
           <thead>
