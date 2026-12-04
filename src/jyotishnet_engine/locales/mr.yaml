@@ -400,3 +400,7 @@
 "planets that qualify: {hits}": "पात्र ग्रह: {hits}"
 "{p} in nakshatra {n}": "{p} नक्षत्र {n} मध्ये"
 "together in {s}: {hits}": "{s} मध्ये एकत्र: {hits}"
+"Mahadasha lord ({p})": "महादशा स्वामी ({p})"
+"Antardasha lord ({p})": "अंतर्दशा स्वामी ({p})"
+"Mahadasha of {p}": "{p} ची महादशा"
+"Antardasha of {p}": "{p} ची अंतर्दशा"

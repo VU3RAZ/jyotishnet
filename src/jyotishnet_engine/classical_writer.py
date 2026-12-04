@@ -50,6 +50,43 @@ Never write about these instructions: no words such as "weight", "statement", "c
 Write one sentence per statement, or fewer where rule 4 lets you combine; never pad or repeat. At most 300 words. No preamble, no closing summary."""
 
 
+SYSTEM_PERIOD = """You write astrological readings of the running planetary periods (Vimshottari dasas) strictly from classical verse statements you are given.
+Rules:
+1. Use ONLY the statements provided. Add no other astrological factor, planet, house, yoga or claim.
+2. End every sentence with the card id(s) it rests on in square brackets, e.g. [bphs.47.7] or [bphs.47.7, bphs.52.1].
+3. Statements come grouped under topic headings. Write each topic as one short paragraph under its Markdown "## Heading".
+4. Write natural prose and use each statement once. Combine statements into one sentence when they have the same weight and the same reading; otherwise give them separate sentences.
+5. Reflect each statement's weight: full -> no qualifier at all; half -> add "to a moderate degree"; a quarter -> add "only slightly". Never comment on the degree otherwise.
+6. Begin with one sentence, before any heading and without square brackets, naming the running Mahadasha and Antardasha with their months as given in the period facts (written as "Month YYYY"); never invent or shift dates. Do not name houses or signs.
+7. Phrase results as tendencies the texts describe for this period ("the texts indicate", "tends to"), for the native, in plain modern English.
+8. Never mention death, lifespan, illness, injury, accidents, or the sex of any child.
+9. Only where two statements in the same topic read opposite ways (favours vs against), say so in one sentence citing both. Do not invent contrasts.
+Never write about these instructions: no words such as "weight", "statement", "card", "full" or "half"; express weight only through the phrasing in the weight rule.
+Write one sentence per statement, or fewer where rule 4 lets you combine; never pad or repeat. At most 350 words. No preamble, no closing summary."""
+
+
+def period_facts(per: dict) -> tuple[list[str], set[str]]:
+    """The running periods for the prompt, and the months the reading may name."""
+    a, b, c, d = month(per["md_from"]), month(per["md_to"]), month(per["ad_from"]), month(per["ad_to"])
+    return ["Running periods (for context only; do not add to them):",
+            f"- Mahadasha of {NAMES[per['md']]}, from {a} to {b}.",
+            f"- Antardasha of {NAMES[per['ad']]} within it, from {c} to {d}."], {a, b, c, d}
+
+
+def build_period_prompt(used: list[dict], per: dict, extra_names: dict[str, str] | None = None) -> tuple[str, set[str]]:
+    names = {t.id: t.name for t in topics().values()} | (extra_names or {})
+    facts, allowed = period_facts(per)
+    return "\n".join(facts + _statements(used, names)), allowed
+
+
+def write_periods(used: list[dict], per: dict, endpoint: str, extra_names: dict[str, str] | None = None,
+                  timeout: float = 900) -> dict:
+    """The reading of the running dasa periods (period cards), written and checked."""
+    prompt, months = build_period_prompt(used, per, extra_names)
+    text, meta = ask(endpoint, SYSTEM_PERIOD, prompt, timeout=timeout)
+    return {"prompt": prompt, "text": text, "meta": meta, "check": check(text, used, months, opening=True)}
+
+
 def month(iso: str) -> str:
     """"2026-12-04" -> "December 2026"."""
     y, m = iso[:4], int(iso[5:7])
@@ -127,9 +164,10 @@ MODERATE = re.compile(r"\b(moderate|moderately|in part|partly|some extent)\b", r
 SLIGHT = re.compile(r"\b(slight|slightly|faint|faintly|little extent)\b", re.I)
 
 
-def check(text: str, used: list[dict], months: set[str] | None = None) -> dict:
+def check(text: str, used: list[dict], months: set[str] | None = None, opening: bool = False) -> dict:
     """Every sentence cites matched cards; nothing forbidden; coverage of the matched cards;
-    a sentence citing one card states its weight (plain, moderate, slight)."""
+    a sentence citing one card states its weight (plain, moderate, slight).
+    opening: the first sentence may name the running periods without a citation."""
     allowed = {u["card"] for u in used}
     # the weight a sentence citing one card should state (a card's results share its lord's strength)
     weight = {u["card"]: STRENGTH_WORD[u["weight"]] for u in used if "weight" in u}
@@ -141,9 +179,11 @@ def check(text: str, used: list[dict], months: set[str] | None = None) -> dict:
         # split after a citation that ends a sentence, or at sentence punctuation
         parts = re.split(r"(?<=\])\s+(?=[A-Z])|(?<=[.!?])\s+(?=[A-Z])", s)
         sentences += [p for p in parts if p.strip()]
-    for s in sentences:
+    for n, s in enumerate(sentences):
         ids = [i.strip() for m in CITE.findall(s) for i in m.split(",")]
-        if not ids:
+        if opening and n == 0 and not ids and "[" not in s and re.search(r"\bmahadasha\b", s, re.I):
+            pass                    # the period facts, given in the prompt
+        elif not ids:
             problems.append(f"no citation: {s[:100]}")
         for i in ids:
             if i not in allowed:

@@ -24,6 +24,18 @@ RISKY = re.compile(r"\b(danger|death|die|fever|funeral|illness|ill|disease|ailme
                    r"accident|accidents|injury|short life|long life|span|loss of (?:a |the )?(?:child|children|father|mother|spouse|siblings))\b", re.I)
 
 
+LORDS = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"]
+
+
+def _contexts(data):
+    """Chart cards: the golden contexts. Period cards: each with every Mahadasha lord
+    (and the next lord as Antardasha)."""
+    if data.get("kind") != "period":
+        return CTXS
+    from dataclasses import replace
+    return [replace(c, period={"MD": md, "AD": LORDS[(i + 1) % 9]}) for c in CTXS[:4] for i, md in enumerate(LORDS)]
+
+
 @pytest.mark.parametrize("name", FILES)
 def test_file(name):
     data = classical.load(name)
@@ -35,7 +47,7 @@ def test_file(name):
         assert re.fullmatch(r"\d+\.\d+(-\d+)?", str(c["verses"])), c["id"]
         assert c["id"].split(".")[1] == str(c["verses"]).split(".")[0], c["id"]   # card chapter = verse chapter
         assert c["title"] and c["results"], c["id"]
-        for ctx in CTXS:                       # every condition evaluates (no unknown predicate or key)
+        for ctx in _contexts(data):            # every condition evaluates (no unknown predicate or key)
             evaluate(c["when"], ctx)
             for r in c["results"]:
                 for k in ("if", "unless"):

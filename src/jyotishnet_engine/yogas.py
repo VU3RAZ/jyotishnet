@@ -112,6 +112,7 @@ class Context:
     special: dict[str, float] = field(default_factory=dict)   # upagrahas, special lagnas (chart.special)
     karakas: dict[str, str] = field(default_factory=dict)     # chara karakas {"AK": "Sa", ...}
     arudhas: list[int] = field(default_factory=list)          # signs of A1 (AL) .. A12 (UL)
+    period: dict[str, str] = field(default_factory=dict)       # running dasa lords {"MD": "Ju", "AD": "Sa"}
 
     @classmethod
     def from_chart(cls, chart: Chart, options: YogaOptions | None = None, birth=None,
@@ -161,6 +162,8 @@ class Context:
             return self.signs[self.lord(int(point[5:]))]
         if point.startswith("karaka:"):
             return self.signs[self.karakas[point[7:]]]
+        if point.startswith("period:"):
+            return self.signs[self.period[point[7:]]]
         if point in ARUDHA_ALIAS or (point[:1] == "A" and point[1:].isdigit()):
             return self.arudhas[int(ARUDHA_ALIAS.get(point, point)[1:]) - 1]
         if point == "karakamsa":
@@ -256,6 +259,10 @@ class Context:
             return M("arudha of the {n} house", n=ordinal(int(ARUDHA_ALIAS.get(point, point)[1:])))
         if point == "karakamsa":
             return M("Karakamsa")
+        if point == "period:MD":
+            return M("Mahadasha lord ({p})", p=Code(self.period["MD"]))
+        if point == "period:AD":
+            return M("Antardasha lord ({p})", p=Code(self.period["AD"]))
         if point in SPECIAL_NAMES:
             return M(SPECIAL_NAMES[point])
         return Code(point)
@@ -266,6 +273,8 @@ def _resolve(ctx: Context, point: str) -> str:
         return ctx.lord(int(point[5:]))
     if point.startswith("karaka:"):
         return ctx.karakas[point[7:]]
+    if point.startswith("period:"):
+        return ctx.period[point[7:]]
     if point.startswith("dispositor:"):                 # lord of the sign the planet is in
         return SIGN_LORD[ctx.signs[_resolve(ctx, point[11:])]]
     return point
@@ -614,6 +623,19 @@ def exalted_count(ctx: Context, a: dict) -> Result:
 
 
 DIGBALA_HOUSE = {"Ju": 1, "Me": 1, "Mo": 4, "Ve": 4, "Sa": 7, "Su": 10, "Ma": 10}
+
+
+@predicate
+def period_is(ctx: Context, a: dict) -> Result:
+    """The running Mahadasha (md) and/or Antardasha (ad) lord is one of the given planets."""
+    ok, ev = True, []
+    for key, lvl in (("md", "MD"), ("ad", "AD")):
+        if key in a:
+            want = a[key] if isinstance(a[key], list) else [a[key]]
+            have = ctx.period.get(lvl)
+            ok &= have in want
+            ev.append(M("Mahadasha of {p}", p=Code(have)) if lvl == "MD" else M("Antardasha of {p}", p=Code(have)))
+    return ok, ev
 
 
 @predicate

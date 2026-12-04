@@ -622,6 +622,82 @@ def classical_reading_endpoint(req: ClassicalReadingRequest) -> dict:
     return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False}
 
 
+class ClassicalPeriodRequest(ChartRequest):
+    on: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$",
+                           description="The date (YYYY-MM-DD, noon UT) whose running Vimshottari periods to read; default today")
+    astrologer: bool = Field(False, description="Also list sensitive and check-only results")
+    topic: str | None = Field(None, description="Reading: one topic only")
+
+
+def _period_matches(req: ClassicalPeriodRequest):
+    import datetime as dt
+    import swisseph as swe
+    from jyotishnet_engine import classical
+    cfg = req.config.to_config()
+    try:
+        chart = build_chart(req.birth.to_birth(), cfg, [1])
+        day = dt.date.fromisoformat(req.on) if req.on else dt.date.today()
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from e
+    jd = swe.julday(day.year, day.month, day.day, 12.0)
+    if jd < chart.jd_ut:
+        raise HTTPException(422, "The date is before the birth.")
+    ms = classical.match_period(chart, jd, cfg)
+    return ms, classical.running_periods(chart, jd, cfg), day.isoformat()
+
+
+def _period_names() -> dict:
+    from jyotishnet_engine import classical
+    from jyotishnet_engine.readings import topics
+    names = {t.id: t.name for t in topics().values()}
+    for f in classical.rule_files("period"):
+        names = classical.load(f).get("topic_names", {}) | names
+    return names
+
+
+@app.post("/v1/classical/periods")
+def classical_periods_endpoint(req: ClassicalPeriodRequest) -> dict:
+    """Period verse cards (effects of the running Vimshottari Mahadasha and Antardasha)
+    that hold on the date, with the results a reading may use and the verses when the
+    private corpus is on this computer."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine.readings import topics
+    ms, per, day = _period_matches(req)
+    out = []
+    for m in ms:
+        d = m.to_dict()
+        d["results"] = [r for r in d["results"] if r["handling"] == "show"
+                        or (req.astrologer and r["handling"] in ("sensitive", "check_only"))]
+        d["verse"] = classical.verse_text(m.refs)
+        out.append(d)
+    return {"date": day, "periods": per, "matches": out, "used": classical.for_reading(ms),
+            "corpus": any(d["verse"] for d in out), "status": "draft",
+            "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
+            "topic_names": _period_names()}
+
+
+@app.post("/v1/classical/periods/reading")
+def classical_periods_reading_endpoint(req: ClassicalPeriodRequest) -> dict:
+    """The reading of the running periods, written by the local LLM from the matched
+    results only and checked (citations, weights, dates, forbidden content)."""
+    from jyotishnet_engine import classical
+    from jyotishnet_engine.classical_writer import write_periods
+    ms, per, _ = _period_matches(req)
+    used = classical.for_reading(ms)
+    if req.topic:
+        used = [u for u in used if req.topic in u["topics"]]
+    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
+    if not used:
+        return {"text": "", "check": {"sentences": 0, "problems": [], "cited": [], "coverage": 1.0, "uncited": []},
+                "meta": {"seconds": 0}, "endpoint": url, "empty": True, "periods": per}
+    try:
+        w = write_periods(used, per, url, _period_names(),
+                          timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
+    except OSError as e:
+        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+    return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False, "periods": per}
+
+
 class ClassicalTransitRequest(BaseModel):
     birth: BirthIn
     transit: BirthIn = Field(description="The transit moment (usually at the birth place)")

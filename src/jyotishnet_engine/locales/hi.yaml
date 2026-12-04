@@ -401,3 +401,7 @@
 "planets that qualify: {hits}": "योग्य ग्रह: {hits}"
 "{p} in nakshatra {n}": "{p} नक्षत्र {n} में"
 "together in {s}: {hits}": "{s} में एक साथ: {hits}"
+"Mahadasha lord ({p})": "महादशा स्वामी ({p})"
+"Antardasha lord ({p})": "अंतर्दशा स्वामी ({p})"
+"Mahadasha of {p}": "{p} की महादशा"
+"Antardasha of {p}": "{p} की अंतर्दशा"

@@ -192,6 +192,8 @@ def for_reading(matches: list[Match]) -> list[dict]:
                      "reads": r.reads, "weight": r.weight, "title": card_title(m)}
                 if isinstance(m, Match):
                     u |= {"lord": m.lord, "lord_of": m.lord_of, "in_house": m.in_house}
+                if getattr(m, "period", None):
+                    u["period"] = m.period
                 out.append(u)
     return out
 
@@ -224,6 +226,7 @@ class CardMatch:
     evidence: list[str]
     results: list[Result] = field(default_factory=list)
     notes: str = ""
+    period: dict | None = None  # period cards: {"md", "ad", "md_from", "md_to", "ad_from", "ad_to"} (ISO dates)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -279,6 +282,33 @@ def match_all(chart_or_ctx: Chart | Context) -> list:
     out: list = list(match(ctx))
     for name in rule_files("chart"):
         out += match_general(ctx, name)
+    return out
+
+
+def running_periods(chart: Chart, jd: float, cfg=None) -> dict:
+    """The Vimshottari Mahadasha and Antardasha running at jd (UT), with their spans."""
+    from .config import DEFAULT_CONFIG
+    from .dasha import running, vimshottari
+    from .timeutil import jd_to_datetime
+    cfg = cfg or DEFAULT_CONFIG
+    chain = running(vimshottari(chart.grahas["Mo"].longitude, chart.jd_ut, cfg, levels=2), jd)
+    iso = lambda x: jd_to_datetime(x).date().isoformat()
+    md, ad = chain[0], chain[1]
+    return {"md": md.lord, "ad": ad.lord, "md_from": iso(md.start_jd), "md_to": iso(md.end_jd),
+            "ad_from": iso(ad.start_jd), "ad_to": iso(ad.end_jd)}
+
+
+def match_period(chart: Chart, jd: float, cfg=None) -> list[CardMatch]:
+    """Period cards (files of kind "period") that hold for the dasa lords running at jd;
+    each match carries the running periods."""
+    from dataclasses import replace
+    per = running_periods(chart, jd, cfg)
+    ctx = replace(Context.from_chart(chart), period={"MD": per["md"], "AD": per["ad"]})
+    out: list[CardMatch] = []
+    for name in rule_files("period"):
+        for m in match_general(ctx, name):
+            m.period = per
+            out.append(m)
     return out
 
 

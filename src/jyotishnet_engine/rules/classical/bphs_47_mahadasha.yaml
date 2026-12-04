@@ -1,0 +1,725 @@
+# BPHS chapter 47 (Santhanam; Jha 48): the effects of each planet's Vimshottari
+# Mahadasha by its placement at birth. Period cards: they hold while that Mahadasha
+# runs (classical.match_period). Santhanam's text for verses 34-89 sits in the notes of
+# verse 33 in the corpus (one merged record); the cards follow it.
+# Not applied (open, DECISIONS #28): verses 3-4 (the decanate decides when in the
+# period the results come), the Navamsa and Varga strength parts, remedies (88-89).
+# Handling: illness, poison and weapons: check_only; confinement: sensitive.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Effects of the Mahadashas (ch. 47)", editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, travel: Journeys}
+cards:
+- id: bphs.47.5a
+  verses: 47.5-6
+  title: Mahadasha lord in the Lagna, or exalted, own or in a friend's sign
+  when:
+    any:
+    - in_house:
+        planet: period:MD
+        houses: [1]
+    - dignity:
+        planet: period:MD
+        in: [exalted, own, moolatrikona, friend]
+  results:
+  - say: the period's results are on the whole favourable
+    topics: [wellbeing]
+    reads: favours
+- id: bphs.47.5b
+  verses: 47.5-6
+  title: Mahadasha lord in the 6th, 8th or 12th, or debilitated or in an enemy's sign
+  when:
+    any:
+    - in_house:
+        planet: period:MD
+        houses: [6, 8, 12]
+    - dignity:
+        planet: period:MD
+        in: [debilitated, enemy]
+  results:
+  - say: the period's results are on the whole unfavourable
+    topics: [wellbeing]
+    reads: against
+- id: bphs.47.7
+  verses: 47.7-11
+  title: Sun Mahadasha, the Sun own, exalted, in a kendra or the 11th
+  when:
+    all:
+    - period_is: {md: Su}
+    - any:
+      - dignity:
+          planet: Su
+          in: &id001 [exalted, own, moolatrikona]
+      - in_house:
+          planet: Su
+          houses: [1, 4, 7, 10, 11]
+  results:
+  - say: wealth, great happiness and honours from authority
+    topics: [accumulated_wealth, wellbeing, career]
+    reads: favours
+- id: bphs.47.7b
+  verses: 47.7-11
+  title: Sun Mahadasha, the Sun with the 9th or 10th lord
+  when:
+    all:
+    - period_is: {md: Su}
+    - joined:
+        planet: Su
+        by: ['lord:9', 'lord:10']
+  results:
+  - say: a high position through authority; every kind of happiness
+    topics: [career, wellbeing]
+    reads: favours
+- id: bphs.47.7c
+  verses: 47.7-11
+  title: Sun Mahadasha, the Sun with the 5th lord
+  when:
+    all:
+    - period_is: {md: Su}
+    - joined:
+        planet: Su
+        by: ['lord:5']
+  results:
+  - say: children
+    topics: [children]
+    reads: favours
+- id: bphs.47.7d
+  verses: 47.7-11
+  title: Sun Mahadasha, the Sun with the 2nd lord
+  when:
+    all:
+    - period_is: {md: Su}
+    - joined:
+        planet: Su
+        by: ['lord:2']
+  results:
+  - say: wealth
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.47.7e
+  verses: 47.7-11
+  title: Sun Mahadasha, the Sun with the 4th lord
+  when:
+    all:
+    - period_is: {md: Su}
+    - joined:
+        planet: Su
+        by: ['lord:4']
+  results:
+  - say: vehicles
+    topics: [vehicles]
+    reads: favours
+- id: bphs.47.12
+  verses: 47.12-15
+  title: Sun Mahadasha, the Sun debilitated, in the 6th, 8th or 12th, or with malefics or dusthana lords
+  when:
+    all:
+    - period_is: {md: Su}
+    - any:
+      - dignity:
+          planet: Su
+          in: [debilitated]
+      - in_house:
+          planet: Su
+          houses: [6, 8, 12]
+      - joined:
+          planet: Su
+          by: [Ma, Sa, Ra, Ke, 'lord:6', 'lord:8', 'lord:12']
+  results:
+  - say: setbacks, loss of wealth and trouble with authority
+    topics: [accumulated_wealth, career]
+    reads: against
+  - say: opposition from kin; trouble at home
+    topics: [wellbeing, disputes]
+    reads: against
+  - say: distress to the father
+    topics: [father]
+    reads: against
+    handling: check_only
+  notes: The verse softens the results when benefics aspect the Sun; not applied.
+- id: bphs.47.16
+  verses: 47.16-22
+  title: Moon Mahadasha, the Moon own, exalted, in a kendra, the 11th, 9th or 5th, with or aspected by benefics
+  when:
+    all:
+    - period_is: {md: Mo}
+    - any:
+      - dignity:
+          planet: Mo
+          in: *id001
+      - in_house:
+          planet: Mo
+          houses: [1, 4, 7, 10, 11, 9, 5]
+    - joined_or_aspected: {planet: Mo, by: benefics}
+  results:
+  - say: prosperity, good fortune and wealth
+    topics: [accumulated_wealth, wellbeing]
+    reads: favours
+  - say: auspicious events at home
+    topics: [wellbeing]
+    reads: favours
+  - say: a high position
+    topics: [career]
+    reads: favours
+  - say: vehicles and clothes
+    topics: [vehicles]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+- id: bphs.47.16b
+  verses: 47.16-22
+  title: Moon Mahadasha, such a Moon in the 2nd
+  when:
+    all:
+    - period_is: {md: Mo}
+    - in_house:
+        planet: Mo
+        houses: [2]
+    - any:
+      - dignity:
+          planet: Mo
+          in: *id001
+      - joined_or_aspected: {planet: Mo, by: benefics}
+  results:
+  - say: exceptional gains of wealth and comforts
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.47.23a
+  verses: 47.23-26
+  title: Moon Mahadasha, the Moon debilitated or waning
+  when:
+    all:
+    - period_is: {md: Mo}
+    - any:
+      - dignity:
+          planet: Mo
+          in: [debilitated]
+      - nature: {planet: Mo, is: malefic}
+  results:
+  - say: loss of wealth
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.47.23b
+  verses: 47.23-26
+  title: Moon Mahadasha, the Moon in the 3rd
+  when:
+    all:
+    - period_is: {md: Mo}
+    - in_house:
+        planet: Mo
+        houses: [3]
+  results:
+  - say: happiness off and on
+    topics: [wellbeing]
+    reads: mixed
+- id: bphs.47.23c
+  verses: 47.23-26
+  title: Moon Mahadasha, the Moon with malefics
+  when:
+    all:
+    - period_is: {md: Mo}
+    - joined: {planet: Mo, by: malefics}
+  results:
+  - say: confusion and mental strain
+    topics: [wellbeing]
+    reads: against
+  - say: trouble from employees and with the mother
+    topics: [career, mother]
+    reads: against
+  - say: loss of wealth
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.47.23d
+  verses: 47.23-26
+  title: Moon Mahadasha, a strong Moon in the 6th, 8th or 12th
+  when:
+    all:
+    - period_is: {md: Mo}
+    - in_house:
+        planet: Mo
+        houses: [6, 8, 12]
+    - nature: {planet: Mo, is: benefic}
+  results:
+  - say: troubles and good times by turns
+    topics: [wellbeing]
+    reads: mixed
+- id: bphs.47.27
+  verses: 47.27-32
+  title: Mars Mahadasha, Mars exalted, own, in a kendra, the 11th or 2nd, with a benefic
+  when:
+    all:
+    - period_is: {md: Ma}
+    - any:
+      - dignity:
+          planet: Ma
+          in: *id001
+      - in_house:
+          planet: Ma
+          houses: [1, 4, 7, 10, 11, 2]
+    - joined: {planet: Ma, by: benefics}
+  results:
+  - say: a high position; wealth and land
+    topics: [career, accumulated_wealth, property]
+    reads: favours
+  - say: gains from abroad
+    topics: [foreign, earned_income]
+    reads: favours
+  - say: vehicles and ornaments
+    topics: [vehicles]
+    reads: favours
+  - say: good relations with siblings
+    topics: [siblings]
+    reads: favours
+  notes: The verse also asks for a benefic Navamsa; not checked. Some unfavourable effects at the end of the period.
+- id: bphs.47.27b
+  verses: 47.27-32
+  title: Mars Mahadasha, a strong Mars in a kendra or the 3rd
+  when:
+    all:
+    - period_is: {md: Ma}
+    - in_house:
+        planet: Ma
+        houses: [1, 4, 7, 10, 3]
+    - strong: {planet: Ma}
+  results:
+  - say: wealth through courage; victory over rivals
+    topics: [accumulated_wealth, disputes]
+    reads: favours
+  - say: happiness from spouse and children
+    topics: [marriage, children]
+    reads: favours
+- id: bphs.47.33
+  verses: '47.33'
+  title: Mars Mahadasha, Mars debilitated, in the 6th, 8th or 12th, or with or aspected by malefics
+  when:
+    all:
+    - period_is: {md: Ma}
+    - any:
+      - dignity:
+          planet: Ma
+          in: [debilitated]
+      - in_house:
+          planet: Ma
+          houses: [6, 8, 12]
+      - joined_or_aspected: {planet: Ma, by: malefics}
+  results:
+  - say: loss of wealth and distress
+    topics: [accumulated_wealth, wellbeing]
+    reads: against
+- id: bphs.47.34
+  verses: 47.34-39
+  title: Rahu Mahadasha, Rahu in Taurus, Gemini or Aquarius
+  when:
+    all:
+    - period_is: {md: Ra}
+    - in_sign:
+        point: Ra
+        signs: [1, 2, 10]
+  results:
+  - say: wealth and harvests; vehicles through friends and authority
+    topics: [accumulated_wealth, vehicles]
+    reads: favours
+  - say: a new house
+    topics: [property]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+  - say: religious inclination
+    topics: [spiritual]
+    reads: favours
+  - say: recognition from abroad
+    topics: [foreign, fame]
+    reads: favours
+  notes: Rahu's exaltation (Taurus), moolatrikona (Gemini) and own sign (Aquarius) as the translator's verses give them.
+- id: bphs.47.34b
+  verses: 47.34-39
+  title: Rahu Mahadasha, Rahu with or aspected by benefics in the 1st, 4th, 7th, 10th, 11th or 3rd
+  when:
+    all:
+    - period_is: {md: Ra}
+    - joined_or_aspected: {planet: Ra, by: benefics}
+    - in_house:
+        planet: Ra
+        houses: [1, 4, 7, 10, 11, 3]
+  results:
+  - say: comforts through authority; wealth from abroad; happiness at home
+    topics: [career, foreign, wellbeing]
+    reads: favours
+- id: bphs.47.40
+  verses: 47.40-43
+  title: Rahu Mahadasha, Rahu in the 8th or 12th
+  when:
+    all:
+    - period_is: {md: Ra}
+    - in_house:
+        planet: Ra
+        houses: [8, 12]
+  results:
+  - say: troubles and distress
+    topics: [wellbeing]
+    reads: against
+- id: bphs.47.40b
+  verses: 47.40-43
+  title: Rahu Mahadasha, Rahu with a malefic or a maraka, or in Scorpio
+  when:
+    all:
+    - period_is: {md: Ra}
+    - any:
+      - joined:
+          planet: Ra
+          by: [Su, Ma, Sa, 'lord:2', 'lord:7']
+      - in_sign:
+          point: Ra
+          signs: [7]
+  results:
+  - say: loss of position and home; mental strain
+    topics: [career, property, wellbeing]
+    reads: against
+  - say: trouble for spouse and children
+    topics: [marriage, children]
+    reads: against
+- id: bphs.47.45
+  verses: 47.45-48
+  title: Jupiter Mahadasha, Jupiter exalted, own, or in the 10th, 5th or 9th
+  when:
+    all:
+    - period_is: {md: Ju}
+    - any:
+      - dignity:
+          planet: Ju
+          in: *id001
+      - in_house:
+          planet: Ju
+          houses: [10, 5, 9]
+  results:
+  - say: a high position and recognition
+    topics: [career, fame]
+    reads: favours
+  - say: great happiness; vehicles and clothes
+    topics: [wellbeing, vehicles]
+    reads: favours
+  - say: devotion; happiness from spouse and children
+    topics: [spiritual, marriage, children]
+    reads: favours
+- id: bphs.47.49
+  verses: 47.49-51
+  title: Jupiter Mahadasha, Jupiter debilitated, combust, with malefics, or in the 6th or 8th
+  when:
+    all:
+    - period_is: {md: Ju}
+    - any:
+      - dignity:
+          planet: Ju
+          in: [debilitated]
+      - combust: {planet: Ju}
+      - joined: {planet: Ju, by: malefics}
+      - in_house:
+          planet: Ju
+          houses: [6, 8]
+  results:
+  - say: loss of home, anxiety, worries over children at the start of the period
+    topics: [property, wellbeing, children]
+    reads: against
+  - say: gains and recognition later in the period
+    topics: [accumulated_wealth, fame]
+    reads: favours
+- id: bphs.47.53
+  verses: 47.53-56
+  title: Saturn Mahadasha, Saturn exalted, own or friendly, or in the 3rd or 11th
+  when:
+    all:
+    - period_is: {md: Sa}
+    - any:
+      - dignity:
+          planet: Sa
+          in: [exalted, own, moolatrikona, friend]
+      - in_house:
+          planet: Sa
+          houses: [3, 11]
+  results:
+  - say: recognition, prosperity and fame
+    topics: [fame, accumulated_wealth]
+    reads: favours
+  - say: success in studies
+    topics: [education]
+    reads: favours
+  - say: vehicles, wealth and property; a high position
+    topics: [vehicles, accumulated_wealth, career]
+    reads: favours
+  - say: children
+    topics: [children]
+    reads: favours
+- id: bphs.47.57
+  verses: 47.57-60
+  title: Saturn Mahadasha, Saturn in the 6th, 8th or 12th, debilitated or combust
+  when:
+    all:
+    - period_is: {md: Sa}
+    - any:
+      - in_house:
+          planet: Sa
+          houses: [6, 8, 12]
+      - dignity:
+          planet: Sa
+          in: [debilitated]
+      - combust: {planet: Sa}
+  results:
+  - say: separation from the father
+    topics: [father]
+    reads: against
+  - say: trouble for spouse and children
+    topics: [marriage, children]
+    reads: against
+  - say: trouble with authority
+    topics: [career, disputes]
+    reads: against
+  - say: danger from poison or weapons
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.47.57b
+  verses: 47.57-60
+  title: Saturn Mahadasha, Saturn with or aspected by a benefic, in a kendra or trine, or in Sagittarius or Pisces
+  when:
+    all:
+    - period_is: {md: Sa}
+    - any:
+      - joined_or_aspected: {planet: Sa, by: benefics}
+      - in_house:
+          planet: Sa
+          houses: &id002 [1, 4, 5, 7, 9, 10]
+      - in_sign:
+          point: Sa
+          signs: [8, 11]
+  results:
+  - say: a high position; vehicles and clothes
+    topics: [career, vehicles]
+    reads: favours
+- id: bphs.47.62
+  verses: 47.62-65
+  title: Mercury Mahadasha, Mercury exalted, own or friendly, or in the 11th, 5th or 9th
+  when:
+    all:
+    - period_is: {md: Me}
+    - any:
+      - dignity:
+          planet: Me
+          in: [exalted, own, moolatrikona, friend]
+      - in_house:
+          planet: Me
+          houses: [11, 5, 9]
+  results:
+  - say: wealth and reputation; growth in knowledge
+    topics: [accumulated_wealth, fame, education]
+    reads: favours
+  - say: happiness from spouse and children; good health
+    topics: [marriage, children, health]
+    reads: favours
+  - say: profit in business
+    topics: [earned_income]
+    reads: favours
+- id: bphs.47.66
+  verses: 47.66-70
+  title: Mercury Mahadasha, Mercury with a malefic
+  when:
+    all:
+    - period_is: {md: Me}
+    - joined: {planet: Me, by: malefics}
+  results:
+  - say: trouble with authority and kin
+    topics: [career, disputes]
+    reads: against
+  - say: journeys abroad; dependence on others
+    topics: [foreign, wellbeing]
+    reads: against
+  - say: urinary trouble
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.47.66b
+  verses: 47.66-70
+  title: Mercury Mahadasha, Mercury in the 6th, 8th or 12th
+  when:
+    all:
+    - period_is: {md: Me}
+    - in_house:
+        planet: Me
+        houses: [6, 8, 12]
+  results:
+  - say: loss of wealth through indulgence
+    topics: [accumulated_wealth]
+    reads: against
+  - say: rheumatism and jaundice
+    topics: [health]
+    reads: against
+    handling: check_only
+  - say: loss of land and cattle
+    topics: [property]
+    reads: against
+- id: bphs.47.72
+  verses: 47.72-77
+  title: Ketu Mahadasha, Ketu in a kendra, trine or the 11th, in a benefic sign or exalted
+  when:
+    all:
+    - period_is: {md: Ke}
+    - any:
+      - in_house:
+          planet: Ke
+          houses: [1, 4, 5, 7, 9, 10, 11]
+      - in_sign:
+          point: Ke
+          signs: [1, 2, 3, 5, 6, 7, 8, 11]
+  results:
+  - say: good relations with authority; leadership
+    topics: [career]
+    reads: favours
+  - say: vehicles, children, spouse and gains from abroad
+    topics: [vehicles, children, marriage, foreign]
+    reads: favours
+  notes: Benefic signs read as those of Mercury, Jupiter, Venus and the Moon; Scorpio as Ketu's own sign.
+- id: bphs.47.72b
+  verses: 47.72-77
+  title: Ketu Mahadasha, Ketu in the 3rd, 6th or 11th
+  when:
+    all:
+    - period_is: {md: Ke}
+    - in_house:
+        planet: Ke
+        houses: [3, 6, 11]
+  results:
+  - say: a high position; good relations with friends
+    topics: [career, wellbeing]
+    reads: favours
+  - say: good at the start, fear in the middle, journeys at the end of the period
+    topics: [wellbeing, travel]
+    reads: mixed
+- id: bphs.47.72c
+  verses: 47.72-77
+  title: Ketu Mahadasha, Ketu in the 2nd, 8th or 12th, or aspected by a malefic
+  when:
+    all:
+    - period_is: {md: Ke}
+    - any:
+      - in_house:
+          planet: Ke
+          houses: [2, 8, 12]
+      - aspected: {point: Ke, by: malefics}
+  results:
+  - say: loss of home and kin; anxieties; low company
+    topics: [property, wellbeing]
+    reads: against
+  - say: risk of confinement
+    topics: [disputes]
+    reads: against
+    handling: sensitive
+  - say: illness
+    topics: [health]
+    reads: against
+    handling: check_only
+- id: bphs.47.79
+  verses: 47.79-82
+  title: Venus Mahadasha, Venus exalted, own, or in a kendra or trine
+  when:
+    all:
+    - period_is: {md: Ve}
+    - any:
+      - dignity:
+          planet: Ve
+          in: *id001
+      - in_house:
+          planet: Ve
+          houses: *id002
+  results:
+  - say: fine clothes, ornaments, vehicles, cattle and land
+    topics: [accumulated_wealth, vehicles, property]
+    reads: favours
+  - say: recognition from authority; celebrations
+    topics: [fame, wellbeing]
+    reads: favours
+- id: bphs.47.79b
+  verses: 47.79-82
+  title: Venus Mahadasha, Venus in moolatrikona
+  when:
+    all:
+    - period_is: {md: Ve}
+    - dignity:
+        planet: Ve
+        in: [moolatrikona]
+  results:
+  - say: a high position and a house
+    topics: [career, property]
+    reads: favours
+  - say: children and grandchildren; a marriage in the family
+    topics: [children, wellbeing]
+    reads: favours
+  - say: recovery of lost wealth
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.47.83
+  verses: 47.83-84
+  title: Venus Mahadasha, Venus in the 6th, 8th or 12th
+  when:
+    all:
+    - period_is: {md: Ve}
+    - in_house:
+        planet: Ve
+        houses: [6, 8, 12]
+  results:
+  - say: friction with kin; distress to the spouse
+    topics: [wellbeing, marriage]
+    reads: against
+  - say: losses in business
+    topics: [earned_income]
+    reads: against
+  - say: separation from relatives
+    topics: [wellbeing]
+    reads: against
+- id: bphs.47.85
+  verses: 47.85-87
+  title: Venus Mahadasha, Venus in the 4th as lord of the 9th or 10th
+  when:
+    all:
+    - period_is: {md: Ve}
+    - in_house:
+        planet: Ve
+        houses: [4]
+    - any:
+      - related:
+          a: Ve
+          b: lord:9
+          types: []
+      - related:
+          a: Ve
+          b: lord:10
+          types: []
+  results:
+  - say: leadership; pious public works
+    topics: [career, spiritual]
+    reads: favours
+  - say: vigour, fame, and happiness from spouse and children
+    topics: [personality, fame, marriage, children]
+    reads: favours
+- id: bphs.47.88
+  verses: 47.88-89
+  title: Venus Mahadasha, Venus lord of the 2nd or 7th
+  when:
+    all:
+    - period_is: {md: Ve}
+    - any:
+      - related:
+          a: Ve
+          b: lord:2
+          types: []
+      - related:
+          a: Ve
+          b: lord:7
+          types: []
+  results:
+  - say: physical troubles
+    topics: [health]
+    reads: against
+    handling: check_only
