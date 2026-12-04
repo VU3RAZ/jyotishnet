@@ -1,0 +1,582 @@
+# BPHS chapters 41-42 (Santhanam; Jha 42-43): combinations for wealth and for penury.
+# Marakas are the lords of the 2nd and 7th. Verse 41.17 (judge the planets' strength)
+# is not applied; 41.16 (5th and 9th lords give wealth in their dasas) belongs with
+# the period cards; 41.18-27 (Vaiseshikamsa dignities) need the varga dignities.
+# Not carried over: 42.8 (malefics other than the 9th and 10th lords in the Lagna with
+# marakas: ambiguous), 42.11 and 42.14 (Navamsa Lagna lord, Atmakaraka Navamsa lord),
+# 42.13 (dasa results). Financial results carry the readings' financial disclaimer.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Wealth and penury (ch. 41-42)", editions: {santhanam: 0, jha: 1}}
+status: draft
+cards:
+- id: bphs.41.2
+  verses: '41.2'
+  title: Venus in its own sign in the 5th, Mars in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Ve
+        houses: [5]
+    - in_sign:
+        point: Ve
+        signs: &id007 [1, 6]
+    - in_house:
+        planets: [Ma]
+        houses: [11]
+  results: &id001
+  - say: great wealth
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.3
+  verses: '41.3'
+  title: Mercury in its own sign in the 5th, Moon and Mars and Jupiter in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Me
+        houses: [5]
+    - in_sign:
+        point: Me
+        signs: &id005 [2, 5]
+    - in_house:
+        planets: [Mo, Ma, Ju]
+        houses: [11]
+  results: *id001
+- id: bphs.41.4
+  verses: '41.4'
+  title: Sun in its own sign in the 5th, Saturn and Moon and Jupiter in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [5]
+    - in_sign:
+        point: Su
+        signs: &id002 [4]
+    - in_house:
+        planets: [Sa, Mo, Ju]
+        houses: [11]
+  results: *id001
+- id: bphs.41.5
+  verses: '41.5'
+  title: Saturn in its own sign in the 5th, Sun and Moon in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Sa
+        houses: [5]
+    - in_sign:
+        point: Sa
+        signs: &id008 [9, 10]
+    - in_house:
+        planets: [Su, Mo]
+        houses: [11]
+  results: *id001
+- id: bphs.41.6
+  verses: '41.6'
+  title: Jupiter in its own sign in the 5th, Mercury in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Ju
+        houses: [5]
+    - in_sign:
+        point: Ju
+        signs: &id006 [8, 11]
+    - in_house:
+        planets: [Me]
+        houses: [11]
+  results: *id001
+- id: bphs.41.7
+  verses: '41.7'
+  title: Mars in its own sign in the 5th, Venus in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Ma
+        houses: [5]
+    - in_sign:
+        point: Ma
+        signs: &id004 [0, 7]
+    - in_house:
+        planets: [Ve]
+        houses: [11]
+  results: *id001
+- id: bphs.41.8
+  verses: '41.8'
+  title: Moon in its own sign in the 5th, Saturn in the 11th
+  when:
+    all:
+    - in_house:
+        planet: Mo
+        houses: [5]
+    - in_sign:
+        point: Mo
+        signs: &id003 [3]
+    - in_house:
+        planets: [Sa]
+        houses: [11]
+  results: *id001
+- id: bphs.41.9
+  verses: '41.9'
+  title: Sun rising in its own sign, with or aspected by Mars and Jupiter
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [1]
+    - in_sign:
+        point: Su
+        signs: *id002
+    - joined_or_aspected:
+        planet: Su
+        by: [Ma]
+    - joined_or_aspected:
+        planet: Su
+        by: [Ju]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.10
+  verses: '41.10'
+  title: Moon rising in its own sign, with or aspected by Mercury and Jupiter
+  when:
+    all:
+    - in_house:
+        planet: Mo
+        houses: [1]
+    - in_sign:
+        point: Mo
+        signs: *id003
+    - joined_or_aspected:
+        planet: Mo
+        by: [Me]
+    - joined_or_aspected:
+        planet: Mo
+        by: [Ju]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.11
+  verses: '41.11'
+  title: Mars rising in its own sign, with or aspected by Mercury and Venus and Saturn
+  when:
+    all:
+    - in_house:
+        planet: Ma
+        houses: [1]
+    - in_sign:
+        point: Ma
+        signs: *id004
+    - joined_or_aspected:
+        planet: Ma
+        by: [Me]
+    - joined_or_aspected:
+        planet: Ma
+        by: [Ve]
+    - joined_or_aspected:
+        planet: Ma
+        by: [Sa]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+  notes: Santhanam lacks the verse; Jha's verse 11 keeps only its end (with or aspected by Mercury, Venus and Saturn); the
+    rest follows the pattern of verses 9-15.
+- id: bphs.41.12
+  verses: '41.12'
+  title: Mercury rising in its own sign, with or aspected by Saturn and Jupiter
+  when:
+    all:
+    - in_house:
+        planet: Me
+        houses: [1]
+    - in_sign:
+        point: Me
+        signs: *id005
+    - joined_or_aspected:
+        planet: Me
+        by: [Sa]
+    - joined_or_aspected:
+        planet: Me
+        by: [Ju]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.13
+  verses: '41.13'
+  title: Jupiter rising in its own sign, with or aspected by Mercury and Mars
+  when:
+    all:
+    - in_house:
+        planet: Ju
+        houses: [1]
+    - in_sign:
+        point: Ju
+        signs: *id006
+    - joined_or_aspected:
+        planet: Ju
+        by: [Me]
+    - joined_or_aspected:
+        planet: Ju
+        by: [Ma]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.14
+  verses: '41.14'
+  title: Venus rising in its own sign, with or aspected by Saturn and Mercury
+  when:
+    all:
+    - in_house:
+        planet: Ve
+        houses: [1]
+    - in_sign:
+        point: Ve
+        signs: *id007
+    - joined_or_aspected:
+        planet: Ve
+        by: [Sa]
+    - joined_or_aspected:
+        planet: Ve
+        by: [Me]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.41.15
+  verses: '41.15'
+  title: Saturn rising in its own sign, with or aspected by Mars and Jupiter
+  when:
+    all:
+    - in_house:
+        planet: Sa
+        houses: [1]
+    - in_sign:
+        point: Sa
+        signs: *id008
+    - joined_or_aspected:
+        planet: Sa
+        by: [Ma]
+    - joined_or_aspected:
+        planet: Sa
+        by: [Ju]
+  results:
+  - say: wealthy
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.42.2
+  verses: '42.2'
+  title: Lagna lord in the 12th, 12th lord in the Lagna with or aspected by a maraka
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses: [12]
+    - in_house:
+        planet: lord:12
+        houses: [1]
+    - joined_or_aspected:
+        planet: lord:12
+        by: &id009 ['lord:2', 'lord:7']
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.3
+  verses: '42.3'
+  title: Lagna lord in the 6th, 6th lord in the Lagna with or aspected by a maraka
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses: [6]
+    - in_house:
+        planet: lord:6
+        houses: [1]
+    - joined_or_aspected:
+        planet: lord:6
+        by: *id009
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.4
+  verses: '42.4'
+  title: Ketu with the Lagna or the Moon, the Lagna lord in the 8th
+  when:
+    all:
+    - any:
+      - in_house:
+          planet: Ke
+          houses: [1]
+      - in_house:
+          planet: Ke
+          houses: [1]
+          from: Mo
+    - in_house:
+        planet: lord:1
+        houses: [8]
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.5
+  verses: '42.5'
+  title: Lagna lord with a malefic in the 6th, 8th or 12th, the 2nd lord debilitated or in an enemy's sign
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses: [6, 8, 12]
+    - joined: {planet: 'lord:1', by: malefics}
+    - dignity:
+        planet: lord:2
+        in: [debilitated, enemy]
+  results:
+  - say: poverty, even from a wealthy family
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.6
+  verses: '42.6'
+  title: Lagna lord with a lord of the 6th, 8th or 12th or with Saturn, no benefic aspect
+  when:
+    all:
+    - joined:
+        planet: lord:1
+        by: ['lord:6', 'lord:8', 'lord:12', Sa]
+    - aspected: {point: 'lord:1', by: benefics, mode: none}
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.7
+  verses: '42.7'
+  title: 5th lord in the 6th and 9th lord in the 12th, aspected by marakas
+  when:
+    all:
+    - in_house:
+        planet: lord:5
+        houses: [6]
+    - in_house:
+        planet: lord:9
+        houses: [12]
+    - any:
+      - aspected:
+          point: lord:5
+          by: *id009
+      - aspected:
+          point: lord:9
+          by: *id009
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.9
+  verses: '42.9'
+  title: Dispositors of the 6th, 8th and 12th lords in those houses, with or aspected by malefics
+  when:
+    all:
+    - in_house:
+        planet: dispositor:lord:6
+        houses: [6, 8, 12]
+    - in_house:
+        planet: dispositor:lord:8
+        houses: [6, 8, 12]
+    - in_house:
+        planet: dispositor:lord:12
+        houses: [6, 8, 12]
+    - joined_or_aspected: {planet: 'dispositor:lord:6', by: malefics}
+  notes: The malefic influence is checked on the 6th lord's dispositor only.
+  results:
+  - say: hardship and want
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.10
+  verses: '42.10'
+  title: Lord of the Moon's Navamsa with a maraka or in the 2nd or 7th
+  when:
+    any:
+    - all:
+      - in_navamsa: {point: Mo, of: Su}
+      - any:
+        - joined:
+            planet: Su
+            by: *id009
+        - in_house:
+            planet: Su
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Mo}
+      - any:
+        - joined:
+            planet: Mo
+            by: *id009
+        - in_house:
+            planet: Mo
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Ma}
+      - any:
+        - joined:
+            planet: Ma
+            by: *id009
+        - in_house:
+            planet: Ma
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Me}
+      - any:
+        - joined:
+            planet: Me
+            by: *id009
+        - in_house:
+            planet: Me
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Ju}
+      - any:
+        - joined:
+            planet: Ju
+            by: *id009
+        - in_house:
+            planet: Ju
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Ve}
+      - any:
+        - joined:
+            planet: Ve
+            by: *id009
+        - in_house:
+            planet: Ve
+            houses: [2, 7]
+    - all:
+      - in_navamsa: {point: Mo, of: Sa}
+      - any:
+        - joined:
+            planet: Sa
+            by: *id009
+        - in_house:
+            planet: Sa
+            houses: [2, 7]
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.12
+  verses: '42.12'
+  title: Benefics in the 6th, 8th and 12th, malefics in the kendras and trines
+  when:
+    all:
+    - occupants:
+        of: benefics
+        houses: [6, 8, 12]
+        min: 2
+    - occupants:
+        of: malefics7
+        houses: [1, 4, 5, 7, 9, 10]
+        min: 2
+    - occupants:
+        of: benefics
+        houses: [1, 4, 5, 7, 9, 10]
+        mode: none
+  notes: Read as at least two benefics in the 6th, 8th or 12th and none in a kendra or trine, with at least two malefics there.
+  results:
+  - say: want, even of food
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.15
+  verses: '42.15'
+  title: The 12th aspected by the Lagna lord, or the 12th from the Atmakaraka by its dispositor
+  when:
+    any:
+    - aspected:
+        point: house:12
+        by: ['lord:1']
+    - in_house:
+        planet: dispositor:karaka:AK
+        houses: [6]
+        from: karaka:AK
+  notes: The second part is read as the Atmakaraka's dispositor in the 6th from it (aspecting the 12th from it); only that
+    aspect is checked.
+  results:
+  - say: a spendthrift
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.16a
+  verses: 42.16-18
+  title: Mars and Saturn together in the 2nd, not aspected by Mercury
+  when:
+    all:
+    - in_house:
+        planets: [Ma, Sa]
+        houses: [2]
+    - aspected:
+        point: house:2
+        by: [Me]
+        mode: none
+  results:
+  - say: loss of wealth
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.16b
+  verses: 42.16-18
+  title: Mars and Saturn together in the 2nd, aspected by Mercury
+  when:
+    all:
+    - in_house:
+        planets: [Ma, Sa]
+        houses: [2]
+    - aspected:
+        point: house:2
+        by: [Me]
+  results:
+  - say: great wealth
+    topics: [accumulated_wealth]
+    reads: favours
+- id: bphs.42.16c
+  verses: 42.16-18
+  title: The Sun in the 2nd aspected by Saturn, or Saturn in the 2nd aspected by the Sun
+  when:
+    any:
+    - all:
+      - in_house:
+          planet: Su
+          houses: [2]
+      - aspected:
+          point: Su
+          by: [Sa]
+    - all:
+      - in_house:
+          planet: Sa
+          houses: [2]
+      - aspected:
+          point: Sa
+          by: [Su]
+  results:
+  - say: poverty
+    topics: [accumulated_wealth]
+    reads: against
+- id: bphs.42.16d
+  verses: 42.16-18
+  title: The Sun in the 2nd not aspected by Saturn
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses: [2]
+    - aspected:
+        point: Su
+        by: [Sa]
+        mode: none
+  results:
+  - say: wealth and fame
+    topics: [accumulated_wealth, fame]
+    reads: favours

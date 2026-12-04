@@ -1,0 +1,304 @@
+# BPHS chapters 36-38 (Santhanam; Jha 37-39): many other yogas, lunar and solar yogas.
+# Where the engine has the yoga (rules/yogas) the card uses it, so its definition stays
+# in one place; the others are written here from the verses. Santhanam lacks 36.9-12
+# (Kahala results, Chamara) and 36.29-34 (Kusuma, Kalanidhi, Parijata): written from
+# Jha's Sanskrit (same numbering in this chapter).
+# Not carried over (open, DECISIONS #27): Mridanga (36.17: every other planet in a kendra,
+# trikona, own or exaltation sign) and Koorma (36.23-24: dignities of each occupant);
+# Parijata through the Navamsa lord; 36.38-39 Vaiseshikamsas other than vargottama.
+# BPHS 34 (benefic and malefic lords by rising sign) is a principle, not a card.
+# "Strong" is the engine's strong_lord setting. 37.2-4: day or night birth by the Sun
+# above or below the horizon; a friendly Navamsa of the Moon is one of the Sun or Mercury.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Other yogas, lunar and solar yogas (ch. 36-38)", editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind, longevity: Longevity}
+cards:
+- id: bphs.36.1a
+  verses: "36.1-2"
+  title: Subha yoga (a benefic in the Lagna, or benefics in the 12th and 2nd)
+  when: {any: [{occupants: {of: benefics, houses: [1]}},
+               {all: [{occupants: {of: benefics, houses: [12]}}, {occupants: {of: benefics, houses: [2]}}]}]}
+  results:
+  - {say: eloquent, charming and virtuous, topics: [personality], reads: favours}
+- id: bphs.36.1b
+  verses: "36.1-2"
+  title: Asubha yoga (a malefic in the Lagna, or malefics in the 12th and 2nd)
+  when: {any: [{occupants: {of: malefics, houses: [1]}},
+               {all: [{occupants: {of: malefics, houses: [12]}}, {occupants: {of: malefics, houses: [2]}}]}]}
+  results:
+  - {say: sensuous and given to wrongdoing, topics: [personality], reads: against, handling: sensitive}
+  - {say: lives on others' wealth, topics: [accumulated_wealth], reads: against}
+- id: bphs.36.3
+  verses: "36.3-4"
+  title: Gajakesari yoga
+  when: {yoga: {id: gajakesari}}
+  results:
+  - {say: splendid, intelligent and of many virtues, topics: [personality], reads: favours}
+  - {say: wealthy, topics: [accumulated_wealth], reads: favours}
+  - {say: pleases those in power, topics: [career], reads: favours}
+- id: bphs.36.5
+  verses: "36.5-6"
+  title: Amala yoga
+  when: {yoga: {id: amala}}
+  results:
+  - {say: lasting fame, topics: [fame], reads: favours}
+  - {say: honoured by those in power; abundant pleasures, topics: [career, wellbeing], reads: favours}
+  - {say: charitable, fond of relatives, helpful, pious and virtuous, topics: [personality, spiritual], reads: favours}
+- id: bphs.36.7
+  verses: "36.7-9"
+  title: Parvata yoga
+  when: {yoga: {id: parvata}}
+  results:
+  - {say: wealthy, topics: [accumulated_wealth], reads: favours}
+  - {say: eloquent, charitable and learned in the sciences, topics: [personality, education], reads: favours}
+  - {say: cheerful, famous and splendid; a leader of a town, topics: [fame, career], reads: favours}
+- id: bphs.36.10
+  verses: "36.10"
+  title: Kahala yoga
+  when: {yoga: {id: kahala}}
+  results:
+  - {say: energetic and bold but rash, topics: [personality], reads: mixed}
+  - {say: commands forces; head of a village, topics: [career], reads: favours}
+- id: bphs.36.11
+  verses: "36.11-12"
+  title: Chamara yoga
+  when:
+    any:
+    - all: [{dignity: {planet: "lord:1", in: [exalted]}}, {in_house: {planet: "lord:1", houses: [1, 4, 7, 10]}}, {aspected: {point: "lord:1", by: [Ju]}}]
+    - occupants: {of: benefics, houses: [1], min: 2}
+    - occupants: {of: benefics, houses: [10], min: 2}
+    - occupants: {of: benefics, houses: [9], min: 2}
+    - occupants: {of: benefics, houses: [7], min: 2}
+  results:
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+  - {say: learned and eloquent; knows many arts, topics: [education, personality], reads: favours}
+  - {say: rises to rule or is honoured by rulers, topics: [career], reads: favours}
+- id: bphs.36.13
+  verses: "36.13-14"
+  title: Sankha yoga
+  when:
+    any:
+    - all: [{strong: {planet: "lord:1"}}, {in_house: {planet: "lord:6", houses: [1, 4, 7, 10], from: "lord:5"}}]
+    - all: [{joined: {planet: "lord:1", by: ["lord:10"]}}, {in_sign: {point: "lord:1", modality: movable}}, {strong: {planet: "lord:9"}}]
+  results:
+  - {say: wealth, a spouse and children, topics: [accumulated_wealth, marriage, children], reads: favours}
+  - {say: kind, intelligent and meritorious, topics: [personality], reads: favours}
+  - {say: long life, topics: [longevity], reads: favours, handling: check_only}
+- id: bphs.36.15
+  verses: "36.15-16"
+  title: Bheri yoga
+  when:
+    all:
+    - strong: {planet: "lord:9"}
+    - any:
+      - all: [{occupants: {houses: [12]}}, {occupants: {houses: [1]}}, {occupants: {houses: [2]}}, {occupants: {houses: [7]}}]
+      - in_house: {planets: [Ve, Ju, "lord:1"], houses: [1, 4, 7, 10]}
+  results:
+  - {say: wealth, a spouse and children, topics: [accumulated_wealth, marriage, children], reads: favours}
+  - {say: rises to rule; famous, topics: [career, fame], reads: favours}
+  - {say: virtuous and well behaved; happiness and pleasures, topics: [personality, wellbeing], reads: favours}
+- id: bphs.36.18
+  verses: "36.18"
+  title: Srinatha yoga
+  when: {all: [{in_house: {planet: "lord:7", houses: [10]}}, {dignity: {planet: "lord:10", in: [exalted]}}, {joined: {planet: "lord:10", by: ["lord:9"]}}]}
+  results:
+  - {say: great eminence, topics: [fame, career], reads: favours}
+- id: bphs.36.19
+  verses: "36.19-20"
+  title: Sarada yoga
+  when:
+    any:
+    - all: [{in_house: {planet: "lord:10", houses: [5]}}, {in_house: {planet: Me, houses: [1, 4, 7, 10]}}, {in_sign: {point: Su, signs: [4]}}]
+    - all: [{any: [{in_house: {planet: Ju, houses: [1, 5, 9], from: Mo}}, {in_house: {planet: Me, houses: [1, 5, 9], from: Mo}}]}, {in_house: {planet: Ma, houses: [11]}}]
+  results:
+  - {say: wealth, a spouse and children, topics: [accumulated_wealth, marriage, children], reads: favours}
+  - {say: happy, scholarly, pious and virtuous, topics: [wellbeing, education, spiritual], reads: favours}
+  - {say: dear to those in power, topics: [career], reads: favours}
+- id: bphs.36.21
+  verses: "36.21-22"
+  title: Matsya yoga
+  when: {all: [{occupants: {of: benefics, houses: [9]}}, {occupants: {of: benefics, houses: [1]}}, {occupants: {of: benefics, houses: [5]}}, {occupants: {of: malefics, houses: [5]}},
+               {occupants: {of: malefics, houses: [4]}}, {occupants: {of: malefics, houses: [8]}}]}
+  results:
+  - {say: an astrologer, topics: [career], reads: favours}
+  - {say: kind, virtuous, strong, handsome, famous, learned and pious, topics: [personality, fame, education, spiritual], reads: favours}
+- id: bphs.36.25
+  verses: "36.25-26"
+  title: Khadga yoga
+  when: {all: [{related: {a: "lord:2", b: "lord:9", types: [exchange]}}, {in_house: {planet: "lord:1", houses: [1, 4, 5, 7, 9, 10]}}]}
+  results:
+  - {say: wealth, fortune and happiness, topics: [accumulated_wealth, wellbeing], reads: favours}
+  - {say: learned, intelligent, mighty, grateful and skilful, topics: [education, personality], reads: favours}
+- id: bphs.36.27
+  verses: "36.27-28"
+  title: Lakshmi yoga
+  when: {yoga: {id: lakshmi}}
+  results:
+  - {say: charming and virtuous, topics: [personality], reads: favours}
+  - {say: high status, topics: [career], reads: favours}
+  - {say: many children and abundant wealth, topics: [children, accumulated_wealth], reads: favours}
+  - {say: famous, topics: [fame], reads: favours}
+- id: bphs.36.29
+  verses: "36.29-30"
+  title: Kusuma yoga
+  when: {all: [{in_sign: {point: La, modality: fixed}}, {in_house: {planet: Ve, houses: [1, 4, 7, 10]}},
+               {in_house: {planet: Mo, houses: [1, 5, 9]}}, {nature: {planet: Mo, is: benefic}}, {in_house: {planet: Sa, houses: [10]}}]}
+  results:
+  - {say: rises to rule or its equal, topics: [career], reads: favours}
+  - {say: happy and generous; enjoys pleasures, topics: [wellbeing, personality], reads: favours}
+  - {say: learned and the most famous of the family, topics: [education, fame], reads: favours}
+- id: bphs.36.31
+  verses: "36.31-32"
+  title: Kalanidhi yoga
+  when:
+    all:
+    - in_house: {planet: Ju, houses: [2, 5]}
+    - any:
+      - joined_or_aspected: {planet: Ju, by: [Me, Ve]}
+      - in_sign: {point: Ju, signs: [1, 2, 5, 6]}
+  results:
+  - {say: learning, wealth and virtue, topics: [education, accumulated_wealth], reads: favours}
+  - {say: happy and honoured by those in power, topics: [wellbeing, career], reads: favours}
+  - {say: good health; fearless, topics: [health, personality], reads: favours}
+- id: bphs.36.33
+  verses: "36.33-34"
+  title: Parijata yoga (dispositors of the Lagna lord exalted or own, in a kendra or trine)
+  when:
+    any:
+    - all: [{dignity: {planet: "dispositor:lord:1", in: [exalted, own, moolatrikona]}}, {in_house: {planet: "dispositor:lord:1", houses: [1, 4, 5, 7, 9, 10]}}]
+    - all: [{dignity: {planet: "dispositor:dispositor:lord:1", in: [exalted, own, moolatrikona]}}, {in_house: {planet: "dispositor:dispositor:lord:1", houses: [1, 4, 5, 7, 9, 10]}}]
+  results:
+  - {say: righteous and strong; rises to rule, topics: [spiritual, career], reads: favours}
+  - {say: brave in conflict yet kind-hearted, topics: [personality], reads: favours}
+- id: bphs.36.35a
+  verses: "36.35-36"
+  title: Hari yoga (benefics in the 2nd, 12th and 8th from the 2nd lord)
+  when: {all: [{occupants: {of: benefics, houses: [2], from: "lord:2"}}, {occupants: {of: benefics, houses: [12], from: "lord:2"}}, {occupants: {of: benefics, houses: [8], from: "lord:2"}}]}
+  results:
+  - {say: happy and learned; wealth and children, topics: [wellbeing, education, accumulated_wealth, children], reads: favours}
+- id: bphs.36.35b
+  verses: "36.35-36"
+  title: Hara yoga (benefics in the 4th, 9th and 8th from the 7th lord)
+  when: {all: [{occupants: {of: benefics, houses: [4], from: "lord:7"}}, {occupants: {of: benefics, houses: [9], from: "lord:7"}}, {occupants: {of: benefics, houses: [8], from: "lord:7"}}]}
+  results:
+  - {say: happy and learned; wealth and children, topics: [wellbeing, education, accumulated_wealth, children], reads: favours}
+- id: bphs.36.35c
+  verses: "36.35-36"
+  title: Brahma yoga (benefics in the 4th, 10th and 11th from the Lagna lord)
+  when: {all: [{occupants: {of: benefics, houses: [4], from: "lord:1"}}, {occupants: {of: benefics, houses: [10], from: "lord:1"}}, {occupants: {of: benefics, houses: [11], from: "lord:1"}}]}
+  results:
+  - {say: happy and learned; wealth and children, topics: [wellbeing, education, accumulated_wealth, children], reads: favours}
+- id: bphs.36.37
+  verses: "36.37"
+  title: Lagnadhi yoga (benefics in the 7th and 8th, free of malefics)
+  when: {all: [{occupants: {of: benefics, houses: [7]}}, {occupants: {of: benefics, houses: [8]}},
+               {occupants: {of: malefics, houses: [7, 8], mode: none}},
+               {aspected: {point: "house:7", by: malefics, mode: none}}, {aspected: {point: "house:8", by: malefics, mode: none}}]}
+  results:
+  - {say: a person of eminence, learned in the sciences and happy, topics: [fame, education, wellbeing], reads: favours}
+- id: bphs.36.38
+  verses: "36.38-39"
+  title: Lagna lord vargottama
+  when: {vargottama: {point: "lord:1"}}
+  results:
+  - {say: good health, topics: [health], reads: favours}
+- id: bphs.37.2a
+  verses: "37.2-4"
+  title: Day birth, the Moon in its own or a friend's Navamsa aspected by Jupiter
+  when: {all: [{day_birth: {}}, {in_navamsa: {point: Mo, of: [Mo, Su, Me]}}, {aspected: {point: Mo, by: [Ju]}}]}
+  results:
+  - {say: wealth and happiness, topics: [accumulated_wealth, wellbeing], reads: favours}
+- id: bphs.37.2b
+  verses: "37.2-4"
+  title: Night birth, the Moon in its own or a friend's Navamsa aspected by Venus
+  when: {all: [{day_birth: {is: false}}, {in_navamsa: {point: Mo, of: [Mo, Su, Me]}}, {aspected: {point: Mo, by: [Ve]}}]}
+  results:
+  - {say: wealth and happiness, topics: [accumulated_wealth, wellbeing], reads: favours}
+- id: bphs.37.2c
+  verses: "37.2-4"
+  title: The Moon aspected by Jupiter or Venus the other way round (by night, by day, or in another Navamsa)
+  when:
+    all:
+    - any: [{aspected: {point: Mo, by: [Ju]}}, {aspected: {point: Mo, by: [Ve]}}]
+    - not: {all: [{day_birth: {}}, {in_navamsa: {point: Mo, of: [Mo, Su, Me]}}, {aspected: {point: Mo, by: [Ju]}}]}
+    - not: {all: [{day_birth: {is: false}}, {in_navamsa: {point: Mo, of: [Mo, Su, Me]}}, {aspected: {point: Mo, by: [Ve]}}]}
+  results:
+  - {say: little wealth, topics: [accumulated_wealth], reads: against}
+- id: bphs.37.5
+  verses: "37.5"
+  title: Adhi yoga
+  when: {yoga: {id: adhi}}
+  results:
+  - {say: a ruler, minister or commander by the strength of the planets, topics: [career], reads: favours}
+- id: bphs.37.6a
+  verses: "37.6"
+  title: All three benefics in upachayas from the Moon
+  when: {occupants: {of: [Me, Ju, Ve], houses: [3, 6, 10, 11], from: Mo, mode: all}}
+  results:
+  - {say: very affluent, topics: [accumulated_wealth], reads: favours}
+- id: bphs.37.6b
+  verses: "37.6"
+  title: Two benefics in upachayas from the Moon
+  when: {all: [{occupants: {of: [Me, Ju, Ve], houses: [3, 6, 10, 11], from: Mo, min: 2}}, {not: {occupants: {of: [Me, Ju, Ve], houses: [3, 6, 10, 11], from: Mo, mode: all}}}]}
+  results:
+  - {say: moderate wealth, topics: [accumulated_wealth], reads: mixed}
+- id: bphs.37.7a
+  verses: "37.7-10"
+  title: Sunapha yoga
+  when: {yoga: {id: sunapha}}
+  results:
+  - {say: rises to rule or its equal, topics: [career], reads: favours}
+  - {say: intelligence, fame and self-earned wealth, topics: [personality, fame, earned_income], reads: favours}
+- id: bphs.37.7b
+  verses: "37.7-10"
+  title: Anapha yoga
+  when: {yoga: {id: anapha}}
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+  - {say: good health, topics: [health], reads: favours}
+  - {say: virtuous, famous, charming and happy, topics: [personality, fame, wellbeing], reads: favours}
+- id: bphs.37.7c
+  verses: "37.7-10"
+  title: Durudhara yoga
+  when: {yoga: {id: durudhara}}
+  results:
+  - {say: enjoys pleasures; charitable, topics: [wellbeing, personality], reads: favours}
+  - {say: wealth, vehicles and good servants, topics: [accumulated_wealth, vehicles], reads: favours}
+- id: bphs.37.11
+  verses: "37.11-13"
+  title: Kemadruma yoga
+  when: {yoga: {id: kemadruma}}
+  results:
+  - {say: much reproached, topics: [fame], reads: against}
+  - {say: lacks learning and judgement, topics: [education, personality], reads: against}
+  - {say: poverty and hardship, topics: [accumulated_wealth, wellbeing], reads: against}
+- id: bphs.38.2a
+  verses: "38.2-4"
+  title: Vesi yoga, by benefics
+  when: {all: [{yoga: {id: vesi}}, {occupants: {of: malefics7, houses: [2], from: Su, mode: none}}]}
+  results:
+  - {say: even-sighted, truthful and tall, topics: [personality], reads: favours}
+  - {say: idle but happy, topics: [personality, wellbeing], reads: mixed}
+  - {say: little wealth, topics: [accumulated_wealth], reads: against}
+- id: bphs.38.2b
+  verses: "38.2-4"
+  title: Vosi yoga, by benefics
+  when: {all: [{yoga: {id: vosi}}, {occupants: {of: malefics7, houses: [12], from: Su, mode: none}}]}
+  results:
+  - {say: skilful and charitable, topics: [personality], reads: favours}
+  - {say: fame, learning and strength, topics: [fame, education], reads: favours}
+- id: bphs.38.2c
+  verses: "38.2-4"
+  title: Ubhayachari yoga, by benefics
+  when: {all: [{yoga: {id: ubhayachari}}, {occupants: {of: malefics7, houses: [2, 12], from: Su, mode: none}}]}
+  results:
+  - {say: rises to rule or its equal; happy, topics: [career, wellbeing], reads: favours}
+- id: bphs.38.4
+  verses: "38.2-4"
+  title: Vesi, Vosi or Ubhayachari formed by malefics
+  when: {all: [{any: [{yoga: {id: vesi}}, {yoga: {id: vosi}}, {yoga: {id: ubhayachari}}]}, {occupants: {of: malefics7, houses: [2, 12], from: Su}}]}
+  results:
+  - {say: the opposite of the yoga's good results, topics: [personality, wellbeing], reads: against}

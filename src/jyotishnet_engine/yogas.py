@@ -93,6 +93,7 @@ SPECIAL_NAMES = {"Dh": "Dhooma", "Vy": "Vyatipata", "Pv": "Parivesha", "IC": "In
                  "Kl": "Kaala", "Mr": "Mrityu", "AP": "Artha Prahara", "YG": "Yama Ghantaka", "Gk": "Gulika",
                  "Md": "Maandi", "SL": "Sree Lagna", "IL": "Indu Lagna", "VL": "Varnada Lagna", "BB": "Bhrigu Bindu",
                  "BL": "Bhava Lagna", "HL": "Hora Lagna", "GL": "Ghati Lagna", "PP": "Pranapada", "ViL": "Vighati Lagna"}
+ARUDHA_ALIAS = {"AL": "A1", "UL": "A12"}
 KARAKA_NAMES = {"AK": "Atmakaraka", "AmK": "Amatyakaraka", "BK": "Bhratrikaraka", "MK": "Matrikaraka",
                 "PiK": "Pitrikaraka", "PK": "Putrakaraka", "GK": "Gnatikaraka", "DK": "Darakaraka"}
 
@@ -110,6 +111,7 @@ class Context:
     lagna_degree: float | None = None                 # the Lagna's longitude (for its Navamsa)
     special: dict[str, float] = field(default_factory=dict)   # upagrahas, special lagnas (chart.special)
     karakas: dict[str, str] = field(default_factory=dict)     # chara karakas {"AK": "Sa", ...}
+    arudhas: list[int] = field(default_factory=list)          # signs of A1 (AL) .. A12 (UL)
 
     @classmethod
     def from_chart(cls, chart: Chart, options: YogaOptions | None = None, birth=None,
@@ -137,7 +139,7 @@ class Context:
         return cls(chart.lagna.sign, signs, degs, moon_benefic,
                    not mercury_is_malefic(signs, moon_benefic, ShadbalaOptions(mercury_rule="any")),
                    options, retro, ratio, chart.lagna.longitude,
-                   {k: p.longitude for k, p in chart.special.items()}, dict(chart.karakas))
+                   {k: p.longitude for k, p in chart.special.items()}, dict(chart.karakas), list(chart.arudhas))
 
     @classmethod
     def from_signs(cls, lagna: int, signs: dict[str, int], **kw) -> "Context":
@@ -159,6 +161,10 @@ class Context:
             return self.signs[self.lord(int(point[5:]))]
         if point.startswith("karaka:"):
             return self.signs[self.karakas[point[7:]]]
+        if point in ARUDHA_ALIAS or (point[:1] == "A" and point[1:].isdigit()):
+            return self.arudhas[int(ARUDHA_ALIAS.get(point, point)[1:]) - 1]
+        if point == "karakamsa":
+            return self.navamsa(self.karakas["AK"])
         if point in self.special:
             return int(self.special[point] // 30) % 12
         return self.signs[point]
@@ -204,8 +210,8 @@ class Context:
         return M("{name} other than {ex}", name=name, ex=Join("/", codes(exclude))) if exclude else name
 
     def group(self, spec) -> list[str]:
-        if isinstance(spec, list):
-            return list(spec)
+        if isinstance(spec, list):                        # planets, or points such as lord:10
+            return [_resolve(self, q) for q in spec]
         return {"grahas7": GRAHAS7, "grahas9": GRAHAS9, "benefics": self.benefics,
                 "malefics": self.malefics,
                 "malefics7": [p for p in self.malefics if p in GRAHAS7],
@@ -246,6 +252,10 @@ class Context:
             return M("dispositor of {p} ({d})", p=self.name(point[11:]), d=Code(SIGN_LORD[self.sign_of(point[11:])]))
         if point.startswith("karaka:"):
             return M("{k} ({p})", k=M(KARAKA_NAMES[point[7:]]), p=Code(self.karakas[point[7:]]))
+        if point in ARUDHA_ALIAS or (point[:1] == "A" and point[1:].isdigit()):
+            return M("arudha of the {n} house", n=ordinal(int(ARUDHA_ALIAS.get(point, point)[1:])))
+        if point == "karakamsa":
+            return M("Karakamsa")
         if point in SPECIAL_NAMES:
             return M(SPECIAL_NAMES[point])
         return Code(point)
@@ -580,6 +590,38 @@ def nature(ctx: Context, a: dict) -> Result:
     ben = p in ctx.benefics
     return ben == (a["is"] == "benefic"), [M("{p} a natural benefic", p=ctx.name(a["planet"])) if ben
                                          else M("{p} a natural malefic", p=ctx.name(a["planet"]))]
+
+
+@predicate
+def aspected_count(ctx: Context, a: dict) -> Result:
+    """At least `min` of the seven planets (other than the point) aspect the point."""
+    p = _resolve(ctx, a["point"])
+    hits = [q for q in GRAHAS7 if q != p and ctx.aspects(q, p)]
+    return len(hits) >= a["min"], [M("{who} aspecting {p}: {hits}", who=M("planets"), p=ctx.name(a["point"]),
+                                     hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+@predicate
+def exalted_count(ctx: Context, a: dict) -> Result:
+    """The number of exalted planets (with moolatrikona: true, also those in moolatrikona)
+    is between `min` and `max`."""
+    ok_d = ("exalted", "moolatrikona") if a.get("moolatrikona") else ("exalted",)
+    hits = [q for q in GRAHAS7 if ctx.dignity(q) in ok_d]
+    n = len(hits)
+    return a.get("min", 0) <= n <= a.get("max", 9), [M("exalted: {hits}", hits=Join(", ", codes(hits)) if hits else NONE)
+                                                      if not a.get("moolatrikona") else
+                                                      M("exalted or moolatrikona: {hits}", hits=Join(", ", codes(hits)) if hits else NONE)]
+
+
+@predicate
+def day_birth(ctx: Context, a: dict) -> Result:
+    """Born by day: the Sun above the horizon, taken as the Sun in the half of the
+    ecliptic from the descendant to the ascendant (houses 7 to 12 by degree).
+    `is: false` asks for a night birth."""
+    asc = ctx.lagna_degree if ctx.lagna_degree is not None else ctx.lagna * 30 + 15.0
+    day = (ctx.degrees["Su"] - asc) % 360.0 > 180.0
+    want = a.get("is", True)
+    return day == want, [M("born by day") if day else M("born by night")]
 
 
 @predicate

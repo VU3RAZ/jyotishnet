@@ -1,0 +1,313 @@
+# BPHS chapters 39-40 (Santhanam; Jha 40-41): Raja yogas and yogas for royal
+# association. "King" is read as high status and authority; "minister" as a senior
+# adviser. Santhanam lacks 39.3-7, 9-10, 22 and 33-34: 3-7 and 22 were written from
+# Jha's Sanskrit; 9-10 and 33-34 are lost in both.
+# Arudhas are the engine's bhava arudhas (JHora); the Karakamsa is the Atmakaraka's
+# Navamsa sign; chara karakas follow the config (eight by default).
+# Not carried over (open, DECISIONS #27): 39.13-15, 24-25 and 43 (shadvargas, Drekkana
+# and Navamsa lagnas, Uttamamsa, aspects by degree), 39.40 (birth near midday or
+# midnight), 39.44 "royal scion" (birth status). 39.8: Jha reads the 9th lord where
+# Santhanam has the Lagna lord; the card follows Santhanam.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source: {text: Brihat Parashara Hora Shastra, short: BPHS, section: "Raja yogas and royal association (ch. 39-40)", editions: {santhanam: 0, jha: 1}}
+status: draft
+topic_names: {wellbeing: Happiness and peace of mind}
+cards:
+- id: bphs.39.3
+  verses: "39.3-5"
+  title: Atmakaraka related to Putrakaraka, or the Lagna lord to the 5th lord
+  when: {any: [{related: {a: "karaka:AK", b: "karaka:PK", same_planet_counts: false}}, {related: {a: "lord:1", b: "lord:5", same_planet_counts: false}}]}
+  notes: Full, half or a quarter by the strength of the relation (verse 5); counted in full here.
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career, fame], reads: favours}
+- id: bphs.39.6
+  verses: "39.6-7"
+  title: Maharaja yoga (Lagna and 5th lords exchanged; Atmakaraka and Putrakaraka in the Lagna or 5th, strong, aspected by benefics)
+  when:
+    all:
+    - related: {a: "lord:1", b: "lord:5", types: [exchange]}
+    - in_house: {planets: ["karaka:AK", "karaka:PK"], houses: [1, 5]}
+    - aspected: {point: "karaka:AK", by: benefics}
+  results:
+  - {say: great standing; widely renowned and happy, topics: [career, fame, wellbeing], reads: favours}
+- id: bphs.39.8
+  verses: "39.8"
+  title: Lagna lord and Atmakaraka in the Lagna, 5th or 7th with or aspected by a benefic
+  when: {all: [{in_house: {planets: ["lord:1", "karaka:AK"], houses: [1, 5, 7]}},
+               {any: [{joined_or_aspected: {planet: "lord:1", by: benefics}}, {joined_or_aspected: {planet: "karaka:AK", by: benefics}}]}]}
+  results:
+  - {say: a raja yoga, authority and comforts, topics: [career, wellbeing], reads: favours}
+- id: bphs.39.11
+  verses: "39.11"
+  title: Venus in the Karakamsa, 5th from it, the Lagna or Arudha Lagna, with or aspected by Jupiter or the Moon
+  when: {all: [{any: [{in_house: {planet: Ve, houses: [1, 5], from: karakamsa}}, {in_house: {planet: Ve, houses: [1]}}, {in_house: {planet: Ve, houses: [1], from: AL}}]},
+               {joined_or_aspected: {planet: Ve, by: [Ju, Mo]}}]}
+  results:
+  - {say: connections with people in power, topics: [career], reads: favours}
+- id: bphs.39.12
+  verses: "39.12"
+  title: A planet aspects the Lagna, the Hora Lagna and the Ghati Lagna
+  when: {any: [
+               {all: [{aspected: {point: "house:1", by: [Su]}}, {aspected: {point: HL, by: [Su]}}, {aspected: {point: GL, by: [Su]}}]},
+               {all: [{aspected: {point: "house:1", by: [Mo]}}, {aspected: {point: HL, by: [Mo]}}, {aspected: {point: GL, by: [Mo]}}]},
+               {all: [{aspected: {point: "house:1", by: [Ma]}}, {aspected: {point: HL, by: [Ma]}}, {aspected: {point: GL, by: [Ma]}}]},
+               {all: [{aspected: {point: "house:1", by: [Me]}}, {aspected: {point: HL, by: [Me]}}, {aspected: {point: GL, by: [Me]}}]},
+               {all: [{aspected: {point: "house:1", by: [Ju]}}, {aspected: {point: HL, by: [Ju]}}, {aspected: {point: GL, by: [Ju]}}]},
+               {all: [{aspected: {point: "house:1", by: [Ve]}}, {aspected: {point: HL, by: [Ve]}}, {aspected: {point: GL, by: [Ve]}}]},
+               {all: [{aspected: {point: "house:1", by: [Sa]}}, {aspected: {point: HL, by: [Sa]}}, {aspected: {point: GL, by: [Sa]}}]}]}
+  notes: Read as one planet aspecting all three lagnas; Santhanam's wording ("even a single planet aspects ... or ...") could be read more loosely.
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.16
+  verses: "39.16"
+  title: The Moon and a benefic in the Arudha Lagna, Jupiter in the 2nd
+  when: {all: [{in_house: {planet: Mo, houses: [1], from: AL}}, {occupants: {of: benefics_no_moon, houses: [1], from: AL}}, {in_house: {planet: Ju, houses: [2]}}]}
+  notes: The verse also asks for aspects from exalted or own-sign planets on both places; not checked.
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.17
+  verses: "39.17"
+  title: Benefics in the Lagna, 2nd and 4th, a malefic in the 3rd
+  when: {all: [{occupants: {of: benefics, houses: [1]}}, {occupants: {of: benefics, houses: [2]}}, {occupants: {of: benefics, houses: [4]}}, {occupants: {of: malefics, houses: [3]}}]}
+  results:
+  - {say: rises to rule or its equal, topics: [career], reads: favours}
+- id: bphs.39.18
+  verses: "39.18"
+  title: The Moon, Jupiter, Venus or Mercury exalted in the 2nd
+  when: {any: [{all: [{in_house: {planet: Mo, houses: [2]}}, {dignity: {planet: Mo, in: [exalted]}}]},
+               {all: [{in_house: {planet: Ju, houses: [2]}}, {dignity: {planet: Ju, in: [exalted]}}]},
+               {all: [{in_house: {planet: Ve, houses: [2]}}, {dignity: {planet: Ve, in: [exalted]}}]},
+               {all: [{in_house: {planet: Me, houses: [2]}}, {dignity: {planet: Me, in: [exalted]}}]}]}
+  results:
+  - {say: wealthy, topics: [accumulated_wealth], reads: favours}
+- id: bphs.39.20
+  verses: "39.20"
+  title: Lords of the 6th, 8th and 12th debilitated, in enemy signs or combust, the Lagna lord strong and aspecting the Lagna
+  when:
+    all:
+    - any: [{dignity: {planet: "lord:1", in: [exalted, own, moolatrikona]}}]
+    - aspected: {point: "house:1", by: ["lord:1"]}
+    - any: [{dignity: {planet: "lord:6", in: [debilitated, enemy]}}, {combust: {planet: "lord:6"}}]
+    - any: [{dignity: {planet: "lord:8", in: [debilitated, enemy]}}, {combust: {planet: "lord:8"}}]
+    - any: [{dignity: {planet: "lord:12", in: [debilitated, enemy]}}, {combust: {planet: "lord:12"}}]
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.21a
+  verses: "39.21"
+  title: 10th lord in its own or exaltation sign aspecting the Lagna
+  when: {all: [{dignity: {planet: "lord:10", in: [exalted, own, moolatrikona]}}, {aspected: {point: "house:1", by: ["lord:10"]}}]}
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.21b
+  verses: "39.21"
+  title: Benefics in the kendras
+  when: {occupants: {of: benefics_no_moon, houses: [1, 4, 7, 10], min: 2}}
+  notes: '"Benefics in angles": read as at least two of Mercury, Jupiter and Venus in kendras.'
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.22
+  verses: "39.22"
+  title: Atmakaraka in a benefic sign or Navamsa, with benefics in kendras from it
+  when: {all: [{in_sign: {point: "karaka:AK", signs: [1, 2, 3, 5, 6, 8, 11]}}, {occupants: {of: benefics, houses: [1, 4, 7, 10], from: "karaka:AK"}}]}
+  notes: Benefic signs read as those of Mercury, Jupiter, Venus and the Moon; the Navamsa reading is not applied.
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.23
+  verses: "39.23"
+  title: Arudha Lagna and Darapada (A7) in mutual kendras, 3rd/11th or trines
+  when: {in_house: {planet: A7, houses: [1, 3, 4, 5, 7, 9, 10, 11], from: AL}}
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.26
+  verses: "39.26-27"
+  title: An exalted planet, or Jupiter or Venus, in the Arudha Lagna, no malefic argala
+  when:
+    all:
+    - any:
+      - in_house: {planet: Ju, houses: [1], from: AL}
+      - in_house: {planet: Ve, houses: [1], from: AL}
+      - all: [{in_house: {planet: Mo, houses: [1], from: AL}}, {dignity: {planet: Mo, in: [exalted]}}]
+    - occupants: {of: malefics, houses: [2, 4, 11], from: AL, mode: none}
+  notes: Argala read as malefics in the 2nd, 4th or 11th from the Arudha Lagna; other exalted planets in the Arudha Lagna are not checked.
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.28
+  verses: "39.28"
+  title: A debilitated lord of the 6th, 8th or 12th aspecting the Lagna
+  when:
+    any:
+    - all: [{dignity: {planet: "lord:6", in: [debilitated]}}, {aspected: {point: "house:1", by: ["lord:6"]}}]
+    - all: [{dignity: {planet: "lord:8", in: [debilitated]}}, {aspected: {point: "house:1", by: ["lord:8"]}}]
+    - all: [{dignity: {planet: "lord:12", in: [debilitated]}}, {aspected: {point: "house:1", by: ["lord:12"]}}]
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.35
+  verses: "39.35"
+  title: 4th and 10th lords exchanged, aspected by the 5th and 9th lords
+  when: {all: [{related: {a: "lord:4", b: "lord:10", types: [exchange]}}, {aspected: {point: "lord:4", by: ["lord:5", "lord:9"]}}]}
+  results:
+  - {say: attains high office, topics: [career], reads: favours}
+- id: bphs.39.36
+  verses: "39.36"
+  title: Lords of the 5th, 10th, 4th and the Lagna together in the 9th
+  when: {in_house: {planets: ["lord:5", "lord:10", "lord:4", "lord:1"], houses: [9]}}
+  results:
+  - {say: a ruler of wide fame, topics: [career, fame], reads: favours}
+- id: bphs.39.37
+  verses: "39.37"
+  title: 4th or 10th lord with the 5th or 9th lord
+  when: {any: [{joined: {planet: "lord:4", by: ["lord:5", "lord:9"]}}, {joined: {planet: "lord:10", by: ["lord:5", "lord:9"]}}]}
+  results:
+  - {say: attains high office, topics: [career], reads: favours}
+- id: bphs.39.38
+  verses: "39.38"
+  title: 5th lord in the Lagna, 4th or 10th with the 9th or Lagna lord
+  when: {all: [{in_house: {planet: "lord:5", houses: [1, 4, 10]}}, {joined: {planet: "lord:5", by: ["lord:9", "lord:1"]}}]}
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.39
+  verses: "39.39"
+  title: Jupiter in its own sign in the 9th with Venus or the 5th lord
+  when: {all: [{in_house: {planet: Ju, houses: [9]}}, {dignity: {planet: Ju, in: [own, moolatrikona]}}, {joined: {planet: Ju, by: [Ve, "lord:5"]}}]}
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.41
+  verses: "39.41"
+  title: The Moon and Venus in mutual 3rd and 11th, aspected
+  when: {all: [{in_house: {planet: Ve, houses: [3, 11], from: Mo}}, {any: [{aspected: {point: Mo, by: grahas7}}, {aspected: {point: Ve, by: grahas7}}]}]}
+  results:
+  - {say: a raja yoga, authority and standing, topics: [career], reads: favours}
+- id: bphs.39.42
+  verses: "39.42"
+  title: A strong Moon vargottama aspected by four or more planets
+  when: {all: [{vargottama: {point: Mo}}, {strong: {planet: Mo}}, {aspected_count: {point: Mo, min: 4}}]}
+  results:
+  - {say: rises to rule, topics: [career], reads: favours}
+- id: bphs.39.44
+  verses: "39.44"
+  title: One to three planets exalted
+  when: {exalted_count: {min: 1, max: 3}}
+  results:
+  - {say: high standing or wealth, topics: [career, accumulated_wealth], reads: favours}
+- id: bphs.39.45
+  verses: "39.45"
+  title: Four or five planets exalted or in moolatrikona
+  when: {exalted_count: {min: 4, max: 5, moolatrikona: true}}
+  results:
+  - {say: rises to rule even from humble origins, topics: [career], reads: favours}
+- id: bphs.39.46
+  verses: "39.46"
+  title: Six planets exalted
+  when: {exalted_count: {min: 6}}
+  results:
+  - {say: the highest rank, topics: [career, fame], reads: favours}
+- id: bphs.39.47
+  verses: "39.47"
+  title: Jupiter, Venus or Mercury exalted with a benefic in a kendra
+  when: {all: [{any: [{dignity: {planet: Ju, in: [exalted]}}, {dignity: {planet: Ve, in: [exalted]}}, {dignity: {planet: Me, in: [exalted]}}]},
+               {occupants: {of: benefics, houses: [1, 4, 7, 10]}}]}
+  results:
+  - {say: rises to rule or its equal, topics: [career], reads: favours}
+- id: bphs.39.48
+  verses: "39.48"
+  title: All benefics in kendras, malefics in the 3rd, 6th and 11th
+  when: {all: [{occupants: {of: benefics, houses: [1, 4, 7, 10], mode: all}}, {occupants: {of: malefics7, houses: [3, 6, 11], mode: all}}]}
+  results:
+  - {say: rises to high rank even from humble origins, topics: [career], reads: favours}
+- id: bphs.40.1
+  verses: "40.1"
+  title: 10th lord with or aspected by the Amatyakaraka or its dispositor
+  when: {any: [{joined_or_aspected: {planet: "lord:10", by: ["karaka:AmK"]}}, {joined_or_aspected: {planet: "lord:10", by: ["dispositor:karaka:AmK"]}}]}
+  results:
+  - {say: a leading place in high circles, topics: [career], reads: favours}
+- id: bphs.40.2
+  verses: "40.2"
+  title: 10th and 11th free of malefics, the 11th aspected by its lord
+  when: {all: [{occupants: {of: malefics, houses: [10, 11], mode: none}}, {aspected: {point: "house:10", by: malefics, mode: none}},
+               {aspected: {point: "house:11", by: malefics, mode: none}}, {aspected: {point: "house:11", by: ["lord:11"]}}]}
+  results:
+  - {say: a leading place in high circles, topics: [career], reads: favours}
+- id: bphs.40.3
+  verses: "40.3"
+  title: Amatyakaraka with the dispositor of the Atmakaraka
+  when: {joined: {planet: "karaka:AmK", by: ["dispositor:karaka:AK"]}}
+  results:
+  - {say: great intelligence; a senior adviser, topics: [personality, career], reads: favours}
+- id: bphs.40.4
+  verses: "40.4"
+  title: Amatyakaraka strong with a benefic, or in its own or exaltation sign
+  when: {any: [{all: [{strong: {planet: "karaka:AmK"}}, {joined: {planet: "karaka:AmK", by: benefics}}]}, {dignity: {planet: "karaka:AmK", in: [exalted, own, moolatrikona]}}]}
+  results:
+  - {say: a senior adviser, topics: [career], reads: favours}
+- id: bphs.40.5
+  verses: "40.5"
+  title: Amatyakaraka in the Lagna, 5th or 9th
+  when: {in_house: {planet: "karaka:AmK", houses: [1, 5, 9]}}
+  results:
+  - {say: a famous senior adviser, topics: [career, fame], reads: favours}
+- id: bphs.40.6
+  verses: "40.6"
+  title: Amatyakaraka in a kendra or trine from the Atmakaraka
+  when: {in_house: {planet: "karaka:AmK", houses: [1, 4, 5, 7, 9, 10], from: "karaka:AK"}}
+  results:
+  - {say: favour and support of those in power; happiness, topics: [career, wellbeing], reads: favours}
+- id: bphs.40.7
+  verses: "40.7"
+  title: Malefics in the 3rd and 6th from the Atmakaraka, the Arudha Lagna or the Lagna
+  when: {any: [{all: [{occupants: {of: malefics, houses: [3], from: "karaka:AK"}}, {occupants: {of: malefics, houses: [6], from: "karaka:AK"}}]},
+               {all: [{occupants: {of: malefics, houses: [3], from: AL}}, {occupants: {of: malefics, houses: [6], from: AL}}]},
+               {all: [{occupants: {of: malefics, houses: [3]}}, {occupants: {of: malefics, houses: [6]}}]}]}
+  results:
+  - {say: commands forces, topics: [career], reads: favours}
+- id: bphs.40.8
+  verses: "40.8"
+  title: Atmakaraka in a kendra, trine, own or exaltation sign, aspected by the 9th lord
+  when: {all: [{any: [{in_house: {planet: "karaka:AK", houses: [1, 4, 5, 7, 9, 10]}}, {dignity: {planet: "karaka:AK", in: [exalted, own, moolatrikona]}}]},
+               {aspected: {point: "karaka:AK", by: ["lord:9"]}}]}
+  results:
+  - {say: a senior adviser, topics: [career], reads: favours}
+- id: bphs.40.9
+  verses: "40.9"
+  title: The Moon's sign lord is the Atmakaraka, in the Lagna with a benefic
+  when: {all: [{related: {a: "dispositor:Mo", b: "karaka:AK", types: []}}, {in_house: {planet: "karaka:AK", houses: [1]}}, {joined: {planet: "karaka:AK", by: benefics}}]}
+  results:
+  - {say: a senior adviser in later life, topics: [career], reads: favours}
+- id: bphs.40.10
+  verses: "40.10"
+  title: Atmakaraka in the 5th, 7th, 9th or 10th with a benefic
+  when: {all: [{in_house: {planet: "karaka:AK", houses: [5, 7, 9, 10]}}, {joined: {planet: "karaka:AK", by: benefics}}]}
+  results:
+  - {say: wealth through those in power, topics: [earned_income, career], reads: favours}
+- id: bphs.40.11
+  verses: "40.11"
+  title: The arudha of the 9th in the Lagna, or the Atmakaraka in the 9th
+  when: {any: [{in_house: {planet: A9, houses: [1]}}, {in_house: {planet: "karaka:AK", houses: [9]}}]}
+  results:
+  - {say: connections with people in power, topics: [career], reads: favours}
+- id: bphs.40.12
+  verses: "40.12"
+  title: 11th lord in the 11th free of malefic aspect, the Atmakaraka with a benefic
+  when: {all: [{in_house: {planet: "lord:11", houses: [11]}}, {aspected: {point: "lord:11", by: malefics, mode: none}}, {joined: {planet: "karaka:AK", by: benefics}}]}
+  results:
+  - {say: gains through those in power, topics: [earned_income], reads: favours}
+- id: bphs.40.13
+  verses: "40.13"
+  title: 10th and Lagna lords exchanged
+  when: {related: {a: "lord:10", b: "lord:1", types: [exchange]}}
+  results:
+  - {say: close association with those in power, topics: [career], reads: favours}
+- id: bphs.40.14
+  verses: "40.14"
+  title: Venus and the Moon in the 4th from the Karakamsa
+  when: {in_house: {planets: [Ve, Mo], houses: [4], from: karakamsa}}
+  results:
+  - {say: marks of high rank, topics: [career, fame], reads: favours}
+- id: bphs.40.15
+  verses: "40.15"
+  title: Lagna lord or Atmakaraka with the 5th lord in a kendra or trine
+  when: {any: [{all: [{joined: {planet: "lord:1", by: ["lord:5"]}}, {in_house: {planet: "lord:1", houses: [1, 4, 5, 7, 9, 10]}}]},
+               {all: [{joined: {planet: "karaka:AK", by: ["lord:5"]}}, {in_house: {planet: "karaka:AK", houses: [1, 4, 5, 7, 9, 10]}}]}]}
+  results:
+  - {say: a senior adviser, topics: [career], reads: favours}
