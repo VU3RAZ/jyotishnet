@@ -430,7 +430,7 @@ class BtrCurveRequest(BtrRequest):
 
 
 class BtrVargaRequest(BtrRequest):
-    window_min: float | None = Field(None, gt=0, le=60,
+    window_min: float | None = Field(None, gt=0, le=120,
                                      description="Minutes either side; default from birth.rating (unrated as C, 30)")
     shuffles: int = Field(200, ge=0, le=2000, description="Sets of random event dates per varga (0 = skip)")
 

@@ -79,3 +79,9 @@ def test_api():
     assert next(x for x in r["vargas"] if x["varga"] == 9)["significance"]["shuffles"] == 20
     assert client.post("/v1/btr/vargas", json={"birth": birth, "events": [{"type": "x", "date": "1995-06-01"}]}
                        ).status_code == 422
+
+
+def test_wide_window_samples_each_minute():
+    from jyotishnet_engine.varga_fit import varga_fit
+    r = varga_fit(PVR, EVENTS, 120, shuffles=0, vargas=[1, 9])
+    assert r["points"] == 241 and r["offsets_min"][0] == -120 and r["offsets_min"][120] == 0

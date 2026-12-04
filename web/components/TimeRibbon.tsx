@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 "use client";
 
+import { ReactNode } from "react";
 import { Boundary, FitCurve } from "@/lib/api";
 import { describeOffset, prettyLocal } from "@/lib/time";
 import { N, t } from "@/lib/i18n";
@@ -34,10 +35,14 @@ type Props = {
   nudges: number[];
   zeroLabel: string;
   curve?: FitCurve | null;
+  /** Rows drawn under the track on the same time scale (the varga Lagnas in rectify mode). */
+  lanes?: ReactNode;
+  /** The track's label when lanes are shown, in the same column as theirs. */
+  trackLabel?: ReactNode;
 };
 
 export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, boundaries,
-  highlightKeys, nudges, zeroLabel, curve }: Props) {
+  highlightKeys, nudges, zeroLabel, curve, lanes, trackLabel }: Props) {
   const span = range.seconds * 2;
   const pct = (sec: number) => ((sec + range.seconds) / span) * 100;
   const keyMap = new Map(highlightKeys.map((k) => [k.key, k]));
@@ -51,6 +56,7 @@ export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, 
   const line = pts.map((p) => `${pct(p.offset_s).toFixed(3)},${yOf(p.score).toFixed(2)}`).join(" ");
   const best = curve?.best && Math.abs(curve.best.offset_s) <= range.seconds ? curve.best : null;
   const sig = best ? curve?.significance ?? null : null;
+  const noSignal = sig?.verdict === "no signal";
 
   return (
     <section className="ribbon">
@@ -65,27 +71,31 @@ export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, 
         </div>
       </div>
 
-      <div className="ribbon-track">
-        {pts.length > 1 && (
-          <svg className="fit-curve" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points={`${pct(pts[0].offset_s)},56 ${line} ${pct(pts[pts.length - 1].offset_s)},56`} />
-            <polyline points={line} vectorEffect="non-scaling-stroke" />
-            {best && <line x1={pct(best.offset_s)} x2={pct(best.offset_s)} y1={0} y2={56}
-              className={`best ${sig && sig.verdict !== "unlikely by chance" ? "doubtful" : ""}`}
-              vectorEffect="non-scaling-stroke" />}
-          </svg>
-        )}
-        <div className="ribbon-ticks" aria-hidden="true">
-          {ticks.map((tk, i) => (
-            <span key={i} className={tk.strong ? "tick strong" : "tick"}
-              style={{ left: `${pct(tk.offset_min * 60)}%` }}
-              title={t("{what} changes at {when}", { what: tk.label, when: describeOffset(tk.offset_min * 60) })} />
-          ))}
-          <span className="tick zero" style={{ left: "50%" }} />
-        </div>
-        <input id="ribbon-input" type="range" min={-range.seconds} max={range.seconds}
-          step={range.step} value={value} onChange={(e) => onChange(Number(e.target.value))}
-          aria-valuetext={`${prettyLocal(momentMs)}, ${describeOffset(value)}`} />
+      <div className={lanes ? "ribbon-grid" : "ribbon-plain"}>
+          {lanes && <div className="lane-label">{trackLabel}</div>}
+          <div className="ribbon-track">
+            {pts.length > 1 && (
+              <svg className="fit-curve" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true">
+                <polygon points={`${pct(pts[0].offset_s)},56 ${line} ${pct(pts[pts.length - 1].offset_s)},56`} />
+                <polyline points={line} vectorEffect="non-scaling-stroke" />
+                {best && <line x1={pct(best.offset_s)} x2={pct(best.offset_s)} y1={0} y2={56}
+                  className={`best ${sig && sig.verdict !== "unlikely by chance" ? "doubtful" : ""}`}
+                  vectorEffect="non-scaling-stroke" />}
+              </svg>
+            )}
+            <div className="ribbon-ticks" aria-hidden="true">
+              {ticks.map((tk, i) => (
+                <span key={i} className={tk.strong ? "tick strong" : "tick"}
+                  style={{ left: `${pct(tk.offset_min * 60)}%` }}
+                  title={t("{what} changes at {when}", { what: tk.label, when: describeOffset(tk.offset_min * 60) })} />
+              ))}
+              <span className="tick zero" style={{ left: "50%" }} />
+            </div>
+            <input id="ribbon-input" type="range" min={-range.seconds} max={range.seconds}
+              step={range.step} value={value} onChange={(e) => onChange(Number(e.target.value))}
+              aria-valuetext={`${prettyLocal(momentMs)}, ${describeOffset(value)}`} />
+          </div>
+          {lanes}
       </div>
 
       <div className="ribbon-controls">
@@ -97,10 +107,14 @@ export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, 
           ))}
           <button type="button" onClick={() => onChange(0)} disabled={value === 0}>{t("Reset")}</button>
           {best && (
+            // With no signal the best fit is noise: shown, but not offered as a time to go to.
             <button type="button" className={`best-fit ${sig && sig.verdict !== "unlikely by chance" ? "doubtful" : ""}`}
-              onClick={() => onChange(best.offset_s)} disabled={value === best.offset_s}
+              onClick={() => onChange(best.offset_s)} disabled={noSignal || value === best.offset_s}
+              title={noSignal ? t("Random dates fit as well, so this time is not a finding.") : undefined}
               aria-describedby={sig ? "fit-significance" : undefined}>
-              {t("Jump to best fit ({at})", { at: best.offset_s === 0 ? t("recorded time") : describeOffset(best.offset_s) })}
+              {noSignal
+                ? t("Best fit {at}: no signal", { at: best.offset_s === 0 ? t("recorded time") : describeOffset(best.offset_s) })
+                : t("Jump to best fit ({at})", { at: best.offset_s === 0 ? t("recorded time") : describeOffset(best.offset_s) })}
             </button>
           )}
         </div>

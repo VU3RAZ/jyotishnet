@@ -189,16 +189,24 @@ async def main() -> int:
             print("FAIL: the best-fit line should be marked doubtful when there is no signal")
             raise SystemExit(1)
         await step("life events and fit significance")
-        # Varga Lagnas against the events: D9 (marriage), D10 (career), D7 (child) and D1 rows.
-        # One row per varga (16), one column per sign; D16 has no event entered here.
-        # Timeline: the total row and one row per varga (16); D16 has no event entered here.
-        await page.wait_for_function("document.querySelectorAll('.vt .vt-row:not(.vt-axis):not(.vt-total)').length === 16",
-                                     timeout=15000)
-        await page.wait_for_selector(".vt-row:has(.vt-label strong:text-is('D16')) .missing")
+        # Varga Lagnas against the events, as rows under the ribbon's fit curve (one per varga,
+        # 16); D16 has no event entered here. A click on a row moves the ribbon's time.
+        await page.wait_for_function("document.querySelectorAll('.ribbon .lane').length === 16", timeout=15000)
+        await page.wait_for_selector(".lane[data-varga='16'] .missing")
         before = await page.inner_text(".ribbon-offset")
-        await page.click(".vt-row:has(.vt-label strong:text-is('D9')) .vt-seg >> nth=0")   # moves the ribbon
+        d9 = page.locator(".lane[data-varga='9'] .lane-track")
+        await d9.scroll_into_view_if_needed()
+        box = await d9.bounding_box()
+        await page.mouse.click(box["x"] + box["width"] * 0.8, box["y"] + box["height"] / 2)
         await page.wait_for_function("(b) => document.querySelector('.ribbon-offset').textContent !== b", arg=before,
                                      timeout=5000)
+        if "+18 min" not in await page.inner_text(".ribbon-offset"):
+            print(f"FAIL: a click at 80% of a ±30 min row should give +18 min, got {await page.inner_text('.ribbon-offset')!r}")
+            raise SystemExit(1)
+        await page.click(".ribbon-ranges button:has-text('±2 h')")       # the rows follow the range
+        await page.wait_for_function("document.querySelector('.lane[data-varga=\"60\"] .lane-track') && "
+                                     "document.querySelectorAll('.ribbon .lane').length === 16", timeout=20000)
+        await page.click(".ribbon-ranges button:has-text('±30 min')")
         await page.click(".varga-table > summary")
         await page.wait_for_function("document.querySelectorAll('.varga-evidence-table tbody tr').length === 16")
         await step("varga Lagnas and the life events")

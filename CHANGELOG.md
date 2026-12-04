@@ -15,6 +15,12 @@
   varga (marriage D9, children D7, career D10, property D4, siblings D3, vehicles D16,
   spiritual D20, education D24, parents D12, all events in D1), with a check against
   random event dates for each varga. `POST /v1/btr/vargas`.
+- **One time panel for rectification.** The varga rows sit in the time slider panel,
+  under the life-event fit curve and on the same time scale, so the slider, the fit's best
+  time and each varga's Lagna changes share one axis and one cursor. Drag the slider or
+  click or drag on any row to move the charts' time; the rows follow the slider's range
+  (±20 min, ±30 min, ±2 h). "Jump to best fit" is offered only when random event dates
+  seldom fit as well; with no signal it shows the time but does not jump.
 
 ## 1.1.0: desktop program, Hindi and Marathi, classical rectification rules
 

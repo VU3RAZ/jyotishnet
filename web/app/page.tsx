@@ -16,7 +16,7 @@ import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT
 import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic,
   SavedChart, Stability, YogaOptions } from "@/lib/api";
 import { StabilityBadge } from "@/components/StabilityBadge";
-import { VargaEvidence } from "@/components/VargaEvidence";
+import { VargaEvidence, VargaLanes } from "@/components/VargaEvidence";
 import { VimshopakaView } from "@/components/VimshopakaView";
 import { EventPanel } from "@/components/EventPanel";
 import { AnalysisTabs, TabId } from "@/components/AnalysisTabs";
@@ -156,9 +156,12 @@ export default function Workbench() {
   const windowMin = Math.min(range.seconds / 60, 120);
   const curve = useLive(rectify && events.length ? JSON.stringify([birth, evKey, windowMin, ruleSet]) : null,
     () => btr.curve(birth, events, windowMin, windowMin <= 30 ? 30 : 60, ruleSet), 300);
-  // Which sign of each varga's Lagna the events support, across the rating's window.
-  const vargaFit = useLive(rectify && events.length ? JSON.stringify([birth, evKey]) : null,
-    () => btr.vargas(birth, events), 300);
+  // Which sign of each varga's Lagna the events support, across the ribbon's window
+  // (drawn as rows under the ribbon's fit curve, on the same time scale).
+  const vargaFit = useLive(rectify && events.length ? JSON.stringify([birth, evKey, windowMin]) : null,
+    () => btr.vargas(birth, events, windowMin), 300);
+  const eventNames = Object.fromEntries(rules.map((r) => [r.id, eventName(r.id, r.name)]));
+  const fitSig = curve.data?.significance ?? null;
   const indicative = useLive(rectify ? JSON.stringify([moving, ruleSet, lang]) : null,
     () => btr.indicative(moving, ruleSet), 250);
 
@@ -347,7 +350,21 @@ export default function Workbench() {
                { key: `D${varga}.lagna`, label: t("the D{n} Lagna", { n: varga }), strong: false }]
             : []}
           nudges={nudges} zeroLabel={mode === "rectify" ? t("recorded time") : t("now")}
-          curve={rectify && events.length ? curve.data : null} />
+          curve={rectify && events.length ? curve.data : null}
+          trackLabel={rectify && events.length ? (
+            <>
+              <strong>{t("Life-event fit")}</strong>
+              <div className="lane-sub">
+                {ruleSet === "classical" ? t("classical rules") : t("modern rules")}
+                {fitSig && <> · <span className={`sig ${fitSig.verdict.replace(/ /g, "-")}`}>{fitSig.verdict === "unlikely by chance"
+                  ? t("unlikely by chance") : fitSig.verdict === "weak" ? t("weak") : t("no signal")} (p = {fitSig.p_value.toFixed(2)})</span></>}
+              </div>
+            </>
+          ) : undefined}
+          lanes={rectify && events.length && vargaFit.data && Math.abs(vargaFit.data.window_min * 60 - range.seconds) < 1 ? (
+            <VargaLanes fit={vargaFit.data} seconds={range.seconds} step={range.step} value={offset}
+              onChange={setOffset} eventNames={eventNames} />
+          ) : undefined} />
 
         {error && (
           <p className="service-error" role="alert">
@@ -392,15 +409,7 @@ export default function Workbench() {
           onRemove={(i) => saveEvents(events.filter((_, j) => j !== i))} />
       )}
       {rectify && events.length > 0 && (
-        <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading} curve={curve.data} ruleSet={ruleSet}
-          onPick={(m) => {
-            // Move the ribbon there, widening its range if the time lies outside it.
-            const sec = Math.round(m * 60);
-            if (Math.abs(sec) > range.seconds) setRange(RECTIFY_RANGES.find((r) => r.seconds >= Math.abs(sec)) ?? range);
-            setOffset(sec);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          eventNames={Object.fromEntries(rules.map((r) => [r.id, eventName(r.id, r.name)]))} />
+        <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading} eventNames={eventNames} />
       )}
 
       <AnalysisTabs tab={tab} onTab={setTab}

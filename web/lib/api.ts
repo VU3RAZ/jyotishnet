@@ -148,7 +148,8 @@ export type VargaFit = {
 };
 
 export const btr = {
-  vargas: (birth: Birth, events: LifeEvent[]) => post<VargaFit>("/v1/btr/vargas", { birth, events }),
+  vargas: (birth: Birth, events: LifeEvent[], windowMin: number) =>
+    post<VargaFit>("/v1/btr/vargas", { birth, events, window_min: windowMin }),
   events: () => fetch("/api/v1/btr/events").then((r) => r.json() as Promise<{ events: EventRule[] }>),
   check: (birth: Birth, events: LifeEvent[], ruleSet: RuleSet) =>
     post<{ checks: EventCheck[] }>(lang("/v1/btr/check"), { birth, events, rule_set: ruleSet }),

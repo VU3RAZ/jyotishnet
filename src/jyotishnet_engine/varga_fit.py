@@ -15,7 +15,7 @@ a parent's death; D1 judges every event by its D1 houses. D2 and D30 count no ho
 (the rules' notes), and no event type is judged from D27, D40, D45 or D60, so those
 vargas show only how much of the window each Lagna covers.
 
-At each candidate time on a grid over the window (121 times), an event scores 1 when
+At each candidate time on a grid over the window (121 times, 241 beyond ±30 min), an event scores 1 when
 the antardasha lord running on its date lords or occupies one of the event's houses
 counted from that varga's Lagna, and 0.5 when the mahadasha lord does (the R1 linking
 formula; decision 20: draft, not stated in BPHS). The candidate times are grouped by
@@ -45,7 +45,8 @@ from .dasha import vimshottari
 from .timeutil import BirthData
 
 GRAHAS = ("Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke")
-POINTS = 121                       # candidate times over the window
+POINTS = 121                       # candidate times over a window up to ±30 min
+POINTS_WIDE = 241                  # wider windows (to ±2 h): one time a minute at most
 
 
 def judged_in(varga: int) -> dict[str, tuple[int, ...]]:
@@ -91,9 +92,9 @@ def _null_dates(birth: BirthData, events: list[tuple[str, date]], shuffles: int)
 
 def varga_fit(birth: BirthData, events: list[tuple[str, date]], window_min: float,
               cfg: SchoolConfig = DEFAULT_CONFIG, vargas: list[int] | None = None,
-              shuffles: int = 200) -> dict:
+              shuffles: int = 200, points: int | None = None) -> dict:
     vargas = vargas or list(SHODASHAVARGA)
-    n = POINTS // 2
+    n = (points or (POINTS if window_min <= 30 else POINTS_WIDE)) // 2
     times = [_time(birth, window_min * i / n, cfg, vargas) for i in range(-n, n + 1)]
     rules = event_rules()
     jds = [_event_jd(birth, d, cfg) for _, d in events]
