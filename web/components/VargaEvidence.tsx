@@ -8,7 +8,7 @@
 // falls there. The events column names what is judged from the varga and what is
 // missing; the last column is the check against random event dates.
 
-import { VargaFit, VargaOption } from "@/lib/api";
+import { FitCurve, RuleSet, VargaFit, VargaOption } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { eventName, grahaName, signName, signShort, vargaName } from "@/lib/vocab";
 
@@ -118,8 +118,10 @@ function runs(v: VargaFit["vargas"][number], offs: number[]) {
   return out;
 }
 
-export function VargaEvidence({ fit, loading, eventNames, onPick }: {
+export function VargaEvidence({ fit, loading, eventNames, onPick, curve, ruleSet }: {
   fit: VargaFit | null; loading: boolean; eventNames: Record<string, string>;
+  /** The ribbon's life-event fit: the top row shows the same curve and best time. */
+  curve: FitCurve | null; ruleSet: RuleSet;
   /** Move the ribbon to this many minutes from the recorded time. */
   onPick?: (minutes: number) => void;
 }) {
@@ -131,13 +133,18 @@ export function VargaEvidence({ fit, loading, eventNames, onPick }: {
   const step = tickStep(w);
   const ticks: number[] = [];
   for (let m = -Math.floor(w / step) * step; m <= w + 1e-9; m += step) ticks.push(Math.round(m * 100) / 100);
-  // All events: the vargas' scores added up at each time.
-  const judged = fit.vargas.filter((v) => v.events > 0);
-  const total = offs.map((_, i) => judged.reduce((a, v) => a + v.scores[i], 0));
-  const totalMax = judged.reduce((a, v) => a + v.max_score, 0) || 1;
-  const top = Math.max(...total);
-  const bestTimes = top > 0 ? offs.filter((_, i) => total[i] === top) : [];
-  const area = `M0,1 ${total.map((s, i) => `L${(i / (offs.length - 1)) * 100},${1 - s / totalMax}`).join(" ")} L100,1 Z`;
+  // The top row is the ribbon's own life-event fit (same rules, same best time), not a
+  // sum of the varga rows, so the page shows one best fit.
+  const pts = (curve?.points ?? []).filter((q) => Math.abs(q.offset_s / 60) <= w + 1e-9);
+  const cMax = curve?.max_score || 1;
+  const area = pts.length
+    ? `M${x(pts[0].offset_s / 60)},1 ${pts.map((q) => `L${x(q.offset_s / 60)},${1 - q.score / cMax}`).join(" ")} L${x(pts[pts.length - 1].offset_s / 60)},1 Z`
+    : "";
+  const best = curve?.best ?? null;
+  const bestMin = best ? best.offset_s / 60 : null;
+  const inWindow = bestMin !== null && Math.abs(bestMin) <= w + 1e-9;
+  const sig = curve?.significance ?? null;
+  const fmt = (m: number) => `${m > 0 ? "+" : m < 0 ? "−" : ""}${Math.abs(m).toFixed(1)} ${t("min")}`;
 
   const Axis = () => (
     <div className="vt-row vt-axis" aria-hidden="true">
@@ -163,26 +170,30 @@ export function VargaEvidence({ fit, loading, eventNames, onPick }: {
         <li><span className="legend-swatch" style={{ background: "color-mix(in srgb, var(--leaf) 60%, var(--surface))" }} />
           {t("Each row is one varga across the window, earlier times on the left, later on the right. It is split where that varga's Lagna changes sign; the sign is written in each part. The darker the green, the better the events judged from that varga fit while its Lagna is in that sign.")}</li>
         <li><span className="legend-swatch best" />{t("Red frame: the best fit in the row.")}</li>
-        <li><span className="legend-swatch total" />{t("Top row: all the rows' event scores added up at each time; its peak is the birth time the events favour overall. Click any part to move the ribbon there.")}</li>
+        <li><span className="legend-swatch total" />{t("Top row: the life-event fit from the ribbon, with the same rules and the same best time (red line). The varga rows below are a separate check of which sign each varga's Lagna takes; they do not add up to the top row. Click any part to move the ribbon there.")}</li>
       </ul>
 
       <div className="vt" role="group" aria-label={t("Varga Lagnas along the birth-time window")}>
         <Axis />
         <div className="vt-row vt-total">
-          <div className="vt-label"><strong>{t("All events")}</strong>
-            <div className="muted">{bestTimes.length
-              ? t("best fit at {when}", { when: bestTimes.length > 3
-                ? `${bestTimes[0] > 0 ? "+" : ""}${bestTimes[0].toFixed(1)} … ${bestTimes[bestTimes.length - 1] > 0 ? "+" : ""}${bestTimes[bestTimes.length - 1].toFixed(1)} ${t("min")}`
-                : bestTimes.map((m) => `${m > 0 ? "+" : ""}${m.toFixed(1)} ${t("min")}`).join(", ") })
-              : t("no event fits anywhere in the window")}</div>
+          <div className="vt-label">
+            <strong>{t("Life-event fit")}</strong>{" "}
+            <span className="muted">({ruleSet === "classical" ? t("classical rules, as on the ribbon") : t("modern rules, as on the ribbon")})</span>
+            <div className="muted">
+              {bestMin === null ? t("Waiting for the fit…")
+                : bestMin === 0 ? t("best fit at the recorded time")
+                  : inWindow ? t("best fit at {when}", { when: fmt(bestMin) })
+                    : t("best fit at {when}, outside this window", { when: fmt(bestMin) })}
+              {sig && <> · {sig.verdict === "unlikely by chance" ? t("unlikely by chance") : sig.verdict === "weak" ? t("weak") : t("no signal")} (p = {sig.p_value.toFixed(2)})</>}
+            </div>
           </div>
           <div className="vt-track">
-            <svg viewBox="0 0 100 1" preserveAspectRatio="none" className="vt-area" aria-hidden="true"><path d={area} /></svg>
-            {bestTimes.map((m) => (
-              <button key={m} type="button" className="vt-peak" style={{ left: `${x(m)}%` }}
-                title={t("Move the ribbon to {m} min", { m: `${m > 0 ? "+" : ""}${m.toFixed(1)}` })}
-                onClick={() => onPick?.(m)} />
-            ))}
+            {area && <svg viewBox="0 0 100 1" preserveAspectRatio="none" className="vt-area" aria-hidden="true"><path d={area} /></svg>}
+            {inWindow && bestMin !== null && (
+              <button type="button" className="vt-peak" style={{ left: `${x(bestMin)}%` }}
+                title={t("Move the ribbon to {m} min", { m: `${bestMin > 0 ? "+" : ""}${bestMin.toFixed(1)}` })}
+                onClick={() => onPick?.(bestMin)} />
+            )}
             <span className="vt-zero" style={{ left: `${x(0)}%` }} />
           </div>
         </div>

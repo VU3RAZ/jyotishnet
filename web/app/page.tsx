@@ -392,7 +392,7 @@ export default function Workbench() {
           onRemove={(i) => saveEvents(events.filter((_, j) => j !== i))} />
       )}
       {rectify && events.length > 0 && (
-        <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading}
+        <VargaEvidence fit={vargaFit.data} loading={vargaFit.loading} curve={curve.data} ruleSet={ruleSet}
           onPick={(m) => {
             // Move the ribbon there, widening its range if the time lies outside it.
             const sec = Math.round(m * 60);
