@@ -88,3 +88,10 @@ editions below are used from the private corpus only.
 | Uttara Kalamrita | Ranjan edition | Under copyright |
 | Jaimini Sutras | Suryanarain Rao, revised by B. V. Raman | Revision under copyright |
 | Sarvartha Chintamani | J. N. Bhasin | Under copyright |
+
+## BPHS dasha chapters (Santhanam 47-60)
+
+The scan merges most of each chapter into the notes of its first records, so the verse
+panel finds few of these verses. Santhanam's chapters 53 (Moon Mahadasha) and 59 (Ketu)
+are missing from the scan, and the scan's "chapter 53" is printed chapter 54 (Mars). The
+period cards for 53 and 59 follow the Jha Sanskrit (Jha 54 and 60) and cite Jha only.

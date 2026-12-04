@@ -558,4 +558,12 @@ export const HI: Record<string, string> = {
   "{planet} in house {n} from the Moon": "{planet} चंद्र से {n} भाव में",
   "All topics": "सभी विषय",
   "No result for this topic.": "इस विषय के लिए कोई फल नहीं।",
+  // Period verses (Dashas tab)
+  "Period verses (BPHS)": "दशा श्लोक (बृहत्पराशर होराशास्त्र)",
+  "What Parashara gives for the running Vimshottari Mahadasha (chapter 47) and Antardasha (chapters 52-60), from each lord's placement at birth. The results are our short wording of the verses. Drafts awaiting expert review.": "चल रही विंशोत्तरी महादशा (अध्याय 47) और अंतर्दशा (अध्याय 52-60) का पराशर द्वारा दिया फल, जन्म के समय प्रत्येक दशा स्वामी की स्थिति से। फल श्लोकों का हमारा संक्षिप्त शब्दांकन है। विशेषज्ञ समीक्षा हेतु प्रारूप।",
+  "Mahadasha of {md} ({a} to {b}), Antardasha of {ad} ({c} to {d})": "{md} की महादशा ({a} से {b} तक), {ad} की अंतर्दशा ({c} से {d} तक)",
+  "Write the period reading": "दशा पाठ लिखें",
+  "No period result applies for a reading on this date.": "इस तिथि के पाठ हेतु कोई दशा फल लागू नहीं।",
+  "No period verse holds on this date.": "इस तिथि पर कोई दशा श्लोक लागू नहीं।",
+  "chapters 47 and 52-60": "अध्याय 47 और 52-60",
 };

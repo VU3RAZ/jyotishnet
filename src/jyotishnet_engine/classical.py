@@ -261,7 +261,8 @@ def match_general(ctx: Context, name: str) -> list[CardMatch]:
             continue
         st = strength(ctx, _resolve(ctx, c["strength_of"])) if "strength_of" in c else None
         w = STRENGTH_WEIGHT[st] if st else 1.0
-        m = CardMatch(c["id"], _general_refs(str(c["verses"]), editions) | c.get("refs", {}), c["title"],
+        m = CardMatch(c["id"], {k: v for k, v in (_general_refs(str(c["verses"]), editions) | c.get("refs", {})).items() if v},
+                      c["title"],
                       f"{short} {str(c['verses']).split('.')[0]}", st,
                       [str(x) for x in ev], notes=c.get("notes", ""))
         for r in c["results"]:
@@ -285,14 +286,17 @@ def match_all(chart_or_ctx: Chart | Context) -> list:
     return out
 
 
-def running_periods(chart: Chart, jd: float, cfg=None) -> dict:
-    """The Vimshottari Mahadasha and Antardasha running at jd (UT), with their spans."""
+def running_periods(chart: Chart, jd: float, cfg=None) -> dict | None:
+    """The Vimshottari Mahadasha and Antardasha running at jd (UT), with their spans;
+    None outside the 120 years laid out from birth."""
     from .config import DEFAULT_CONFIG
     from .dasha import running, vimshottari
     from .timeutil import jd_to_datetime
     cfg = cfg or DEFAULT_CONFIG
     chain = running(vimshottari(chart.grahas["Mo"].longitude, chart.jd_ut, cfg, levels=2), jd)
     iso = lambda x: jd_to_datetime(x).date().isoformat()
+    if len(chain) < 2:
+        return None
     md, ad = chain[0], chain[1]
     return {"md": md.lord, "ad": ad.lord, "md_from": iso(md.start_jd), "md_to": iso(md.end_jd),
             "ad_from": iso(ad.start_jd), "ad_to": iso(ad.end_jd)}
@@ -303,6 +307,8 @@ def match_period(chart: Chart, jd: float, cfg=None) -> list[CardMatch]:
     each match carries the running periods."""
     from dataclasses import replace
     per = running_periods(chart, jd, cfg)
+    if per is None:
+        return []
     ctx = replace(Context.from_chart(chart), period={"MD": per["md"], "AD": per["ad"]})
     out: list[CardMatch] = []
     for name in rule_files("period"):

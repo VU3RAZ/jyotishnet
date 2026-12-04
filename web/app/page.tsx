@@ -13,7 +13,7 @@ import { PanchangaPanel } from "@/components/PanchangaPanel";
 import { LibraryPanel } from "@/components/LibraryPanel";
 import { DEFAULT_CANVAS, VargaCanvas } from "@/components/VargaCanvas";
 import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT_RANGES } from "@/components/TimeRibbon";
-import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical, transitVerses,
+import { analysis, api, Birth, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical, transitVerses, periodVerses,
   SavedChart, Stability, YogaOptions } from "@/lib/api";
 import { StabilityBadge } from "@/components/StabilityBadge";
 import { VargaEvidence, VargaLanes } from "@/components/VargaEvidence";
@@ -24,6 +24,7 @@ import { YogaView } from "@/components/YogaView";
 import { ReadingScope, ReadingView, Verdict } from "@/components/ReadingView";
 import { ClassicalView } from "@/components/ClassicalView";
 import { TransitVersesView } from "@/components/TransitVersesView";
+import { PeriodVersesView } from "@/components/PeriodVersesView";
 import { AshtakavargaView } from "@/components/AshtakavargaView";
 import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
@@ -200,6 +201,8 @@ export default function Workbench() {
   const reading = useLive(tab === "readings"
     ? JSON.stringify([subject, readingTopic, readingScope === "period" ? readingDate : null, lang]) : null,
   () => readings.reading(subject, readingTopic, readingScope === "period" ? readingDate : null), 250);
+  const pverses = useLive(tab === "dashas" ? JSON.stringify([subject, readingDate, astrologerView]) : null,
+    () => periodVerses.cards(subject, readingDate, astrologerView), 250);
   const verses = useLive(tab === "readings" && readingKind === "verses"
     ? JSON.stringify([subject, astrologerView]) : null, () => classical.cards(subject, astrologerView), 250);
   const verdictKey = (factor: string) => `${name}|${readingTopic}|${factor}`;
@@ -421,7 +424,7 @@ export default function Workbench() {
       )}
 
       <AnalysisTabs tab={tab} onTab={setTab}
-        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading || verses.loading || tverses.loading}>
+        busy={canvas.loading || yogas.loading || av.loading || sb.loading || vim.loading || dashas.loading || gochara.loading || reading.loading || verses.loading || tverses.loading || pverses.loading}>
         {tab === "positions" && (
           <div className="details">
             {chart && (
@@ -483,6 +486,10 @@ export default function Workbench() {
               applicable={dashas.data.applicable} birthIso={birthUtc} refIso={refUtc}
               refLabel={rectify ? t("the event date ({date})", { date: prettyDate(refUtc) }) : t("the transit date ({date})", { date: prettyDate(refUtc) })} />
           : <p className="muted">{t("Laying out the periods…")}</p>)}
+        {tab === "dashas" && (
+          <PeriodVersesView birth={subject} on={readingDate} data={pverses.data ?? null} loading={pverses.loading}
+            astrologer={astrologerView} onAstrologer={setAstrologerView} />
+        )}
       </AnalysisTabs>
       {rectify && <IndicativePanel periods={indicative.data?.periods ?? null} loading={indicative.loading}
         ruleSet={ruleSet} />}

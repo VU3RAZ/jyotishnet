@@ -60,3 +60,5 @@ def test_api_periods_and_empty_reading():
     r = client.post("/v1/classical/periods/reading", json={"birth": birth, "on": "2026-12-04", "topic": "no_such_topic"}).json()
     assert r["empty"] is True and r["periods"]["ad"] == "Sa"
     assert client.post("/v1/classical/periods", json={"birth": birth, "on": "1900-01-01"}).status_code == 422
+    late = client.post("/v1/classical/periods", json={"birth": birth, "on": "2099-01-01"}).json()   # past the 120 years
+    assert late["periods"] is None and late["matches"] == []

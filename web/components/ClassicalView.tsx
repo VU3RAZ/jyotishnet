@@ -47,7 +47,7 @@ function ResultRow({ r, technical, names }: { r: ClassicalResult; technical: Set
   );
 }
 
-function Card({ m, technical, names, lit }: { m: ClassicalMatch; technical: Set<string>; names: Record<string, string>; lit: boolean }) {
+export function ClassicalCard({ m, technical, names, lit }: { m: ClassicalMatch; technical: Set<string>; names: Record<string, string>; lit: boolean }) {
   return (
     <article id={anchor(m.card)} className={`classical-card${lit ? " focus" : ""}`}>
       <header>
@@ -168,7 +168,7 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
               <details key={b} className="classical-book" open={i === 0 || books.length <= 3}>
                 <summary>{b} <span className="muted small">({cards.filter((m) => m.book === b).length})</span></summary>
                 {cards.filter((m) => m.book === b).map((m) =>
-                  <Card key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
+                  <ClassicalCard key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
               </details>
             ))}
           </div>

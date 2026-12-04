@@ -356,6 +356,19 @@ export const classical = {
     post<ClassicalWriting & { empty: boolean }>("/v1/classical/reading", { birth, ...(topic ? { topic } : {}) }, signal),
 };
 
+// Period verse cards (BPHS 47, 52-60: the running Vimshottari Mahadasha and Antardasha) and the LLM write-up.
+export type RunningPeriods = { md: string; ad: string; md_from: string; md_to: string; ad_from: string; ad_to: string };
+export type PeriodVerses = {
+  date: string; periods: RunningPeriods | null; matches: ClassicalMatch[]; status: string;
+  used: { card: string; say: string; weight: number; topics: string[] }[];
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>;
+};
+export const periodVerses = {
+  cards: (birth: Birth, on: string, astrologer: boolean) => post<PeriodVerses>("/v1/classical/periods", { birth, on, astrologer }),
+  write: (birth: Birth, on: string, signal?: AbortSignal) =>
+    post<ClassicalWriting & { empty: boolean; periods: RunningPeriods | null }>("/v1/classical/periods/reading", { birth, on }, signal),
+};
+
 // Transit verse cards (Phaladeepika ch. 26) for the transit moment, and the LLM write-up.
 export type TransitVerseMatch = {
   card: string; refs: Record<string, string>; planet: string; house: number; sign: number; good: boolean;
