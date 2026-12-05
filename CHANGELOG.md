@@ -1,26 +1,40 @@
 # Changelog
 
-## Unreleased
+## 1.2.0: classical verse readings, four workspaces, rectification by varga
 
-- **Birth-time stability badges (M6).** The birth form takes the time's accuracy as a
-  Rodden rating (AA ±2 min, A ±5, B ±15, C ±30; not rated counts as C, saved with the
-  chart). Each conclusion is checked on 16 charts across that window, and where they do
-  not all agree it carries a badge with how many do ("4/16"): the Lagna of each chart
-  and of the varga canvas, signs in the graha and position tables, yogas (plus the yogas
-  that form only elsewhere in the window), and each reading factor and sentence. A line
-  under the birth details counts what changes. On 20,000 test charts per rating a badge
-  of n/16 was right about n/16 of the time (docs/runs/ensemble-1). `POST /v1/stability`.
-- **Varga Lagnas and the life events.** In rectify mode, for every varga the Lagna signs
-  it takes across the birth-time window are scored by the life events judged from that
-  varga (marriage D9, children D7, career D10, property D4, siblings D3, vehicles D16,
-  spiritual D20, education D24, parents D12, all events in D1), with a check against
-  random event dates for each varga. `POST /v1/btr/vargas`.
-- **One time panel for rectification.** The varga rows sit in the time slider panel,
-  under the life-event fit curve and on the same time scale, so the slider, the fit's best
-  time and each varga's Lagna changes share one axis and one cursor. Drag the slider or
-  click or drag on any row to move the charts' time; the rows follow the slider's range
-  (±20 min, ±30 min, ±2 h). "Jump to best fit" is offered only when random event dates
-  seldom fit as well; with no signal it shows the time but does not jump.
+- **Classical verse readings.** The chart is read against verse cards from Brihat
+  Parashara Hora Shastra (chapters 12-25, 35-44, 47, 52-63, 79) and Phaladeepika
+  (chapters 5-10, 14, 18-21, 26): about 1,860 cards, each a condition from the verse and
+  our own short wording of its results, with the verse cited. Results that hold are
+  grouped by topic (career, marriage, wealth ...) with what favours the native, what goes
+  against and what is mixed; a line shared by several topics links to them ("also in"),
+  and ⇄ marks a verse that reads the other way elsewhere. Illness, longevity and death
+  are check only (never in a reading); the sex of a child is never shown. Every card is
+  a draft awaiting the Jyotish reviewer.
+- **Readings of the running periods and transits.** The Timing workspace shows the
+  verses for the running Vimshottari periods (Mahadasha, Antardasha and, by choice, the
+  Pratyantar, Sookshma and Prana periods) and for each planet's transit from the natal
+  Moon (Phaladeepika 26, with vedha, bindus and the part of the sign where it acts).
+- **Prose from a language model, checked.** "Write this topic as prose" asks a language
+  model to write from the matched results only; the engine checks every sentence (a
+  citation of a verse that holds, its weight, nothing forbidden, no yoga named). The
+  model is any OpenAI-compatible server: a local one by default, or a hosted one with
+  `JYOTISHNET_LLM_URL`, `JYOTISHNET_LLM_MODEL` and `JYOTISHNET_LLM_KEY`; the page says
+  which model writes and what is sent to it (never the name or birth details).
+- **Four workspaces.** Chart (positions, vargas, yogas, Ashtakavarga, strengths),
+  Reading, Timing (one reading date for dashas, period verses and transits, with a
+  ribbon) and Rectify birth time, under one strip with the native's name, key facts and
+  the reading date.
+- **Rectification by varga.** For every varga the Lagna signs across the birth-time
+  window are scored by the life events judged from that varga, with a check against
+  random event dates; the varga rows sit under the life-event fit curve on one time
+  axis with one cursor. "Jump to best fit" only when random dates seldom fit as well.
+  `POST /v1/btr/vargas`.
+- **Birth-time stability** (`POST /v1/stability`): each conclusion checked on 16 charts
+  across the time's accuracy window (Rodden rating, saved with the chart). In the API
+  only; the badges were taken out of the workbench.
+- The verse texts themselves appear only when the private corpus is on the computer;
+  they are not in the installer.
 
 ## 1.1.0: desktop program, Hindi and Marathi, classical rectification rules
 
