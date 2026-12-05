@@ -1,0 +1,621 @@
+# Phaladeepika (Mantreswara), chapter 19: the effects of each planet's Mahadasha.
+# Edition: G. S. Kapoor's English translation; `say` is our own short wording.
+# Verses 5-17 give the dasas in the weekday order, 18-26 again in the Vimshottari order;
+# Kapoor's note would keep only the second set for Vimshottari: both are carded and
+# shown (DECISIONS #27e). Verse 8 grades the Moon's dasa by the lunar day (a fixed weight).
+# Verses 1-4 (the dasa reckoning) are the engine's Vimshottari; Kapoor's notes are not used.
+# Handling: illness, injury, death and loss of relatives: check_only; conduct, women:
+# sensitive; the sex of a child: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+source:
+  text: Phaladeepika
+  short: Phaladeepika
+  section: Effects of the Mahadashas (ch. 19)
+  editions:
+    kapoor: 0
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: pd.19.5
+  verses: '19.5'
+  title: Sun Mahadasha, the Sun badly placed
+  when:
+    all:
+    - period_is:
+        md: Su
+    - any:
+      - in_house:
+          planet: Su
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: Su
+          in:
+          - debilitated
+          - enemy
+  results:
+  - say: quarrels, sudden anger of authority, wandering, deep anguish, risk to hidden wealth
+    topics:
+    - disputes
+    - career
+    - travel
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: distress to the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: against
+  - say: illness among relatives; grain lost to fire
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.19.6
+  verses: '19.6'
+  title: Sun Mahadasha, the Sun well placed
+  when:
+    all:
+    - period_is:
+        md: Su
+    - not:
+        any:
+        - in_house:
+            planet: Su
+            houses:
+            - 6
+            - 8
+            - 12
+        - dignity:
+            planet: Su
+            in:
+            - debilitated
+            - enemy
+    - any:
+      - in_house:
+          planet: Su
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+          - 11
+      - dignity:
+          planet: Su
+          in:
+          - exalted
+          - own
+          - moolatrikona
+          - friend
+  results:
+  - say: wealth through hard dealings, journeys, renown, success in ventures, devotion to duty and happiness
+    topics:
+    - accumulated_wealth
+    - travel
+    - fame
+    - career
+    - wellbeing
+    reads: favours
+  - say: quarrels and a severe temper
+    topics:
+    - disputes
+    - personality
+    reads: against
+- id: pd.19.7
+  verses: 19.7-8
+  title: Moon Mahadasha, the Moon 120-240 deg from the Sun (gives its results in full)
+  when:
+    all:
+    - period_is:
+        md: Mo
+    - moon_elongation:
+        min: 120
+        max: 240
+  results:
+  - say: peace of mind, success in all ventures, wealth, good food, a spouse and children, clothes, ornaments, cattle, farmland
+      and devotion
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    - marriage
+    - children
+    - property
+    - spiritual
+    reads: favours
+  notes: 'Verse 8: full strength from the 11th lunar day of the bright half to the 5th of the dark half, medium in the ten
+    days before, little in the ten after.'
+  strength: full
+- id: pd.19.7a
+  verses: 19.7-8
+  title: Moon Mahadasha, the Moon 0-120 deg from the Sun (gives its results in part)
+  when:
+    all:
+    - period_is:
+        md: Mo
+    - moon_elongation:
+        min: 0
+        max: 120
+  results:
+  - say: peace of mind, success in all ventures, wealth, good food, a spouse and children, clothes, ornaments, cattle, farmland
+      and devotion
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    - marriage
+    - children
+    - property
+    - spiritual
+    reads: favours
+  notes: 'Verse 8: full strength from the 11th lunar day of the bright half to the 5th of the dark half, medium in the ten
+    days before, little in the ten after.'
+  strength: middling
+- id: pd.19.7b
+  verses: 19.7-8
+  title: Moon Mahadasha, the Moon 240-360 deg from the Sun (gives its results only a little)
+  when:
+    all:
+    - period_is:
+        md: Mo
+    - moon_elongation:
+        min: 240
+        max: 360
+  results:
+  - say: peace of mind, success in all ventures, wealth, good food, a spouse and children, clothes, ornaments, cattle, farmland
+      and devotion
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    - marriage
+    - children
+    - property
+    - spiritual
+    reads: favours
+  notes: 'Verse 8: full strength from the 11th lunar day of the bright half to the 5th of the dark half, medium in the ten
+    days before, little in the ten after.'
+  strength: little
+- id: pd.19.9
+  verses: '19.9'
+  title: Mars Mahadasha
+  when:
+    period_is:
+      md: Ma
+  results:
+  - say: gain through fire and fighting
+    topics:
+    - accumulated_wealth
+    reads: mixed
+  - say: quarrels with the spouse, children, relatives and elders
+    topics:
+    - marriage
+    - children
+    - wellbeing
+    - disputes
+    reads: against
+  - say: money gained by falsehood, cheating and cruelty; affairs with low women
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: bile and blood troubles, fever
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.19.10
+  verses: '19.10'
+  title: Mercury Mahadasha
+  when:
+    period_is:
+      md: Me
+  results:
+  - say: friends and happiness, admiration from the learned, fame, favour of teachers, eloquence, helping others, a happy
+      family
+    topics:
+    - wellbeing
+    - education
+    - fame
+    - personality
+    - marriage
+    - children
+    reads: favours
+- id: pd.19.11
+  verses: '19.11'
+  title: Jupiter Mahadasha
+  when:
+    period_is:
+      md: Ju
+  results:
+  - say: religious work, children, honours from authority, praise from the eminent, vehicles, ambitions fulfilled, harmony
+      at home, friends
+    topics:
+    - spiritual
+    - children
+    - career
+    - fame
+    - vehicles
+    - wellbeing
+    - marriage
+    reads: favours
+- id: pd.19.12
+  verses: '19.12'
+  title: Venus Mahadasha
+  when:
+    period_is:
+      md: Ve
+  results:
+  - say: pleasures, good vehicles, cattle, gems, ornaments, a treasure, intellectual pursuits, a sea journey, honours, celebrations
+      at home
+    topics:
+    - wellbeing
+    - vehicles
+    - accumulated_wealth
+    - education
+    - travel
+    - career
+    reads: favours
+  - say: enjoyment with young women
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: pd.19.13
+  verses: '19.13'
+  title: Saturn Mahadasha
+  when:
+    period_is:
+      md: Sa
+  results:
+  - say: losses in farming, evil talk, servants leaving, loss of wealth
+    topics:
+    - earned_income
+    - fame
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: relations with wicked women
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: rheumatism and gout for the spouse and children
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.19.14
+  verses: '19.14'
+  title: Rahu Mahadasha
+  when:
+    period_is:
+      md: Ra
+  results:
+  - say: trouble from authority and thieves, distress to children, mental strain, humiliation, loss of reputation, failures
+      and losses, a fall in status
+    topics:
+    - career
+    - disputes
+    - children
+    - wellbeing
+    - fame
+    - accumulated_wealth
+    reads: against
+  - say: danger from poison, fire and weapons; loss of relatives
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Not when Rahu is with a benefic or in a kendra or trine (verse 15).
+  unless:
+    any:
+    - joined:
+        planet: Ra
+        by: benefics
+    - in_house:
+        planet: Ra
+        houses:
+        - 1
+        - 4
+        - 5
+        - 7
+        - 9
+        - 10
+- id: pd.19.15
+  verses: '19.15'
+  title: Rahu Mahadasha, Rahu with a benefic or in a kendra or trine
+  when:
+    all:
+    - period_is:
+        md: Ra
+    - any:
+      - joined:
+          planet: Ra
+          by: benefics
+      - in_house:
+          planet: Ra
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+  results:
+  - say: splendour like a ruler's, success in all ventures, a happy home, lasting wealth, wide fame
+    topics:
+    - fame
+    - career
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+- id: pd.19.16
+  verses: '19.16'
+  title: Rahu Mahadasha, Rahu in Virgo, Pisces or Scorpio
+  when:
+    all:
+    - period_is:
+        md: Ra
+    - in_sign:
+        point: Ra
+        signs:
+        - 5
+        - 7
+        - 11
+  results:
+  - say: honours, happiness, land, vehicles and servants, which may be lost when the period ends
+    topics:
+    - fame
+    - wellbeing
+    - property
+    - vehicles
+    reads: mixed
+- id: pd.19.17
+  verses: '19.17'
+  title: Ketu Mahadasha
+  when:
+    period_is:
+      md: Ke
+  results:
+  - say: trouble from rivals, thieves and authority, a stain on the family, leaving home after an accusation
+    topics:
+    - disputes
+    - career
+    - fame
+    - foreign
+    reads: against
+  - say: danger from weapons and fire; heat diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The verse names no planet; it follows the Sun-to-Saturn verses and is read as Ketu's.
+- id: pd.19.18
+  verses: '19.18'
+  title: Sun Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Su
+  results:
+  - say: wealth through hard dealings, authority or fighting
+    topics:
+    - accumulated_wealth
+    - career
+    reads: mixed
+  - say: trouble to the spouse and children, loss of servants and wealth, separation from elders and parents
+    topics:
+    - marriage
+    - children
+    - accumulated_wealth
+    - wellbeing
+    - father
+    - mother
+    reads: against
+  - say: eye, stomach and teeth troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.19
+  verses: '19.19'
+  title: Moon Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Mo
+  results:
+  - say: wealth through prayer and the favour of the learned and those in power; a spouse, land, clothes, ornaments, enjoyments
+    topics:
+    - accumulated_wealth
+    - marriage
+    - property
+    - wellbeing
+    reads: favours
+  - say: enmity with wicked people, loss of wealth
+    topics:
+    - disputes
+    - accumulated_wealth
+    reads: against
+  - say: rheumatism
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.20
+  verses: '19.20'
+  title: Mars Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Ma
+  results:
+  - say: earning through land, litigation and authority; farmland and cattle
+    topics:
+    - earned_income
+    - property
+    reads: favours
+  - say: enmity with a child and siblings, loss of wealth, loss through fire
+    topics:
+    - children
+    - siblings
+    - accumulated_wealth
+    reads: against
+  - say: relations with women of bad repute
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: blood and heat diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.21
+  verses: '19.21'
+  title: Rahu Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Ra
+  results:
+  - say: enmity with friends, workers and authority, trouble from rivals
+    topics:
+    - wellbeing
+    - disputes
+    - career
+    reads: against
+  - say: a wicked disposition
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: a dangerous disease, poison, eye and heart troubles; harm to the spouse and children
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.22
+  verses: '19.22'
+  title: Jupiter Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Ju
+  results:
+  - say: new clothes, servants and grandeur, respect and dignity, children, wealth, friends, admired speech
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    - fame
+    - children
+    - personality
+    reads: favours
+  - say: separation from elders
+    topics:
+    - wellbeing
+    reads: against
+  - say: ear and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.23
+  verses: '19.23'
+  title: Saturn Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Sa
+  results:
+  - say: wealth from war or unrest, servants and cattle
+    topics:
+    - accumulated_wealth
+    - property
+    reads: favours
+  - say: trouble to the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: against
+  - say: wind and phlegm troubles, piles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.24
+  verses: '19.24'
+  title: Mercury Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Me
+  results:
+  - say: learning from teachers or becoming a teacher, land and cattle, money from the learned, eminent company, worship,
+      great wealth
+    topics:
+    - education
+    - property
+    - accumulated_wealth
+    - fame
+    - spiritual
+    reads: favours
+  - say: wind, heat and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.25
+  verses: '19.25'
+  title: Ketu Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Ke
+  results:
+  - say: trouble from the rich, loss of wealth, wronging others, leaving the homeland
+    topics:
+    - disputes
+    - accumulated_wealth
+    - personality
+    - foreign
+    reads: against
+  - say: sorrow and confusion caused by women
+    topics:
+    - wellbeing
+    reads: against
+    handling: sensitive
+  - say: teeth, leg and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'
+- id: pd.19.26
+  verses: '19.26'
+  title: Venus Mahadasha (the Vimshottari verses)
+  when:
+    period_is:
+      md: Ve
+  results:
+  - say: a spouse, jewels, clothes, a treasure, wealth, ornaments, vehicles, gains in trade and farming
+    topics:
+    - marriage
+    - accumulated_wealth
+    - vehicles
+    - earned_income
+    reads: favours
+  - say: separation from elders, loss of peace of mind, distress to relatives
+    topics:
+    - wellbeing
+    reads: against
+  notes: 'Verses 18-26 give each planet''s Vimshottari dasa again; both sets are shown (DECISIONS #27e).'

@@ -49,9 +49,9 @@ export function PeriodVersesView({ birth, on, at, data, loading, depth, onDepth 
 
   return (
     <section className="reading-view classical-view period-verses" aria-labelledby="period-verses-h">
-      <h3 id="period-verses-h">{t("Period verses (BPHS)")}</h3>
+      <h3 id="period-verses-h">{t("Period verses (BPHS, Phaladeepika)")}</h3>
       <p className="view-lead">
-        {t("What Parashara gives for the running Vimshottari Mahadasha (chapter 47) and Antardasha (chapters 52-60), from each lord's placement at birth. The results are our short wording of the verses. Drafts awaiting expert review.")}
+        {t("What Parashara (BPHS 47, 52-63) and Mantreswara (Phaladeepika 19-21) give for the running Vimshottari periods, from each lord's placement and lordship at birth. The results are our short wording of the verses. Drafts awaiting expert review.")}
       </p>
       <label className="period-depth">
         {t("Periods down to")}{" "}
@@ -109,7 +109,7 @@ export function PeriodVersesView({ birth, on, at, data, loading, depth, onDepth 
             {data.matches.map((m) => <ClassicalCard key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
           </div>
           <p className="source muted small">
-            {t("Brihat Parashara Hora Shastra, chapters 47 and 52-63")} · {data.status === "draft" ? t("draft") : data.status}
+            {t("Brihat Parashara Hora Shastra 47, 52-63; Phaladeepika 19-21")} · {data.status === "draft" ? t("draft") : data.status}
             {!data.corpus && <> · {t("The verse texts appear when the private corpus is on this computer.")}</>}
           </p>
         </>

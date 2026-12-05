@@ -1,0 +1,1613 @@
+# Phaladeepika (Mantreswara), chapter 21: the effects of each Antardasha in each
+# Mahadasha (81 pairs, verses 3-83). Edition: Kapoor; our own wording.
+# Verse 84 (judge by the person's station; the same effects hold in the Pratyantar and
+# finer periods) is not applied: the cards hold for the Mahadasha and Antardasha.
+# Kapoor's notes ("good when well placed") are his, not Mantreswara's: not applied.
+# Handling: illness, injury, death and loss of relatives: check_only; conduct, women:
+# sensitive; the sex of a child: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+source:
+  text: Phaladeepika
+  short: Phaladeepika
+  section: Effects of the Antardashas (ch. 21)
+  editions:
+    kapoor: 0
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: pd.21.3
+  verses: '21.3'
+  title: Antardasha of the Sun in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Su
+  results:
+  - say: renown through the favour of authority, wealth
+    topics:
+    - fame
+    - career
+    - accumulated_wealth
+    reads: favours
+  - say: wandering in hills and forests
+    topics:
+    - travel
+    reads: mixed
+  - say: fever and heat troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: loss of the father
+    topics:
+    - father
+    reads: against
+    handling: check_only
+- id: pd.21.4
+  verses: '21.4'
+  title: Antardasha of the Moon in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Mo
+  results:
+  - say: rivals overcome, relief from distress, wealth, farmland, building a house, meeting friends
+    topics:
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    - property
+    reads: favours
+  - say: consumption and watery diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+    if:
+      any:
+      - in_house:
+          planet: Mo
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: Mo
+          in:
+          - debilitated
+  notes: The illness applies when the Moon is badly placed (in the 6th, 8th or 12th or debilitated), as the verse says.
+- id: pd.21.5
+  verses: '21.5'
+  title: Antardasha of Mars in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Ma
+  results:
+  - say: loss of position, trouble from rivals, friction with relatives, trouble with authority, loss of wealth
+    topics:
+    - career
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: sickness and ulcers
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.6
+  verses: '21.6'
+  title: Antardasha of Rahu in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Ra
+  results:
+  - say: rising rivals, enmity, loss of wealth, theft, misfortune
+    topics:
+    - disputes
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: a pull towards material comforts
+    topics:
+    - wellbeing
+    reads: mixed
+  - say: poison, headache, eye troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.7
+  verses: '21.7'
+  title: Antardasha of Jupiter in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Ju
+  results:
+  - say: rivals overcome, wealth of many kinds, worship, hosting relatives
+    topics:
+    - disputes
+    - accumulated_wealth
+    - spiritual
+    - wellbeing
+    reads: favours
+  - say: ear trouble, consumption
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.8
+  verses: '21.8'
+  title: Antardasha of Saturn in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Sa
+  results:
+  - say: loss of wealth, separation from a child, heavy spending, loss of clothes and household goods
+    topics:
+    - accumulated_wealth
+    - children
+    - property
+    reads: against
+  - say: illness of the spouse; death of an elder; phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.9
+  verses: '21.9'
+  title: Antardasha of Mercury in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Me
+  results:
+  - say: skin eruptions, boils, jaundice, pains in the waist and stomach, disorders of the three humours
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.10
+  verses: '21.10'
+  title: Antardasha of Ketu in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Ke
+  results:
+  - say: loss of friends, misunderstandings in the family, trouble from rivals, loss of wealth
+    topics:
+    - wellbeing
+    - disputes
+    - accumulated_wealth
+    reads: against
+  - say: illness of an elder, leg pains, headache
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.11
+  verses: '21.11'
+  title: Antardasha of Venus in the Mahadasha of the Sun
+  when:
+    period_is:
+      md: Su
+      ad: Ve
+  results:
+  - say: farming ventures
+    topics:
+    - earned_income
+    reads: mixed
+  - say: loss of house and wealth, shortage of grain
+    topics:
+    - property
+    - accumulated_wealth
+    reads: against
+  - say: headache, stomach troubles, piles; illness of the spouse and children
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.12
+  verses: '21.12'
+  title: Antardasha of the Moon in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Mo
+  results:
+  - say: bright clothes, meeting respected people, happiness of the mother, comforts
+    topics:
+    - accumulated_wealth
+    - fame
+    - mother
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: pd.21.13
+  verses: '21.13'
+  title: Antardasha of Mars in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Ma
+  results:
+  - say: trouble from rivals and thieves, unhappiness, loss of wealth
+    topics:
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: bile, fire and blood troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.14
+  verses: '21.14'
+  title: Antardasha of Rahu in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Ra
+  results:
+  - say: a severe reproach, more rivals
+    topics:
+    - fame
+    - disputes
+    reads: against
+  - say: illness of relatives; storms and lightning; illness from food
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.15
+  verses: '21.15'
+  title: Antardasha of Jupiter in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Ju
+  results:
+  - say: delight in giving, honours from authority, meeting friends, clothes and ornaments, happiness of all kinds
+    topics:
+    - spiritual
+    - career
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+- id: pd.21.16
+  verses: '21.16'
+  title: Antardasha of Saturn in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Sa
+  results:
+  - say: illness of a friend, child and spouse; danger of a great calamity or death; many diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.17
+  verses: '21.17'
+  title: Antardasha of Mercury in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Me
+  results:
+  - say: vehicles, wealth, ornaments and property at all times, happiness, self-knowledge
+    topics:
+    - vehicles
+    - accumulated_wealth
+    - property
+    - wellbeing
+    - spiritual
+    reads: favours
+- id: pd.21.18
+  verses: '21.18'
+  title: Antardasha of Ketu in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Ke
+  results:
+  - say: loss of balance of mind, loss of wealth, relatives and servants
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: danger from water
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.19
+  verses: '21.19'
+  title: Antardasha of Venus in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Ve
+  results:
+  - say: trade in gold, vehicles, jewels and produce
+    topics:
+    - earned_income
+    reads: favours
+  - say: children, friends, cattle and grain
+    topics:
+    - children
+    - wellbeing
+    - property
+    - accumulated_wealth
+    reads: favours
+- id: pd.21.20
+  verses: '21.20'
+  title: Antardasha of the Sun in the Mahadasha of the Moon
+  when:
+    period_is:
+      md: Mo
+      ad: Su
+  results:
+  - say: honours from authority, bold deeds, victory over rivals
+    topics:
+    - career
+    - personality
+    - disputes
+    reads: favours
+  - say: relief from illness; bile and wind troubles
+    topics:
+    - health
+    reads: mixed
+    handling: check_only
+- id: pd.21.21
+  verses: '21.21'
+  title: Antardasha of Mars in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Ma
+  results:
+  - say: separation from siblings, friction with relatives and authority, trouble from thieves and fire
+    topics:
+    - siblings
+    - wellbeing
+    - career
+    - disputes
+    reads: against
+  - say: money from farming and litigation
+    topics:
+    - earned_income
+    - disputes
+    reads: favours
+  - say: bile and heat diseases, wounds
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.22
+  verses: '21.22'
+  title: Antardasha of Rahu in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Ra
+  results:
+  - say: trouble from rivals, authority, thieves and fire
+    topics:
+    - disputes
+    - career
+    reads: against
+  - say: loss of an elder; illness of the waist, eyes and head; poison; danger of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.23
+  verses: '21.23'
+  title: Antardasha of Jupiter in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Ju
+  results:
+  - say: worship, pilgrimage, good deeds, hospitality, children, new friends
+    topics:
+    - spiritual
+    - wellbeing
+    - children
+    reads: favours
+  - say: ear and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.24
+  verses: '21.24'
+  title: Antardasha of Saturn in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Sa
+  results:
+  - say: trouble after trouble to children and elders, many calamities, loss through rivals, mental distress
+    topics:
+    - children
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: heat and wind illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.25
+  verses: '21.25'
+  title: Antardasha of Mercury in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Me
+  results:
+  - say: harassment by authority, friction with workers, trouble from rivals and thieves, loss of wealth and cattle
+    topics:
+    - career
+    - disputes
+    - accumulated_wealth
+    - property
+    reads: against
+- id: pd.21.26
+  verses: '21.26'
+  title: Antardasha of Ketu in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Ke
+  results:
+  - say: banishment from the country, loss of wealth
+    topics:
+    - foreign
+    - accumulated_wealth
+    reads: against
+  - say: lightning, fire and weapons; death or loss of the spouse
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.27
+  verses: '21.27'
+  title: Antardasha of Venus in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Ve
+  results:
+  - say: defeat, living abroad, theft, loss of servants
+    topics:
+    - disputes
+    - foreign
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: trouble in the left eye
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.28
+  verses: '21.28'
+  title: Antardasha of the Sun in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Su
+  results:
+  - say: honours from authority, glory from victory, servants, wealth and grain, a wider livelihood through bold deeds
+    topics:
+    - career
+    - fame
+    - disputes
+    - accumulated_wealth
+    - earned_income
+    reads: favours
+  - say: many women
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: pd.21.29
+  verses: '21.29'
+  title: Antardasha of the Moon in the Mahadasha of Mars
+  when:
+    period_is:
+      md: Ma
+      ad: Mo
+  results:
+  - say: wealth of many kinds, clothes, gems and property, rivals cut off
+    topics:
+    - accumulated_wealth
+    - property
+    - disputes
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+  - say: trouble to an elder; spleen and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.30
+  verses: '21.30'
+  title: Antardasha of Rahu in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Ra
+  results:
+  - say: harsh speech, anguish through wicked people, separation from dear ones
+    topics:
+    - personality
+    - wellbeing
+    reads: against
+  - say: relations with another's spouse
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: illness from water and poison, snake bite
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.31
+  verses: '21.31'
+  title: Antardasha of Jupiter in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Ju
+  results:
+  - say: happiness, worship, learned discussion of the scriptures
+    topics:
+    - wellbeing
+    - spiritual
+    - education
+    reads: favours
+  - say: the company of an attractive woman
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+  - say: freedom from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: pd.21.32
+  verses: '21.32'
+  title: Antardasha of Saturn in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Sa
+  results:
+  - say: disputes with the spouse, children and siblings, loss of position, loss of servants
+    topics:
+    - marriage
+    - children
+    - siblings
+    - career
+    reads: against
+  - say: bodily injury; wind and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.33
+  verses: '21.33'
+  title: Antardasha of Mercury in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Me
+  results:
+  - say: wealth and children, friends, skill in adornment
+    topics:
+    - accumulated_wealth
+    - children
+    - wellbeing
+    - personality
+    reads: favours
+  - say: an acute feeling of inferiority
+    topics:
+    - personality
+    reads: against
+- id: pd.21.34
+  verses: '21.34'
+  title: Antardasha of Ketu in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Ke
+  results:
+  - say: enmity with friends
+    topics:
+    - wellbeing
+    reads: against
+  - say: fever, fire, weapons, headache, trembling, wounds and poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.35
+  verses: '21.35'
+  title: Antardasha of Venus in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Ve
+  results:
+  - say: marriage, vehicles and land
+    topics:
+    - marriage
+    - vehicles
+    - property
+    reads: favours
+  - say: friction with relatives
+    topics:
+    - wellbeing
+    reads: against
+  - say: wind and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.36
+  verses: '21.36'
+  title: Antardasha of the Sun in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Su
+  results:
+  - say: trouble from rivals, many calamities, damage from authority, distress to the spouse and children
+    topics:
+    - disputes
+    - wellbeing
+    - career
+    - marriage
+    - children
+    reads: against
+  - say: poison, fire, weapons, eye pain
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.37
+  verses: '21.37'
+  title: Antardasha of the Moon in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Mo
+  results:
+  - say: quarrels, anguish, trouble to friends, loss of crops, wealth and cattle
+    topics:
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    - property
+    reads: against
+  - say: loss of the spouse or children; danger from water
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.38
+  verses: '21.38'
+  title: Antardasha of Mars in the Mahadasha of Rahu
+  when:
+    period_is:
+      md: Ra
+      ad: Ma
+  results:
+  - say: trouble from authority, fire, thieves and weapons, loss of position
+    topics:
+    - career
+    - disputes
+    reads: against
+  - say: death through a grave illness; heat and eye troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.39
+  verses: '21.39'
+  title: Antardasha of Jupiter in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Ju
+  results:
+  - say: a rise of fortune, respect from all sides, good qualities, honours, the company of the teacher and the pious, all
+      ambitions met
+    topics:
+    - wellbeing
+    - fame
+    - personality
+    - career
+    - spiritual
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: pd.21.40
+  verses: '21.40'
+  title: Antardasha of Saturn in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Sa
+  results:
+  - say: rising to eminence
+    topics:
+    - career
+    reads: favours
+  - say: distress to the family, cattle and children, extravagance, great fear
+    topics:
+    - wellbeing
+    - children
+    - accumulated_wealth
+    reads: against
+  - say: drinking and prostitutes
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: eye troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.41
+  verses: '21.41'
+  title: Antardasha of Mercury in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Me
+  results:
+  - say: grief through women, gambling and drinking (one school)
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: illness of the three humours (one school)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: worship, children, wealth and happiness (other schools)
+    topics:
+    - spiritual
+    - children
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  notes: Mantreswara gives two views; both are shown.
+- id: pd.21.42
+  verses: '21.42'
+  title: Antardasha of Ketu in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Ke
+  results:
+  - say: friction with servants, distress to the spouse and children, separation from elders
+    topics:
+    - disputes
+    - marriage
+    - children
+    - wellbeing
+    reads: against
+  - say: wounds from weapons, bile troubles, danger to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.43
+  verses: '21.43'
+  title: Antardasha of Venus in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Ve
+  results:
+  - say: wealth, cattle, grain, a spouse, children, food, ornaments and household goods; reverence
+    topics:
+    - accumulated_wealth
+    - property
+    - marriage
+    - children
+    - wellbeing
+    - spiritual
+    reads: favours
+- id: pd.21.44
+  verses: '21.44'
+  title: Antardasha of the Sun in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Su
+  results:
+  - say: rivals overcome, honours, children and grandchildren, wealth, vehicles, a comfortable life in a city
+    topics:
+    - disputes
+    - career
+    - children
+    - accumulated_wealth
+    - vehicles
+    - wellbeing
+    reads: favours
+- id: pd.21.45
+  verses: '21.45'
+  title: Antardasha of the Moon in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Mo
+  results:
+  - say: wealth, worship, name and fame, gains from farming and trade, rivals destroyed
+    topics:
+    - accumulated_wealth
+    - spiritual
+    - fame
+    - earned_income
+    - disputes
+    reads: favours
+  - say: many women
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: pd.21.46
+  verses: '21.46'
+  title: Antardasha of Mars in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Ma
+  results:
+  - say: pleasing relatives, wealth from rivals, good land, charity, power
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - property
+    - spiritual
+    - career
+    reads: favours
+  - say: injury to an elder or to the eye
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.47
+  verses: '21.47'
+  title: Antardasha of Rahu in the Mahadasha of Jupiter
+  when:
+    period_is:
+      md: Ju
+      ad: Ra
+  results:
+  - say: distress with relatives, worry, theft, trouble from authority and rivals, loss of wealth
+    topics:
+    - wellbeing
+    - disputes
+    - career
+    - accumulated_wealth
+    reads: against
+  - say: sickness, illness of an elder, stomach troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.48
+  verses: '21.48'
+  title: Antardasha of Saturn in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Sa
+  results:
+  - say: gains in farming, cattle and servants, wealth from a working person
+    topics:
+    - earned_income
+    - property
+    - accumulated_wealth
+    reads: favours
+  - say: lethargy
+    topics:
+    - personality
+    reads: against
+  - say: wrong deeds; an older woman
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: pd.21.49
+  verses: '21.49'
+  title: Antardasha of Mercury in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Me
+  results:
+  - say: good fortune, honours from authority, victory over rivals, success, friends
+    topics:
+    - wellbeing
+    - career
+    - disputes
+    reads: favours
+  - say: the company of women
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+  - say: illness of the three humours; illness of siblings and children
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.50
+  verses: '21.50'
+  title: Antardasha of Ketu in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Ke
+  results:
+  - say: constant quarrels with the spouse and children, trouble from rivals, misfortunes
+    topics:
+    - marriage
+    - children
+    - disputes
+    - wellbeing
+    reads: against
+  - say: wind and fire troubles, snakes
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor prints 'in the dasa of Jupiter'; the place in the chapter makes it Saturn's.
+- id: pd.21.51
+  verses: '21.51'
+  title: Antardasha of Venus in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Ve
+  results:
+  - say: happiness from the spouse, children and friends, wealth from farming and sea trade, wide renown
+    topics:
+    - marriage
+    - children
+    - wellbeing
+    - accumulated_wealth
+    - earned_income
+    - fame
+    reads: favours
+- id: pd.21.52
+  verses: '21.52'
+  title: Antardasha of the Sun in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Su
+  results:
+  - say: loss of wealth and crops, trouble from rivals
+    topics:
+    - accumulated_wealth
+    - earned_income
+    - disputes
+    reads: against
+  - say: danger of death; illness of an elder; stomach and eye troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.53
+  verses: '21.53'
+  title: Antardasha of the Moon in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Mo
+  results:
+  - say: trouble to friends
+    topics:
+    - wellbeing
+    reads: against
+  - say: death of the native or the spouse; illness from water and wind
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.54
+  verses: '21.54'
+  title: Antardasha of Mars in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Ma
+  results:
+  - say: loss of position, quarrels with relatives, more rivals
+    topics:
+    - career
+    - wellbeing
+    - disputes
+    reads: against
+  - say: fever, fire, weapons, poison, hernia and eye disease
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.55
+  verses: '21.55'
+  title: Antardasha of Rahu in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Ra
+  results:
+  - say: straying from right conduct
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: loss of life, diabetes, spleen, constant fever or a wound
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.56
+  verses: '21.56'
+  title: Antardasha of Jupiter in the Mahadasha of Saturn
+  when:
+    period_is:
+      md: Sa
+      ad: Ju
+  results:
+  - say: worship, a happy home with the children, much more wealth and grain
+    topics:
+    - spiritual
+    - wellbeing
+    - children
+    - accumulated_wealth
+    reads: favours
+- id: pd.21.57
+  verses: '21.57'
+  title: Antardasha of Mercury in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Me
+  results:
+  - say: virtue, learned company, a clear mind, wealth, fame through learning, lasting happiness
+    topics:
+    - personality
+    - education
+    - accumulated_wealth
+    - fame
+    - wellbeing
+    reads: favours
+- id: pd.21.58
+  verses: '21.58'
+  title: Antardasha of Ketu in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Ke
+  results:
+  - say: loss of peace, sorrow and quarrels, company of rivals, loss of crops and vehicles
+    topics:
+    - wellbeing
+    - disputes
+    - earned_income
+    - vehicles
+    reads: against
+  - say: trembling
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.59
+  verses: '21.59'
+  title: Antardasha of Venus in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Ve
+  results:
+  - say: worship, charity, clothes and ornaments, meeting friends
+    topics:
+    - spiritual
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: pd.21.60
+  verses: '21.60'
+  title: Antardasha of the Sun in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Su
+  results:
+  - say: gold, corals, vehicles and a house, good food and drink, honours from authority
+    topics:
+    - accumulated_wealth
+    - vehicles
+    - property
+    - wellbeing
+    - career
+    reads: favours
+- id: pd.21.61
+  verses: '21.61'
+  title: Antardasha of the Moon in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Mo
+  results:
+  - say: headache, neck pain, eye and skin troubles, danger to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.62
+  verses: '21.62'
+  title: Antardasha of Mars in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Ma
+  results:
+  - say: continuous unhappiness, loss of position, trouble from thieves
+    topics:
+    - wellbeing
+    - career
+    - disputes
+    reads: against
+  - say: fire, eye and wind troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.63
+  verses: '21.63'
+  title: Antardasha of Rahu in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Ra
+  results:
+  - say: loss of wealth and position
+    topics:
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: headache, eye pain, stomach troubles, consumption; fire, poison and water
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.64
+  verses: '21.64'
+  title: Antardasha of Jupiter in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Ju
+  results:
+  - say: rivals destroyed, self-knowledge, honours from authority, penance and religious work
+    topics:
+    - disputes
+    - spiritual
+    - career
+    reads: favours
+  - say: freedom from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: pd.21.65
+  verses: '21.65'
+  title: Antardasha of Saturn in the Mahadasha of Mercury
+  when:
+    period_is:
+      md: Me
+      ad: Sa
+  results:
+  - say: heavy loss of wealth and of righteousness, failure in all ventures
+    topics:
+    - accumulated_wealth
+    - personality
+    - career
+    reads: against
+  - say: wind and phlegm troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.66
+  verses: '21.66'
+  title: Antardasha of Ketu in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Ke
+  results:
+  - say: quarrels with rivals, friction with friends, harsh words, loss of wealth, living in another's house
+    topics:
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    - property
+    reads: against
+  - say: fever and heat troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.67
+  verses: '21.67'
+  title: Antardasha of Venus in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Ve
+  results:
+  - say: a quarrel with a learned man, friction with the spouse and relatives, loss of reputation, humiliation
+    topics:
+    - disputes
+    - marriage
+    - wellbeing
+    - fame
+    reads: against
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: pd.21.68
+  verses: '21.68'
+  title: Antardasha of the Sun in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Su
+  results:
+  - say: friction with relatives
+    topics:
+    - wellbeing
+    reads: against
+  - say: gain from foreign trade
+    topics:
+    - earned_income
+    - foreign
+    reads: favours
+  - say: death of an elder; fever; phlegm and wind troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.69
+  verses: '21.69'
+  title: Antardasha of the Moon in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Mo
+  results:
+  - say: sudden gains or losses of wealth, separation from a child, servants
+    topics:
+    - accumulated_wealth
+    - children
+    - wellbeing
+    reads: mixed
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+  - say: a difficult childbirth
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.70
+  verses: '21.70'
+  title: Antardasha of Mars in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Ma
+  results:
+  - say: quarrels in the family, trouble from thieves, fire and rivals
+    topics:
+    - wellbeing
+    - disputes
+    reads: against
+  - say: loss of siblings
+    topics:
+    - siblings
+    reads: against
+    handling: check_only
+- id: pd.21.71
+  verses: '21.71'
+  title: Antardasha of Rahu in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Ra
+  results:
+  - say: quarrels over rivals, trouble with authority, fire and thieves, harsh words, harming others
+    topics:
+    - disputes
+    - career
+    - personality
+    reads: against
+- id: pd.21.72
+  verses: '21.72'
+  title: Antardasha of Jupiter in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Ju
+  results:
+  - say: worship, wealth and land, gifts from many places, honours from authority
+    topics:
+    - spiritual
+    - accumulated_wealth
+    - property
+    - career
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: pd.21.73
+  verses: '21.73'
+  title: Antardasha of Saturn in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Sa
+  results:
+  - say: loss of servants, friction, quarrels with rivals, loss of position and wealth
+    topics:
+    - wellbeing
+    - disputes
+    - career
+    - accumulated_wealth
+    reads: against
+  - say: loss of a limb
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.74
+  verses: '21.74'
+  title: Antardasha of Mercury in the Mahadasha of Ketu
+  when:
+    period_is:
+      md: Ke
+      ad: Me
+  results:
+  - say: praise from the employer, land and wealth
+    topics:
+    - career
+    - property
+    - accumulated_wealth
+    reads: favours
+  - say: harassment by a chief rival, losses in cattle and farming
+    topics:
+    - disputes
+    - earned_income
+    reads: against
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: pd.21.75
+  verses: '21.75'
+  title: Antardasha of Venus in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Ve
+  results:
+  - say: clothes, ornaments, vehicles, perfumes, comforts, wealth, bodily splendour
+    topics:
+    - accumulated_wealth
+    - vehicles
+    - wellbeing
+    reads: favours
+- id: pd.21.76
+  verses: '21.76'
+  title: Antardasha of the Sun in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Su
+  results:
+  - say: trouble with authority and elders
+    topics:
+    - career
+    - wellbeing
+    reads: against
+  - say: eye, stomach and cheek troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.77
+  verses: '21.77'
+  title: Antardasha of the Moon in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Mo
+  results:
+  - say: loss of wealth
+    topics:
+    - accumulated_wealth
+    reads: against
+  - say: injuries; wind and bile troubles; dysentery, consumption, spleen
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.78
+  verses: '21.78'
+  title: Antardasha of Mars in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Ma
+  results:
+  - say: gold, copper and land
+    topics:
+    - accumulated_wealth
+    - property
+    reads: favours
+  - say: loss of profession
+    topics:
+    - career
+    reads: against
+  - say: blood and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.79
+  verses: '21.79'
+  title: Antardasha of Rahu in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Ra
+  results:
+  - say: wealth, good speech, respect in the family, rivals overcome
+    topics:
+    - accumulated_wealth
+    - personality
+    - wellbeing
+    - disputes
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+  - say: poison, fire and thieves
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.80
+  verses: '21.80'
+  title: Antardasha of Jupiter in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Ju
+  results:
+  - say: religious duties, worship, family life, the enjoyments of authority
+    topics:
+    - spiritual
+    - wellbeing
+    - marriage
+    - children
+    - career
+    reads: favours
+- id: pd.21.81
+  verses: '21.81'
+  title: Antardasha of Saturn in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Sa
+  results:
+  - say: honour from citizens and authority, a good spouse, wealth of many kinds, comforts
+    topics:
+    - fame
+    - career
+    - marriage
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: pd.21.82
+  verses: '21.82'
+  title: Antardasha of Mercury in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Me
+  results:
+  - say: comfort from children, property and wealth, fame, power, rivals overcome
+    topics:
+    - children
+    - property
+    - accumulated_wealth
+    - fame
+    - career
+    - disputes
+    reads: favours
+  - say: illness of the three humours
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.21.83
+  verses: '21.83'
+  title: Antardasha of Ketu in the Mahadasha of Venus
+  when:
+    period_is:
+      md: Ve
+      ad: Ke
+  results:
+  - say: unhappiness, losses
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+  - say: prostitutes
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: separation from or loss of children; disease in a limb; fire
+    topics:
+    - health
+    reads: against
+    handling: check_only

@@ -1,0 +1,1957 @@
+# Phaladeepika (Mantreswara), chapter 20: the dasa of each house's lord, strong or weak,
+# and the rules for judging dasas and antardasas. Edition: Kapoor; our own wording.
+# Verse 14 sets the conditions for 2-13 (lord not in the 6th, 8th or 12th, and own,
+# exalted or retrograde) and 15-20 (in the 6th, 8th or 12th, debilitated, in an enemy's
+# sign or combust). Verse 41 (Parashara's lordship rules) and 45-54 (yogakarakas) are
+# carded as far as lordship and placement decide them.
+# Not applied (open, DECISIONS #28): 21 (other chapters' results in each planet's dasa),
+# 24(4) (a planet in the last degree), 25's 'upward-facing' signs, 30 (graded strength),
+# 31-32 and 58 (timing of death), 33 (which part of life), 34-38 and 59-62 (transits during
+# the dasa), 44 (the relations that let a dasa show), 56 (rising and falling dasas), 63.
+# Handling: illness, death: check_only; conduct, women: sensitive; a child's sex: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+source:
+  text: Phaladeepika
+  short: Phaladeepika
+  section: Dasas by the houses their lords rule (ch. 20)
+  editions:
+    kapoor: 0
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: pd.20.2
+  verses: '20.2'
+  title: Mahadasha of the lord of the Lagna, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:1
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: eminence, happiness, a sturdy body, steadily growing prosperity
+    topics:
+    - fame
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.15a
+  verses: '20.15'
+  title: Mahadasha of the lord of the Lagna, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:1
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: living unnoticed, fear, mental anguish, loss of position
+    topics:
+    - wellbeing
+    - career
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: illness; funeral rites
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.3
+  verses: '20.3'
+  title: Mahadasha of the lord of the 2nd, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:2
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: a growing family, good food, money through speech and teaching, an admiring audience
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - personality
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.15b
+  verses: '20.15'
+  title: Mahadasha of the lord of the 2nd, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:2
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: foolish speech in public, broken promises, harsh words, heavy spending, displeasure of authority
+    topics:
+    - personality
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: eye troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.4
+  verses: '20.4'
+  title: Mahadasha of the lord of the 3rd, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:3
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: help from siblings, good news, courage shown, command and honour, popularity
+    topics:
+    - siblings
+    - wellbeing
+    - personality
+    - career
+    - fame
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.16a
+  verses: '20.16'
+  title: Mahadasha of the lord of the 3rd, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:3
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: criticism of one's work, secret enemies, setbacks and humiliation
+    topics:
+    - career
+    - disputes
+    - fame
+    reads: against
+  - say: loss of siblings
+    topics:
+    - siblings
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.5
+  verses: '20.5'
+  title: Mahadasha of the lord of the 4th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:4
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: good to relatives, success in farming, a happy marriage, a vehicle, land, a house, wealth, higher status
+    topics:
+    - wellbeing
+    - earned_income
+    - marriage
+    - vehicles
+    - property
+    - accumulated_wealth
+    - career
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.16b
+  verses: '20.16'
+  title: Mahadasha of the lord of the 4th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:4
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: distress to the mother, relatives and friends; risk to the house, land and cattle
+    topics:
+    - mother
+    - wellbeing
+    - property
+    reads: against
+  - say: danger from water
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.6
+  verses: '20.6'
+  title: Mahadasha of the lord of the 5th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:5
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: happy ties with relatives, a minister's post, honours, good deeds and praise, fine food
+    topics:
+    - wellbeing
+    - career
+    - fame
+    - spiritual
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.17a
+  verses: '20.17'
+  title: Mahadasha of the lord of the 5th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:5
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: confusion of mind, deception, aimless wandering, anger of authority, weakness
+    topics:
+    - wellbeing
+    - career
+    reads: against
+  - say: loss of a child; stomach troubles
+    topics:
+    - children
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.7
+  verses: '20.7'
+  title: Mahadasha of the lord of the 6th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:6
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: rivals overcome by courage, generosity, power, enjoyment of wealth and prosperity
+    topics:
+    - disputes
+    - personality
+    - accumulated_wealth
+    reads: favours
+  - say: freedom from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.17b
+  verses: '20.17'
+  title: Mahadasha of the lord of the 6th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:6
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: trouble from thieves, poverty, being overpowered, serving others, humiliation, loss of reputation
+    topics:
+    - disputes
+    - accumulated_wealth
+    - career
+    - fame
+    reads: against
+  - say: unworthy deeds
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: illness and injuries
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.8
+  verses: '20.8'
+  title: Mahadasha of the lord of the 7th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: new clothes and ornaments, a happy married life, more vigour, celebrations such as a marriage, pleasure trips
+    topics:
+    - accumulated_wealth
+    - marriage
+    - wellbeing
+    - travel
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.18a
+  verses: '20.18'
+  title: Mahadasha of the lord of the 7th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: separation from the spouse, trouble through the other sex, aimless wandering, distress to a child's spouse
+    topics:
+    - marriage
+    - travel
+    - children
+    reads: against
+  - say: affairs with wicked women
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: venereal disease
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.9
+  verses: '20.9'
+  title: Mahadasha of the lord of the 8th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:8
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: debts cleared, progress in work, disputes ended, cattle and servants
+    topics:
+    - accumulated_wealth
+    - career
+    - disputes
+    - property
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.18b
+  verses: '20.18'
+  title: Mahadasha of the lord of the 8th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:8
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: great sorrow, poor judgement, jealousy, poverty, fruitless roaming, loss of reputation and humiliation
+    topics:
+    - wellbeing
+    - personality
+    - accumulated_wealth
+    - fame
+    reads: against
+  - say: intense desire
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: fainting fits, sickness; the end of life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.10
+  verses: '20.10'
+  title: Mahadasha of the lord of the 9th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:9
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: lasting prosperity, happiness and wealth with the family, good deeds, favour of authority, reverence
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - marriage
+    - children
+    - spiritual
+    - career
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.19a
+  verses: '20.19'
+  title: Mahadasha of the lord of the 9th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:9
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: trouble to the spouse and children, wrong actions, poverty
+    topics:
+    - marriage
+    - children
+    - personality
+    - accumulated_wealth
+    reads: against
+  - say: death of the father or an elder brother
+    topics:
+    - father
+    - siblings
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.11
+  verses: '20.11'
+  title: Mahadasha of the lord of the 10th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:10
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: success in every venture, happiness, name and fame, good deeds
+    topics:
+    - career
+    - wellbeing
+    - fame
+    - spiritual
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.19b
+  verses: '20.19'
+  title: Mahadasha of the lord of the 10th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:10
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: failure in all undertakings, living away from the homeland, loss of honour
+    topics:
+    - career
+    - foreign
+    - fame
+    reads: against
+  - say: wicked actions
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  notes: Verse 14 sets the conditions.
+- id: pd.20.12
+  verses: '20.12'
+  title: Mahadasha of the lord of the 11th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:11
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: steadily growing prosperity, meetings with relatives, many servants, happiness at home
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.20a
+  verses: '20.20'
+  title: Mahadasha of the lord of the 11th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:11
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: trouble to an elder sibling, misery and deception
+    topics:
+    - siblings
+    - wellbeing
+    reads: against
+  - say: a sickly son; ear diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.13
+  verses: '20.13'
+  title: Mahadasha of the lord of the 12th, not in the 6th, 8th or 12th, own, exalted or retrograde
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:12
+          types: []
+    - all:
+      - not:
+          in_house:
+            planet: period:MD
+            houses:
+            - 6
+            - 8
+            - 12
+      - any:
+        - dignity:
+            planet: period:MD
+            in:
+            - exalted
+            - own
+            - moolatrikona
+        - retrograde:
+            planet: period:MD
+  results:
+  - say: generous spending on good causes, merit, honours from authority
+    topics:
+    - accumulated_wealth
+    - spiritual
+    - fame
+    reads: favours
+  notes: The good results need the lord well disposed (verse 14).
+- id: pd.20.20b
+  verses: '20.20'
+  title: Mahadasha of the lord of the 12th, in the 6th, 8th or 12th, debilitated, in an enemy's sign or combust
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:12
+          types: []
+    - any:
+      - in_house:
+          planet: period:MD
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+  results:
+  - say: dishonour, servitude, loss of all wealth
+    topics:
+    - fame
+    - career
+    - accumulated_wealth
+    reads: against
+  - say: many diseases
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verse 14 sets the conditions.
+- id: pd.20.22
+  verses: '20.22'
+  title: Mahadasha lord vargottama
+  when:
+    all:
+    - vargottama:
+        point: period:MD
+    - not:
+        any:
+        - dignity:
+            planet: period:MD
+            in:
+            - debilitated
+        - combust:
+            planet: period:MD
+  results:
+  - say: a very favourable period
+    topics:
+    - wellbeing
+    - career
+    reads: favours
+- id: pd.20.22a
+  verses: '20.22'
+  title: Mahadasha lord vargottama but debilitated or combust
+  when:
+    all:
+    - vargottama:
+        point: period:MD
+    - any:
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+      - combust:
+          planet: period:MD
+  results:
+  - say: mixed results
+    topics:
+    - wellbeing
+    reads: mixed
+- id: pd.20.22b
+  verses: '20.22'
+  title: Mahadasha and Antardasha both of lords of the 6th, 8th or 12th
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:6
+          types: []
+      - related:
+          a: period:MD
+          b: lord:8
+          types: []
+      - related:
+          a: period:MD
+          b: lord:12
+          types: []
+    - any:
+      - related:
+          a: period:AD
+          b: lord:6
+          types: []
+      - related:
+          a: period:AD
+          b: lord:8
+          types: []
+      - related:
+          a: period:AD
+          b: lord:12
+          types: []
+  results:
+  - say: an adverse sub-period
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.22c
+  verses: '20.22'
+  title: Mahadasha and Antardasha lords both in the 6th, 8th or 12th
+  when:
+    all:
+    - in_house:
+        planet: period:MD
+        houses:
+        - 6
+        - 8
+        - 12
+    - in_house:
+        planet: period:AD
+        houses:
+        - 6
+        - 8
+        - 12
+  results:
+  - say: an adverse sub-period
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.23
+  verses: '20.23'
+  title: Malefic Mahadasha, Antardasha of the lord of the 3rd, 5th or 7th nakshatra from the Moon's, of the Moon's sign or
+    the 8th from it
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: malefic
+    - any:
+      - related:
+          a: period:AD
+          b: starlord:3
+          types: []
+      - related:
+          a: period:AD
+          b: starlord:5
+          types: []
+      - related:
+          a: period:AD
+          b: starlord:7
+          types: []
+      - related:
+          a: period:AD
+          b: dispositor:Mo
+          types: []
+      - any:
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 0
+          - period_is:
+              ad: Ma
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 1
+          - period_is:
+              ad: Ju
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 2
+          - period_is:
+              ad: Sa
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 3
+          - period_is:
+              ad: Sa
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 4
+          - period_is:
+              ad: Ju
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 5
+          - period_is:
+              ad: Ma
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 6
+          - period_is:
+              ad: Ve
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 7
+          - period_is:
+              ad: Me
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 8
+          - period_is:
+              ad: Mo
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 9
+          - period_is:
+              ad: Su
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 10
+          - period_is:
+              ad: Me
+        - all:
+          - in_sign:
+              point: Mo
+              signs:
+              - 11
+          - period_is:
+              ad: Ve
+  results:
+  - say: theft at home, trouble from rivals, great misery
+    topics:
+    - accumulated_wealth
+    - disputes
+    - wellbeing
+    reads: against
+- id: pd.20.24
+  verses: '20.24'
+  title: Saturn as the 4th Mahadasha from birth, Jupiter as the 6th, Mars or Rahu as the 5th
+  when:
+    any:
+    - period_is:
+        md: Sa
+        md_no: 4
+    - period_is:
+        md: Ju
+        md_no: 6
+    - period_is:
+        md:
+        - Ma
+        - Ra
+        md_no: 5
+  results:
+  - say: a period of misery and trouble
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.24a
+  verses: '20.24'
+  title: Mahadasha of the lord of the 6th or 12th
+  when:
+    any:
+    - related:
+        a: period:MD
+        b: lord:6
+        types: []
+    - related:
+        a: period:MD
+        b: lord:12
+        types: []
+  results:
+  - say: a period of misery and trouble
+    topics:
+    - wellbeing
+    reads: against
+  notes: Not for a lord of a trine as well (verse 41).
+  unless:
+    any:
+    - related:
+        a: period:MD
+        b: lord:1
+        types: []
+    - related:
+        a: period:MD
+        b: lord:5
+        types: []
+    - related:
+        a: period:MD
+        b: lord:9
+        types: []
+- id: pd.20.24b
+  verses: '20.24'
+  title: Mahadasha of the lord of the 8th
+  when:
+    any:
+    - related:
+        a: period:MD
+        b: lord:8
+        types: []
+  results:
+  - say: a period of misery and trouble
+    topics:
+    - wellbeing
+    reads: against
+  notes: Not when the 8th lord also rules the Lagna, nor for the Sun or Moon (verse 41).
+  unless:
+    any:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:1
+          types: []
+    - period_is:
+        md:
+        - Su
+        - Mo
+- id: pd.20.25
+  verses: '20.25'
+  title: Mars Mahadasha, Mars exalted in the 10th or 11th
+  when:
+    all:
+    - period_is:
+        md: Ma
+    - dignity:
+        planet: Ma
+        in:
+        - exalted
+    - in_house:
+        planet: Ma
+        houses:
+        - 10
+        - 11
+  results:
+  - say: a ruler's standing, rivals destroyed, many vehicles and followers
+    topics:
+    - career
+    - disputes
+    - vehicles
+    reads: favours
+  notes: The verse also allows an 'upward-facing' sign; not applied.
+- id: pd.20.26
+  verses: '20.26'
+  title: Venus Mahadasha, Venus exalted or own in the 10th, 11th or 12th, not combust, free of malefics
+  when:
+    all:
+    - period_is:
+        md: Ve
+    - dignity:
+        planet: Ve
+        in:
+        - exalted
+        - own
+        - moolatrikona
+    - in_house:
+        planet: Ve
+        houses:
+        - 10
+        - 11
+        - 12
+    - not:
+        combust:
+          planet: Ve
+    - not:
+        joined_or_aspected:
+          planet: Ve
+          by: malefics
+  results:
+  - say: great wealth, glory and splendour, gold and gems, wide praise, every comfort
+    topics:
+    - accumulated_wealth
+    - fame
+    - wellbeing
+    reads: favours
+- id: pd.20.27
+  verses: '20.27'
+  title: Mahadasha lord debilitated, in an enemy's sign, or in the 6th or 12th
+  when:
+    any:
+    - dignity:
+        planet: period:MD
+        in:
+        - debilitated
+        - enemy
+    - in_house:
+        planet: period:MD
+        houses:
+        - 6
+        - 12
+  results:
+  - say: adverse results and misery
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.28
+  verses: '20.28'
+  title: Antardasha lord an enemy of the Mahadasha lord or of the Lagna lord, in an enemy's sign, or in the 6th
+  when:
+    any:
+    - natural_relation:
+        a: period:AD
+        b: period:MD
+        is: enemy
+    - natural_relation:
+        a: period:AD
+        b: lord:1
+        is: enemy
+    - dignity:
+        planet: period:AD
+        in:
+        - enemy
+    - in_house:
+        planet: period:AD
+        houses:
+        - 6
+  results:
+  - say: trouble from rivals, loss of position, hostility from former friends
+    topics:
+    - disputes
+    - career
+    - wellbeing
+    reads: against
+- id: pd.20.29
+  verses: '20.29'
+  title: Antardasha lord in the 6th, 8th or 12th from the Mahadasha lord
+  when:
+    in_house:
+      planet: period:AD
+      houses:
+      - 6
+      - 8
+      - 12
+      from: period:MD
+  results:
+  - say: an adverse sub-period
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.29a
+  verses: '20.29'
+  title: Antardasha lord not in the 6th, 8th or 12th from the Mahadasha lord
+  when:
+    not:
+      in_house:
+        planet: period:AD
+        houses:
+        - 6
+        - 8
+        - 12
+        from: period:MD
+  results:
+  - say: a good sub-period
+    topics:
+    - wellbeing
+    reads: favours
+- id: pd.20.39
+  verses: '20.39'
+  title: Mahadasha lord with Rahu
+  when:
+    all:
+    - not:
+        period_is:
+          md: Ra
+    - joined:
+        planet: period:MD
+        by:
+        - Ra
+  results:
+  - say: bad results, above all towards the end of the period
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.40
+  verses: '20.40'
+  title: Mahadasha lord ruling or occupying the 2nd or 7th, and strong
+  when:
+    all:
+    - any:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:2
+            types: []
+        - related:
+            a: period:MD
+            b: lord:7
+            types: []
+      - in_house:
+          planet: period:MD
+          houses:
+          - 2
+          - 7
+    - strong:
+        planet: period:MD
+  results:
+  - say: a period the text counts as dangerous to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.20.41
+  verses: '20.41'
+  title: Mahadasha of the lord of the 5th or 9th
+  when:
+    any:
+    - related:
+        a: period:MD
+        b: lord:5
+        types: []
+    - related:
+        a: period:MD
+        b: lord:9
+        types: []
+  results:
+  - say: a favourable period
+    topics:
+    - wellbeing
+    - career
+    reads: favours
+- id: pd.20.41a
+  verses: '20.41'
+  title: Mahadasha of a natural benefic ruling a kendra and no trine
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: benefic
+    - any:
+      - related:
+          a: period:MD
+          b: lord:4
+          types: []
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+      - related:
+          a: period:MD
+          b: lord:10
+          types: []
+    - not:
+        any:
+        - related:
+            a: period:MD
+            b: lord:1
+            types: []
+        - related:
+            a: period:MD
+            b: lord:5
+            types: []
+        - related:
+            a: period:MD
+            b: lord:9
+            types: []
+  results:
+  - say: an adverse period
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.41b
+  verses: '20.41'
+  title: Mahadasha of a natural malefic ruling a kendra
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: malefic
+    - any:
+      - related:
+          a: period:MD
+          b: lord:4
+          types: []
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+      - related:
+          a: period:MD
+          b: lord:10
+          types: []
+  results:
+  - say: a favourable period
+    topics:
+    - wellbeing
+    reads: favours
+- id: pd.20.41c
+  verses: '20.41'
+  title: Mahadasha of the lord of the 3rd, 6th or 11th
+  when:
+    any:
+    - related:
+        a: period:MD
+        b: lord:3
+        types: []
+    - related:
+        a: period:MD
+        b: lord:6
+        types: []
+    - related:
+        a: period:MD
+        b: lord:11
+        types: []
+  results:
+  - say: evil results
+    topics:
+    - wellbeing
+    reads: against
+- id: pd.20.41d
+  verses: '20.41'
+  title: Mahadasha of the lord of both the Lagna and the 8th
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:1
+          types: []
+    - any:
+      - related:
+          a: period:MD
+          b: lord:8
+          types: []
+  results:
+  - say: good results
+    topics:
+    - wellbeing
+    reads: favours
+- id: pd.20.42
+  verses: '20.42'
+  title: Mahadasha and Antardasha of a trine lord in a kendra and a kendra lord in a trine
+  when:
+    any:
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:5
+            types: []
+        - related:
+            a: period:MD
+            b: lord:9
+            types: []
+      - in_house:
+          planet: period:MD
+          houses:
+          - 1
+          - 4
+          - 7
+          - 10
+      - any:
+        - related:
+            a: period:AD
+            b: lord:4
+            types: []
+        - related:
+            a: period:AD
+            b: lord:7
+            types: []
+        - related:
+            a: period:AD
+            b: lord:10
+            types: []
+      - in_house:
+          planet: period:AD
+          houses:
+          - 1
+          - 5
+          - 9
+    - all:
+      - any:
+        - related:
+            a: period:AD
+            b: lord:5
+            types: []
+        - related:
+            a: period:AD
+            b: lord:9
+            types: []
+      - in_house:
+          planet: period:AD
+          houses:
+          - 1
+          - 4
+          - 7
+          - 10
+      - any:
+        - related:
+            a: period:MD
+            b: lord:4
+            types: []
+        - related:
+            a: period:MD
+            b: lord:7
+            types: []
+        - related:
+            a: period:MD
+            b: lord:10
+            types: []
+      - in_house:
+          planet: period:MD
+          houses:
+          - 1
+          - 5
+          - 9
+  results:
+  - say: a very favourable sub-period, the two lords helping each other
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    reads: favours
+- id: pd.20.49
+  verses: '20.49'
+  title: Mahadasha of a trine lord, Antardasha of a kendra lord
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:5
+          types: []
+      - related:
+          a: period:MD
+          b: lord:9
+          types: []
+    - any:
+      - related:
+          a: period:AD
+          b: lord:4
+          types: []
+      - related:
+          a: period:AD
+          b: lord:7
+          types: []
+      - related:
+          a: period:AD
+          b: lord:10
+          types: []
+  results:
+  - say: good results
+    topics:
+    - wellbeing
+    - career
+    reads: favours
+- id: pd.20.47
+  verses: '20.47'
+  title: Mahadasha of a lord of both a kendra and a trine
+  when:
+    any:
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:4
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:5
+            types: []
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:4
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:9
+            types: []
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:7
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:5
+            types: []
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:7
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:9
+            types: []
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:10
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:5
+            types: []
+    - all:
+      - any:
+        - related:
+            a: period:MD
+            b: lord:10
+            types: []
+      - any:
+        - related:
+            a: period:MD
+            b: lord:9
+            types: []
+  results:
+  - say: rise and prosperity
+    topics:
+    - career
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  notes: 'Verses 47 and 54: such a lord is a yogakaraka.'
+- id: pd.20.48
+  verses: '20.48'
+  title: Antardasha lord related to a lord of both a kendra and a trine
+  when:
+    any:
+    - all:
+      - any:
+        - related:
+            a: lord:4
+            b: lord:5
+            types: []
+      - related:
+          a: period:AD
+          b: lord:4
+      - not:
+          related:
+            a: period:AD
+            b: lord:4
+            types: []
+    - all:
+      - any:
+        - related:
+            a: lord:4
+            b: lord:9
+            types: []
+      - related:
+          a: period:AD
+          b: lord:4
+      - not:
+          related:
+            a: period:AD
+            b: lord:4
+            types: []
+    - all:
+      - any:
+        - related:
+            a: lord:7
+            b: lord:5
+            types: []
+      - related:
+          a: period:AD
+          b: lord:7
+      - not:
+          related:
+            a: period:AD
+            b: lord:7
+            types: []
+    - all:
+      - any:
+        - related:
+            a: lord:7
+            b: lord:9
+            types: []
+      - related:
+          a: period:AD
+          b: lord:7
+      - not:
+          related:
+            a: period:AD
+            b: lord:7
+            types: []
+    - all:
+      - any:
+        - related:
+            a: lord:10
+            b: lord:5
+            types: []
+      - related:
+          a: period:AD
+          b: lord:10
+      - not:
+          related:
+            a: period:AD
+            b: lord:10
+            types: []
+    - all:
+      - any:
+        - related:
+            a: lord:10
+            b: lord:9
+            types: []
+      - related:
+          a: period:AD
+          b: lord:10
+      - not:
+          related:
+            a: period:AD
+            b: lord:10
+            types: []
+  results:
+  - say: affluence and happiness
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: pd.20.50
+  verses: 20.50-51
+  title: Mahadasha of Jupiter or Venus ruling a kendra and placed in the 2nd or 7th
+  when:
+    all:
+    - period_is:
+        md:
+        - Ju
+        - Ve
+    - any:
+      - related:
+          a: period:MD
+          b: lord:4
+          types: []
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+      - related:
+          a: period:MD
+          b: lord:10
+          types: []
+    - in_house:
+        planet: period:MD
+        houses:
+        - 2
+        - 7
+  results:
+  - say: a period the text counts as dangerous to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.20.52
+  verses: '20.52'
+  title: Rahu or Ketu Mahadasha, the node in a kendra or trine and related to a kendra or trine lord
+  when:
+    all:
+    - period_is:
+        md:
+        - Ra
+        - Ke
+    - in_house:
+        planet: period:MD
+        houses:
+        - 1
+        - 4
+        - 5
+        - 7
+        - 9
+        - 10
+    - any:
+      - related:
+          a: period:MD
+          b: lord:1
+      - related:
+          a: period:MD
+          b: lord:4
+      - related:
+          a: period:MD
+          b: lord:5
+      - related:
+          a: period:MD
+          b: lord:7
+      - related:
+          a: period:MD
+          b: lord:9
+      - related:
+          a: period:MD
+          b: lord:10
+  results:
+  - say: a favourable period
+    topics:
+    - wellbeing
+    - career
+    reads: favours
+- id: pd.20.55
+  verses: '20.55'
+  title: Mahadasha lord in the 8th or ruling the 8th
+  when:
+    any:
+    - in_house:
+        planet: period:MD
+        houses:
+        - 8
+    - any:
+      - related:
+          a: period:MD
+          b: lord:8
+          types: []
+  results:
+  - say: great misery
+    topics:
+    - wellbeing
+    reads: against
+  - say: danger to life when the lord is weakest
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.20.57
+  verses: '20.57'
+  title: Mahadasha lord debilitated, in an enemy's sign or combust, but in a kendra or trine
+  when:
+    all:
+    - any:
+      - dignity:
+          planet: period:MD
+          in:
+          - debilitated
+          - enemy
+      - combust:
+          planet: period:MD
+    - in_house:
+        planet: period:MD
+        houses:
+        - 1
+        - 4
+        - 5
+        - 7
+        - 9
+        - 10
+  results:
+  - say: mixed results, good in the latter half of the period
+    topics:
+    - wellbeing
+    reads: mixed

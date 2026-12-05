@@ -373,6 +373,8 @@ def verse_text(refs: dict[str, str]) -> dict | None:
     """The verse as the editions in the private corpus give it (Santhanam's English and
     notes, Jha's Sanskrit), for the astrologer's own study; None when the corpus is not
     on this computer. Never packaged or committed: the corpus stays outside the repo."""
+    if "kapoor" in refs and "santhanam" not in refs:     # Phaladeepika
+        return kapoor_verse(refs["kapoor"])
     vs = _verses(str(corpus_dir() / "bphs" / "bphs.jsonl"))
     s = refs.get("santhanam")
     if not vs or not s:

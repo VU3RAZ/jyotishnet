@@ -529,8 +529,6 @@ export const MR: Record<string, string> = {
   "{planet} in house {n} from the Moon": "{planet} चंद्रापासून {n} भावात",
   "No result for this topic.": "या विषयासाठी कोणतेही फळ नाही.",
   // Period verses (Dashas tab)
-  "Period verses (BPHS)": "दशा श्लोक (बृहत्पराशर होराशास्त्र)",
-  "What Parashara gives for the running Vimshottari Mahadasha (chapter 47) and Antardasha (chapters 52-60), from each lord's placement at birth. The results are our short wording of the verses. Drafts awaiting expert review.": "चालू विंशोत्तरी महादशा (अध्याय 47) आणि अंतर्दशा (अध्याय 52-60) यांचे पराशरांनी दिलेले फळ, जन्मवेळी प्रत्येक दशास्वामीच्या स्थितीवरून. फळे म्हणजे श्लोकांचे आमचे संक्षिप्त शब्दांकन. तज्ज्ञ पुनरावलोकनासाठी मसुदा.",
   "Mahadasha of {md} ({a} to {b}), Antardasha of {ad} ({c} to {d})": "{md} ची महादशा ({a} ते {b}), {ad} ची अंतर्दशा ({c} ते {d})",
   "Write the period reading": "दशा वाचन लिहा",
   "No period result applies for a reading on this date.": "या तारखेच्या वाचनासाठी कोणतेही दशा फळ लागू नाही.",
@@ -570,7 +568,6 @@ export const MR: Record<string, string> = {
   "Written by {who}. The results and verse numbers are sent there; the name and birth details are not.": "{who} ने लिहिले. फळे आणि श्लोक क्रमांक तिथे पाठवले जातात; नाव आणि जन्मतपशील नाही.",
   "Write this topic as prose": "हा विषय गद्यात लिहा",
   "The model could not write the reading: {why}": "मॉडेल फलादेश लिहू शकले नाही: {why}",
-  "Brihat Parashara Hora Shastra, chapters 47 and 52-63": "बृहत् पराशर होरा शास्त्र, अध्याय 47 आणि 52-63",
   "Periods down to": "दशा येथपर्यंत",
   "Prana dasha": "प्राण दशा",
   "Prana of {p} ({a} to {b})": "{p} ची प्राण दशा ({a} ते {b})",
@@ -579,4 +576,7 @@ export const MR: Record<string, string> = {
   "Sookshma and Prana periods last days or hours: they are read at the ribbon's moment, and one minute of birth time moves every dasa date by a few days, so they need a rectified birth time.": "सूक्ष्म आणि प्राण दशा काही दिवस किंवा तास चालतात: त्या रिबनच्या क्षणी वाचल्या जातात, आणि जन्मवेळेतील एका मिनिटाचा फरक प्रत्येक दशेची तारीख काही दिवसांनी हलवतो, म्हणून त्यांना शोधित जन्मवेळ लागते.",
   "Sookshma dasha": "सूक्ष्म दशा",
   "Sookshma of {p} ({a} to {b})": "{p} ची सूक्ष्म दशा ({a} ते {b})",
+  "Period verses (BPHS, Phaladeepika)": "दशा श्लोक (बृहत् पराशर होरा शास्त्र, फलदीपिका)",
+  "What Parashara (BPHS 47, 52-63) and Mantreswara (Phaladeepika 19-21) give for the running Vimshottari periods, from each lord's placement and lordship at birth. The results are our short wording of the verses. Drafts awaiting expert review.": "चालू विंशोत्तरी दशांसाठी पराशर (बृ.प.हो.शा. 47, 52-63) आणि मंत्रेश्वर (फलदीपिका 19-21) काय सांगतात, जन्मवेळी प्रत्येक स्वामीच्या स्थानावरून आणि भावेशत्वावरून. फळे म्हणजे श्लोकांचे आमचे संक्षिप्त शब्दांकन. तज्ज्ञ पुनरावलोकनाच्या प्रतीक्षेतील मसुदे.",
+  "Brihat Parashara Hora Shastra 47, 52-63; Phaladeepika 19-21": "बृहत् पराशर होरा शास्त्र 47, 52-63; फलदीपिका 19-21",
 };
