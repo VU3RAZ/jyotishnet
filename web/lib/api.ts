@@ -333,6 +333,41 @@ export type Classical = {
 };
 /** The model that writes readings (set on the API's computer; the key never comes here). */
 export type LlmInfo = { endpoint: string; host: string; model: string | null; local: boolean };
+/** The model settings (GET /v1/llm/settings); the key itself never comes to the page. */
+export type LlmSettings = {
+  editable: boolean; url: string | null; model: string | null; timeout: number | null;
+  default_url: string; default_timeout: number;
+  key: "none" | "session" | "remembered" | "environment"; can_remember: boolean;
+  locked: ("url" | "model" | "key" | "timeout")[]; active: LlmInfo;
+};
+export type LlmSettingsIn = {
+  url: string | null; model: string | null; timeout: number | null;
+  key_action: "keep" | "set" | "clear"; key?: string; remember: boolean;
+};
+export type LlmTest = { ok: boolean; endpoint: string; model: string | null; models: string[]; has_model: boolean | null; error: string | null };
+async function settingsCall(method: "PUT" | "DELETE", body?: LlmSettingsIn): Promise<LlmSettings> {
+  const r = await fetch("/api/v1/llm/settings", {
+    method, headers: { "Content-Type": "application/json", "X-JyotishNet": "1" },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (!r.ok) {
+    let detail = await r.text();
+    try { detail = JSON.parse(detail).detail ?? detail; } catch { /* plain text */ }
+    throw new Error(typeof detail === "string" ? detail.slice(0, 300) : JSON.stringify(detail).slice(0, 300));
+  }
+  return r.json() as Promise<LlmSettings>;
+}
+export const llmSettings = {
+  get: async (): Promise<LlmSettings> => {
+    const r = await fetch("/api/v1/llm/settings");
+    if (!r.ok) throw new Error(`settings failed (${r.status})`);
+    return r.json() as Promise<LlmSettings>;
+  },
+  save: (body: LlmSettingsIn) => settingsCall("PUT", body),
+  reset: () => settingsCall("DELETE"),
+  test: () => post<LlmTest>("/v1/llm/test", {}),
+};
+
 export type ClassicalWriting = {
   text: string; endpoint: string;
   check: { sentences: number; problems: string[]; cited: string[]; coverage: number; uncited: string[] };

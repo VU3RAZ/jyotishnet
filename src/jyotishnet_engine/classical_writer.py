@@ -21,17 +21,31 @@ from .readings import topics
 
 # The model: any server that speaks the OpenAI chat-completions API (a local Qwen through
 # the GB10 tunnel by default; OpenAI, Anthropic, OpenRouter, Ollama, vLLM ...). Set in the
-# environment of the API process; the key is never stored or sent to the browser.
+# environment of the API process or saved by the desktop app (llm_store); the key is never
+# logged, written in plain text or sent to the browser.
 DEFAULT_LLM_URL = "http://localhost:18889/v1"
 
 
+ENV = {"url": "JYOTISHNET_LLM_URL", "model": "JYOTISHNET_LLM_MODEL", "key": "JYOTISHNET_LLM_KEY",
+       "timeout": "JYOTISHNET_LLM_TIMEOUT"}
+DEFAULT_TIMEOUT = 600.0
+
+
 def llm_settings() -> dict:
-    """JYOTISHNET_LLM_URL, _MODEL (required by hosted services), _KEY (sent as a bearer
-    token) and _TIMEOUT (seconds)."""
-    return {"url": os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL).rstrip("/"),
-            "model": os.environ.get("JYOTISHNET_LLM_MODEL") or None,
-            "key": os.environ.get("JYOTISHNET_LLM_KEY") or None,
-            "timeout": float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600"))}
+    """The model's URL, model name (required by hosted services), key (sent as a bearer
+    token) and timeout (seconds): JYOTISHNET_LLM_URL, _MODEL, _KEY, _TIMEOUT when set,
+    else the settings saved by the program (llm_store), else the defaults."""
+    from . import llm_store
+    saved = llm_store.load()
+    url = os.environ.get(ENV["url"]) or saved.get("url") or DEFAULT_LLM_URL
+    try:
+        timeout = float(os.environ.get(ENV["timeout"]) or saved.get("timeout") or DEFAULT_TIMEOUT)
+    except ValueError:
+        timeout = DEFAULT_TIMEOUT
+    return {"url": url.rstrip("/"),
+            "model": os.environ.get(ENV["model"]) or saved.get("model") or None,
+            "key": os.environ.get(ENV["key"]) or llm_store.saved_key() or None,
+            "timeout": timeout}
 
 
 def llm_public() -> dict:
@@ -286,6 +300,36 @@ def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
             return json.load(r)
     except urllib.error.HTTPError as e:
         raise LLMRefused(e.code, e.read().decode("utf-8", "replace")[:400]) from None
+
+
+def llm_check(timeout: float = 15) -> dict:
+    """Is the configured server there? GET {url}/models with the key: ok, the model ids it
+    lists (at most 200), and whether the chosen model is among them (None when the server
+    lists none). Never returns the key."""
+    st = llm_settings()
+    headers = {"Authorization": f"Bearer {st['key']}"} if st["key"] else {}
+    out = {"ok": False, "endpoint": st["url"], "model": st["model"], "models": [], "has_model": None, "error": None}
+    req = urllib.request.Request(f"{st['url']}/models", headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            d = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            out["error"] = f"HTTP {e.code}: the server refused the key"
+        elif e.code == 404:            # reachable, but it has no model list
+            out["ok"] = True
+        else:
+            out["error"] = f"HTTP {e.code}"
+        return out
+    except (OSError, ValueError) as e:
+        out["error"] = f"not reachable ({getattr(e, 'reason', e)})"
+        return out
+    items = d.get("data") or d.get("models") or [] if isinstance(d, dict) else []
+    ids = [str(m.get("id") or m.get("name") or m.get("model")) for m in items if isinstance(m, dict)]
+    out.update(ok=True, models=ids[:200])
+    if ids and st["model"]:
+        out["has_model"] = st["model"] in ids
+    return out
 
 
 def ask(endpoint: str, system: str, user: str, max_tokens: int = 4096, timeout: float = 900) -> tuple[str, dict]:

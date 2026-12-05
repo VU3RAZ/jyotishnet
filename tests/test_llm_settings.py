@@ -147,3 +147,90 @@ def test_checker_flags_a_yoga():
     used = [{"card": "bphs.24.1", "weight": 1.0}]
     c = w.check("This forms Gajakesari yoga [bphs.24.1].", used)
     assert any(p.startswith("names a yoga") for p in c["problems"])
+
+
+# --- saved settings (the desktop app's Model dialog) -------------------------------------
+
+from jyotishnet_engine import llm_store
+
+H = {"X-JyotishNet": "1"}
+
+
+@pytest.fixture
+def saved(tmp_path, monkeypatch):
+    for v in ("JYOTISHNET_LLM_URL", "JYOTISHNET_LLM_MODEL", "JYOTISHNET_LLM_KEY", "JYOTISHNET_LLM_TIMEOUT"):
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.setenv("JYOTISHNET_LLM_SETTINGS", str(tmp_path / "llm.json"))
+    monkeypatch.setattr(llm_store, "_session_key", None)
+    yield tmp_path
+    llm_store._session_key = None
+
+
+def test_saved_settings_used_and_key_never_returned(saved):
+    r = client.put("/v1/llm/settings", headers=H, json={"url": "https://api.example.com/v1", "model": "m1",
+                                                       "timeout": 120, "key_action": "set", "key": "sk-secret"})
+    assert r.status_code == 200, r.text
+    assert "sk-secret" not in r.text and r.json()["key"] == "session"
+    st = w.llm_settings()
+    assert (st["url"], st["model"], st["key"], st["timeout"]) == ("https://api.example.com/v1", "m1", "sk-secret", 120)
+    assert "sk-secret" not in (saved / "llm.json").read_text()
+    g = client.get("/v1/llm/settings").json()
+    assert g["editable"] and g["url"] == "https://api.example.com/v1" and g["active"]["local"] is False
+    assert "sk-secret" not in json.dumps(g)
+
+
+def test_environment_wins_and_is_locked(saved, monkeypatch):
+    client.put("/v1/llm/settings", headers=H, json={"url": "https://a.example/v1", "model": "m1"})
+    monkeypatch.setenv("JYOTISHNET_LLM_MODEL", "env-model")
+    assert w.llm_settings()["model"] == "env-model" and w.llm_settings()["url"] == "https://a.example/v1"
+    assert client.get("/v1/llm/settings").json()["locked"] == ["model"]
+
+
+def test_changing_the_address_clears_the_key(saved):
+    client.put("/v1/llm/settings", headers=H, json={"url": "https://a.example/v1", "key_action": "set", "key": "k1"})
+    assert w.llm_settings()["key"] == "k1"
+    client.put("/v1/llm/settings", headers=H, json={"url": "https://a.example/v1", "model": "x"})
+    assert w.llm_settings()["key"] == "k1"                     # same address: key kept
+    r = client.put("/v1/llm/settings", headers=H, json={"url": "https://evil.example/v1"})
+    assert r.json()["key"] == "none" and w.llm_settings()["key"] is None
+
+
+def test_settings_need_the_header_and_a_settings_file(saved, monkeypatch):
+    assert client.put("/v1/llm/settings", json={"url": "https://a.example/v1"}).status_code == 403
+    assert client.delete("/v1/llm/settings").status_code == 403
+    monkeypatch.delenv("JYOTISHNET_LLM_SETTINGS")
+    assert client.put("/v1/llm/settings", headers=H, json={}).status_code == 409
+    assert client.get("/v1/llm/settings").json()["editable"] is False
+
+
+def test_bad_address_refused_and_reset(saved):
+    assert client.put("/v1/llm/settings", headers=H, json={"url": "file:///etc/passwd"}).status_code == 422
+    client.put("/v1/llm/settings", headers=H, json={"url": "https://a.example/v1", "key_action": "set", "key": "k"})
+    r = client.delete("/v1/llm/settings", headers=H).json()
+    assert r["url"] is None and r["key"] == "none" and w.llm_settings()["url"] == w.DEFAULT_LLM_URL
+
+
+def test_remember_without_dpapi_stays_in_memory(saved, monkeypatch):
+    monkeypatch.setattr(llm_store, "DPAPI", False)
+    client.put("/v1/llm/settings", headers=H, json={"key_action": "set", "key": "k", "remember": True})
+    assert llm_store.key_state() == "session" and not (saved / "llm.key").exists()
+
+
+def test_connection_check(saved, monkeypatch):
+    client.put("/v1/llm/settings", headers=H, json={"url": "https://a.example/v1", "model": "m2",
+                                                   "key_action": "set", "key": "k"})
+    seen = []
+
+    def fake_open(req, timeout):
+        seen.append(req)
+        return _Resp(json.dumps({"data": [{"id": "m1"}, {"id": "m2"}]}).encode())
+    monkeypatch.setattr(w.urllib.request, "urlopen", fake_open)
+    r = client.post("/v1/llm/test", json={}).json()
+    assert r["ok"] and r["models"] == ["m1", "m2"] and r["has_model"] is True
+    assert seen[0].full_url == "https://a.example/v1/models" and seen[0].get_header("Authorization") == "Bearer k"
+
+    def refuse(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 401, "no", {}, io.BytesIO(b""))
+    monkeypatch.setattr(w.urllib.request, "urlopen", refuse)
+    r = client.post("/v1/llm/test", json={}).json()
+    assert not r["ok"] and "refused the key" in r["error"]

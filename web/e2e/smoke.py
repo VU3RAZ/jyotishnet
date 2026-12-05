@@ -43,12 +43,19 @@ async def main() -> int:
         await page.wait_for_selector(".chart-svg")
         await step("load", 1500)
         # About: the version, the licence and a link to the source (AGPL).
-        await page.click("button.about-open")
+        await page.click("button.about-open:not(.model-open)")
         await page.wait_for_selector("dialog.about[open] a[href='https://github.com/VU3RAZ/jyotishnet']")
         await page.wait_for_selector("dialog.about .about-version")
-        await page.click("dialog.about button:has-text('Close')")
-        await page.wait_for_selector("dialog.about:not([open])", state="attached")
+        await page.click("dialog.about:not(.model-settings) button:has-text('Close')")
+        await page.wait_for_selector("dialog.about:not(.model-settings):not([open])", state="attached")
         await step("about box")
+        # Model for readings: shows the model in use; the key field never holds the key.
+        await page.click("button.model-open")
+        await page.wait_for_selector("dialog.model-settings[open] input[type=password]")
+        await page.wait_for_selector("dialog.model-settings[open] :text('Now in use:')")
+        await page.click("dialog.model-settings button:has-text('Close')")
+        await page.wait_for_selector("dialog.model-settings:not([open])", state="attached")
+        await step("model settings")
 
 
         for style in ["South Indian", "North Indian"]:

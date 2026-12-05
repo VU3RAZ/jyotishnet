@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Model settings in the program.** A **Model** dialog in the window bar (and "Change
+  the model" under each write button) chooses the server that writes readings: address
+  (with Ollama, LM Studio, OpenAI, Anthropic and OpenRouter suggested), model name, API
+  key and wait, with a connection test that lists the server's models. Saved in the
+  data folder; on Windows the key can be remembered, encrypted for the Windows user
+  (DPAPI); otherwise it lasts until the program closes. The key is never shown again or
+  sent to the page, and changing the address clears it. Environment variables still win.
+  `GET/PUT/DELETE /v1/llm/settings`, `POST /v1/llm/test`.
+
 ## 1.2.0: classical verse readings, four workspaces, rectification by varga
 
 - **Classical verse readings.** The chart is read against verse cards from Brihat

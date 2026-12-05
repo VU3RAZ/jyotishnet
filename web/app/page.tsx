@@ -29,6 +29,7 @@ import { ShadbalaView } from "@/components/ShadbalaView";
 import { DashaTimeline } from "@/components/DashaTimeline";
 import { IndicativePanel } from "@/components/IndicativePanel";
 import { AboutBox } from "@/components/AboutBox";
+import { ModelSettings } from "@/components/ModelSettings";
 import { dms, GRAHA_ORDER, placements } from "@/lib/jyotish";
 import { PRESETS } from "@/lib/presets";
 import { describeOffset, formatLocal, parseLocal, prettyDate, prettyLocal, toUtcIso } from "@/lib/time";
@@ -279,6 +280,7 @@ export default function Workbench() {
           ))}
         </div>
         <span className="bar-sep" aria-hidden="true">॥</span>
+        <ModelSettings />
         <AboutBox />
       </div>
     </header>

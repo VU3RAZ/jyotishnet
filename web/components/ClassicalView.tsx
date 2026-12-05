@@ -4,6 +4,7 @@
 import { Fragment, ReactNode, useRef, useState } from "react";
 import { Birth, Classical, classical, ClassicalMatch, ClassicalResult, ClassicalWriting, LlmInfo } from "@/lib/api";
 import { N, t } from "@/lib/i18n";
+import { openModelSettings, useLiveLlm } from "./ModelSettings";
 import { grahaName, topicName } from "@/lib/vocab";
 
 const READS = { favours: "supports", against: "obstructs", mixed: "mixed" } as const;
@@ -77,13 +78,16 @@ export function ClassicalCard({ m, technical, names, lit }: { m: ClassicalMatch;
 }
 
 /** Which model writes, and, for one on another company's server, what is sent there. */
-export function ModelNote({ llm }: { llm?: LlmInfo }) {
+export function ModelNote({ llm: given }: { llm?: LlmInfo }) {
+  const live = useLiveLlm();
+  const llm = live ?? given;
   if (!llm) return null;
   const who = llm.model ? t("{model} at {host}", { model: llm.model, host: llm.host }) : llm.host;
   return (
     <p className="muted small model-note">
       {llm.local ? t("Written by {who}, on this computer or your own network.", { who })
         : t("Written by {who}. The results and verse numbers are sent there; the name and birth details are not.", { who })}
+      {" "}<button type="button" className="link-button" onClick={openModelSettings}>{t("Change the model")}</button>
     </p>
   );
 }

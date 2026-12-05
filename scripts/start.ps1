@@ -37,6 +37,8 @@ if ($Stale) {
 }
 Set-Location $Root
 
+# The workbench's Model dialog saves its settings here (environment variables still win).
+if (-not $env:JYOTISHNET_LLM_SETTINGS) { $env:JYOTISHNET_LLM_SETTINGS = Join-Path $env:APPDATA "JyotishNet\llm.json" }
 $Api = Start-Process -PassThru -NoNewWindow $Py -ArgumentList "-m","uvicorn","jyotishnet_api.main:app","--host","127.0.0.1","--port",$ApiPort,"--log-level","warning"
 $Web = Start-Process -PassThru -NoNewWindow "node" -ArgumentList "web\node_modules\next\dist\bin\next","start","web","-H","127.0.0.1","-p",$WebPort
 try {

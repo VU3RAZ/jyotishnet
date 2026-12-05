@@ -59,9 +59,17 @@ Next.js + React + TypeScript front end for the JyotishNet API.
 - The eight Jagannatha Hora reference charts are available as presets.
 - **Phone width**: every workspace and tab fits a 420 px screen; wide tables scroll
   inside their own box (the smoke test checks each one).
-- **The model** that writes the prose is set in the environment of the API process
-  (`scripts/start.sh` passes it on); any server with the OpenAI chat-completions API
-  works:
+- **The model** that writes the prose is chosen in the **Model** dialog (window bar,
+  or "Change the model" under each write button): server address, model name, API key,
+  how long to wait, and a connection test that lists the server's models. The dialog
+  saves to `llm.json` in the data folder (`%APPDATA%\JyotishNet` on Windows,
+  `~/.local/share/jyotishnet` elsewhere; `JYOTISHNET_LLM_SETTINGS` names the file, and
+  without it the dialog only shows the settings). The key is sent once and never shown
+  again; on Windows, "Remember" keeps it encrypted for the Windows user (DPAPI, in
+  `llm.key`), otherwise it lasts until the program closes. Changing the address clears
+  the key, so a key never goes to a server it was not given for. Environment variables
+  of the API process win over the dialog and lock its fields; any server with the
+  OpenAI chat-completions API works:
 
   | Variable | Meaning | Default |
   |---|---|---|
@@ -72,8 +80,8 @@ Next.js + React + TypeScript front end for the JyotishNet API.
 
   For example `JYOTISHNET_LLM_URL=https://api.openai.com/v1`, or Anthropic's
   `https://api.anthropic.com/v1/`, or a local Ollama at `http://localhost:11434/v1`,
-  with the model name and key. The key stays in the API process: it is never stored,
-  logged or sent to the browser. A server that refuses `max_tokens` or `temperature`
+  with the model name and key. The key stays in the API process: it is never logged,
+  written in plain text or sent back to the browser. A server that refuses `max_tokens` or `temperature`
   (OpenAI's reasoning models) is asked again with `max_completion_tokens`. Under each
   write button the page says which model writes; for one outside this computer and
   your own network it says what is sent there: the results (our short wording), their

@@ -37,16 +37,26 @@ jobs:
           python -m pip install --upgrade pip
           pip install ".[desktop]" pyinstaller
           pyinstaller --noconfirm packaging/jyotishnet.spec
+      - name: The model key is kept encrypted for this Windows user (DPAPI)
+        shell: pwsh
+        run: |
+          $env:JYOTISHNET_LLM_SETTINGS = "$env:RUNNER_TEMP\llm.json"
+          python -c "from jyotishnet_engine import llm_store as s; s.set_key('sk-test-123', True); s._session_key = None; assert s.key_state() == 'remembered', s.key_state(); assert s.saved_key() == 'sk-test-123'; raw = open(s._key_path(), 'rb').read(); assert b'sk-test-123' not in raw; s.reset(); assert s.key_state() == 'none'; print('DPAPI round trip ok')"
       - name: The program serves the page and the API
         shell: pwsh
         run: |
           $env:JYOTISHNET_DB = "$env:RUNNER_TEMP\test.db"
+          $env:JYOTISHNET_LLM_SETTINGS = "$env:RUNNER_TEMP\llm-exe.json"
           $p = Start-Process dist\JyotishNet\JyotishNet.exe -ArgumentList "--serve","8765" -PassThru
           for ($i = 0; $i -lt 60; $i++) { try { Invoke-RestMethod http://127.0.0.1:8765/api/health | Out-Null; break } catch { Start-Sleep 1 } }
           (Invoke-WebRequest http://127.0.0.1:8765/).Content.Substring(0, 60)
           $body = '{"birth":{"local_datetime":"1970-04-04T17:50:40","latitude":16.17,"longitude":81.13,"utc_offset_hours":5.5},"vargas":[1]}'
           $c = Invoke-RestMethod -Method Post -ContentType application/json -Body $body http://127.0.0.1:8765/api/v1/chart
           "Lagna sign: $($c.lagna.sign)"
+          $put = '{"url":"https://api.example.com/v1","model":"m1","key_action":"set","key":"sk-ci","remember":true}'
+          $m = Invoke-RestMethod -Method Put -ContentType application/json -Headers @{"X-JyotishNet"="1"} -Body $put http://127.0.0.1:8765/api/v1/llm/settings
+          if (-not $m.editable -or $m.key -ne "remembered" -or $m.active.model -ne "m1") { throw "model settings: $($m | ConvertTo-Json -Compress)" }
+          "Model settings: $($m.active.endpoint), key $($m.key)"
           Stop-Process $p
       - name: Open the window and take a screenshot
         shell: pwsh

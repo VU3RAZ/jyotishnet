@@ -8,10 +8,11 @@ Run: uvicorn jyotishnet_api.main:app --reload
 from __future__ import annotations
 
 import os
+import re
 from datetime import date as date_type, datetime
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -610,6 +611,78 @@ def _llm_write(fn, *args, **kw) -> tuple[dict, str]:
         raise HTTPException(502, f"The language model at {st['url']} refused the request ({e}).") from e
     except OSError as e:
         raise HTTPException(503, f"The language model at {st['url']} is not reachable ({e}).") from e
+
+
+class LlmSettingsIn(BaseModel):
+    url: str | None = Field(None, max_length=500, description="OpenAI-compatible base URL, e.g. https://api.openai.com/v1; empty = the default")
+    model: str | None = Field(None, max_length=200)
+    timeout: float | None = Field(None, ge=10, le=3600)
+    key_action: Literal["keep", "set", "clear"] = "keep"
+    key: str | None = Field(None, max_length=1000, description="Only with key_action set; never returned")
+    remember: bool = Field(True, description="Keep the key between runs (Windows only, encrypted for this user)")
+
+
+def _llm_settings_out() -> dict:
+    from jyotishnet_engine import llm_store
+    from jyotishnet_engine.classical_writer import DEFAULT_LLM_URL, DEFAULT_TIMEOUT, ENV
+    saved = llm_store.load()
+    return {"editable": llm_store.settings_path() is not None,
+            "url": saved.get("url"), "model": saved.get("model"), "timeout": saved.get("timeout"),
+            "default_url": DEFAULT_LLM_URL, "default_timeout": DEFAULT_TIMEOUT,
+            "key": "environment" if os.environ.get(ENV["key"]) else llm_store.key_state(),
+            "can_remember": llm_store.DPAPI,
+            "locked": [k for k, v in ENV.items() if os.environ.get(v)],
+            "active": _llm_public()}
+
+
+def _settings_request(x_jyotishnet: str | None) -> None:
+    """Changing the settings needs the page's own header: another web site cannot send it
+    without the browser asking (and refusing) first."""
+    from jyotishnet_engine import llm_store
+    if x_jyotishnet != "1":
+        raise HTTPException(403, "missing X-JyotishNet header")
+    if llm_store.settings_path() is None:
+        raise HTTPException(409, "The model is set by the environment here (JYOTISHNET_LLM_URL, _MODEL, _KEY); "
+                                 "settings can be saved only in the desktop app.")
+
+
+@app.get("/v1/llm/settings")
+def llm_settings_get() -> dict:
+    """The model settings, without the key (only whether one is set, and how)."""
+    return _llm_settings_out()
+
+
+@app.put("/v1/llm/settings")
+def llm_settings_put(req: LlmSettingsIn, x_jyotishnet: str | None = Header(None)) -> dict:
+    from jyotishnet_engine import llm_store
+    from jyotishnet_engine.classical_writer import llm_settings
+    _settings_request(x_jyotishnet)
+    url = (req.url or "").strip() or None
+    if url and not re.match(r"^https?://[^\s/]+", url):
+        raise HTTPException(422, "The address must start with http:// or https://")
+    before = llm_settings()["url"]
+    llm_store.save(url, (req.model or "").strip() or None, req.timeout)
+    if req.key_action == "set" and (req.key or "").strip():
+        llm_store.set_key(req.key.strip(), req.remember)
+    elif req.key_action == "clear" or llm_settings()["url"] != before:
+        llm_store.set_key(None, False)        # a key is never sent to a server it was not given for
+    return _llm_settings_out()
+
+
+@app.delete("/v1/llm/settings")
+def llm_settings_delete(x_jyotishnet: str | None = Header(None)) -> dict:
+    from jyotishnet_engine import llm_store
+    _settings_request(x_jyotishnet)
+    llm_store.reset()
+    return _llm_settings_out()
+
+
+@app.post("/v1/llm/test")
+def llm_test() -> dict:
+    """Ask the configured server for its models (GET {url}/models): reachable, key accepted,
+    and whether the chosen model is among them."""
+    from jyotishnet_engine.classical_writer import llm_check
+    return llm_check()
 
 
 class ClassicalReadingRequest(ChartRequest):

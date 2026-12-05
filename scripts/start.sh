@@ -37,6 +37,9 @@ if [ ! -f .next/BUILD_ID ] || [ -n "$(find app components lib next.config.mjs pa
 fi
 cd "$ROOT"
 
+# The workbench's Model dialog saves its settings here (environment variables still win).
+export JYOTISHNET_LLM_SETTINGS=${JYOTISHNET_LLM_SETTINGS:-${XDG_DATA_HOME:-$HOME/.local/share}/jyotishnet/llm.json}
+
 cleanup() { kill "${API_PID:-}" "${WEB_PID:-}" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 

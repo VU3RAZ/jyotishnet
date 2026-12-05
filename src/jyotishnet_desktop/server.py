@@ -33,6 +33,7 @@ def data_dir() -> Path:
 
 def make_app() -> Starlette:
     os.environ.setdefault("JYOTISHNET_DB", str(data_dir() / "jyotishnet.db"))
+    os.environ.setdefault("JYOTISHNET_LLM_SETTINGS", str(data_dir() / "llm.json"))   # the Model dialog
     from jyotishnet_api.main import app as api       # after JYOTISHNET_DB is set
     web = web_dir()
     if not (web / "index.html").exists():
