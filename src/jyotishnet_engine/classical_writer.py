@@ -10,11 +10,46 @@ sex of a child) and, for a sentence citing one card, a weight stated wrongly.
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
+import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 
 from .readings import topics
+
+# The model: any server that speaks the OpenAI chat-completions API (a local Qwen through
+# the GB10 tunnel by default; OpenAI, Anthropic, OpenRouter, Ollama, vLLM ...). Set in the
+# environment of the API process; the key is never stored or sent to the browser.
+DEFAULT_LLM_URL = "http://localhost:18889/v1"
+
+
+def llm_settings() -> dict:
+    """JYOTISHNET_LLM_URL, _MODEL (required by hosted services), _KEY (sent as a bearer
+    token) and _TIMEOUT (seconds)."""
+    return {"url": os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL).rstrip("/"),
+            "model": os.environ.get("JYOTISHNET_LLM_MODEL") or None,
+            "key": os.environ.get("JYOTISHNET_LLM_KEY") or None,
+            "timeout": float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600"))}
+
+
+def llm_public() -> dict:
+    """What the interface may show about the model: never the key."""
+    st = llm_settings()
+    host = urlparse(st["url"]).hostname or ""
+    private = host in ("localhost", "127.0.0.1", "::1") or host.endswith(".local") or bool(
+        re.match(r"^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)", host))
+    return {"endpoint": st["url"], "host": host, "model": st["model"], "local": private}
+
+
+class LLMRefused(Exception):
+    """The model's server answered with an error (a wrong key or model name, a quota ...)."""
+
+    def __init__(self, code: int, detail: str):
+        super().__init__(f"HTTP {code}: {detail}")
+        self.code, self.detail = code, detail
+
 
 STRENGTH_WORD = {1.0: "full", 0.5: "half", 0.25: "a quarter"}
 NAMES = {"Su": "Sun", "Mo": "Moon", "Ma": "Mars", "Me": "Mercury", "Ju": "Jupiter", "Ve": "Venus", "Sa": "Saturn",
@@ -73,16 +108,17 @@ def period_facts(per: dict) -> tuple[list[str], set[str]]:
             f"- Antardasha of {NAMES[per['ad']]} within it, from {c} to {d}."], {a, b, c, d}
 
 
-def build_period_prompt(used: list[dict], per: dict, extra_names: dict[str, str] | None = None) -> tuple[str, set[str]]:
-    names = {t.id: t.name for t in topics().values()} | (extra_names or {})
+def build_period_prompt(used: list[dict], per: dict, extra_names: dict[str, str] | None = None,
+                        topic: str | None = None) -> tuple[str, set[str]]:
+    names = _names(extra_names)
     facts, allowed = period_facts(per)
-    return "\n".join(facts + _statements(used, names)), allowed
+    return "\n".join(facts + _statements(used, names, topic)), allowed
 
 
 def write_periods(used: list[dict], per: dict, endpoint: str, extra_names: dict[str, str] | None = None,
-                  timeout: float = 900) -> dict:
+                  timeout: float = 900, topic: str | None = None) -> dict:
     """The reading of the running dasa periods (period cards), written and checked."""
-    prompt, months = build_period_prompt(used, per, extra_names)
+    prompt, months = build_period_prompt(used, per, extra_names, topic)
     text, meta = ask(endpoint, SYSTEM_PERIOD, prompt, timeout=timeout)
     return {"prompt": prompt, "text": text, "meta": meta, "check": check(text, used, months, opening=True)}
 
@@ -93,16 +129,41 @@ def month(iso: str) -> str:
     return f"{MONTHS[m - 1]} {y}"
 
 
-def _statements(used: list[dict], names: dict[str, str]) -> list[str]:
+def _statements(used: list[dict], names: dict[str, str], topic: str | None = None) -> list[str]:
+    """The statements under topic headings: all under the one topic asked for, else each
+    under its first (main) topic."""
     lines = ["", "Statements by topic (card id | reads for the native | weight | statement):"]
     by_topic: dict[str, list[dict]] = {}
-    for u in used:  # each statement under its first (main) topic only
-        by_topic.setdefault(u["topics"][0], []).append(u)
-    for t in names:
-        if t in by_topic:
-            lines.append(f"## {names[t]}")
-            lines += [f"- {u['card']} | {u['reads']} | {STRENGTH_WORD[u['weight']]} | {u['say']}" for u in by_topic[t]]
+    for u in used:
+        by_topic.setdefault(topic or u["topics"][0], []).append(u)
+    order = [t for t in names if t in by_topic] + [t for t in by_topic if t not in names]
+    for t in order:
+        lines.append(f"## {names.get(t, t.replace('_', ' ').capitalize())}")
+        lines += [f"- {u['card']} | {u['reads']} | {STRENGTH_WORD[u['weight']]} | {u['say']}" for u in by_topic[t]]
     return lines
+
+
+def _names(extra: dict[str, str] | None = None) -> dict[str, str]:
+    """Topic names: the readings' topics, then those the card files add (wellbeing ...)."""
+    from . import classical
+    names = {t.id: t.name for t in topics().values()}
+    for kind in ("chart", "period"):
+        for f in classical.rule_files(kind):
+            names = classical.load(f).get("topic_names", {}) | names
+    return names | (extra or {})
+
+
+YOGA_TITLE = re.compile(r"\byogas?\b", re.I)
+
+
+def _fact(title: str) -> str | None:
+    """A card's condition as a chart fact, without the name of a yoga: "Chamara yoga (the
+    1st with a benefic ...)" gives its condition; a bare yoga name gives nothing."""
+    m = re.match(r"^[^(]*\byoga\b[^(]*\((.*)\)\s*$", title, re.I)
+    if m:
+        inner = m.group(1).strip()
+        return None if YOGA_TITLE.search(inner) else inner[0].upper() + inner[1:]
+    return None if YOGA_TITLE.search(title) else title
 
 
 def transit_facts(used: list[dict], date: str) -> tuple[list[str], set[str]]:
@@ -131,24 +192,26 @@ def transit_facts(used: list[dict], date: str) -> tuple[list[str], set[str]]:
 
 
 def build_transit_prompt(used: list[dict], date: str, extra_names: dict[str, str] | None = None) -> tuple[str, set[str]]:
-    names = {t.id: t.name for t in topics().values()} | (extra_names or {})
+    names = _names(extra_names)
     facts, allowed = transit_facts(used, date)
     return "\n".join(facts + _statements(used, names)), allowed
 
 
 
-def build_prompt(used: list[dict]) -> str:
-    names = {t.id: t.name for t in topics().values()}
+def build_prompt(used: list[dict], topic: str | None = None) -> str:
+    """The user prompt: the chart facts behind the statements (no yoga names), the
+    statements by topic (all under `topic` when one is asked for) and the length."""
+    names = _names()
     lines = ["Chart facts (for context only; do not add to them):"]
     seen = set()
     for u in used:
-        key = u.get("title") or (u["lord"], u["lord_of"])
-        if key not in seen:
-            seen.add(key)
-            lines.append(f"- {NAMES[u['lord']]} rules house {u['lord_of']} and is placed in house {u['in_house']}."
-                         if "lord" in u else f"- {u['title']}.")
+        fact = (f"{NAMES[u['lord']]} rules house {u['lord_of']} and is placed in house {u['in_house']}"
+                if u.get("lord") else _fact(u.get("title") or ""))
+        if fact and fact not in seen:
+            seen.add(fact)
+            lines.append(f"- {fact.rstrip('.')}.")
     words = max(120, min(900, 8 * len(used)))
-    return "\n".join(lines + _statements(used, names) + ["", f"Length: at most {words} words."])
+    return "\n".join(lines + _statements(used, names, topic) + ["", f"Length: at most {words} words."])
 
 
 CARD = r"(?:bphs\.\d+\.\d+[a-z]?|pd\.\d+\.(?:[A-Z][a-z]\.\d+[a-z]?|\d+[a-z]?))"
@@ -197,6 +260,8 @@ def check(text: str, used: list[dict], months: set[str] | None = None, opening: 
             for mo, yr in MONTH_YEAR.findall(s):
                 if f"{mo} {yr}" not in months:
                     problems.append(f"a date not in the transit facts ({mo} {yr}): {s[:100]}")
+        if YOGA_TITLE.search(CITE.sub("", s)):
+            problems.append(f"names a yoga (the statements name none): {s[:100]}")
         meta = META.findall(CITE.sub("", s))
         if meta:
             problems.append(f"writes about the instructions {sorted(set(w.lower() for w in meta))}: {s[:100]}")
@@ -208,22 +273,45 @@ def check(text: str, used: list[dict], months: set[str] | None = None, opening: 
             "uncited": sorted(allowed - cited)}
 
 
+def _post(url: str, body: dict, headers: dict, timeout: float) -> dict:
+    req = urllib.request.Request(url, json.dumps(body).encode(), headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise LLMRefused(e.code, e.read().decode("utf-8", "replace")[:400]) from None
+
+
 def ask(endpoint: str, system: str, user: str, max_tokens: int = 4096, timeout: float = 900) -> tuple[str, dict]:
-    body = json.dumps({"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                       "max_tokens": max_tokens, "temperature": 0.3}).encode()
-    req = urllib.request.Request(f"{endpoint}/chat/completions", body, {"Content-Type": "application/json"})
+    """One chat completion. JYOTISHNET_LLM_MODEL and JYOTISHNET_LLM_KEY are added when set.
+    A server that refuses max_tokens or temperature (OpenAI's reasoning models) is asked
+    again with max_completion_tokens and its own temperature."""
+    st = llm_settings()
+    body: dict = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                  "max_tokens": max_tokens, "temperature": 0.3}
+    if st["model"]:
+        body["model"] = st["model"]
+    headers = {"Content-Type": "application/json"}
+    if st["key"]:
+        headers["Authorization"] = f"Bearer {st['key']}"
+    url = f"{endpoint.rstrip('/')}/chat/completions"
     t0 = time.time()
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        d = json.load(r)
+    try:
+        d = _post(url, body, headers, timeout)
+    except LLMRefused as e:
+        if e.code != 400 or not re.search(r"max_tokens|max_completion_tokens|temperature", e.detail):
+            raise
+        body.pop("temperature")
+        body["max_completion_tokens"] = 4 * body.pop("max_tokens")   # reasoning tokens count too
+        d = _post(url, body, headers, timeout)
     msg = d["choices"][0]["message"]
     return msg.get("content") or "", {"seconds": round(time.time() - t0, 1), "model": d.get("model"),
                                       "usage": d.get("usage"), "finish": d["choices"][0].get("finish_reason")}
 
 
-
-def write(used: list[dict], endpoint: str, timeout: float = 900) -> dict:
+def write(used: list[dict], endpoint: str, timeout: float = 900, topic: str | None = None) -> dict:
     """Ask the model at an OpenAI-compatible endpoint for the reading and check it."""
-    prompt = build_prompt(used)
+    prompt = build_prompt(used, topic)
     text, meta = ask(endpoint, SYSTEM, prompt, timeout=timeout)
     return {"prompt": prompt, "text": text, "meta": meta, "check": check(text, used)}
 

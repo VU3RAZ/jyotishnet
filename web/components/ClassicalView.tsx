@@ -2,7 +2,7 @@
 "use client";
 
 import { Fragment, ReactNode, useRef, useState } from "react";
-import { Birth, Classical, classical, ClassicalMatch, ClassicalResult, ClassicalWriting } from "@/lib/api";
+import { Birth, Classical, classical, ClassicalMatch, ClassicalResult, ClassicalWriting, LlmInfo } from "@/lib/api";
 import { N, t } from "@/lib/i18n";
 import { grahaName, topicName } from "@/lib/vocab";
 
@@ -73,6 +73,18 @@ export function ClassicalCard({ m, technical, names, lit }: { m: ClassicalMatch;
         </details>
       )}
     </article>
+  );
+}
+
+/** Which model writes, and, for one on another company's server, what is sent there. */
+export function ModelNote({ llm }: { llm?: LlmInfo }) {
+  if (!llm) return null;
+  const who = llm.model ? t("{model} at {host}", { model: llm.model, host: llm.host }) : llm.host;
+  return (
+    <p className="muted small model-note">
+      {llm.local ? t("Written by {who}, on this computer or your own network.", { who })
+        : t("Written by {who}. The results and verse numbers are sent there; the name and birth details are not.", { who })}
+    </p>
   );
 }
 
@@ -251,12 +263,13 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
               <div className="reading-draft">
                 <div className="classical-actions">
                   <button type="button" onClick={write} disabled={busy}>
-                    {writing ? t("Write again") : t("Write this topic as prose (local model)")}
+                    {writing ? t("Write again") : t("Write this topic as prose")}
                   </button>
                   {busy && <><span className="muted"> {t("Writing… (about a minute)")}</span>
                     <button type="button" className="quiet" onClick={() => { abort.current?.abort(); setBusy(false); }}>{t("Cancel")}</button></>}
                 </div>
-                {error && <p className="disclaimer">{t("The local model could not write the reading: {why}", { why: error })}</p>}
+                <ModelNote llm={data.llm} />
+                {error && <p className="disclaimer">{t("The model could not write the reading: {why}", { why: error })}</p>}
                 {writing && (
                   <>
                     {writeFor !== writeKey && <p className="disclaimer">{t("Written for another topic or birth time; write again for this one.")}</p>}

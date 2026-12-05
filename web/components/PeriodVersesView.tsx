@@ -6,7 +6,7 @@ import { Birth, ClassicalWriting, PeriodVerses, periodVerses } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { prettyDate } from "@/lib/time";
 import { grahaName } from "@/lib/vocab";
-import { ClassicalCard, Written } from "./ClassicalView";
+import { ClassicalCard, ModelNote, Written } from "./ClassicalView";
 
 const day = (iso: string) => prettyDate(`${iso}T12:00:00Z`);
 
@@ -60,7 +60,8 @@ export function PeriodVersesView({ birth, on, data, loading }: {
           {busy && <><span className="muted"> {t("Writing… (about a minute)")}</span>
             <button type="button" className="quiet" onClick={() => { abort.current?.abort(); setBusy(false); }}>{t("Cancel")}</button></>}
         </div>
-        {error && <p className="disclaimer">{t("The local model could not write the reading: {why}", { why: error })}</p>}
+        <ModelNote llm={data?.llm} />
+        {error && <p className="disclaimer">{t("The model could not write the reading: {why}", { why: error })}</p>}
         {writing && (
           <>
             {writeFor !== key && <p className="disclaimer">{t("Written for another date; write again for this one.")}</p>}

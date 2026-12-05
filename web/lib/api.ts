@@ -329,8 +329,10 @@ export type Classical = {
   source: { text: string; section: string; editions: Record<string, number> }; status: string;
   principles: { id: string; say: string }[]; matches: ClassicalMatch[];
   used: { card: string; say: string; weight: number; topics: string[] }[];
-  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm: { endpoint: string };
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm: LlmInfo;
 };
+/** The model that writes readings (set on the API's computer; the key never comes here). */
+export type LlmInfo = { endpoint: string; host: string; model: string | null; local: boolean };
 export type ClassicalWriting = {
   text: string; endpoint: string;
   check: { sentences: number; problems: string[]; cited: string[]; coverage: number; uncited: string[] };
@@ -347,7 +349,7 @@ export type RunningPeriods = { md: string; ad: string; md_from: string; md_to: s
 export type PeriodVerses = {
   date: string; periods: RunningPeriods | null; matches: ClassicalMatch[]; status: string;
   used: { card: string; say: string; weight: number; topics: string[] }[];
-  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>;
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm?: LlmInfo;
 };
 export const periodVerses = {
   cards: (birth: Birth, on: string, astrologer: boolean) => post<PeriodVerses>("/v1/classical/periods", { birth, on, astrologer }),
@@ -367,7 +369,7 @@ export type TransitVerses = {
   source: { text: string; section: string; editions: Record<string, number> }; status: string;
   principles: { id: string; say: string }[]; date: string; matches: TransitVerseMatch[];
   used: { card: string; say: string; weight: number }[];
-  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>;
+  corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm?: LlmInfo;
 };
 export const transitVerses = {
   cards: (birth: Birth, transit: Birth, astrologer: boolean) =>

@@ -590,10 +590,26 @@ def classical_endpoint(req: ClassicalRequest) -> dict:
             "corpus": any(d["verse"] for d in out),
             "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
             "topic_names": names,
-            "llm": {"endpoint": os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)}}
+            "llm": _llm_public()}
 
 
-DEFAULT_LLM_URL = "http://localhost:18889/v1"
+def _llm_public() -> dict:
+    from jyotishnet_engine.classical_writer import llm_public
+    return llm_public()
+
+
+def _llm_write(fn, *args, **kw) -> tuple[dict, str]:
+    """Call a classical_writer write function with the configured model (JYOTISHNET_LLM_URL,
+    _MODEL, _KEY, _TIMEOUT); a refusal or an unreachable server becomes an HTTP error
+    that says which."""
+    from jyotishnet_engine.classical_writer import LLMRefused, llm_settings
+    st = llm_settings()
+    try:
+        return fn(*args, st["url"], timeout=st["timeout"], **kw), st["url"]
+    except LLMRefused as e:
+        raise HTTPException(502, f"The language model at {st['url']} refused the request ({e}).") from e
+    except OSError as e:
+        raise HTTPException(503, f"The language model at {st['url']} is not reachable ({e}).") from e
 
 
 class ClassicalReadingRequest(ChartRequest):
@@ -603,8 +619,9 @@ class ClassicalReadingRequest(ChartRequest):
 
 @app.post("/v1/classical/reading")
 def classical_reading_endpoint(req: ClassicalReadingRequest) -> dict:
-    """A reading written by a local LLM (JYOTISHNET_LLM_URL, an OpenAI-compatible server)
-    from the matched results only, with the checker's report."""
+    """A reading written by the configured LLM (JYOTISHNET_LLM_URL, an OpenAI-compatible
+    server; JYOTISHNET_LLM_MODEL and JYOTISHNET_LLM_KEY for a hosted one) from the matched
+    results only (only the chosen topic's, all under it), with the checker's report."""
     from jyotishnet_engine import classical
     from jyotishnet_engine.classical_writer import write
     birth, cfg = req.birth.to_birth(), req.config.to_config()
@@ -613,12 +630,8 @@ def classical_reading_endpoint(req: ClassicalReadingRequest) -> dict:
         used = [u for u in used if req.topic in u["topics"]]
     if not used:
         return {"text": "", "check": {"sentences": 0, "problems": [], "cited": [], "coverage": 1.0, "uncited": []},
-                "meta": {"seconds": 0}, "endpoint": os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL), "empty": True}
-    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
-    try:
-        w = write(used, url, timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
-    except OSError as e:
-        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+                "meta": {"seconds": 0}, "endpoint": _llm_public()["endpoint"], "empty": True}
+    w, url = _llm_write(write, used, topic=req.topic)
     return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False}
 
 
@@ -673,7 +686,7 @@ def classical_periods_endpoint(req: ClassicalPeriodRequest) -> dict:
     return {"date": day, "periods": per, "matches": out, "used": classical.for_reading(ms),
             "corpus": any(d["verse"] for d in out), "status": "draft",
             "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
-            "topic_names": _period_names()}
+            "topic_names": _period_names(), "llm": _llm_public()}
 
 
 @app.post("/v1/classical/periods/reading")
@@ -686,15 +699,11 @@ def classical_periods_reading_endpoint(req: ClassicalPeriodRequest) -> dict:
     used = classical.for_reading(ms)
     if req.topic:
         used = [u for u in used if req.topic in u["topics"]]
-    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
     if not used:
         return {"text": "", "check": {"sentences": 0, "problems": [], "cited": [], "coverage": 1.0, "uncited": []},
-                "meta": {"seconds": 0}, "endpoint": url, "empty": True, "periods": per}
-    try:
-        w = write_periods(used, per, url, _period_names(),
-                          timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
-    except OSError as e:
-        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+                "meta": {"seconds": 0}, "endpoint": _llm_public()["endpoint"], "empty": True, "periods": per}
+    w, url = _llm_write(lambda u, p, ep, **kw: write_periods(u, p, ep, _period_names(), **kw), used, per,
+                        topic=req.topic)
     return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False, "periods": per}
 
 
@@ -743,7 +752,8 @@ def classical_transits_endpoint(req: ClassicalTransitRequest) -> dict:
     return {"source": data["source"], "status": data["status"], "principles": data.get("principles", []),
             "date": date, "matches": out, "used": used, "corpus": any(d["verse"] for d in out),
             "technical_topics": sorted(t.id for t in topics().values() if t.technical_only),
-            "topic_names": {t.id: t.name for t in topics().values()} | data.get("topic_names", {})}
+            "topic_names": {t.id: t.name for t in topics().values()} | data.get("topic_names", {}),
+            "llm": _llm_public()}
 
 
 @app.post("/v1/classical/transits/reading")
@@ -754,15 +764,11 @@ def classical_transits_reading_endpoint(req: ClassicalTransitRequest) -> dict:
     from jyotishnet_engine import classical_transits as ct
     from jyotishnet_engine.classical_writer import write_transits
     _, date, used = _transit_matches(req)
-    url = os.environ.get("JYOTISHNET_LLM_URL", DEFAULT_LLM_URL)
     if not used:
         return {"text": "", "check": {"sentences": 0, "problems": [], "cited": [], "coverage": 1.0, "uncited": []},
-                "meta": {"seconds": 0}, "endpoint": url, "empty": True}
-    try:
-        w = write_transits(used, date, url, classical.load(ct.RULES).get("topic_names"),
-                           timeout=float(os.environ.get("JYOTISHNET_LLM_TIMEOUT", "600")))
-    except OSError as e:
-        raise HTTPException(503, f"The language model at {url} is not reachable ({e}).") from e
+                "meta": {"seconds": 0}, "endpoint": _llm_public()["endpoint"], "empty": True}
+    names = classical.load(ct.RULES).get("topic_names")
+    w, url = _llm_write(lambda u, d, ep, **kw: write_transits(u, d, ep, names, **kw), used, date)
     return {"text": w["text"], "check": w["check"], "meta": w["meta"], "endpoint": url, "empty": False}
 
 

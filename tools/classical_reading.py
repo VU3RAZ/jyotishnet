@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from jyotishnet_engine import classical  # noqa: E402
-from jyotishnet_engine.classical_writer import write  # noqa: E402
+from jyotishnet_engine.classical_writer import llm_settings, write  # noqa: E402
 from jyotishnet_engine.chart import build_chart  # noqa: E402
 from jyotishnet_engine.timeutil import BirthData  # noqa: E402
 from jyotishnet_engine.yogas import Context  # noqa: E402
@@ -51,7 +51,9 @@ def main(argv=None) -> int:
     ap.add_argument("--lat", type=float)
     ap.add_argument("--lon", type=float)
     ap.add_argument("--tz", default="Asia/Kolkata")
-    ap.add_argument("--endpoint", default="http://localhost:18889/v1")
+    ap.add_argument("--endpoint", default=llm_settings()["url"],
+                    help="OpenAI-compatible server (default: JYOTISHNET_LLM_URL; model and key from "
+                         "JYOTISHNET_LLM_MODEL and JYOTISHNET_LLM_KEY)")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--prompt-only", action="store_true")
     a = ap.parse_args(argv)

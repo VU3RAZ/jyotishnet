@@ -6,7 +6,7 @@ import { Birth, ClassicalWriting, TransitVerseMatch, TransitVerses, transitVerse
 import { N, t } from "@/lib/i18n";
 import { prettyDate } from "@/lib/time";
 import { grahaName, signName, topicName } from "@/lib/vocab";
-import { anchor, Written } from "./ClassicalView";
+import { anchor, ModelNote, Written } from "./ClassicalView";
 
 const READS = { favours: "supports", against: "obstructs", mixed: "mixed" } as const;
 const READS_LABEL = { favours: N("favours the native"), against: N("against the native"), mixed: N("mixed") };
@@ -107,10 +107,11 @@ export function TransitVersesView({ birth, transit, data, loading }: {
           {busy && <><span className="muted"> {t("Writing… (about a minute)")}</span>
             <button type="button" className="quiet" onClick={() => { abort.current?.abort(); setBusy(false); }}>{t("Cancel")}</button></>}
         </div>
+        <ModelNote llm={data?.llm} />
         <p className="muted small">
           {t("The reading leaves out the Moon (it changes sign every two or three days) and planets whose acting part of the sign is past or not reached.")}
         </p>
-        {error && <p className="disclaimer">{t("The local model could not write the reading: {why}", { why: error })}</p>}
+        {error && <p className="disclaimer">{t("The model could not write the reading: {why}", { why: error })}</p>}
         {writing && (
           <>
             {writeFor !== key && <p className="disclaimer">{t("Written for another date; write again for this one.")}</p>}

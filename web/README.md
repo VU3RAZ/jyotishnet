@@ -26,10 +26,10 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   evidence, the strength, and the verse itself when the private corpus is on this
   computer: `JYOTISHNET_CORPUS`, default `~/jyotish-corpus`). The astrologer's view
   adds the results kept out of readings (sensitive, check only); the sex of a child
-  is never shown. "Write this topic as prose" asks a local language model
-  (`JYOTISHNET_LLM_URL`, OpenAI-compatible; default `http://localhost:18889/v1`) to
-  write from those results only; the engine checks every sentence (a citation of a
-  verse that holds, its weight, no forbidden content). Takes about a minute.
+  is never shown. "Write this topic as prose" asks a language model (see **The
+  model** below) to write from that topic's results only; the engine checks every
+  sentence (a citation of a verse that holds, its weight, no yoga named, no
+  forbidden content). Takes about a minute with the local model.
 - **Reading**, ranked factors: pick one of 18 topics and see the factors the
   classical rules weigh for it, ranked, with a short draft in which every sentence
   cites the engine facts it rests on. Scope: the natal promise, or also the
@@ -43,7 +43,7 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   Antardasha, chapters 47 and 52-60) and Transits (Phaladeepika ch. 26 for each
   planet's transit from the natal Moon, with vedha, aspects, dignity, combustion,
   bindus and when in the sign it acts; and the gochara table). Each has its own
-  checked "write" button for the local model.
+  checked "write" button for the model.
 - **Rectify birth time**: a time ribbon moves the birth time within ±30 minutes by
   default (±20 minutes or ±2 hours); marks show where the Lagna and the chosen
   varga's Lagna change sign, and planets that change sign flash. A moved time is a
@@ -58,6 +58,27 @@ Next.js + React + TypeScript front end for the JyotishNet API.
 - The eight Jagannatha Hora reference charts are available as presets.
 - **Phone width**: every workspace and tab fits a 420 px screen; wide tables scroll
   inside their own box (the smoke test checks each one).
+- **The model** that writes the prose is set in the environment of the API process
+  (`scripts/start.sh` passes it on); any server with the OpenAI chat-completions API
+  works:
+
+  | Variable | Meaning | Default |
+  |---|---|---|
+  | `JYOTISHNET_LLM_URL` | the API base URL | `http://localhost:18889/v1` (Qwen on the GB10 through the tunnel) |
+  | `JYOTISHNET_LLM_MODEL` | the model name (hosted services require it) | none |
+  | `JYOTISHNET_LLM_KEY` | the API key, sent as a bearer token | none |
+  | `JYOTISHNET_LLM_TIMEOUT` | seconds to wait | 600 |
+
+  For example `JYOTISHNET_LLM_URL=https://api.openai.com/v1`, or Anthropic's
+  `https://api.anthropic.com/v1/`, or a local Ollama at `http://localhost:11434/v1`,
+  with the model name and key. The key stays in the API process: it is never stored,
+  logged or sent to the browser. A server that refuses `max_tokens` or `temperature`
+  (OpenAI's reasoning models) is asked again with `max_completion_tokens`. Under each
+  write button the page says which model writes; for one outside this computer and
+  your own network it says what is sent there: the results (our short wording), their
+  verse numbers, the chart facts behind them (lords and houses, conditions; no yoga
+  names) and, for period and transit readings, their dates; never the name, the birth
+  date, time or place, or the books' text.
 - **Saved charts and notes**: save the chart on screen, find saved charts by name,
   reopen them, keep dated notes and the life events with each one (listed in the
   panel, with a count per chart), delete them. The last saved chart opened comes
