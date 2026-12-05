@@ -234,21 +234,7 @@ export type Vimshopaka = {
 export type YogaOptions = { strong_lord: "dignity" | "shadbala"; gajakesari: "bphs" | "phaladeepika" };
 export const DEFAULT_YOGA_OPTIONS: YogaOptions = { strong_lord: "dignity", gajakesari: "bphs" };
 
-/** One conclusion at the recorded time and how many of the K charts over the birth window agree. */
-export type Vote<T = number> = { value: T; count: number; others?: Record<string, number> };
-export type Stability = {
-  rating: Rating | null; window_min: number; k: number;
-  lagna: Record<string, Vote>;                          // varga ("1", "9", …) -> Lagna sign
-  grahas: Record<string, Record<string, Vote>>;         // graha -> varga -> sign
-  dignity: Record<string, Vote<string | null>>;
-  yogas: Record<string, Vote<boolean>>;                 // formed (present, not cancelled)
-  unstable: { lagna: number; grahas: number; yogas: number };
-};
-
 export const analysis = {
-  /** Birth-time stability (M6): every conclusion counted over 16 charts across the rating's window. */
-  stability: (birth: Birth, options: YogaOptions = DEFAULT_YOGA_OPTIONS) =>
-    post<Stability>("/v1/stability", { birth, ...options }),
   panchanga: (birth: Birth) => post<Panchanga>("/v1/panchanga", { birth }),
   yogas: (birth: Birth, options: YogaOptions = DEFAULT_YOGA_OPTIONS) =>
     post<{ yogas: Yoga[] }>(lang("/v1/yogas"), { birth, include_absent: true, ...options }),

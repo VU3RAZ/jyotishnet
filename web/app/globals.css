@@ -498,16 +498,8 @@ button, input, select { font: inherit; color: inherit; }
 .draft { margin: 0; padding-left: 2.2rem; display: grid; gap: 0.5rem; max-width: 80ch; font-family: var(--serif); line-height: 1.7; }
 .draft li { padding: 0.1rem 0.4rem; border-radius: 4px; }
 .draft li.focus, .reading-factors tr.focus, .reading-facts li.focus { background: var(--saffron-wash); }
-.draft li.uncertain { color: var(--muted); }
 .cite { font-family: var(--sans); font-size: var(--step--1); color: var(--line); text-decoration: none; margin-left: 0.15rem; }
 .cite:hover, .cite:focus-visible { text-decoration: underline; }
-.uncertain-mark { font-family: var(--sans); font-size: var(--step--1); color: var(--saffron); font-weight: 600; }
-/* Birth-time stability (M6): "9/16" of the charts over the birth window agree. */
-.stab-badge { display: inline-block; margin-left: 0.35em; padding: 0 0.35em; border: 1px solid var(--saffron);
-  border-radius: 0.6em; font-family: var(--sans); font-size: var(--step--1); font-weight: 600; line-height: 1.35;
-  color: var(--saffron); font-variant-numeric: tabular-nums; cursor: help; white-space: nowrap; }
-.stab-badge.weak { border-color: var(--sindoor); color: var(--sindoor); }
-.stab-line { margin: 0.3rem 0 0; }
 .reading-draft .source { font-size: var(--step--1); margin: 0.6rem 0 0; }
 .reading-factors .why { color: var(--muted); font-size: var(--step--1); max-width: 34rem; }
 .reading-factors th[scope="row"] { text-align: left; font-weight: 600; }

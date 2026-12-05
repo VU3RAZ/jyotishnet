@@ -1,17 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 "use client";
 
-import { Stability, Yoga, YogaOptions } from "@/lib/api";
-import { StabilityBadge } from "./StabilityBadge";
+import { Yoga, YogaOptions } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { term, yogaName } from "@/lib/vocab";
 
-export function YogaView({ yogas, options, onOptions, stab }: {
-  yogas: Yoga[]; options: YogaOptions; onOptions: (o: YogaOptions) => void; stab?: Stability | null;
+export function YogaView({ yogas, options, onOptions }: {
+  yogas: Yoga[]; options: YogaOptions; onOptions: (o: YogaOptions) => void;
 }) {
-  // Yogas not formed at this time that form on some of the charts across the birth window.
-  const nearby = stab ? yogas.filter((y) => !(y.present && !y.cancelled) && stab.yogas[y.id]
-    && !stab.yogas[y.id].value && stab.yogas[y.id].count < stab.k) : [];
   const active = yogas.filter((y) => y.present && !y.cancelled);
   const cancelled = yogas.filter((y) => y.present && y.cancelled);
   const groups = Array.from(new Set(active.map((y) => y.group)));
@@ -45,7 +41,7 @@ export function YogaView({ yogas, options, onOptions, stab }: {
           <section key={g} className="yoga-group">
             <h3>{term(g)} <span className="count">{active.filter((y) => y.group === g).length}</span></h3>
             <ul>
-              {active.filter((y) => y.group === g).map((y) => <YogaItem key={y.id} y={y} stab={stab} />)}
+              {active.filter((y) => y.group === g).map((y) => <YogaItem key={y.id} y={y} />)}
             </ul>
           </section>
         ))}
@@ -53,33 +49,17 @@ export function YogaView({ yogas, options, onOptions, stab }: {
       {cancelled.length > 0 && (
         <section className="yoga-group cancelled">
           <h3>{t("Formed but cancelled")} <span className="count">{cancelled.length}</span></h3>
-          <ul>{cancelled.map((y) => <YogaItem key={y.id} y={y} stab={stab} />)}</ul>
-        </section>
-      )}
-      {stab && nearby.length > 0 && (
-        <section className="yoga-group nearby">
-          <h3>{t("Not formed at this time, but within ±{w} min", { w: stab.window_min })} <span className="count">{nearby.length}</span></h3>
-          <ul>
-            {nearby.map((y) => (
-              <li key={y.id} className="yoga">
-                <strong className="yoga-name">{yogaName(y.id, y.name)}</strong>{" "}
-                <span className="muted">{t("forms on {n} of {k} charts across the birth-time window", {
-                  n: stab.k - stab.yogas[y.id].count, k: stab.k })}</span>
-              </li>
-            ))}
-          </ul>
+          <ul>{cancelled.map((y) => <YogaItem key={y.id} y={y} />)}</ul>
         </section>
       )}
     </div>
   );
 }
 
-function YogaItem({ y, stab }: { y: Yoga; stab?: Stability | null }) {
+function YogaItem({ y }: { y: Yoga }) {
   return (
     <li className="yoga">
       <strong className="yoga-name">{yogaName(y.id, y.name)}</strong>
-      {stab && <StabilityBadge vote={stab.yogas[y.id]} k={stab.k} windowMin={stab.window_min}
-        name={(v) => (v === "true" ? t("forms") : t("does not form"))} />}
       <p>{y.summary}</p>
       <ul className="evidence">
         {y.evidence.map((e, i) => <li key={i}>{e}</li>)}

@@ -23,13 +23,6 @@ const roleName = (f: ReadingFactor) => (ROLE[f.role] ? t(ROLE[f.role]) : f.role)
 const DIRECTION = { supports: N("favours the native"), obstructs: N("against the native"), mixed: N("mixed") };
 const dirLabel = (r: Reading, d: keyof typeof DIRECTION) => (getLang() === "en" ? r.topic.labels[d] : t(DIRECTION[d]));
 
-/** How many of the charts across the birth-time window rank this factor too (M6). */
-function FactorBadge({ n, r }: { n: number | null; r: Reading }) {
-  if (n === null || r.k === null) return <span className="uncertain-mark"> {t("uncertain")}</span>;
-  const title = t("Ranked the same way on {n} of {k} charts across ±{w} min of the birth time", { n, k: r.k, w: r.window_min });
-  return <span className={`stab-badge${n * 2 < r.k ? " weak" : ""}`} title={title}>{n}/{r.k}</span>;
-}
-
 export function ReadingView({ topics, topic, onTopic, scope, onScope, dateLabel, reading, loading,
   verdicts, onVerdict }: {
   topics: ReadingTopic[]; topic: string; onTopic: (t: string) => void;
@@ -117,10 +110,9 @@ export function ReadingView({ topics, topic, onTopic, scope, onScope, dateLabel,
             ) : (
               <ol className="draft">
                 {r.sentences.map((s) => (
-                  <li key={s.factor} className={[s.factor === focus ? "focus" : "", s.uncertain ? "uncertain" : ""].join(" ")}
+                  <li key={s.factor} className={s.factor === focus ? "focus" : ""}
                     onMouseEnter={() => setFocus(s.factor)} onMouseLeave={() => setFocus(null)}>
                     {s.text}
-                    {s.uncertain && <FactorBadge n={s.stability} r={r} />}
                     {" "}
                     {s.cites.map((id) => (
                       <a key={id} className="cite" href={`#fact-${num(id)}`} title={facts.get(id)?.text}>[{num(id)}]</a>
@@ -155,7 +147,6 @@ export function ReadingView({ topics, topic, onTopic, scope, onScope, dateLabel,
                       <th scope="row">
                         {subjectName(f)}
                         <span className="muted"> · {roleName(f)}{f.varga !== 1 ? `, D${f.varga}` : ""}</span>
-                        {f.uncertain && <FactorBadge n={f.stability} r={r} />}
                       </th>
                       <td><span className={`dir ${f.direction}`}>{dirLabel(r, f.direction)}</span></td>
                       <td className="weight">

@@ -7,8 +7,7 @@
 import { useState } from "react";
 import { ChartCard } from "./ChartCard";
 import type { ChartStyle } from "./ChartFigure";
-import { Chart, Stability } from "@/lib/api";
-import { StabilityBadge } from "./StabilityBadge";
+import { Chart } from "@/lib/api";
 import { GRAHA_ORDER, placements, VARGAS } from "@/lib/jyotish";
 import { t } from "@/lib/i18n";
 import { grahaName, grahaShort, signName, signShort, vargaName } from "@/lib/vocab";
@@ -26,10 +25,9 @@ type Props = {
   vargas: number[];
   onVargas: (v: number[]) => void;
   style: ChartStyle;
-  stab?: Stability | null;
 };
 
-export function VargaCanvas({ chart, vargas, onVargas, style, stab }: Props) {
+export function VargaCanvas({ chart, vargas, onVargas, style }: Props) {
   const [pinned, setPinned] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
   const highlight = hover ?? pinned;
@@ -87,9 +85,7 @@ export function VargaCanvas({ chart, vargas, onVargas, style, stab }: Props) {
               return (
                 <ChartCard key={v} title={`D${v} ${vargaName(v)}`.trim()} style={style}
                   lagnaSign={pl.lagnaSign} bySign={pl.bySign} centre={`D${v}`}
-                  highlight={highlight} onHighlight={onHighlight}
-                  badge={stab && <StabilityBadge vote={stab.lagna[String(v)]} k={stab.k} windowMin={stab.window_min}
-                    name={(s) => signName(Number(s))} />} />
+                  highlight={highlight} onHighlight={onHighlight} />
               );
             })}
           </div>
@@ -102,9 +98,7 @@ export function VargaCanvas({ chart, vargas, onVargas, style, stab }: Props) {
                 <thead><tr>{vargas.map((v) => <th key={v} scope="col">D{v}</th>)}</tr></thead>
                 <tbody><tr>{vargas.map((v) => {
                   const s = signIn(highlight, v);
-                  const vt = stab && (highlight === "La" ? stab.lagna[String(v)] : stab.grahas[highlight]?.[String(v)]);
-                  return <td key={v}>{s === undefined ? "–" : signShort(s)}
-                    {stab && <StabilityBadge vote={vt} k={stab.k} windowMin={stab.window_min} name={(x) => signName(Number(x))} />}</td>;
+                  return <td key={v}>{s === undefined ? "–" : signShort(s)}</td>;
                 })}</tr></tbody>
               </table>
             </div>
