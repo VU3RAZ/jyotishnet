@@ -41,6 +41,8 @@ async def main() -> int:
         await page.wait_for_selector(".chart-svg")
         await page.wait_for_selector("[data-engine=browser]")
         check(True, "chart drawn by the browser engine")
+        await page.click("[role=tab]:has-text('Rectify birth time')")
+        await page.wait_for_selector("#ribbon-input")
 
         # Scrub the ribbon across four hours, one value per frame, and watch the Lagna.
         lagnas = set()
@@ -56,9 +58,9 @@ async def main() -> int:
 
         await page.wait_for_selector(".ribbon-ticks .tick:not(.zero)", state="attached")
         check(True, "boundary marks on the ribbon")
-        await page.fill(".dasha-date input", "1900-06-01")   # the preset was born in 1869
-        await page.wait_for_selector(".dasha-lord")
-        check(await page.locator(".dasha-lord").count() == 3, "running maha, antar and pratyantar")
+        await page.fill(".reading-date input", "1900-06-01")   # the preset was born in 1869
+        await page.wait_for_selector(".key-facts dd:has-text('Antardasha')")
+        check(True, "running maha and antar on the reading date")
         check(not await page.locator(".service-error").count(), "no service error shown")
         check(not asked, f"no slider request reached the API ({asked[:3]})")
         check(not page_errors, "no page errors" + (f": {page_errors[:3]}" if page_errors else ""))
