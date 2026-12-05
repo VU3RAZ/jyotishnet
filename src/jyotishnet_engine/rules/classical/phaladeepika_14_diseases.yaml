@@ -1,0 +1,432 @@
+# Phaladeepika (Mantreswara), chapter 14: diseases and the cause of death. Edition: Kapoor.
+# Chart cards, every result check_only. Verses 1-9 (each planet's diseases) and 17-19
+# (each sign's) are the vocabulary of the cards, not cards themselves. Not carded: 12, 16
+# (judging by the 8th house in general), 22-29 (the worlds before and after death, past
+# and future births).
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source:
+  text: Phaladeepika
+  short: Phaladeepika
+  section: Diseases and the cause of death (ch. 14)
+  editions:
+    kapoor: 0
+status: draft
+topic_names:
+  longevity: Longevity
+  wellbeing: Happiness and peace of mind
+cards:
+- id: pd.14.10
+  verses: '14.10'
+  title: The Moon and Sun in the 2nd and 12th, with or aspected by Mars and Saturn
+  when:
+    any:
+    - all:
+      - in_house:
+          planet: Mo
+          houses:
+          - 2
+      - in_house:
+          planet: Su
+          houses:
+          - 12
+      - joined_or_aspected:
+          planet: Mo
+          by:
+          - Ma
+          - Sa
+      - joined_or_aspected:
+          planet: Su
+          by:
+          - Ma
+          - Sa
+    - all:
+      - in_house:
+          planet: Su
+          houses:
+          - 2
+      - in_house:
+          planet: Mo
+          houses:
+          - 12
+      - joined_or_aspected:
+          planet: Su
+          by:
+          - Ma
+          - Sa
+      - joined_or_aspected:
+          planet: Mo
+          by:
+          - Ma
+          - Sa
+  results:
+  - say: eye disease
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.11
+  verses: '14.11'
+  title: The Sun in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Su
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of fever
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.11a
+  verses: '14.11'
+  title: Mars in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Ma
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of injury or ulcers
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.11b
+  verses: '14.11'
+  title: Ketu in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Ke
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of injury or ulcers
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.11c
+  verses: '14.11'
+  title: Venus in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Ve
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of urinary trouble
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.11d
+  verses: '14.11'
+  title: The Moon in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Mo
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of watery troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor's verse lists the Sun, Mars, Ketu and Venus by name; the rest follow the planets' diseases of verses 2-9.
+- id: pd.14.11e
+  verses: '14.11'
+  title: Rahu in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Ra
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of trouble from poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor's verse lists the Sun, Mars, Ketu and Venus by name; the rest follow the planets' diseases of verses 2-9.
+- id: pd.14.11f
+  verses: '14.11'
+  title: Saturn in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Sa
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of a long illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor's verse lists the Sun, Mars, Ketu and Venus by name; the rest follow the planets' diseases of verses 2-9.
+- id: pd.14.11g
+  verses: '14.11'
+  title: Mercury in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Me
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of bilious trouble
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor's verse lists the Sun, Mars, Ketu and Venus by name; the rest follow the planets' diseases of verses 2-9.
+- id: pd.14.11h
+  verses: '14.11'
+  title: Jupiter in the 6th or 8th
+  when:
+    occupants:
+      of:
+      - Ju
+      houses:
+      - 6
+      - 8
+  results:
+  - say: fear of phlegm trouble
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Kapoor's verse lists the Sun, Mars, Ketu and Venus by name; the rest follow the planets' diseases of verses 2-9.
+- id: pd.14.13
+  verses: 14.13-15
+  title: The Sun in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Su
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Su
+  results:
+  - say: death through fire, high fever, bile or a weapon (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13a
+  verses: 14.13-15
+  title: The Moon in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Mo
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Mo
+  results:
+  - say: death through water or a watery disease (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13b
+  verses: 14.13-15
+  title: Mars in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Ma
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Ma
+  results:
+  - say: death through a weapon, fire or a wound (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13c
+  verses: 14.13-15
+  title: Mercury in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Me
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Me
+  results:
+  - say: death through fever (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13d
+  verses: 14.13-15
+  title: Jupiter in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Ju
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Ju
+  results:
+  - say: death through a swelling or a phlegm disease (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13e
+  verses: 14.13-15
+  title: Venus in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Ve
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Ve
+  results:
+  - say: death through a urinary disease or hunger (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13f
+  verses: 14.13-15
+  title: Saturn in or aspecting the 8th
+  when:
+    any:
+    - occupants:
+        of:
+        - Sa
+        houses:
+        - 8
+    - aspected:
+        point: house:8
+        by:
+        - Sa
+  results:
+  - say: death through a wind disease or thirst (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13g
+  verses: 14.13-15
+  title: Rahu in or aspecting the 8th
+  when:
+    occupants:
+      of:
+      - Ra
+      houses:
+      - 8
+  results:
+  - say: death through poison or an infection (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.13h
+  verses: 14.13-15
+  title: Ketu in or aspecting the 8th
+  when:
+    occupants:
+      of:
+      - Ke
+      houses:
+      - 8
+  results:
+  - say: death through a weapon or an infection (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: The causes are verses 14-15 in our short wording.
+- id: pd.14.20
+  verses: '14.20'
+  title: A malefic 8th lord and a malefic in the 8th
+  when:
+    all:
+    - nature:
+        planet: lord:8
+        is: malefic
+    - occupants:
+        of: malefics
+        houses:
+        - 8
+  results:
+  - say: 'a violent end: weapon, fire or an animal (a check only)'
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: pd.14.21
+  verses: '14.21'
+  title: The 12th lord with a benefic or the 12th occupied by a benefic
+  when:
+    any:
+    - joined:
+        planet: lord:12
+        by: benefics
+    - occupants:
+        of: benefics
+        houses:
+        - 12
+  results:
+  - say: a peaceful end (a check only)
+    topics:
+    - health
+    reads: favours
+    handling: check_only

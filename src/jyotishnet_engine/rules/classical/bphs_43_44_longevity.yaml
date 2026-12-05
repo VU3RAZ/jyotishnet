@@ -1,0 +1,1107 @@
+# BPHS chapters 43 (longevity) and 44 (marakas, manner of death), Santhanam; Jha 44-45.
+# Chart cards, every result check_only: never shown in a reading, never predicted; listed
+# in the astrologer's view and kept for checking known events. Our own wording.
+# Carded: 43.60-78 (combinations for long, medium and short life) and 44.25-37 (manner and
+# place of death from the 3rd and 8th houses). Not carded (open, DECISIONS #29): the
+# lifespan arithmetic of 43.4-58 (Pindayu, Amsayu, Nisargayu and their reductions),
+# 44.38-45 (the body after death, the worlds before and after), 44.10-14 (spans by age).
+# 43.71-73 compares the Lagna and 8th lords' strength: read here when both are in the same
+# group of houses.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: chart
+source:
+  text: Brihat Parashara Hora Shastra
+  short: BPHS
+  section: Longevity and death (ch. 43-44)
+  editions:
+    santhanam: 0
+    jha: 1
+status: draft
+topic_names:
+  longevity: Longevity
+  wellbeing: Happiness and peace of mind
+cards:
+- id: bphs.43.60
+  verses: '43.60'
+  title: A benefic in a kendra, the Lagna lord with or aspected by a benefic
+  when:
+    all:
+    - occupants:
+        of: benefics
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+    - joined_or_aspected:
+        planet: lord:1
+        by: benefics
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.61
+  verses: '43.61'
+  title: The Lagna lord in a kendra with or aspected by Jupiter and Venus
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+    - joined_or_aspected:
+        planet: lord:1
+        by:
+        - Ju
+    - joined_or_aspected:
+        planet: lord:1
+        by:
+        - Ve
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.62
+  verses: '43.62'
+  title: Three planets exalted, among them the Lagna and 8th lords, no malefic in the 8th
+  when:
+    all:
+    - exalted_count:
+        min: 3
+    - dignity:
+        planet: lord:1
+        in:
+        - exalted
+    - dignity:
+        planet: lord:8
+        in:
+        - exalted
+    - occupants:
+        of: malefics
+        houses:
+        - 8
+        mode: none
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.63
+  verses: '43.63'
+  title: Three planets in the 8th, exalted, own or in a friend's sign, the Lagna lord strong
+  when:
+    all:
+    - count_planets:
+        houses:
+        - 8
+        dignities:
+        - exalted
+        - own
+        - moolatrikona
+        - friend
+        min: 3
+    - strong:
+        planet: lord:1
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.64
+  verses: '43.64'
+  title: Saturn or the Lagna lord with an exalted planet
+  when:
+    any:
+    - all:
+      - joined:
+          planet: Sa
+          by:
+          - Su
+          - Mo
+          - Ma
+          - Me
+          - Ju
+          - Ve
+          - Sa
+      - any:
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Su
+          - dignity:
+              planet: Su
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Mo
+          - dignity:
+              planet: Mo
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Ma
+          - dignity:
+              planet: Ma
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Me
+          - dignity:
+              planet: Me
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Ju
+          - dignity:
+              planet: Ju
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Ve
+          - dignity:
+              planet: Ve
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: Sa
+              by:
+              - Sa
+          - dignity:
+              planet: Sa
+              in:
+              - exalted
+    - all:
+      - joined:
+          planet: lord:1
+          by:
+          - Su
+          - Mo
+          - Ma
+          - Me
+          - Ju
+          - Ve
+          - Sa
+      - any:
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Su
+          - dignity:
+              planet: Su
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Mo
+          - dignity:
+              planet: Mo
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Ma
+          - dignity:
+              planet: Ma
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Me
+          - dignity:
+              planet: Me
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Ju
+          - dignity:
+              planet: Ju
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Ve
+          - dignity:
+              planet: Ve
+              in:
+              - exalted
+        - all:
+          - joined:
+              planet: lord:1
+              by:
+              - Sa
+          - dignity:
+              planet: Sa
+              in:
+              - exalted
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.65
+  verses: '43.65'
+  title: Malefics in the 3rd, 6th and 11th, benefics in the kendras
+  when:
+    all:
+    - occupants:
+        of: malefics
+        houses:
+        - 3
+        - 6
+        - 11
+    - occupants:
+        of: malefics
+        houses:
+        - 1
+        - 2
+        - 4
+        - 5
+        - 7
+        - 8
+        - 9
+        - 10
+        - 12
+        mode: none
+    - occupants:
+        of: benefics
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.66
+  verses: '43.66'
+  title: Benefics in the 6th, 7th and 8th, malefics in the 3rd and 11th
+  when:
+    all:
+    - occupants:
+        of: benefics
+        houses:
+        - 6
+        - 7
+        - 8
+    - occupants:
+        of: malefics
+        houses:
+        - 3
+        - 11
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.67
+  verses: '43.67'
+  title: The 8th lord a friend of the Sun, malefics in the 6th and 12th, the Lagna lord in a kendra
+  when:
+    all:
+    - natural_relation:
+        a: lord:8
+        b: Su
+        is:
+        - friend
+        - self
+    - occupants:
+        of: malefics
+        houses:
+        - 6
+        - 12
+    - in_house:
+        planet: lord:1
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.68
+  verses: '43.68'
+  title: A malefic in the 8th, the 10th lord exalted
+  when:
+    all:
+    - occupants:
+        of: malefics
+        houses:
+        - 8
+    - dignity:
+        planet: lord:10
+        in:
+        - exalted
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.69
+  verses: '43.69'
+  title: A dual sign rising, its lord in a kendra or trine or exalted
+  when:
+    all:
+    - in_sign:
+        point: La
+        modality: dual
+    - any:
+      - in_house:
+          planet: lord:1
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - dignity:
+          planet: lord:1
+          in:
+          - exalted
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.70
+  verses: '43.70'
+  title: A dual sign rising, two malefics in kendras from a strong Lagna lord
+  when:
+    all:
+    - in_sign:
+        point: La
+        modality: dual
+    - strong:
+        planet: lord:1
+    - occupants:
+        of: malefics
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+        from: lord:1
+        min: 2
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.71
+  verses: '43.71'
+  title: The Lagna and 8th lords both in houses 1, 4, 7, 10
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+    - in_house:
+        planet: lord:8
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+  notes: The verse takes the stronger of the Lagna and 8th lords; read here when both are there (no strength comparison).
+- id: bphs.43.71a
+  verses: '43.71'
+  title: The Lagna and 8th lords both in houses 2, 5, 8, 11
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses:
+        - 2
+        - 5
+        - 8
+        - 11
+    - in_house:
+        planet: lord:8
+        houses:
+        - 2
+        - 5
+        - 8
+        - 11
+  results:
+  - say: medium life (a check only)
+    topics:
+    - longevity
+    reads: mixed
+    handling: check_only
+  notes: The verse takes the stronger of the Lagna and 8th lords; read here when both are there (no strength comparison).
+- id: bphs.43.71b
+  verses: '43.71'
+  title: The Lagna and 8th lords both in houses 3, 6, 9, 12
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses:
+        - 3
+        - 6
+        - 9
+        - 12
+    - in_house:
+        planet: lord:8
+        houses:
+        - 3
+        - 6
+        - 9
+        - 12
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+  notes: The verse takes the stronger of the Lagna and 8th lords; read here when both are there (no strength comparison).
+- id: bphs.43.71c
+  verses: '43.71'
+  title: The Lagna lord friend of the Sun
+  when:
+    natural_relation:
+      a: lord:1
+      b: Su
+      is: friend
+  results:
+  - say: long life (a check only)
+    topics:
+    - longevity
+    reads: favours
+    handling: check_only
+- id: bphs.43.71d
+  verses: '43.71'
+  title: The Lagna lord neutral of the Sun
+  when:
+    natural_relation:
+      a: lord:1
+      b: Su
+      is: neutral
+  results:
+  - say: medium life (a check only)
+    topics:
+    - longevity
+    reads: mixed
+    handling: check_only
+- id: bphs.43.71e
+  verses: '43.71'
+  title: The Lagna lord enemy of the Sun
+  when:
+    natural_relation:
+      a: lord:1
+      b: Su
+      is: enemy
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.43.74
+  verses: '43.74'
+  title: Mars and the 3rd lord, or the 8th lord and Saturn, combust or with or aspected by malefics
+  when:
+    any:
+    - all:
+      - any:
+        - combust:
+            planet: Ma
+        - joined_or_aspected:
+            planet: Ma
+            by: malefics
+      - any:
+        - combust:
+            planet: lord:3
+        - joined_or_aspected:
+            planet: lord:3
+            by: malefics
+    - all:
+      - any:
+        - combust:
+            planet: lord:8
+        - joined_or_aspected:
+            planet: lord:8
+            by: malefics
+      - any:
+        - combust:
+            planet: Sa
+        - joined_or_aspected:
+            planet: Sa
+            by: malefics
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.43.75
+  verses: '43.75'
+  title: The Lagna lord in the 6th, 8th or 12th with malefics, without a benefic's company or aspect
+  when:
+    all:
+    - in_house:
+        planet: lord:1
+        houses:
+        - 6
+        - 8
+        - 12
+    - joined:
+        planet: lord:1
+        by: malefics
+    - not:
+        joined_or_aspected:
+          planet: lord:1
+          by: benefics
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.43.76
+  verses: '43.76'
+  title: Malefics in the kendras without benefic company or aspect, the Lagna lord not strong
+  when:
+    all:
+    - occupants:
+        of: malefics
+        houses:
+        - 1
+        - 4
+        - 7
+        - 10
+    - not:
+        occupants:
+          of: benefics
+          houses:
+          - 1
+          - 4
+          - 7
+          - 10
+    - aspected:
+        point: house:1
+        by: benefics
+        mode: none
+    - aspected:
+        point: house:4
+        by: benefics
+        mode: none
+    - aspected:
+        point: house:7
+        by: benefics
+        mode: none
+    - aspected:
+        point: house:10
+        by: benefics
+        mode: none
+    - not:
+        strong:
+          planet: lord:1
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.43.77
+  verses: '43.77'
+  title: Malefics in the 12th and 2nd without benefic company or aspect
+  when:
+    all:
+    - occupants:
+        of: malefics
+        houses:
+        - 12
+    - occupants:
+        of: malefics
+        houses:
+        - 2
+    - occupants:
+        of: benefics
+        houses:
+        - 2
+        - 12
+        mode: none
+    - aspected:
+        point: house:2
+        by: benefics
+        mode: none
+    - aspected:
+        point: house:12
+        by: benefics
+        mode: none
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.43.78
+  verses: '43.78'
+  title: The Lagna and 8th lords both without dignity and strength
+  when:
+    all:
+    - all:
+      - not:
+          strong:
+            planet: lord:1
+      - not:
+          dignity:
+            planet: lord:1
+            in:
+            - exalted
+            - own
+            - moolatrikona
+            - friend
+    - all:
+      - not:
+          strong:
+            planet: lord:8
+      - not:
+          dignity:
+            planet: lord:8
+            in:
+            - exalted
+            - own
+            - moolatrikona
+            - friend
+  results:
+  - say: short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.25
+  verses: 44.25-31
+  title: Sun strong in the 3rd
+  when:
+    all:
+    - in_house:
+        planet: Su
+        houses:
+        - 3
+    - strong:
+        planet: Su
+  results:
+  - say: death through authority or a legal penalty (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25a
+  verses: 44.25-31
+  title: Moon in or aspecting the 3rd
+  when:
+    any:
+    - occupants:
+        of:
+        - Mo
+        houses:
+        - 3
+    - aspected:
+        point: house:3
+        by:
+        - Mo
+  results:
+  - say: death through a wasting lung disease (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25b
+  verses: 44.25-31
+  title: Mars in or aspecting the 3rd
+  when:
+    any:
+    - occupants:
+        of:
+        - Ma
+        houses:
+        - 3
+    - aspected:
+        point: house:3
+        by:
+        - Ma
+  results:
+  - say: death through wounds, weapons, fire or thirst (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25c
+  verses: 44.25-31
+  title: Mercury in or aspecting the 3rd
+  when:
+    any:
+    - occupants:
+        of:
+        - Me
+        houses:
+        - 3
+    - aspected:
+        point: house:3
+        by:
+        - Me
+  results:
+  - say: death after a fever (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25d
+  verses: 44.25-31
+  title: Jupiter in or aspecting the 3rd
+  when:
+    any:
+    - occupants:
+        of:
+        - Ju
+        houses:
+        - 3
+    - aspected:
+        point: house:3
+        by:
+        - Ju
+  results:
+  - say: death through a swelling or tumour (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25e
+  verses: 44.25-31
+  title: Venus in or aspecting the 3rd
+  when:
+    any:
+    - occupants:
+        of:
+        - Ve
+        houses:
+        - 3
+    - aspected:
+        point: house:3
+        by:
+        - Ve
+  results:
+  - say: death through a urinary disease (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.25f
+  verses: 44.25-31
+  title: Saturn and Rahu in or aspecting the 3rd
+  when:
+    all:
+    - any:
+      - occupants:
+          of:
+          - Sa
+          houses:
+          - 3
+      - aspected:
+          point: house:3
+          by:
+          - Sa
+    - occupants:
+        of:
+        - Ra
+        houses:
+        - 3
+  results:
+  - say: death through poison, water, fire, a fall or confinement (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Rahu is read as occupying the 3rd (the nodes are given no aspects here).
+- id: bphs.44.32
+  verses: '44.32'
+  title: A benefic in the 3rd
+  when:
+    all:
+    - occupants:
+        of: benefics
+        houses:
+        - 3
+    - occupants:
+        of: malefics
+        houses:
+        - 3
+        mode: none
+  results:
+  - say: the end in a holy place (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.32a
+  verses: '44.32'
+  title: A malefic in the 3rd
+  when:
+    all:
+    - occupants:
+        of: malefics
+        houses:
+        - 3
+    - occupants:
+        of: benefics
+        houses:
+        - 3
+        mode: none
+  results:
+  - say: the end in an unholy place (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.33
+  verses: '44.33'
+  title: Jupiter or Venus in the 3rd
+  when:
+    occupants:
+      of:
+      - Ju
+      - Ve
+      houses:
+      - 3
+  results:
+  - say: conscious at the end (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.34
+  verses: '44.34'
+  title: The 3rd house in a movable sign
+  when:
+    in_sign:
+      point: house:3
+      modality: movable
+  results:
+  - say: the end away from home (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.34a
+  verses: '44.34'
+  title: The 3rd house in a fixed sign
+  when:
+    in_sign:
+      point: house:3
+      modality: fixed
+  results:
+  - say: the end at home (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.34b
+  verses: '44.34'
+  title: The 3rd house in a dual sign
+  when:
+    in_sign:
+      point: house:3
+      modality: dual
+  results:
+  - say: the end on a journey (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.44.35
+  verses: 44.35-36
+  title: Sun in the 8th
+  when:
+    occupants:
+      of:
+      - Su
+      houses:
+      - 8
+  results:
+  - say: death through fire (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35a
+  verses: 44.35-36
+  title: Moon in the 8th
+  when:
+    occupants:
+      of:
+      - Mo
+      houses:
+      - 8
+  results:
+  - say: death through water (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35b
+  verses: 44.35-36
+  title: Mars in the 8th
+  when:
+    occupants:
+      of:
+      - Ma
+      houses:
+      - 8
+  results:
+  - say: death through weapons (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35c
+  verses: 44.35-36
+  title: Mercury in the 8th
+  when:
+    occupants:
+      of:
+      - Me
+      houses:
+      - 8
+  results:
+  - say: death through fever (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35d
+  verses: 44.35-36
+  title: Jupiter in the 8th
+  when:
+    occupants:
+      of:
+      - Ju
+      houses:
+      - 8
+  results:
+  - say: death through disease (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35e
+  verses: 44.35-36
+  title: Venus in the 8th
+  when:
+    occupants:
+      of:
+      - Ve
+      houses:
+      - 8
+  results:
+  - say: death through hunger (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.35f
+  verses: 44.35-36
+  title: Saturn in the 8th
+  when:
+    occupants:
+      of:
+      - Sa
+      houses:
+      - 8
+  results:
+  - say: death through thirst (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  notes: Verses 35-36 sit in the notes of 34 in Santhanam's scan.
+- id: bphs.44.37
+  verses: '44.37'
+  title: The 8th occupied or aspected by a benefic, the 9th lord with a benefic
+  when:
+    all:
+    - any:
+      - occupants:
+          of: benefics
+          houses:
+          - 8
+      - aspected:
+          point: house:8
+          by: benefics
+    - joined:
+        planet: lord:9
+        by: benefics
+  results:
+  - say: the end in a holy place (a check only)
+    topics:
+    - health
+    reads: against
+    handling: check_only

@@ -39,8 +39,9 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   marks where a sub-period begins). Below it the Vimshottari periods running on that
   date and the transits over the birth chart; then two tabs: Dashas (a lifetime
   timeline for Vimshottari, Ashtottari, Yogini and the Jaimini rasi dashas, with
-  antardashas and pratyantars, and the BPHS verses for the running Mahadasha and
-  Antardasha, chapters 47 and 52-60) and Transits (Phaladeepika ch. 26 for each
+  antardashas and pratyantars, and the verses for the running periods: BPHS 47 and
+  52-63 and Phaladeepika 19-21, down to the Pratyantardasha by default or to the
+  Sookshma and Prana periods at the ribbon's moment) and Transits (Phaladeepika ch. 26 for each
   planet's transit from the natal Moon, with vedha, aspects, dignity, combustion,
   bindus and when in the sign it acts; and the gochara table). Each has its own
   checked "write" button for the model.

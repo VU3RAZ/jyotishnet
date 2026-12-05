@@ -1,0 +1,409 @@
+# BPHS chapter 44 (Santhanam; Jha 45): the maraka (death-inflicting) dasas. Period cards,
+# every result check_only: never shown in a reading, never predicted. Verse 15-21's note:
+# a maraka period harms life only when the lifespan from the other methods agrees; the
+# engine does not compute that lifespan (open, DECISIONS #29).
+# Not applied: 44.15-21's 22nd decanate and the 23rd nakshatra; Saturn's special rules.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+source:
+  text: Brihat Parashara Hora Shastra
+  short: BPHS
+  section: Maraka periods (ch. 44)
+  editions:
+    santhanam: 0
+    jha: 1
+status: draft
+topic_names:
+  longevity: Longevity
+  wellbeing: Happiness and peace of mind
+cards:
+- id: bphs.44.2
+  verses: 44.2-5
+  title: Mahadasha of the lord of the 2nd or 7th, or of a malefic in them or with their lords
+  when:
+    any:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:2
+          types: []
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+    - all:
+      - nature:
+          planet: period:MD
+          is: malefic
+      - any:
+        - in_house:
+            planet: period:MD
+            houses:
+            - 2
+            - 7
+        - joined:
+            planet: period:MD
+            by:
+            - lord:2
+            - lord:7
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.6
+  verses: 44.6-7
+  title: Mahadasha of a benefic related to the 12th lord
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: benefic
+    - related:
+        a: period:MD
+        b: lord:12
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.6a
+  verses: 44.6-7
+  title: Mahadasha of the 8th lord
+  when:
+    any:
+    - related:
+        a: period:MD
+        b: lord:8
+        types: []
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.8
+  verses: '44.8'
+  title: A malefic maraka Mahadasha in a malefic's Antardasha
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: malefic
+    - any:
+      - related:
+          a: period:MD
+          b: lord:2
+          types: []
+      - related:
+          a: period:MD
+          b: lord:7
+          types: []
+    - nature:
+        planet: period:AD
+        is: malefic
+  results:
+  - say: the maraka sub-period (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+  notes: 'Verse 8: a malefic maraka kills in a malefic''s sub-period, not in a benefic''s.'
+- id: bphs.44.9
+  verses: '44.9'
+  title: Saturn Mahadasha, Saturn badly placed and related to a maraka
+  when:
+    all:
+    - period_is:
+        md: Sa
+    - any:
+      - in_house:
+          planet: Sa
+          houses:
+          - 6
+          - 8
+          - 12
+      - dignity:
+          planet: Sa
+          in:
+          - debilitated
+          - enemy
+    - any:
+      - related:
+          a: Sa
+          b: lord:2
+      - related:
+          a: Sa
+          b: lord:7
+  results:
+  - say: Saturn the first maraka (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.15
+  verses: 44.15-21
+  title: Mahadasha of the lord of the 3th nakshatra from the Moon's (Vipat)
+  when:
+    related:
+      a: period:MD
+      b: starlord:3
+      types: []
+  results:
+  - say: a maraka period for a short life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.15a
+  verses: 44.15-21
+  title: Mahadasha of the lord of the 5th nakshatra from the Moon's (Pratyak)
+  when:
+    related:
+      a: period:MD
+      b: starlord:5
+      types: []
+  results:
+  - say: a maraka period for a medium life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.15b
+  verses: 44.15-21
+  title: Mahadasha of the lord of the 7th nakshatra from the Moon's (Vadha)
+  when:
+    related:
+      a: period:MD
+      b: starlord:7
+      types: []
+  results:
+  - say: a maraka period for a long life (a check only)
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.15c
+  verses: 44.15-21
+  title: Mahadasha of a malefic ruling the 2nd or 12th from the Moon's sign
+  when:
+    all:
+    - nature:
+        planet: period:MD
+        is: malefic
+    - any:
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 0
+        - period_is:
+            md:
+            - Ve
+            - Ju
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 1
+        - period_is:
+            md:
+            - Me
+            - Ma
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 2
+        - period_is:
+            md:
+            - Mo
+            - Ve
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 3
+        - period_is:
+            md:
+            - Su
+            - Me
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 4
+        - period_is:
+            md:
+            - Me
+            - Mo
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 5
+        - period_is:
+            md:
+            - Ve
+            - Su
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 6
+        - period_is:
+            md:
+            - Ma
+            - Me
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 7
+        - period_is:
+            md:
+            - Ju
+            - Ve
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 8
+        - period_is:
+            md:
+            - Sa
+            - Ma
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 9
+        - period_is:
+            md:
+            - Sa
+            - Ju
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 10
+        - period_is:
+            md:
+            - Ju
+            - Sa
+      - all:
+        - in_sign:
+            point: Mo
+            signs:
+            - 11
+        - period_is:
+            md:
+            - Ma
+            - Sa
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+  notes: A benefic ruling them brings illness only (verse 19).
+- id: bphs.44.15d
+  verses: 44.15-21
+  title: Mahadasha of the 6th lord, Antardasha of a lord of the 6th, 8th or 12th
+  when:
+    all:
+    - any:
+      - related:
+          a: period:MD
+          b: lord:6
+          types: []
+    - any:
+      - related:
+          a: period:AD
+          b: lord:6
+          types: []
+      - related:
+          a: period:AD
+          b: lord:8
+          types: []
+      - related:
+          a: period:AD
+          b: lord:12
+          types: []
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.22
+  verses: 44.22-24
+  title: Rahu or Ketu period, the node in the Lagna, 7th, 8th or 12th or with a maraka lord
+  when:
+    any:
+    - all:
+      - period_is:
+          md:
+          - Ra
+          - Ke
+      - any:
+        - in_house:
+            planet: period:MD
+            houses:
+            - 1
+            - 7
+            - 8
+            - 12
+        - joined:
+            planet: period:MD
+            by:
+            - lord:2
+            - lord:7
+    - all:
+      - period_is:
+          ad:
+          - Ra
+          - Ke
+      - any:
+        - in_house:
+            planet: period:AD
+            houses:
+            - 1
+            - 7
+            - 8
+            - 12
+        - joined:
+            planet: period:AD
+            by:
+            - lord:2
+            - lord:7
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
+- id: bphs.44.22a
+  verses: 44.22-24
+  title: Rahu period, Capricorn or Scorpio rising
+  when:
+    all:
+    - any:
+      - period_is:
+          md: Ra
+      - period_is:
+          ad: Ra
+    - in_sign:
+        point: La
+        signs:
+        - 7
+        - 9
+  results:
+  - say: 'a maraka period: dangerous to life only if the lifespan agrees (a check only)'
+    topics:
+    - longevity
+    reads: against
+    handling: check_only
