@@ -345,16 +345,24 @@ export const classical = {
 };
 
 // Period verse cards (BPHS 47, 52-60: the running Vimshottari Mahadasha and Antardasha) and the LLM write-up.
-export type RunningPeriods = { md: string; ad: string; md_from: string; md_to: string; ad_from: string; ad_to: string };
+export type RunningPeriods = {
+  md: string; ad: string; md_from: string; md_to: string; ad_from: string; ad_to: string; md_no: number;
+  pd?: string; pd_from?: string; pd_to?: string; sd?: string; sd_from?: string; sd_to?: string;
+  prd?: string; prd_from?: string; prd_to?: string;
+};
+/** How deep the period verses go: 2 Antardasha, 3 Pratyantardasha, 4 Sookshma, 5 Prana. */
+export type PeriodDepth = 2 | 3 | 4 | 5;
 export type PeriodVerses = {
   date: string; periods: RunningPeriods | null; matches: ClassicalMatch[]; status: string;
   used: { card: string; say: string; weight: number; topics: string[] }[];
   corpus: boolean; technical_topics: string[]; topic_names: Record<string, string>; llm?: LlmInfo;
 };
 export const periodVerses = {
-  cards: (birth: Birth, on: string, astrologer: boolean) => post<PeriodVerses>("/v1/classical/periods", { birth, on, astrologer }),
-  write: (birth: Birth, on: string, signal?: AbortSignal) =>
-    post<ClassicalWriting & { empty: boolean; periods: RunningPeriods | null }>("/v1/classical/periods/reading", { birth, on }, signal),
+  /** at: the moment (UT, "YYYY-MM-DDTHH:MM") for Sookshma and Prana periods, else noon of `on`. */
+  cards: (birth: Birth, on: string, astrologer: boolean, depth: PeriodDepth = 3, at?: string) =>
+    post<PeriodVerses>("/v1/classical/periods", { birth, on, astrologer, depth, at }),
+  write: (birth: Birth, on: string, depth: PeriodDepth = 3, at?: string, signal?: AbortSignal) =>
+    post<ClassicalWriting & { empty: boolean; periods: RunningPeriods | null }>("/v1/classical/periods/reading", { birth, on, depth, at }, signal),
 };
 
 // Transit verse cards (Phaladeepika ch. 26) for the transit moment, and the LLM write-up.

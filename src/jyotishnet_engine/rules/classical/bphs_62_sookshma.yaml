@@ -1,0 +1,1456 @@
+# BPHS chapter 62 (Santhanam; Jha 63): the effects of each Sookshma dasha within each
+# Pratyantardasha, whatever the Mahadasha and Antardasha. Period cards of depth 4: shown
+# only when a reading asks for Sookshma periods (they last days; one minute of birth time
+# moves every dasa date by a few days).
+# Santhanam's closing note (malefic Sookshma in a benefic Pratyantar unfavourable, and the
+# reverse) is the translator's, not Parashara's: not applied.
+# Handling: illness, injury, death: check_only; confinement, conduct, women: sensitive;
+# the sex of a child: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+depth: 4
+source:
+  text: Brihat Parashara Hora Shastra
+  short: BPHS
+  section: Effects of the Sookshma dashas (ch. 62)
+  editions:
+    santhanam: 0
+    jha: 1
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: bphs.62.2
+  verses: '62.2'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Su
+  results:
+  - say: leaving the homeland, loss of position, losses all round
+    topics:
+    - foreign
+    - career
+    - accumulated_wealth
+    reads: against
+  - say: danger of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.3
+  verses: '62.3'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Mo
+  results:
+  - say: devotion and pious deeds, warm ties with friends
+    topics:
+    - spiritual
+    - wellbeing
+    reads: favours
+- id: bphs.62.4
+  verses: '62.4'
+  title: Sookshma dasha of Mars in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Ma
+  results:
+  - say: cruel rivals
+    topics:
+    - disputes
+    reads: against
+  - say: wrongdoing
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: bleeding
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.5
+  verses: '62.5'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Ra
+  results:
+  - say: trouble from thieves, defeat
+    topics:
+    - disputes
+    reads: against
+  - say: religious leaning
+    topics:
+    - spiritual
+    reads: favours
+  - say: danger from fire and poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.6
+  verses: '62.6'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Ju
+  results:
+  - say: recognition and respect from government and its officers; favour of those in power
+    topics:
+    - career
+    - fame
+    reads: favours
+- id: bphs.62.7
+  verses: '62.7'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Sa
+  results:
+  - say: leaving one's place, mental anguish
+    topics:
+    - travel
+    - wellbeing
+    reads: against
+  - say: trouble caused to respected people by theft or bold deeds
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.8
+  verses: '62.8'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Me
+  results:
+  - say: fine clothes, sudden success in ventures
+    topics:
+    - accumulated_wealth
+    - career
+    reads: favours
+  - say: the company of a beautiful woman
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: bphs.62.9
+  verses: '62.9'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Ke
+  results:
+  - say: renown through the spouse and employees, comforts from servants
+    topics:
+    - fame
+    - marriage
+    - wellbeing
+    reads: favours
+  - say: loss of wealth
+    topics:
+    - accumulated_wealth
+    reads: against
+- id: bphs.62.10
+  verses: '62.10'
+  title: Sookshma dasha of Venus in the Pratyantardasha of the Sun
+  when:
+    period_is:
+      pd: Su
+      sd: Ve
+  results:
+  - say: happiness from children, friends and the spouse; many kinds of property
+    topics:
+    - children
+    - wellbeing
+    - marriage
+    - property
+    reads: favours
+- id: bphs.62.11
+  verses: '62.11'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Mo
+  results:
+  - say: ornaments and land, respect and recognition from authority, renown
+    topics:
+    - accumulated_wealth
+    - property
+    - fame
+    - career
+    reads: favours
+  - say: anger
+    topics:
+    - personality
+    reads: against
+- id: bphs.62.12
+  verses: '62.12'
+  title: Sookshma dasha of Mars in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Ma
+  results:
+  - say: distress, friction with rivals
+    topics:
+    - wellbeing
+    - disputes
+    reads: against
+  - say: stomach troubles, imbalance of the humours
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: death of the father
+    topics:
+    - father
+    reads: against
+    handling: check_only
+- id: bphs.62.13
+  verses: '62.13'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Ra
+  results:
+  - say: discord with friends and relatives, leaving home, loss of wealth
+    topics:
+    - wellbeing
+    - foreign
+    - accumulated_wealth
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+- id: bphs.62.14
+  verses: '62.14'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Ju
+  results:
+  - say: high standing with honours, property, enjoyment all round
+    topics:
+    - fame
+    - property
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.62.15
+  verses: '62.15'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Sa
+  results:
+  - say: anger of authority, losses in business, trouble from thieves
+    topics:
+    - career
+    - earned_income
+    - disputes
+    reads: against
+- id: bphs.62.16
+  verses: '62.16'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Me
+  results:
+  - say: respect from authority, wealth, a vehicle from abroad, more children
+    topics:
+    - career
+    - accumulated_wealth
+    - vehicles
+    - children
+    reads: favours
+- id: bphs.62.17
+  verses: '62.17'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Ke
+  results:
+  - say: losses in trade (grain, medicines, cattle)
+    topics:
+    - earned_income
+    reads: against
+  - say: danger from fire and sunstroke
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.18
+  verses: '62.18'
+  title: Sookshma dasha of Venus in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Ve
+  results:
+  - say: marriage, a high position, land, clothes, ornaments and reputation
+    topics:
+    - marriage
+    - career
+    - property
+    - accumulated_wealth
+    - fame
+    reads: favours
+- id: bphs.62.19
+  verses: '62.19'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of the Moon
+  when:
+    period_is:
+      pd: Mo
+      sd: Su
+  results:
+  - say: troubles, losses in ventures, loss of grain and cattle
+    topics:
+    - wellbeing
+    - career
+    - property
+    reads: against
+  - say: bodily distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.20
+  verses: '62.20'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Ma
+  results:
+  - say: sorrow over lost land, unhappiness
+    topics:
+    - property
+    - wellbeing
+    reads: against
+  - say: epilepsy
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+- id: bphs.62.21
+  verses: '62.21'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Ra
+  results:
+  - say: unpopularity
+    topics:
+    - fame
+    reads: against
+  - say: bodily distress, danger from fire
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: loss of the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: against
+    handling: check_only
+- id: bphs.62.22
+  verses: '62.22'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Ju
+  results:
+  - say: devotion, the practice of mantras, public respect, enjoyment
+    topics:
+    - spiritual
+    - fame
+    - wellbeing
+    reads: favours
+- id: bphs.62.23
+  verses: '62.23'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Sa
+  results:
+  - say: happiness through wealth, grain, clothes and servants
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+  - say: release from confinement
+    topics:
+    - disputes
+    reads: favours
+    handling: sensitive
+- id: bphs.62.24
+  verses: '62.24'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Me
+  results:
+  - say: comforts and honours like a ruler's
+    topics:
+    - fame
+    - wellbeing
+    reads: favours
+  - say: breathing troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.25
+  verses: '62.25'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Ke
+  results:
+  - say: unwanted deeds at others' bidding; uncleanliness
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.26
+  verses: '62.26'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Ve
+  results:
+  - say: wealth and food
+    topics:
+    - accumulated_wealth
+    reads: favours
+  - say: enjoyment with women of one's choice
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: bphs.62.27
+  verses: '62.27'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Su
+  results:
+  - say: anger of authority, failure in ventures, public disgrace
+    topics:
+    - career
+    - fame
+    reads: against
+- id: bphs.62.28
+  verses: '62.28'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Mars
+  when:
+    period_is:
+      pd: Ma
+      sd: Mo
+  results:
+  - say: piety, wealth and devotion
+    topics:
+    - spiritual
+    - accumulated_wealth
+    reads: favours
+  - say: danger of illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.29
+  verses: '62.29'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Ra
+  results:
+  - say: unrest stirred up by others, unwise conduct of duties, a troubled mind
+    topics:
+    - disputes
+    - personality
+    - wellbeing
+    reads: against
+- id: bphs.62.30
+  verses: '62.30'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Ju
+  results:
+  - say: poverty
+    topics:
+    - accumulated_wealth
+    reads: against
+  - say: public respect and religious feeling
+    topics:
+    - fame
+    - spiritual
+    reads: favours
+  - say: a chronic illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.31
+  verses: '62.31'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Sa
+  results:
+  - say: doing work that is another's duty
+    topics:
+    - career
+    reads: against
+  - say: wealth gained by unfair means, mean conduct, bad company
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.32
+  verses: '62.32'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Me
+  results:
+  - say: eloquence
+    topics:
+    - personality
+    reads: favours
+  - say: hunger
+    topics:
+    - wellbeing
+    reads: against
+  - say: strong sexual desire
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: bodily distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.33
+  verses: '62.33'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Ke
+  results:
+  - say: loss of reputation, coldness of heart, loss of public money
+    topics:
+    - fame
+    - personality
+    - accumulated_wealth
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+- id: bphs.62.34
+  verses: '62.34'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Ve
+  results:
+  - say: position and wealth
+    topics:
+    - career
+    - accumulated_wealth
+    reads: favours
+  - say: release from confinement
+    topics:
+    - disputes
+    reads: favours
+    handling: sensitive
+- id: bphs.62.35
+  verses: '62.35'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Su
+  results:
+  - say: settling abroad
+    topics:
+    - foreign
+    reads: mixed
+  - say: an even temper, comfort of vehicles
+    topics:
+    - personality
+    - vehicles
+    reads: favours
+  - say: an abdominal swelling
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.36
+  verses: '62.36'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Mo
+  results:
+  - say: gems, wealth, learning, prayer, good conduct and devotion
+    topics:
+    - accumulated_wealth
+    - education
+    - spiritual
+    - personality
+    reads: favours
+- id: bphs.62.37
+  verses: '62.37'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Rahu
+  when:
+    period_is:
+      pd: Ra
+      sd: Ma
+  results:
+  - say: defeat and flight, anger
+    topics:
+    - disputes
+    - personality
+    reads: against
+  - say: risk of confinement; theft
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.38
+  verses: '62.38'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Ju
+  results:
+  - say: sorrows ended, more wealth, rites and devotion, vehicles and honours
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - spiritual
+    - vehicles
+    - fame
+    reads: favours
+- id: bphs.62.39
+  verses: '62.39'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Sa
+  results:
+  - say: obstacles in religious vows, anguish, journeys abroad, loss of wealth, friction with relatives
+    topics:
+    - spiritual
+    - wellbeing
+    - foreign
+    - accumulated_wealth
+    - disputes
+    reads: against
+- id: bphs.62.40
+  verses: '62.40'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Me
+  results:
+  - say: success in studies, more intelligence, popularity, wealth, comforts at home
+    topics:
+    - education
+    - personality
+    - fame
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: bphs.62.41
+  verses: '62.41'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Ke
+  results:
+  - say: knowledge, renown, study of the sciences, worship and rites, devotion to the teacher
+    topics:
+    - education
+    - fame
+    - spiritual
+    reads: favours
+- id: bphs.62.42
+  verses: '62.42'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Ve
+  results:
+  - say: enjoyment, wealth, happiness from the spouse and children
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - marriage
+    - children
+    reads: favours
+  - say: recovery from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: bphs.62.43
+  verses: '62.43'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Su
+  results:
+  - say: wind, bile and phlegm troubles, stomach pains
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.44
+  verses: '62.44'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Mo
+  results:
+  - say: renown with honours
+    topics:
+    - fame
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+  - say: eye and stomach distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.45
+  verses: '62.45'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Ma
+  results:
+  - say: journeys abroad, confusion and misunderstandings
+    topics:
+    - foreign
+    - wellbeing
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: poison given by the spouse; danger from illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.46
+  verses: '62.46'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Jupiter
+  when:
+    period_is:
+      pd: Ju
+      sd: Ra
+  results:
+  - say: trouble from thieves
+    topics:
+    - disputes
+    reads: against
+  - say: danger from snakes and scorpions; illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.47
+  verses: '62.47'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Sa
+  results:
+  - say: loss of wealth, a divided family, eating apart, much sorrow
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: rheumatism
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.48
+  verses: '62.48'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Me
+  results:
+  - say: profits in business, progress in studies, more wealth and land
+    topics:
+    - earned_income
+    - education
+    - accumulated_wealth
+    - property
+    reads: favours
+- id: bphs.62.49
+  verses: '62.49'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Ke
+  results:
+  - say: trouble from thieves, loss of livelihood
+    topics:
+    - disputes
+    - earned_income
+    reads: against
+  - say: leprosy, bodily pains
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.50
+  verses: '62.50'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Ve
+  results:
+  - say: wealth and renown, skill at arms, a high position, good health, all wishes fulfilled
+    topics:
+    - accumulated_wealth
+    - fame
+    - career
+    - health
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.62.51
+  verses: '62.51'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Su
+  results:
+  - say: anger of authority, quarrels in the family
+    topics:
+    - career
+    - wellbeing
+    reads: against
+  - say: bodily distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.52
+  verses: '62.52'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Mo
+  results:
+  - say: sharper intellect, a big project begun, happiness from the spouse and children
+    topics:
+    - personality
+    - career
+    - marriage
+    - children
+    reads: favours
+  - say: loss of standing, extravagance
+    topics:
+    - fame
+    - accumulated_wealth
+    reads: against
+- id: bphs.62.53
+  verses: '62.53'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Ma
+  results:
+  - say: loss of standing, agitation, misunderstandings, quarrels
+    topics:
+    - fame
+    - wellbeing
+    - disputes
+    reads: against
+  - say: burning in the stomach; wind and bile disorders
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.54
+  verses: '62.54'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Ra
+  results:
+  - say: anguish, extravagance, failure in ventures
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: death of the parents
+    topics:
+    - father
+    - mother
+    reads: against
+    handling: check_only
+- id: bphs.62.55
+  verses: '62.55'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Saturn
+  when:
+    period_is:
+      pd: Sa
+      sd: Ju
+  results:
+  - say: gold, popularity, more wealth and grain, honours
+    topics:
+    - accumulated_wealth
+    - fame
+    reads: favours
+- id: bphs.62.56
+  verses: '62.56'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Me
+  results:
+  - say: a rise of fortune, respect from authority, more wealth and property, warm ties with all
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    - property
+    reads: favours
+- id: bphs.62.57
+  verses: '62.57'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Ke
+  results:
+  - say: anguish, coarse food
+    topics:
+    - wellbeing
+    reads: against
+  - say: distress to the spouse
+    topics:
+    - marriage
+    reads: against
+  - say: danger from fire
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: immoral leanings
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.58
+  verses: '62.58'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Ve
+  results:
+  - say: vehicles, wealth, produce of the water, a good name and enjoyment
+    topics:
+    - vehicles
+    - accumulated_wealth
+    - fame
+    - wellbeing
+    reads: favours
+- id: bphs.62.59
+  verses: '62.59'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Su
+  results:
+  - say: anger of authority, confusion, loss of wealth, public ridicule
+    topics:
+    - career
+    - wellbeing
+    - accumulated_wealth
+    - fame
+    reads: against
+  - say: injuries, illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.60
+  verses: '62.60'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Mo
+  results:
+  - say: good fortune, a steady mind, respect from authority, property, visits of friends and the teacher
+    topics:
+    - wellbeing
+    - career
+    - property
+    reads: favours
+- id: bphs.62.61
+  verses: '62.61'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Ma
+  results:
+  - say: dullness, poverty, confusion and agitation
+    topics:
+    - personality
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: danger from fire and poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.62
+  verses: '62.62'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Ra
+  results:
+  - say: victory over rivals, with difficulty
+    topics:
+    - disputes
+    reads: mixed
+  - say: danger from fire and snakes
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.63
+  verses: '62.63'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Ju
+  results:
+  - say: building a house, charity, comforts, more wealth, wealth from authority
+    topics:
+    - property
+    - spiritual
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+- id: bphs.62.64
+  verses: '62.64'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Mercury
+  when:
+    period_is:
+      pd: Me
+      sd: Sa
+  results:
+  - say: profits in business, progress in studies, more wealth, marriage
+    topics:
+    - earned_income
+    - education
+    - accumulated_wealth
+    - marriage
+    reads: favours
+- id: bphs.62.65
+  verses: '62.65'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Ke
+  results:
+  - say: happiness from the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: favours
+  - say: poverty and begging
+    topics:
+    - accumulated_wealth
+    reads: against
+  - say: bodily troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.66
+  verses: '62.66'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Ve
+  results:
+  - say: wealth, devotion to the learned and the teacher, union in the family
+    topics:
+    - accumulated_wealth
+    - spiritual
+    - wellbeing
+    reads: favours
+  - say: freedom from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: bphs.62.67
+  verses: '62.67'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Su
+  results:
+  - say: quarrels, loss of land, living abroad, misfortune to friends
+    topics:
+    - disputes
+    - property
+    - foreign
+    - wellbeing
+    reads: against
+- id: bphs.62.68
+  verses: '62.68'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Mo
+  results:
+  - say: promotion, victory, popularity
+    topics:
+    - career
+    - disputes
+    - fame
+    reads: favours
+- id: bphs.62.69
+  verses: '62.69'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Ma
+  results:
+  - say: trouble from thieves and the wicked
+    topics:
+    - disputes
+    reads: against
+  - say: danger of a fall; abdominal swelling and headache
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.70
+  verses: '62.70'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Ra
+  results:
+  - say: disgrace through a bad association
+    topics:
+    - fame
+    reads: against
+    handling: sensitive
+  - say: loss of the spouse or the father
+    topics:
+    - marriage
+    - father
+    reads: against
+    handling: check_only
+  - say: vomiting, blood and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.71
+  verses: '62.71'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Ju
+  results:
+  - say: more property and wealth
+    topics:
+    - property
+    - accumulated_wealth
+    reads: favours
+  - say: friction with rivals, losses in cattle and farming
+    topics:
+    - disputes
+    - earned_income
+    reads: against
+- id: bphs.62.72
+  verses: '62.72'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Sa
+  results:
+  - say: imagined troubles, little comfort, fasting, friction with the spouse
+    topics:
+    - wellbeing
+    - marriage
+    reads: against
+  - say: untruthfulness
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.62.73
+  verses: '62.73'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Ketu
+  when:
+    period_is:
+      pd: Ke
+      sd: Me
+  results:
+  - say: meeting and parting with many people, more wealth and property
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - property
+    reads: favours
+  - say: distress to rivals
+    topics:
+    - disputes
+    reads: favours
+- id: bphs.62.74
+  verses: '62.74'
+  title: Sookshma dasha of Venus in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Ve
+  results:
+  - say: rivals defeated, enjoyment, building temples and reservoirs
+    topics:
+    - disputes
+    - wellbeing
+    - spiritual
+    reads: favours
+- id: bphs.62.75
+  verses: '62.75'
+  title: Sookshma dasha of the Sun in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Su
+  results:
+  - say: anguish, confusion and wandering; losses and gains by turns
+    topics:
+    - wellbeing
+    - travel
+    - accumulated_wealth
+    reads: mixed
+- id: bphs.62.76
+  verses: '62.76'
+  title: Sookshma dasha of the Moon in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Mo
+  results:
+  - say: good health, more wealth, success in trade, progress in studies, more intelligence
+    topics:
+    - health
+    - accumulated_wealth
+    - earned_income
+    - education
+    - personality
+    reads: favours
+- id: bphs.62.77
+  verses: '62.77'
+  title: Sookshma dasha of Mars in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Ma
+  results:
+  - say: dullness, trouble from rivals, leaving the homeland
+    topics:
+    - personality
+    - disputes
+    - foreign
+    reads: against
+  - say: danger from illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.78
+  verses: '62.78'
+  title: Sookshma dasha of Rahu in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Ra
+  results:
+  - say: leaving a post
+    topics:
+    - career
+    reads: against
+  - say: danger from fire and snakes; loss of relatives
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.62.79
+  verses: '62.79'
+  title: Sookshma dasha of Jupiter in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Ju
+  results:
+  - say: success, more wealth and crops, unusual profits in trade
+    topics:
+    - career
+    - accumulated_wealth
+    - earned_income
+    reads: favours
+- id: bphs.62.80
+  verses: '62.80'
+  title: Sookshma dasha of Saturn in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Sa
+  results:
+  - say: trouble from rivals, sorrows, loss of cattle
+    topics:
+    - disputes
+    - wellbeing
+    - property
+    reads: against
+  - say: loss of kin and elders
+    topics:
+    - wellbeing
+    reads: against
+    handling: check_only
+- id: bphs.62.81
+  verses: '62.81'
+  title: Sookshma dasha of Mercury in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Me
+  results:
+  - say: more wealth with the help of relatives, gains in business, happiness from the spouse and children
+    topics:
+    - accumulated_wealth
+    - earned_income
+    - marriage
+    - children
+    reads: favours
+- id: bphs.62.82
+  verses: '62.82'
+  title: Sookshma dasha of Ketu in the Pratyantardasha of Venus
+  when:
+    period_is:
+      pd: Ve
+      sd: Ke
+  results:
+  - say: loss of savings, mental anguish
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: danger from fire; illness of the mouth, eyes and forehead
+    topics:
+    - health
+    reads: against
+    handling: check_only

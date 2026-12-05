@@ -1,0 +1,1379 @@
+# BPHS chapter 63 (Santhanam; Jha 64): the effects of each Prana dasha within each Sookshma
+# dasha. Period cards of depth 5: shown only when a reading asks for Prana periods (they
+# last hours to a day or two; the birth time would have to be right to the second).
+# Verse 83: weigh all five levels together before predicting.
+# Missing in the Santhanam scan: verses 2-3 (Sun-Sun, Sun-Moon) and 57 (Mercury-Ketu);
+# not carded. Words about evil spirits and bewitchment are left out.
+# Handling: illness, injury, death, longevity: check_only; confinement, conduct, women:
+# sensitive; the sex of a child: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+depth: 5
+source:
+  text: Brihat Parashara Hora Shastra
+  short: BPHS
+  section: Effects of the Prana dashas (ch. 63)
+  editions:
+    santhanam: 0
+    jha: 1
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: bphs.63.4
+  verses: '63.4'
+  title: Prana dasha of Mars in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Ma
+  results:
+  - say: friction with authority through others' plotting, dangers, great losses
+    topics:
+    - career
+    - disputes
+    - accumulated_wealth
+    reads: against
+- id: bphs.63.5
+  verses: '63.5'
+  title: Prana dasha of Rahu in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Ra
+  results:
+  - say: hunger, loss of wealth through a penalty from authority
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: danger from poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.6
+  verses: '63.6'
+  title: Prana dasha of Jupiter in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Ju
+  results:
+  - say: success in studies, wealth, success through dealings with those in power and the learned
+    topics:
+    - education
+    - accumulated_wealth
+    - career
+    reads: favours
+- id: bphs.63.7
+  verses: '63.7'
+  title: Prana dasha of Saturn in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Sa
+  results:
+  - say: agitation, obstacles and losses in ventures
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: danger of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.8
+  verses: '63.8'
+  title: Prana dasha of Mercury in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Me
+  results:
+  - say: a high post in government, honours
+    topics:
+    - career
+    - fame
+    reads: favours
+- id: bphs.63.9
+  verses: '63.9'
+  title: Prana dasha of Ketu in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Ke
+  results:
+  - say: loss of wealth through quarrels with elders, the spouse and relatives
+    topics:
+    - accumulated_wealth
+    - disputes
+    - marriage
+    reads: against
+- id: bphs.63.10
+  verses: '63.10'
+  title: Prana dasha of Venus in the Sookshma dasha of the Sun
+  when:
+    period_is:
+      sd: Su
+      prd: Ve
+  results:
+  - say: respect from authority, wealth, happiness from the spouse and children, good food and drink
+    topics:
+    - career
+    - accumulated_wealth
+    - marriage
+    - children
+    - wellbeing
+    reads: favours
+- id: bphs.63.11
+  verses: '63.11'
+  title: Prana dasha of the Moon in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Mo
+  results:
+  - say: happiness from the spouse and children, wealth and clothes, success in spiritual practice
+    topics:
+    - marriage
+    - children
+    - accumulated_wealth
+    - spiritual
+    reads: favours
+- id: bphs.63.12
+  verses: '63.12'
+  title: Prana dasha of Mars in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Ma
+  results:
+  - say: trouble stirred up by friends
+    topics:
+    - wellbeing
+    reads: against
+  - say: consumption, skin disease, bleeding; loss of relatives
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.13
+  verses: '63.13'
+  title: Prana dasha of Rahu in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Ra
+  results:
+  - say: confusion of mind
+    topics:
+    - wellbeing
+    reads: against
+  - say: danger from snakes, weak eyesight
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.14
+  verses: '63.14'
+  title: Prana dasha of Jupiter in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Ju
+  results:
+  - say: religious feeling, forgiveness, devotion, good fortune, meeting dear ones
+    topics:
+    - spiritual
+    - personality
+    - wellbeing
+    reads: favours
+- id: bphs.63.15
+  verses: '63.15'
+  title: Prana dasha of Saturn in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Sa
+  results:
+  - say: trouble from rivals
+    topics:
+    - disputes
+    reads: against
+  - say: a gain of wealth
+    topics:
+    - accumulated_wealth
+    reads: favours
+  - say: sudden bodily distress, weak eyesight
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.16
+  verses: '63.16'
+  title: Prana dasha of Mercury in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Me
+  results:
+  - say: honours from authority, a high position, goodwill among people
+    topics:
+    - fame
+    - career
+    - wellbeing
+    reads: favours
+- id: bphs.63.17
+  verses: '63.17'
+  title: Prana dasha of Ketu in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Ke
+  results:
+  - say: separation from the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: against
+  - say: danger from weapons, fire, rivals and poison; stomach troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.18
+  verses: '63.18'
+  title: Prana dasha of Venus in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Ve
+  results:
+  - say: friends, marriage, wealth from abroad, enjoyment of all kinds
+    topics:
+    - wellbeing
+    - marriage
+    - accumulated_wealth
+    - foreign
+    reads: favours
+- id: bphs.63.19
+  verses: '63.19'
+  title: Prana dasha of the Sun in the Sookshma dasha of the Moon
+  when:
+    period_is:
+      sd: Mo
+      prd: Su
+  results:
+  - say: harshness, anger, anguish, leaving the homeland, dangers
+    topics:
+    - personality
+    - wellbeing
+    - foreign
+    reads: against
+  - say: fear of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.20
+  verses: '63.20'
+  title: Prana dasha of Mars in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Ma
+  results:
+  - say: quarrels with rivals
+    topics:
+    - disputes
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: bile and blood troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.21
+  verses: '63.21'
+  title: Prana dasha of Rahu in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Ra
+  results:
+  - say: separation from the spouse and children, oppression by relatives
+    topics:
+    - marriage
+    - children
+    - wellbeing
+    reads: against
+  - say: fear of death, poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.22
+  verses: '63.22'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Ju
+  results:
+  - say: devotion, wealth, skill in rites
+    topics:
+    - spiritual
+    - accumulated_wealth
+    reads: favours
+- id: bphs.63.23
+  verses: '63.23'
+  title: Prana dasha of Saturn in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Sa
+  results:
+  - say: loss of wealth and position
+    topics:
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: good relations with relatives
+    topics:
+    - wellbeing
+    reads: favours
+  - say: danger from fire; danger of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.24
+  verses: '63.24'
+  title: Prana dasha of Mercury in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Me
+  results:
+  - say: fine clothes and ornaments, marriage
+    topics:
+    - accumulated_wealth
+    - marriage
+    reads: favours
+- id: bphs.63.25
+  verses: '63.25'
+  title: Prana dasha of Ketu in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Ke
+  results:
+  - say: loss of reputation
+    topics:
+    - fame
+    reads: against
+  - say: fear of a fall, eye trouble, danger from snakes
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.26
+  verses: '63.26'
+  title: Prana dasha of Venus in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Ve
+  results:
+  - say: wealth, popularity, many luxuries
+    topics:
+    - accumulated_wealth
+    - fame
+    - wellbeing
+    reads: favours
+- id: bphs.63.27
+  verses: '63.27'
+  title: Prana dasha of the Sun in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Su
+  results:
+  - say: loss of wealth, anger of authority, poverty
+    topics:
+    - accumulated_wealth
+    - career
+    reads: against
+  - say: fevers, mental disorder
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.28
+  verses: '63.28'
+  title: Prana dasha of the Moon in the Sookshma dasha of Mars
+  when:
+    period_is:
+      sd: Ma
+      prd: Mo
+  results:
+  - say: good food and clothes
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+  - say: distress from heat and cold
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.29
+  verses: '63.29'
+  title: Prana dasha of Rahu in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Ra
+  results:
+  - say: loss of wealth through rashness, loss of appetite
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: danger from poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.30
+  verses: '63.30'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Ju
+  results:
+  - say: physical wellbeing, fearlessness, vehicles
+    topics:
+    - health
+    - personality
+    - vehicles
+    reads: favours
+  - say: quarrels with subordinates
+    topics:
+    - disputes
+    reads: against
+- id: bphs.63.31
+  verses: '63.31'
+  title: Prana dasha of Saturn in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Sa
+  results:
+  - say: loss of wealth through subordinates
+    topics:
+    - accumulated_wealth
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: danger from fire, illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.32
+  verses: '63.32'
+  title: Prana dasha of Mercury in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Me
+  results:
+  - say: devotion to the teacher and wealth through his kindness, good qualities and culture
+    topics:
+    - spiritual
+    - accumulated_wealth
+    - personality
+    reads: favours
+- id: bphs.63.33
+  verses: '63.33'
+  title: Prana dasha of Ketu in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Ke
+  results:
+  - say: friction with the spouse and children, leaving home, loss of wealth through rashness
+    topics:
+    - marriage
+    - children
+    - travel
+    - accumulated_wealth
+    reads: against
+- id: bphs.63.34
+  verses: '63.34'
+  title: Prana dasha of Venus in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Ve
+  results:
+  - say: honours, vehicles, success in all ventures, worship, building a house
+    topics:
+    - fame
+    - vehicles
+    - career
+    - spiritual
+    - property
+    reads: favours
+- id: bphs.63.35
+  verses: '63.35'
+  title: Prana dasha of the Sun in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Su
+  results:
+  - say: anger of authority, loss of cattle
+    topics:
+    - career
+    - property
+    reads: against
+  - say: piles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.36
+  verses: '63.36'
+  title: Prana dasha of the Moon in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Mo
+  results:
+  - say: mental power and intelligence, popularity, visits of elders
+    topics:
+    - personality
+    - fame
+    - wellbeing
+    reads: favours
+  - say: a pull towards wrongdoing
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.63.37
+  verses: '63.37'
+  title: Prana dasha of Mars in the Sookshma dasha of Rahu
+  when:
+    period_is:
+      sd: Ra
+      prd: Ma
+  results:
+  - say: loss of position, setbacks
+    topics:
+    - career
+    - wellbeing
+    reads: against
+  - say: danger from subordinates and fire
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: meanness
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.63.38
+  verses: '63.38'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Ju
+  results:
+  - say: happiness, more wealth, rites and worship, honours and vehicles
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - spiritual
+    - fame
+    - vehicles
+    reads: favours
+- id: bphs.63.39
+  verses: '63.39'
+  title: Prana dasha of Saturn in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Sa
+  results:
+  - say: unhappiness, journeys abroad, loss of wealth, friction with relatives
+    topics:
+    - wellbeing
+    - foreign
+    - accumulated_wealth
+    - disputes
+    reads: against
+- id: bphs.63.40
+  verses: '63.40'
+  title: Prana dasha of Mercury in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Me
+  results:
+  - say: progress in studies, more intelligence, happiness of the spouse and children, popularity, wealth
+    topics:
+    - education
+    - personality
+    - marriage
+    - children
+    - fame
+    - accumulated_wealth
+    reads: favours
+- id: bphs.63.41
+  verses: '63.41'
+  title: Prana dasha of Ketu in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Ke
+  results:
+  - say: renown, learning, study of the sciences, worship, devotion to the teacher
+    topics:
+    - fame
+    - education
+    - spiritual
+    reads: favours
+- id: bphs.63.42
+  verses: '63.42'
+  title: Prana dasha of Venus in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Ve
+  results:
+  - say: enjoyment, more wealth, happiness from the spouse and children
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - marriage
+    - children
+    reads: favours
+  - say: freedom from illness
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: bphs.63.43
+  verses: '63.43'
+  title: Prana dasha of the Sun in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Su
+  results:
+  - say: wind, bile and phlegm disorders
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.44
+  verses: '63.44'
+  title: Prana dasha of the Moon in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Mo
+  results:
+  - say: honours and renown, more children
+    topics:
+    - fame
+    - children
+    reads: favours
+  - say: eye and stomach troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.45
+  verses: '63.45'
+  title: Prana dasha of Mars in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Ma
+  results:
+  - say: journeys abroad, confusion of mind
+    topics:
+    - foreign
+    - wellbeing
+    reads: against
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+  - say: danger of poison given by the spouse
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.46
+  verses: '63.46'
+  title: Prana dasha of Rahu in the Sookshma dasha of Jupiter
+  when:
+    period_is:
+      sd: Ju
+      prd: Ra
+  results:
+  - say: trouble from thieves
+    topics:
+    - disputes
+    reads: against
+  - say: illness; danger from snakes and scorpions
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.47
+  verses: '63.47'
+  title: Prana dasha of Saturn in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Sa
+  results:
+  - say: loss of standing
+    topics:
+    - fame
+    reads: against
+  - say: fevers, skin disease, stomach troubles, danger of death from fire
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.48
+  verses: '63.48'
+  title: Prana dasha of Mercury in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Me
+  results:
+  - say: wealth and grain, profits in business, respect, devotion
+    topics:
+    - accumulated_wealth
+    - earned_income
+    - fame
+    - spiritual
+    reads: favours
+- id: bphs.63.49
+  verses: '63.49'
+  title: Prana dasha of Ketu in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Ke
+  results:
+  - say: insult from a woman
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: distress like death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.50
+  verses: '63.50'
+  title: Prana dasha of Venus in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Ve
+  results:
+  - say: enjoyment through wealth, children and the favour of authority; rites; marriage
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - children
+    - career
+    - spiritual
+    - marriage
+    reads: favours
+- id: bphs.63.51
+  verses: '63.51'
+  title: Prana dasha of the Sun in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Su
+  results:
+  - say: loss of wealth, distress
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: eye and forehead troubles; danger from snakes and rivals
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.52
+  verses: '63.52'
+  title: Prana dasha of the Moon in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Mo
+  results:
+  - say: good health, relief, more strength, devotion
+    topics:
+    - health
+    - wellbeing
+    - spiritual
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.63.53
+  verses: '63.53'
+  title: Prana dasha of Mars in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Ma
+  results:
+  - say: trouble from rivals
+    topics:
+    - disputes
+    reads: against
+  - say: abdominal swelling; danger of death while hunting; snakes, fire and poison
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.54
+  verses: '63.54'
+  title: Prana dasha of Rahu in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Ra
+  results:
+  - say: leaving the homeland, trouble with authority
+    topics:
+    - foreign
+    - career
+    reads: against
+  - say: poison; wind and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.55
+  verses: '63.55'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Saturn
+  when:
+    period_is:
+      sd: Sa
+      prd: Ju
+  results:
+  - say: a high command, land, the company of ascetics, respect from authority
+    topics:
+    - career
+    - property
+    - spiritual
+    - fame
+    reads: favours
+- id: bphs.63.56
+  verses: '63.56'
+  title: Prana dasha of Mercury in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Me
+  results:
+  - say: more enjoyment, wealth and religious feeling, goodwill to all beings
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - spiritual
+    - personality
+    reads: favours
+- id: bphs.63.58
+  verses: '63.58'
+  title: Prana dasha of Venus in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Ve
+  results:
+  - say: standing above others, more wealth, reputation, religion and devotion
+    topics:
+    - career
+    - accumulated_wealth
+    - fame
+    - spiritual
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.63.59
+  verses: '63.59'
+  title: Prana dasha of the Sun in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Su
+  results:
+  - say: anguish
+    topics:
+    - wellbeing
+    reads: against
+  - say: affection from the spouse and relatives; stolen property recovered
+    topics:
+    - marriage
+    - wellbeing
+    - accumulated_wealth
+    reads: favours
+  - say: fevers, mental disorder
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.60
+  verses: '63.60'
+  title: Prana dasha of the Moon in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Mo
+  results:
+  - say: happiness from the spouse, wealth, enjoyment all round
+    topics:
+    - marriage
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.63.61
+  verses: '63.61'
+  title: Prana dasha of Mars in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Ma
+  results:
+  - say: wrongdoing
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+  - say: eye, teeth and stomach pain, piles, danger of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.62
+  verses: '63.62'
+  title: Prana dasha of Rahu in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Ra
+  results:
+  - say: clothes, ornaments and wealth
+    topics:
+    - accumulated_wealth
+    reads: favours
+  - say: separation from one's people, friction with learned people
+    topics:
+    - wellbeing
+    - disputes
+    reads: against
+  - say: delirium
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.63
+  verses: '63.63'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Ju
+  results:
+  - say: eminence, progress in studies, more wealth and good qualities, profits in business
+    topics:
+    - fame
+    - education
+    - accumulated_wealth
+    - personality
+    - earned_income
+    reads: favours
+- id: bphs.63.64
+  verses: '63.64'
+  title: Prana dasha of Saturn in the Sookshma dasha of Mercury
+  when:
+    period_is:
+      sd: Me
+      prd: Sa
+  results:
+  - say: poverty and begging
+    topics:
+    - accumulated_wealth
+    reads: against
+  - say: danger of death from thieves
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.65
+  verses: '63.65'
+  title: Prana dasha of Ketu in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Ke
+  results:
+  - say: quarrels with rivals
+    topics:
+    - disputes
+    reads: against
+  - say: danger of a fall from a vehicle
+    topics:
+    - health
+    reads: against
+    handling: check_only
+  - say: causing a death by accident
+    topics:
+    - personality
+    reads: against
+    handling: check_only
+- id: bphs.63.66
+  verses: '63.66'
+  title: Prana dasha of Venus in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Ve
+  results:
+  - say: land and vehicles, happiness, rivals overcome, more cattle
+    topics:
+    - property
+    - vehicles
+    - wellbeing
+    - disputes
+    reads: favours
+- id: bphs.63.67
+  verses: '63.67'
+  title: Prana dasha of the Sun in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Su
+  results:
+  - say: loss of wealth, mental anguish
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+  - say: danger from fire and rivals; suffering like death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.68
+  verses: '63.68'
+  title: Prana dasha of the Moon in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Mo
+  results:
+  - say: devotion, long journeys, wealth and happiness
+    topics:
+    - spiritual
+    - travel
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  - say: eye and ear troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.69
+  verses: '63.69'
+  title: Prana dasha of Mars in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Ma
+  results:
+  - say: friction with relatives
+    topics:
+    - wellbeing
+    reads: against
+  - say: bile troubles, swollen veins, delirium
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.70
+  verses: '63.70'
+  title: Prana dasha of Rahu in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Ra
+  results:
+  - say: friction with a child and the spouse, leaving home, losses in ventures through rashness
+    topics:
+    - children
+    - marriage
+    - travel
+    - career
+    reads: against
+- id: bphs.63.71
+  verses: '63.71'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Ju
+  results:
+  - say: separation from the spouse and children
+    topics:
+    - marriage
+    - children
+    reads: against
+  - say: injuries from weapons, wounds, heart disease
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.72
+  verses: '63.72'
+  title: Prana dasha of Saturn in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Sa
+  results:
+  - say: confusion of mind, distress
+    topics:
+    - wellbeing
+    reads: against
+  - say: wrong deeds; confinement through addiction
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+- id: bphs.63.73
+  verses: '63.73'
+  title: Prana dasha of Mercury in the Sookshma dasha of Ketu
+  when:
+    period_is:
+      sd: Ke
+      prd: Me
+  results:
+  - say: 'comforts: bed, perfumes, ornaments, good food'
+    topics:
+    - wellbeing
+    reads: favours
+- id: bphs.63.74
+  verses: '63.74'
+  title: Prana dasha of Venus in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Ve
+  results:
+  - say: learning, devotion, contentment, wealth, more children
+    topics:
+    - education
+    - spiritual
+    - wellbeing
+    - accumulated_wealth
+    - children
+    reads: favours
+- id: bphs.63.75
+  verses: '63.75'
+  title: Prana dasha of the Sun in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Su
+  results:
+  - say: a good name in public
+    topics:
+    - fame
+    reads: favours
+  - say: less happiness from children
+    topics:
+    - children
+    reads: against
+  - say: heat troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.76
+  verses: '63.76'
+  title: Prana dasha of the Moon in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Mo
+  results:
+  - say: devotion, competence, more wealth and fortune
+    topics:
+    - spiritual
+    - personality
+    - accumulated_wealth
+    reads: favours
+- id: bphs.63.77
+  verses: '63.77'
+  title: Prana dasha of Mars in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Ma
+  results:
+  - say: devotion
+    topics:
+    - spiritual
+    reads: favours
+  - say: fevers, wounds, ringworm and itching
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.78
+  verses: '63.78'
+  title: Prana dasha of Rahu in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Ra
+  results:
+  - say: trouble from rivals, friction with friends
+    topics:
+    - disputes
+    - wellbeing
+    reads: against
+  - say: eye and stomach troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.79
+  verses: '63.79'
+  title: Prana dasha of Jupiter in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Ju
+  results:
+  - say: happiness from wealth, the spouse and children; honours and vehicles
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - marriage
+    - children
+    - fame
+    - vehicles
+    reads: favours
+  - say: sound health and a long life
+    topics:
+    - health
+    reads: favours
+    handling: check_only
+- id: bphs.63.80
+  verses: '63.80'
+  title: Prana dasha of Saturn in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Sa
+  results:
+  - say: trouble with authority, loss of happiness, disputes with subordinates
+    topics:
+    - career
+    - wellbeing
+    - disputes
+    reads: against
+  - say: a serious illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.63.81
+  verses: '63.81'
+  title: Prana dasha of Mercury in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Me
+  results:
+  - say: contentment, respect from authority, land and wealth from many sides, enthusiasm
+    topics:
+    - wellbeing
+    - career
+    - property
+    - accumulated_wealth
+    - personality
+    reads: favours
+- id: bphs.63.82
+  verses: '63.82'
+  title: Prana dasha of Ketu in the Sookshma dasha of Venus
+  when:
+    period_is:
+      sd: Ve
+      prd: Ke
+  results:
+  - say: loss of wealth and reputation, only enough left to live on and to give
+    topics:
+    - accumulated_wealth
+    - fame
+    reads: against
+  - say: loss of life
+    topics:
+    - health
+    reads: against
+    handling: check_only

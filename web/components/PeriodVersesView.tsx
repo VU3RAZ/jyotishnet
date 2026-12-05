@@ -2,17 +2,23 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Birth, ClassicalWriting, PeriodVerses, periodVerses } from "@/lib/api";
-import { t } from "@/lib/i18n";
-import { prettyDate } from "@/lib/time";
+import { Birth, ClassicalWriting, PeriodDepth, PeriodVerses, periodVerses } from "@/lib/api";
+import { N, t } from "@/lib/i18n";
+import { prettyDate, prettyLocal } from "@/lib/time";
 import { grahaName } from "@/lib/vocab";
 import { ClassicalCard, ModelNote, Written } from "./ClassicalView";
 
 const day = (iso: string) => prettyDate(`${iso}T12:00:00Z`);
+const DEPTHS: { id: PeriodDepth; label: string }[] = [
+  { id: 2, label: N("Antardasha") }, { id: 3, label: N("Pratyantardasha") },
+  { id: 4, label: N("Sookshma dasha") }, { id: 5, label: N("Prana dasha") },
+];
 
-/** BPHS verses for the Vimshottari Mahadasha and Antardasha running on a date. */
-export function PeriodVersesView({ birth, on, data, loading }: {
-  birth: Birth; on: string; data: PeriodVerses | null; loading: boolean;
+/** BPHS and Phaladeepika verses for the Vimshottari periods running on a date (or, for
+ * Sookshma and Prana periods, at the ribbon's moment). */
+export function PeriodVersesView({ birth, on, at, data, loading, depth, onDepth }: {
+  birth: Birth; on: string; at?: string; data: PeriodVerses | null; loading: boolean;
+  depth: PeriodDepth; onDepth: (d: PeriodDepth) => void;
 }) {
   const [writing, setWriting] = useState<(ClassicalWriting & { empty: boolean }) | null>(null);
   const [writeFor, setWriteFor] = useState("");
@@ -20,9 +26,11 @@ export function PeriodVersesView({ birth, on, data, loading }: {
   const [error, setError] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
-  const key = JSON.stringify([birth, on]);
+  const key = JSON.stringify([birth, on, depth, at]);
   const technical = new Set(data?.technical_topics ?? []);
   const p = data?.periods;
+  // "1915-01-09T10:09Z" (UT) -> date and time on the birth place's clock, as the ribbon shows
+  const when = (iso: string) => prettyLocal(Date.parse(iso.replace("Z", ":00Z")) + birth.utc_offset_hours * 3600_000);
 
   async function write() {
     abort.current?.abort();
@@ -30,7 +38,7 @@ export function PeriodVersesView({ birth, on, data, loading }: {
     abort.current = ac;
     setBusy(true); setError(null); setWriting(null);
     try {
-      setWriting(await periodVerses.write(birth, on, ac.signal));
+      setWriting(await periodVerses.write(birth, on, depth, at, ac.signal));
       setWriteFor(key);
     } catch (e) {
       if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e));
@@ -45,10 +53,24 @@ export function PeriodVersesView({ birth, on, data, loading }: {
       <p className="view-lead">
         {t("What Parashara gives for the running Vimshottari Mahadasha (chapter 47) and Antardasha (chapters 52-60), from each lord's placement at birth. The results are our short wording of the verses. Drafts awaiting expert review.")}
       </p>
+      <label className="period-depth">
+        {t("Periods down to")}{" "}
+        <select value={depth} onChange={(e) => onDepth(Number(e.target.value) as PeriodDepth)}>
+          {DEPTHS.map((d) => <option key={d.id} value={d.id}>{t(d.label)}</option>)}
+        </select>
+      </label>
+      {depth >= 4 && (
+        <p className="muted small">
+          {t("Sookshma and Prana periods last days or hours: they are read at the ribbon's moment, and one minute of birth time moves every dasa date by a few days, so they need a rectified birth time.")}
+        </p>
+      )}
       {p && (
         <p className="period-now">
           {t("Mahadasha of {md} ({a} to {b}), Antardasha of {ad} ({c} to {d})", {
             md: grahaName(p.md), a: day(p.md_from), b: day(p.md_to), ad: grahaName(p.ad), c: day(p.ad_from), d: day(p.ad_to) })}
+          {p.pd && p.pd_from && p.pd_to && <>; {t("Pratyantardasha of {p} ({a} to {b})", { p: grahaName(p.pd), a: day(p.pd_from), b: day(p.pd_to) })}</>}
+          {p.sd && p.sd_from && p.sd_to && <>; {t("Sookshma of {p} ({a} to {b})", { p: grahaName(p.sd), a: when(p.sd_from), b: when(p.sd_to) })}</>}
+          {p.prd && p.prd_from && p.prd_to && <>; {t("Prana of {p} ({a} to {b})", { p: grahaName(p.prd), a: when(p.prd_from), b: when(p.prd_to) })}</>}
         </p>
       )}
 
@@ -87,7 +109,7 @@ export function PeriodVersesView({ birth, on, data, loading }: {
             {data.matches.map((m) => <ClassicalCard key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
           </div>
           <p className="source muted small">
-            Brihat Parashara Hora Shastra, {t("chapters 47 and 52-60")} · {data.status === "draft" ? t("draft") : data.status}
+            {t("Brihat Parashara Hora Shastra, chapters 47 and 52-63")} · {data.status === "draft" ? t("draft") : data.status}
             {!data.corpus && <> · {t("The verse texts appear when the private corpus is on this computer.")}</>}
           </p>
         </>

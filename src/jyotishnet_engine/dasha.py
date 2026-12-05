@@ -123,6 +123,28 @@ def vimshottari(moon_lon: float, birth_jd: float, cfg: SchoolConfig,
                   levels, YearClock(birth_jd, cfg))
 
 
+def vimshottari_running(moon_lon: float, birth_jd: float, cfg: SchoolConfig, jd: float,
+                        depth: int = 2) -> list[Period]:
+    """The chain of Vimshottari periods running at jd, down to `depth` levels (1 Mahadasha,
+    2 Antardasha, 3 Pratyantardasha, 4 Sookshma, 5 Prana): only the running Antardasha is
+    divided further, so deep levels stay cheap."""
+    chain = running(vimshottari(moon_lon, birth_jd, cfg, levels=min(depth, 2)), jd)
+    if depth <= 2 or len(chain) < 2:
+        return chain
+    years = {k: float(v) for k, v in VIMSHOTTARI_YEARS.items()}
+    clock = YearClock(birth_jd, cfg)
+    p = chain[-1]
+    while len(chain) < depth:
+        p.children = []
+        _subdivide_years(p, VIMSHOTTARI_LORDS.index(p.lord), VIMSHOTTARI_LORDS, years, VIMSHOTTARI_TOTAL, 1)
+        _assign_jd(p.children, clock)
+        p = next((c for c in p.children if c.contains(jd)), None)
+        if p is None:
+            break
+        chain.append(p)
+    return chain
+
+
 def ashtottari(moon_lon: float, birth_jd: float, cfg: SchoolConfig,
                levels: int = 3, span_years: float = 108.0) -> list[Period]:
     """Ashtottari dasha (108 years), antardashas from the dasha lord onwards.

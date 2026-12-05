@@ -92,7 +92,7 @@ Rules:
 3. Statements come grouped under topic headings. Write each topic as one short paragraph under its Markdown "## Heading".
 4. Write natural prose and use each statement once. Combine statements into one sentence when they have the same weight and the same reading; otherwise give them separate sentences.
 5. Reflect each statement's weight: full -> no qualifier at all; half -> add "to a moderate degree"; a quarter -> add "only slightly". Never comment on the degree otherwise.
-6. Begin with one sentence, before any heading and without square brackets, naming the running Mahadasha and Antardasha with their months as given in the period facts (written as "Month YYYY"); never invent or shift dates. Do not name houses or signs.
+6. Begin with one sentence, before any heading and without square brackets, naming the running periods (Mahadasha, Antardasha and any shorter ones given) with their dates as given in the period facts (months written as "Month YYYY"); never invent or shift dates. Do not name houses or signs.
 7. Phrase results as tendencies the texts describe for this period ("the texts indicate", "tends to"), for the native, in plain modern English.
 8. Never mention death, lifespan, illness, injury, accidents, or the sex of any child.
 9. Only where two statements in the same topic read opposite ways (favours vs against), say so in one sentence citing both. Do not invent contrasts.
@@ -102,10 +102,16 @@ Write one sentence per statement, or fewer where rule 4 lets you combine; never 
 
 def period_facts(per: dict) -> tuple[list[str], set[str]]:
     """The running periods for the prompt, and the months the reading may name."""
-    a, b, c, d = month(per["md_from"]), month(per["md_to"]), month(per["ad_from"]), month(per["ad_to"])
-    return ["Running periods (for context only; do not add to them):",
-            f"- Mahadasha of {NAMES[per['md']]}, from {a} to {b}.",
-            f"- Antardasha of {NAMES[per['ad']]} within it, from {c} to {d}."], {a, b, c, d}
+    lines, allowed = ["Running periods (for context only; do not add to them):"], set()
+    for key, name, within in (("md", "Mahadasha", ""), ("ad", "Antardasha", " within it"),
+                              ("pd", "Pratyantardasha", " within that"), ("sd", "Sookshma dasha", " within that"),
+                              ("prd", "Prana dasha", " within that")):
+        if key in per:
+            a, b = month(per[f"{key}_from"]), month(per[f"{key}_to"])
+            allowed |= {a, b}
+            when = f"from {a} to {b}" if key in ("md", "ad", "pd") else f"{per[f'{key}_from'][:10]} to {per[f'{key}_to'][:10]}"
+            lines.append(f"- {name} of {NAMES[per[key]]}{within}, {when}.")
+    return lines, allowed
 
 
 def build_period_prompt(used: list[dict], per: dict, extra_names: dict[str, str] | None = None,

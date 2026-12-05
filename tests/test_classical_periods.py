@@ -30,7 +30,7 @@ def test_running_periods_match_the_dasa_engine():
 def test_only_cards_of_the_running_mahadasha_hold():
     ms = classical.match_period(CHART, JD)
     assert ms and all(m.period["md"] == "Mo" for m in ms)
-    titles = [m.title for m in ms if m.card not in ("bphs.47.5a", "bphs.47.5b")]
+    titles = [m.title for m in ms if m.card.startswith("bphs.47.") and m.card not in ("bphs.47.5a", "bphs.47.5b")]
     assert titles and all(t.startswith("Moon Mahadasha") for t in titles)
     assert all(m.evidence for m in ms)
 
@@ -62,3 +62,14 @@ def test_api_periods_and_empty_reading():
     assert client.post("/v1/classical/periods", json={"birth": birth, "on": "1900-01-01"}).status_code == 422
     late = client.post("/v1/classical/periods", json={"birth": birth, "on": "2099-01-01"}).json()   # past the 120 years
     assert late["periods"] is None and late["matches"] == []
+
+
+def test_depth_decides_which_levels_hold():
+    per = classical.running_periods(CHART, JD, depth=5)
+    assert all(per[k] for k in ("md", "ad", "pd", "sd", "prd"))
+    assert per["pd_from"] <= per["sd_from"][:10] <= per["prd_from"][:10] <= per["prd_to"][:10] <= per["pd_to"]
+    chapters = lambda d: {m.card.split(".")[1] for m in classical.match_period(CHART, JD, depth=d)}
+    assert "61" not in chapters(2) and "61" in chapters(3) and "62" not in chapters(3)
+    assert "62" in chapters(4) and "63" not in chapters(4)
+    pd = [m for m in classical.match_period(CHART, JD, depth=3) if m.card.startswith("bphs.61.")]
+    assert len(pd) == 1      # one Antardasha-Pratyantardasha pair runs

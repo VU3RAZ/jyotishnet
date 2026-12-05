@@ -980,3 +980,6 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
 .topic-lines .tension.obstructs::before { color: var(--sindoor); }
 .topic-lines .tension.supports::before { color: var(--leaf); }
 .topic-lines .link-button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--haldi-ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Period verses: how deep the periods go */
+.period-depth { display: inline-flex; gap: 0.4rem; align-items: center; margin: 0.25rem 0 0.5rem; }

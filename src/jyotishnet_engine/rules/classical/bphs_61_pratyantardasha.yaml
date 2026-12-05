@@ -1,0 +1,2894 @@
+# BPHS chapter 61 (Santhanam; Jha 62): the effects of each Pratyantardasha within each
+# Antardasha (Vimshottari), whatever the Mahadasha. Period cards of depth 3: they hold while
+# that Antardasha and Pratyantardasha run (classical.match_period).
+# Verse 2 (the rule for the whole chapter): the bad results do not come when the
+# Pratyantar lord is well placed. Read here as: in a kendra or trine from the Lagna and not
+# ruling the 6th, 8th or 12th; the "benefic varga" part is left out. Applied to the
+# results that go against the native (`unless`), not to illness or death (check only).
+# Corpus: Santhanam's verse tables of the periods are OCR debris; several verses sit in the
+# notes of the one before. Every pair from verse 2 (Sun-Sun) to 82 (Venus-Ketu) is carded.
+# Handling: illness, injury, death: check_only; confinement, conduct, women: sensitive;
+# the sex of a child: never.
+# Status: draft until the user's Jyotish reviewer signs it off.
+format: general
+kind: period
+depth: 3
+source:
+  text: Brihat Parashara Hora Shastra
+  short: BPHS
+  section: Effects of the Pratyantardashas (ch. 61)
+  editions:
+    santhanam: 0
+    jha: 1
+status: draft
+topic_names:
+  wellbeing: Happiness and peace of mind
+  travel: Journeys
+cards:
+- id: bphs.61.2
+  verses: '61.2'
+  title: Pratyantardasha of the Sun in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Su
+  results:
+  - say: arguments, loss of wealth, distress to the spouse
+    topics:
+    - disputes
+    - accumulated_wealth
+    - marriage
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: headaches
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.3
+  verses: '61.3'
+  title: Pratyantardasha of the Moon in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Mo
+  results:
+  - say: agitation, quarrels, loss of wealth and mental strain
+    topics:
+    - wellbeing
+    - disputes
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.4
+  verses: '61.4'
+  title: Pratyantardasha of Mars in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Ma
+  results:
+  - say: trouble with authority, rivals and fire
+    topics:
+    - career
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from weapons
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.5
+  verses: '61.5'
+  title: Pratyantardasha of Rahu in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Ra
+  results:
+  - say: loss of wealth and of position, mental strain
+    topics:
+    - accumulated_wealth
+    - career
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: phlegm disorders; danger from weapons
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.6
+  verses: '61.6'
+  title: Pratyantardasha of Jupiter in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Ju
+  results:
+  - say: success, more wealth, gold, clothes and vehicles
+    topics:
+    - career
+    - accumulated_wealth
+    - vehicles
+    reads: favours
+- id: bphs.61.7
+  verses: '61.7'
+  title: Pratyantardasha of Saturn in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Sa
+  results:
+  - say: loss of wealth and cattle, agitation
+    topics:
+    - accumulated_wealth
+    - property
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: illness
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.8
+  verses: '61.8'
+  title: Pratyantardasha of Mercury in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Me
+  results:
+  - say: warm ties with relatives, good food, wealth, religious feeling and respect from authority
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - spiritual
+    - career
+    reads: favours
+- id: bphs.61.9
+  verses: '61.9'
+  title: Pratyantardasha of Ketu in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Ke
+  results:
+  - say: loss of wealth, trouble from authority and rivals
+    topics:
+    - accumulated_wealth
+    - career
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.10
+  verses: '61.10'
+  title: Pratyantardasha of Venus in the Antardasha of the Sun
+  when:
+    period_is:
+      ad: Su
+      pd: Ve
+  results:
+  - say: middling results, some gain of wealth
+    topics:
+    - accumulated_wealth
+    reads: mixed
+- id: bphs.61.11
+  verses: '61.11'
+  title: Pratyantardasha of the Moon in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Mo
+  results:
+  - say: land, wealth and property, respect from authority, good food
+    topics:
+    - property
+    - accumulated_wealth
+    - career
+    - wellbeing
+    reads: favours
+- id: bphs.61.12
+  verses: '61.12'
+  title: Pratyantardasha of Mars in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Ma
+  results:
+  - say: good judgement, public respect, more wealth, joy among relatives
+    topics:
+    - personality
+    - fame
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  - say: trouble from rivals
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.13
+  verses: '61.13'
+  title: Pratyantardasha of Rahu in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Ra
+  results:
+  - say: wellbeing and wealth through those in authority
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - career
+    reads: favours
+  - say: danger to life
+    topics:
+    - health
+    reads: against
+    handling: check_only
+    if:
+      joined:
+        planet: Ra
+        by: malefics
+- id: bphs.61.14
+  verses: '61.14'
+  title: Pratyantardasha of Jupiter in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Ju
+  results:
+  - say: enjoyment, dignity, learning from a teacher, a high position and gems
+    topics:
+    - wellbeing
+    - fame
+    - education
+    - career
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.15
+  verses: '61.15'
+  title: Pratyantardasha of Saturn in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Sa
+  results:
+  - say: loss of wealth and good name
+    topics:
+    - accumulated_wealth
+    - fame
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: bilious troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.16
+  verses: '61.16'
+  title: Pratyantardasha of Mercury in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Me
+  results:
+  - say: vehicles, success in studies, progress, clothes and grain
+    topics:
+    - vehicles
+    - education
+    - career
+    - accumulated_wealth
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.61.17
+  verses: '61.17'
+  title: Pratyantardasha of Ketu in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Ke
+  results:
+  - say: quarrels with learned people, loss of happiness, distress all round
+    topics:
+    - disputes
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fear of an early death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.18
+  verses: '61.18'
+  title: Pratyantardasha of Venus in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Ve
+  results:
+  - say: wealth, enjoyment, good food and warm relations
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.61.19
+  verses: '61.19'
+  title: Pratyantardasha of the Sun in the Antardasha of the Moon
+  when:
+    period_is:
+      ad: Mo
+      pd: Su
+  results:
+  - say: happiness, grain and clothes, success everywhere
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - career
+    reads: favours
+- id: bphs.61.20
+  verses: '61.20'
+  title: Pratyantardasha of Mars in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Ma
+  results:
+  - say: trouble from rivals, quarrels
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fear of an early death through blood disorders
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.21
+  verses: '61.21'
+  title: Pratyantardasha of Rahu in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Ra
+  results:
+  - say: loss of wealth and position, poor food, quarrels with rivals
+    topics:
+    - accumulated_wealth
+    - career
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.22
+  verses: '61.22'
+  title: Pratyantardasha of Jupiter in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Ju
+  results:
+  - say: poor judgement, distress, sorrow, quarrels, ambitions unmet
+    topics:
+    - personality
+    - wellbeing
+    - disputes
+    - career
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.23
+  verses: '61.23'
+  title: Pratyantardasha of Saturn in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Sa
+  results:
+  - say: loss to the employer, distress, loss of wealth, rivals, worry and quarrels
+    topics:
+    - career
+    - wellbeing
+    - accumulated_wealth
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.24
+  verses: '61.24'
+  title: Pratyantardasha of Mercury in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Me
+  results:
+  - say: poor judgement, loss of wealth, grain, clothes and friends
+    topics:
+    - personality
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fevers
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.25
+  verses: '61.25'
+  title: Pratyantardasha of Ketu in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Ke
+  results:
+  - say: lethargy, trouble from authority
+    topics:
+    - wellbeing
+    - career
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: illness, danger from weapons, fear of an early death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.26
+  verses: '61.26'
+  title: Pratyantardasha of Venus in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Ve
+  results:
+  - say: sorrows, trouble with authority
+    topics:
+    - wellbeing
+    - career
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from weapons; dysentery and vomiting
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.27
+  verses: '61.27'
+  title: Pratyantardasha of the Sun in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Su
+  results:
+  - say: more land and wealth, contentment, visits of friends, happiness all round
+    topics:
+    - property
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: bphs.61.28
+  verses: '61.28'
+  title: Pratyantardasha of the Moon in the Antardasha of Mars
+  when:
+    period_is:
+      ad: Ma
+      pd: Mo
+  results:
+  - say: clothes, gains from the south, success in all ventures
+    topics:
+    - accumulated_wealth
+    - career
+    reads: favours
+- id: bphs.61.29
+  verses: '61.29'
+  title: Pratyantardasha of Rahu in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Ra
+  results:
+  - say: risk of confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: illness and danger from weapons
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.30
+  verses: '61.30'
+  title: Pratyantardasha of Jupiter in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Ju
+  results:
+  - say: respect everywhere, vehicles and wealth
+    topics:
+    - fame
+    - vehicles
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.31
+  verses: '61.31'
+  title: Pratyantardasha of Saturn in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Sa
+  results:
+  - say: loss of comforts, trouble from rivals
+    topics:
+    - wellbeing
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: risk of harsh confinement
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: rheumatism
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.32
+  verses: '61.32'
+  title: Pratyantardasha of Mercury in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Me
+  results:
+  - say: gain in all ventures, unusual gain through the spouse
+    topics:
+    - career
+    - accumulated_wealth
+    - marriage
+    reads: favours
+- id: bphs.61.33
+  verses: '61.33'
+  title: Pratyantardasha of Ketu in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Ke
+  results:
+  - say: poor judgement, rivals, obstacles, loss of wealth, quarrels and agitation
+    topics:
+    - personality
+    - disputes
+    - career
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.34
+  verses: '61.34'
+  title: Pratyantardasha of Venus in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Ve
+  results:
+  - say: trouble with authority, loss of vehicles, poor food, sorrow in the family
+    topics:
+    - career
+    - vehicles
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: loss of the spouse
+    topics:
+    - marriage
+    reads: against
+    handling: check_only
+- id: bphs.61.35
+  verses: '61.35'
+  title: Pratyantardasha of the Sun in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Su
+  results:
+  - say: rivals, carelessness, distress to children
+    topics:
+    - disputes
+    - personality
+    - children
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fevers, fear of an early death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.36
+  verses: '61.36'
+  title: Pratyantardasha of the Moon in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Mo
+  results:
+  - say: agitation, quarrels, worry, loss of reputation and fear
+    topics:
+    - wellbeing
+    - disputes
+    - fame
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: distress to the father
+    topics:
+    - father
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.37
+  verses: '61.37'
+  title: Pratyantardasha of Mars in the Antardasha of Rahu
+  when:
+    period_is:
+      ad: Ra
+      pd: Ma
+  results:
+  - say: loss of wealth, agitation
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: boils, bites and blood disorders
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.38
+  verses: '61.38'
+  title: Pratyantardasha of Jupiter in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Ju
+  results:
+  - say: gold, more wealth
+    topics:
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.39
+  verses: '61.39'
+  title: Pratyantardasha of Saturn in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Sa
+  results:
+  - say: more land, vehicles and grain
+    topics:
+    - property
+    - vehicles
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.40
+  verses: '61.40'
+  title: Pratyantardasha of Mercury in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Me
+  results:
+  - say: success in studies, clothes and pearls, visits of friends
+    topics:
+    - education
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: bphs.61.41
+  verses: '61.41'
+  title: Pratyantardasha of Ketu in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Ke
+  results:
+  - say: trouble from thieves
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from water
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.42
+  verses: '61.42'
+  title: Pratyantardasha of Venus in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Ve
+  results:
+  - say: learning of several kinds, gold, clothes and ornaments, wellbeing and contentment
+    topics:
+    - education
+    - accumulated_wealth
+    - wellbeing
+    reads: favours
+- id: bphs.61.43
+  verses: '61.43'
+  title: Pratyantardasha of the Sun in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Su
+  results:
+  - say: gain through authority, friends and the parents, respect everywhere
+    topics:
+    - career
+    - accumulated_wealth
+    - fame
+    reads: favours
+- id: bphs.61.44
+  verses: '61.44'
+  title: Pratyantardasha of the Moon in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Mo
+  results:
+  - say: freedom from distress, wealth and vehicles, success
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - vehicles
+    - career
+    reads: favours
+- id: bphs.61.45
+  verses: '61.45'
+  title: Pratyantardasha of Mars in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Ma
+  results:
+  - say: distress from rivals
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from weapons; digestive and anal troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.46
+  verses: '61.46'
+  title: Pratyantardasha of Rahu in the Antardasha of Jupiter
+  when:
+    period_is:
+      ad: Ju
+      pd: Ra
+  results:
+  - say: friction with subordinates, loss of wealth and distress through them
+    topics:
+    - disputes
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.47
+  verses: '61.47'
+  title: Pratyantardasha of Saturn in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Sa
+  results:
+  - say: quarrels, trouble from subordinates
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: bodily distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.48
+  verses: '61.48'
+  title: Pratyantardasha of Mercury in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Me
+  results:
+  - say: poor judgement, quarrels, worry over food, loss of wealth, trouble from rivals
+    topics:
+    - personality
+    - disputes
+    - wellbeing
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.49
+  verses: '61.49'
+  title: Pratyantardasha of Ketu in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Ke
+  results:
+  - say: loss of standing, hunger, worry and anguish
+    topics:
+    - fame
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: risk of confinement by rivals
+    topics:
+    - disputes
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.50
+  verses: '61.50'
+  title: Pratyantardasha of Venus in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Ve
+  results:
+  - say: wishes fulfilled, wellbeing in the family, success and gains
+    topics:
+    - wellbeing
+    - career
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.51
+  verses: '61.51'
+  title: Pratyantardasha of the Sun in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Su
+  results:
+  - say: authority given
+    topics:
+    - career
+    reads: favours
+  - say: quarrels in the family
+    topics:
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fevers
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.52
+  verses: '61.52'
+  title: Pratyantardasha of the Moon in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Mo
+  results:
+  - say: sharper intellect, a big venture begun
+    topics:
+    - personality
+    - career
+    reads: favours
+  - say: loss of standing, heavy spending
+    topics:
+    - fame
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: association with many women
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.53
+  verses: '61.53'
+  title: Pratyantardasha of Mars in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Ma
+  results:
+  - say: loss of courage, distress to a child, trouble from rivals
+    topics:
+    - personality
+    - children
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from fire; bile and wind troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.54
+  verses: '61.54'
+  title: Pratyantardasha of Rahu in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Ra
+  results:
+  - say: loss of wealth, clothes and land; going abroad
+    topics:
+    - accumulated_wealth
+    - property
+    - foreign
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fear of death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.55
+  verses: '61.55'
+  title: Pratyantardasha of Jupiter in the Antardasha of Saturn
+  when:
+    period_is:
+      ad: Sa
+      pd: Ju
+  results:
+  - say: quarrels and agitation
+    topics:
+    - disputes
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: losses caused by women that cannot be stopped
+    topics:
+    - accumulated_wealth
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.56
+  verses: '61.56'
+  title: Pratyantardasha of Mercury in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Me
+  results:
+  - say: intelligence, learning, wealth and clothes
+    topics:
+    - personality
+    - education
+    - accumulated_wealth
+    reads: favours
+- id: bphs.61.57
+  verses: '61.57'
+  title: Pratyantardasha of Ketu in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Ke
+  results:
+  - say: coarse food
+    topics:
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: stomach, eye, bile and blood troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.58
+  verses: '61.58'
+  title: Pratyantardasha of Venus in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Ve
+  results:
+  - say: gains from the north, authority from government
+    topics:
+    - accumulated_wealth
+    - career
+    reads: favours
+  - say: loss of cattle
+    topics:
+    - property
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.59
+  verses: '61.59'
+  title: Pratyantardasha of the Sun in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Su
+  results:
+  - say: loss of standing
+    topics:
+    - fame
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: illness; heart trouble
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.60
+  verses: '61.60'
+  title: Pratyantardasha of the Moon in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Mo
+  results:
+  - say: marriage, wealth and property, enjoyment all round
+    topics:
+    - marriage
+    - accumulated_wealth
+    - property
+    - wellbeing
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.61.61
+  verses: '61.61'
+  title: Pratyantardasha of Mars in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Ma
+  results:
+  - say: religious feeling, more wealth, red clothes
+    topics:
+    - spiritual
+    - accumulated_wealth
+    reads: favours
+  - say: trouble from rivals
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from fire; injury from a weapon
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.62
+  verses: '61.62'
+  title: Pratyantardasha of Rahu in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Ra
+  results:
+  - say: quarrels, trouble with authority
+    topics:
+    - disputes
+    - career
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: trouble from the spouse or another woman
+    topics:
+    - marriage
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.63
+  verses: '61.63'
+  title: Pratyantardasha of Jupiter in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Ju
+  results:
+  - say: a high position, authority and respect from those in power, learning and intelligence
+    topics:
+    - career
+    - fame
+    - education
+    reads: favours
+- id: bphs.61.64
+  verses: '61.64'
+  title: Pratyantardasha of Saturn in the Antardasha of Mercury
+  when:
+    period_is:
+      ad: Me
+      pd: Sa
+  results:
+  - say: loss of wealth
+    topics:
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: bile and wind troubles, bodily injury
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.65
+  verses: '61.65'
+  title: Pratyantardasha of Ketu in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Ke
+  results:
+  - say: sudden setbacks, going abroad, loss of wealth
+    topics:
+    - wellbeing
+    - foreign
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.66
+  verses: '61.66'
+  title: Pratyantardasha of Venus in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Ve
+  results:
+  - say: loss of wealth through a foreign authority, loss of cattle
+    topics:
+    - accumulated_wealth
+    - property
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: eye trouble, headache
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.67
+  verses: '61.67'
+  title: Pratyantardasha of the Sun in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Su
+  results:
+  - say: friction with friends, defeat, arguments
+    topics:
+    - wellbeing
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: fear of an early death
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.68
+  verses: '61.68'
+  title: Pratyantardasha of the Moon in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Mo
+  results:
+  - say: loss of grain, misunderstandings
+    topics:
+    - accumulated_wealth
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: bodily distress, dysentery
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.69
+  verses: '61.69'
+  title: Pratyantardasha of Mars in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Ma
+  results:
+  - say: trouble from subordinates and rivals
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: danger from fire; injury from weapons
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.70
+  verses: '61.70'
+  title: Pratyantardasha of Rahu in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Ra
+  results:
+  - say: trouble from subordinates and rivals
+    topics:
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: trouble from women
+    topics:
+    - personality
+    reads: against
+    handling: sensitive
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.71
+  verses: '61.71'
+  title: Pratyantardasha of Jupiter in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Ju
+  results:
+  - say: loss of friends, wealth and clothes; disgrace at home; trouble from all sides
+    topics:
+    - wellbeing
+    - accumulated_wealth
+    - fame
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.72
+  verses: '61.72'
+  title: Pratyantardasha of Saturn in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Sa
+  results:
+  - say: very little gain of wealth, loss of cattle
+    topics:
+    - accumulated_wealth
+    - property
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: loss of friends; bodily distress
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.73
+  verses: '61.73'
+  title: Pratyantardasha of Mercury in the Antardasha of Ketu
+  when:
+    period_is:
+      ad: Ke
+      pd: Me
+  results:
+  - say: poor judgement, agitation, failure in studies and in all ventures
+    topics:
+    - personality
+    - wellbeing
+    - education
+    - career
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.74
+  verses: '61.74'
+  title: Pratyantardasha of Venus in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Ve
+  results:
+  - say: clothes, vehicles and pearls
+    topics:
+    - accumulated_wealth
+    - vehicles
+    reads: favours
+  - say: the company of a beautiful woman
+    topics:
+    - personality
+    reads: favours
+    handling: sensitive
+- id: bphs.61.75
+  verses: '61.75'
+  title: Pratyantardasha of the Sun in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Su
+  results:
+  - say: trouble with authority and rivals, little gain
+    topics:
+    - career
+    - disputes
+    - accumulated_wealth
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: rheumatic fever, headache
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.76
+  verses: '61.76'
+  title: Pratyantardasha of the Moon in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Mo
+  results:
+  - say: clothes and authority from those in power
+    topics:
+    - accumulated_wealth
+    - career
+    reads: favours
+  - say: the birth of a child of a stated sex
+    topics:
+    - children
+    reads: favours
+    handling: never
+- id: bphs.61.77
+  verses: '61.77'
+  title: Pratyantardasha of Mars in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Ma
+  results:
+  - say: quarrels and many troubles
+    topics:
+    - disputes
+    - wellbeing
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+  - say: blood and bile troubles
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.78
+  verses: '61.78'
+  title: Pratyantardasha of Rahu in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Ra
+  results:
+  - say: quarrels with the spouse, trouble with authority and rivals
+    topics:
+    - marriage
+    - career
+    - disputes
+    reads: against
+    unless:
+      all:
+      - in_house:
+          planet: period:PD
+          houses:
+          - 1
+          - 4
+          - 5
+          - 7
+          - 9
+          - 10
+      - not:
+          any:
+          - related:
+              a: period:PD
+              b: lord:6
+              types: []
+          - related:
+              a: period:PD
+              b: lord:8
+              types: []
+          - related:
+              a: period:PD
+              b: lord:12
+              types: []
+- id: bphs.61.79
+  verses: '61.79'
+  title: Pratyantardasha of Jupiter in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Ju
+  results:
+  - say: a high position, wealth, clothes, gems, ornaments and vehicles
+    topics:
+    - career
+    - accumulated_wealth
+    - vehicles
+    reads: favours
+- id: bphs.61.80
+  verses: '61.80'
+  title: Pratyantardasha of Saturn in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Sa
+  results:
+  - say: livestock, iron, grain and sesame
+    topics:
+    - property
+    - accumulated_wealth
+    reads: favours
+  - say: bodily pains
+    topics:
+    - health
+    reads: against
+    handling: check_only
+- id: bphs.61.81
+  verses: '61.81'
+  title: Pratyantardasha of Mercury in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Me
+  results:
+  - say: wealth, knowledge, authority from those in power, a share of money given out by others
+    topics:
+    - accumulated_wealth
+    - education
+    - career
+    reads: favours
+- id: bphs.61.82
+  verses: '61.82'
+  title: Pratyantardasha of Ketu in the Antardasha of Venus
+  when:
+    period_is:
+      ad: Ve
+      pd: Ke
+  results:
+  - say: leaving the homeland; gains now and then
+    topics:
+    - foreign
+    - accumulated_wealth
+    reads: mixed
+  - say: fear of an early death
+    topics:
+    - health
+    reads: against
+    handling: check_only

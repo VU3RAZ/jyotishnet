@@ -211,6 +211,8 @@ def for_reading(matches: list[Match]) -> list[dict]:
 #     unless: {...}            optional: the card does not hold when this holds
 #     strength_of: lord:2      optional: results weighed by this planet's strength
 #                              (full / half / a quarter, as BPHS 24.145-148); else full
+#     strength: middling       optional: a fixed weight the verse itself gives (full,
+#                              middling, little)
 #     results: [{say, topics, reads, handling, if, unless}]   as the bhavesha cards
 #
 # The file's `kind` says what it is matched against: chart (the birth chart; default),
@@ -226,7 +228,7 @@ class CardMatch:
     evidence: list[str]
     results: list[Result] = field(default_factory=list)
     notes: str = ""
-    period: dict | None = None  # period cards: {"md", "ad", "md_from", "md_to", "ad_from", "ad_to"} (ISO dates)
+    period: dict | None = None  # period cards: the running periods (running_periods)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -259,7 +261,7 @@ def match_general(ctx: Context, name: str) -> list[CardMatch]:
         ok, ev = evaluate(c["when"], ctx)
         if not ok or ("unless" in c and evaluate(c["unless"], ctx)[0]):
             continue
-        st = strength(ctx, _resolve(ctx, c["strength_of"])) if "strength_of" in c else None
+        st = strength(ctx, _resolve(ctx, c["strength_of"])) if "strength_of" in c else c.get("strength")
         w = STRENGTH_WEIGHT[st] if st else 1.0
         m = CardMatch(c["id"], {k: v for k, v in (_general_refs(str(c["verses"]), editions) | c.get("refs", {})).items() if v},
                       c["title"],
@@ -286,32 +288,51 @@ def match_all(chart_or_ctx: Chart | Context) -> list:
     return out
 
 
-def running_periods(chart: Chart, jd: float, cfg=None) -> dict | None:
-    """The Vimshottari Mahadasha and Antardasha running at jd (UT), with their spans;
-    None outside the 120 years laid out from birth."""
+LEVELS = ("md", "ad", "pd", "sd", "prd")          # Maha, Antar, Pratyantar, Sookshma, Prana
+
+
+def running_periods(chart: Chart, jd: float, cfg=None, depth: int = 2) -> dict | None:
+    """The Vimshottari periods running at jd (UT), down to `depth` levels (2: Mahadasha and
+    Antardasha; 3 Pratyantar, 4 Sookshma, 5 Prana), each with its span ("md", "md_from",
+    "md_to", ...); None outside the 120 years laid out from birth."""
     from .config import DEFAULT_CONFIG
-    from .dasha import running, vimshottari
+    from .dasha import vimshottari_running
     from .timeutil import jd_to_datetime
     cfg = cfg or DEFAULT_CONFIG
-    chain = running(vimshottari(chart.grahas["Mo"].longitude, chart.jd_ut, cfg, levels=2), jd)
-    iso = lambda x: jd_to_datetime(x).date().isoformat()
+    chain = vimshottari_running(chart.grahas["Mo"].longitude, chart.jd_ut, cfg, jd, max(2, depth))
     if len(chain) < 2:
         return None
-    md, ad = chain[0], chain[1]
-    return {"md": md.lord, "ad": ad.lord, "md_from": iso(md.start_jd), "md_to": iso(md.end_jd),
-            "ad_from": iso(ad.start_jd), "ad_to": iso(ad.end_jd)}
+    out: dict = {}
+    for key, p in zip(LEVELS, chain):
+        start, end = jd_to_datetime(p.start_jd), jd_to_datetime(p.end_jd)
+        # the long levels by day; Sookshma and Prana (days, hours) to the minute
+        fmt = (lambda x: x.date().isoformat()) if key in ("md", "ad", "pd") else (lambda x: x.strftime("%Y-%m-%dT%H:%MZ"))
+        out |= {key: p.lord, f"{key}_from": fmt(start), f"{key}_to": fmt(end)}
+    out["md_no"] = _md_number(chart, cfg, chain[0])
+    return out
 
 
-def match_period(chart: Chart, jd: float, cfg=None) -> list[CardMatch]:
+def _md_number(chart: Chart, cfg, md) -> int:
+    """The Mahadasha's place in the order from the one running at birth (1)."""
+    from .dasha import VIMSHOTTARI_LORDS, nakshatra_of
+    first = VIMSHOTTARI_LORDS.index(nakshatra_of(chart.grahas["Mo"].longitude).lord)
+    n = (VIMSHOTTARI_LORDS.index(md.lord) - first) % 9 + 1
+    return 10 if n == 1 and md.start_years > 0 else n     # the 10th repeats the first lord
+
+
+def match_period(chart: Chart, jd: float, cfg=None, depth: int = 3) -> list[CardMatch]:
     """Period cards (files of kind "period") that hold for the dasa lords running at jd;
-    each match carries the running periods."""
+    a file whose `depth` (default 2) is deeper than `depth` is left out. Each match
+    carries the running periods."""
     from dataclasses import replace
-    per = running_periods(chart, jd, cfg)
+    per = running_periods(chart, jd, cfg, depth)
     if per is None:
         return []
-    ctx = replace(Context.from_chart(chart), period={"MD": per["md"], "AD": per["ad"]})
+    ctx = replace(Context.from_chart(chart), period={k.upper(): per[k] for k in LEVELS if k in per} | {"MD_NO": per["md_no"]})
     out: list[CardMatch] = []
     for name in rule_files("period"):
+        if load(name).get("depth", 2) > depth:
+            continue
         for m in match_general(ctx, name):
             m.period = per
             out.append(m)

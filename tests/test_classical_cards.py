@@ -29,11 +29,12 @@ LORDS = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"]
 
 def _contexts(data):
     """Chart cards: the golden contexts. Period cards: each with every Mahadasha lord
-    (and the next lord as Antardasha)."""
+    (and the next lords as Antardasha, Pratyantar, Sookshma and Prana)."""
     if data.get("kind") != "period":
         return CTXS
     from dataclasses import replace
-    return [replace(c, period={"MD": md, "AD": LORDS[(i + 1) % 9]}) for c in CTXS[:4] for i, md in enumerate(LORDS)]
+    return [replace(c, period={k: LORDS[(i + n) % 9] for n, k in enumerate(("MD", "AD", "PD", "SD", "PRD"))}
+                    | {"MD_NO": i + 1}) for c in CTXS[:4] for i in range(9)]
 
 
 @pytest.mark.parametrize("name", FILES)

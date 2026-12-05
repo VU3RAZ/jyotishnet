@@ -263,6 +263,14 @@ class Context:
             return M("Mahadasha lord ({p})", p=Code(self.period["MD"]))
         if point == "period:AD":
             return M("Antardasha lord ({p})", p=Code(self.period["AD"]))
+        if point == "period:PD":
+            return M("Pratyantardasha lord ({p})", p=Code(self.period["PD"]))
+        if point == "period:SD":
+            return M("Sookshma dasha lord ({p})", p=Code(self.period["SD"]))
+        if point == "period:PRD":
+            return M("Prana dasha lord ({p})", p=Code(self.period["PRD"]))
+        if point.startswith("starlord:"):
+            return M("lord of the {n} nakshatra from the Moon's ({p})", n=ordinal(int(point[9:])), p=Code(_resolve(self, point)))
         if point in SPECIAL_NAMES:
             return M(SPECIAL_NAMES[point])
         return Code(point)
@@ -275,6 +283,10 @@ def _resolve(ctx: Context, point: str) -> str:
         return ctx.karakas[point[7:]]
     if point.startswith("period:"):
         return ctx.period[point[7:]]
+    if point.startswith("starlord:"):                   # Vimshottari lord of the Nth nakshatra from the Moon's
+        from .dasha import VIMSHOTTARI_LORDS
+        n = int(ctx.degrees["Mo"] // (360.0 / 27)) + int(point[9:]) - 1
+        return VIMSHOTTARI_LORDS[n % 9]                 # Ashvini (0) is Ketu's
     if point.startswith("dispositor:"):                 # lord of the sign the planet is in
         return SIGN_LORD[ctx.signs[_resolve(ctx, point[11:])]]
     return point
@@ -625,17 +637,59 @@ def exalted_count(ctx: Context, a: dict) -> Result:
 DIGBALA_HOUSE = {"Ju": 1, "Me": 1, "Mo": 4, "Ve": 4, "Sa": 7, "Su": 10, "Ma": 10}
 
 
+PERIOD_WORDS = {"MD": lambda p: M("Mahadasha of {p}", p=p), "AD": lambda p: M("Antardasha of {p}", p=p),
+                "PD": lambda p: M("Pratyantardasha of {p}", p=p), "SD": lambda p: M("Sookshma dasha of {p}", p=p),
+                "PRD": lambda p: M("Prana dasha of {p}", p=p)}
+
+
 @predicate
 def period_is(ctx: Context, a: dict) -> Result:
-    """The running Mahadasha (md) and/or Antardasha (ad) lord is one of the given planets."""
+    """The running Mahadasha (md), Antardasha (ad), Pratyantardasha (pd), Sookshma (sd)
+    and/or Prana (prd) lord is one of the given planets."""
     ok, ev = True, []
-    for key, lvl in (("md", "MD"), ("ad", "AD")):
+    for key, lvl in (("md", "MD"), ("ad", "AD"), ("pd", "PD"), ("sd", "SD"), ("prd", "PRD")):
         if key in a:
             want = a[key] if isinstance(a[key], list) else [a[key]]
             have = ctx.period.get(lvl)
             ok &= have in want
-            ev.append(M("Mahadasha of {p}", p=Code(have)) if lvl == "MD" else M("Antardasha of {p}", p=Code(have)))
+            ev.append(PERIOD_WORDS[lvl](Code(have)))
+    if "md_no" in a:                    # the Mahadasha's place in the order from the one at birth (1)
+        no = ctx.period.get("MD_NO")
+        ok &= no in (a["md_no"] if isinstance(a["md_no"], list) else [a["md_no"]])
+        ev.append(M("Mahadasha number {n} from birth", n=no))
     return ok, ev
+
+
+@predicate
+def retrograde(ctx: Context, a: dict) -> Result:
+    """The planet is retrograde (the nodes always are and are not counted)."""
+    p = _resolve(ctx, a["planet"])
+    r = p not in ("Ra", "Ke") and ctx.retrograde.get(p, False)
+    return r, [M("{p} retrograde", p=ctx.name(a["planet"])) if r else M("{p} direct", p=ctx.name(a["planet"]))]
+
+
+@predicate
+def natural_relation(ctx: Context, a: dict) -> Result:
+    """Planet a's natural (permanent) relationship to planet b: friend, neutral or enemy
+    (BPHS 3.55; the nodes: friends Venus and Saturn, enemies Sun, Moon, Mars)."""
+    from .avasthas import natural_relation as rel
+    x, y = _resolve(ctx, a["a"]), _resolve(ctx, a["b"])
+    word = {1: "friend", 0: "neutral", -1: "enemy"}[rel(x, y)] if x != y else "self"
+    want = a["is"] if isinstance(a["is"], list) else [a["is"]]
+    said = {"friend": lambda: M("{a} a natural friend of {b}", a=ctx.name(a["a"]), b=ctx.name(a["b"])),
+            "enemy": lambda: M("{a} a natural enemy of {b}", a=ctx.name(a["a"]), b=ctx.name(a["b"])),
+            "neutral": lambda: M("{a} neutral to {b}", a=ctx.name(a["a"]), b=ctx.name(a["b"])),
+            "self": lambda: M("{a} is also {b}", a=ctx.name(a["a"]), b=ctx.name(a["b"]))}[word]
+    return word in want, [said()]
+
+
+@predicate
+def moon_elongation(ctx: Context, a: dict) -> Result:
+    """The Moon's distance ahead of the Sun in degrees, from `min` (inclusive) to `max`
+    (12 deg a tithi: 0-120 the 1st to 10th of the bright half, 120-240 the 11th of the
+    bright half to the 5th of the dark half, 240-360 the rest)."""
+    e = (ctx.degrees["Mo"] - ctx.degrees["Su"]) % 360.0
+    return a.get("min", 0) <= e < a.get("max", 360), [M("the Moon {d} deg ahead of the Sun", d=round(e))]
 
 
 @predicate

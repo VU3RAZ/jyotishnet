@@ -535,7 +535,6 @@ export const MR: Record<string, string> = {
   "Write the period reading": "दशा वाचन लिहा",
   "No period result applies for a reading on this date.": "या तारखेच्या वाचनासाठी कोणतेही दशा फळ लागू नाही.",
   "No period verse holds on this date.": "या तारखेला कोणताही दशा श्लोक लागू नाही.",
-  "chapters 47 and 52-60": "अध्याय 47 आणि 52-60",
   // Workspaces
   "About these lines": "या ओळींविषयी",
   "Against the native": "जातकाच्या विरोधात",
@@ -571,4 +570,13 @@ export const MR: Record<string, string> = {
   "Written by {who}. The results and verse numbers are sent there; the name and birth details are not.": "{who} ने लिहिले. फळे आणि श्लोक क्रमांक तिथे पाठवले जातात; नाव आणि जन्मतपशील नाही.",
   "Write this topic as prose": "हा विषय गद्यात लिहा",
   "The model could not write the reading: {why}": "मॉडेल फलादेश लिहू शकले नाही: {why}",
+  "Brihat Parashara Hora Shastra, chapters 47 and 52-63": "बृहत् पराशर होरा शास्त्र, अध्याय 47 आणि 52-63",
+  "Periods down to": "दशा येथपर्यंत",
+  "Prana dasha": "प्राण दशा",
+  "Prana of {p} ({a} to {b})": "{p} ची प्राण दशा ({a} ते {b})",
+  "Pratyantardasha": "प्रत्यंतर्दशा",
+  "Pratyantardasha of {p} ({a} to {b})": "{p} ची प्रत्यंतर्दशा ({a} ते {b})",
+  "Sookshma and Prana periods last days or hours: they are read at the ribbon's moment, and one minute of birth time moves every dasa date by a few days, so they need a rectified birth time.": "सूक्ष्म आणि प्राण दशा काही दिवस किंवा तास चालतात: त्या रिबनच्या क्षणी वाचल्या जातात, आणि जन्मवेळेतील एका मिनिटाचा फरक प्रत्येक दशेची तारीख काही दिवसांनी हलवतो, म्हणून त्यांना शोधित जन्मवेळ लागते.",
+  "Sookshma dasha": "सूक्ष्म दशा",
+  "Sookshma of {p} ({a} to {b})": "{p} ची सूक्ष्म दशा ({a} ते {b})",
 };

@@ -640,6 +640,10 @@ class ClassicalPeriodRequest(ChartRequest):
                            description="The date (YYYY-MM-DD, noon UT) whose running Vimshottari periods to read; default today")
     astrologer: bool = Field(False, description="Also list sensitive and check-only results")
     topic: str | None = Field(None, description="Reading: one topic only")
+    depth: int = Field(3, ge=2, le=5, description="Periods down to: 2 Antardasha, 3 Pratyantardasha, "
+                                                   "4 Sookshma, 5 Prana (BPHS 61-63)")
+    at: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$",
+                           description="The moment (UT) instead of noon of `on`: Sookshma and Prana periods last days or hours")
 
 
 def _period_matches(req: ClassicalPeriodRequest):
@@ -653,10 +657,13 @@ def _period_matches(req: ClassicalPeriodRequest):
     except ValueError as e:
         raise HTTPException(422, str(e)) from e
     jd = swe.julday(day.year, day.month, day.day, 12.0)
+    if req.at:
+        t = dt.datetime.fromisoformat(req.at)
+        day, jd = t.date(), swe.julday(t.year, t.month, t.day, t.hour + t.minute / 60 + t.second / 3600)
     if jd < chart.jd_ut:
         raise HTTPException(422, "The date is before the birth.")
-    ms = classical.match_period(chart, jd, cfg)
-    return ms, classical.running_periods(chart, jd, cfg), day.isoformat()
+    ms = classical.match_period(chart, jd, cfg, req.depth)
+    return ms, classical.running_periods(chart, jd, cfg, req.depth), day.isoformat()
 
 
 def _period_names() -> dict:
@@ -670,7 +677,7 @@ def _period_names() -> dict:
 
 @app.post("/v1/classical/periods")
 def classical_periods_endpoint(req: ClassicalPeriodRequest) -> dict:
-    """Period verse cards (effects of the running Vimshottari Mahadasha and Antardasha)
+    """Period verse cards (effects of the running Vimshottari periods, down to `depth`)
     that hold on the date, with the results a reading may use and the verses when the
     private corpus is on this computer."""
     from jyotishnet_engine import classical

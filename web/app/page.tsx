@@ -13,7 +13,7 @@ import { PanchangaPanel } from "@/components/PanchangaPanel";
 import { LibraryPanel } from "@/components/LibraryPanel";
 import { DEFAULT_CANVAS, VargaCanvas } from "@/components/VargaCanvas";
 import { DEFAULT_RECTIFY_RANGE, RECTIFY_RANGES, RibbonRange, TimeRibbon, TRANSIT_RANGES } from "@/components/TimeRibbon";
-import { analysis, api, Birth, Boundary, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical, transitVerses, periodVerses,
+import { analysis, api, Birth, Boundary, btr, Chart, DashaSystem, DEFAULT_YOGA_OPTIONS, EventRule, library, LifeEvent, RuleSet, readings, ReadingTopic, classical, transitVerses, periodVerses, PeriodDepth,
   SavedChart, YogaOptions } from "@/lib/api";
 import { VargaEvidence, VargaLanes } from "@/components/VargaEvidence";
 import { VimshopakaView } from "@/components/VimshopakaView";
@@ -96,6 +96,7 @@ export default function Workbench() {
   const [verdicts, setVerdicts] = useState<Record<string, Verdict>>({});
   const [readingKind, setReadingKind] = useState<"rules" | "verses">("verses");
   const [astrologerView, setAstrologerView] = useState(false);
+  const [periodDepth, setPeriodDepth] = useState<PeriodDepth>(3);
 
   useEffect(() => { btr.events().then((r) => setRules(r.events)).catch(() => {}); }, []);
   useEffect(() => { readings.topics().then((r) => setReadingTopics(r.topics)).catch(() => {}); }, []);
@@ -192,8 +193,10 @@ export default function Workbench() {
     () => transitVerses.cards(subject, transitAt, astrologerView), 250);
   const dashas = useLive(timing ? JSON.stringify([subject, dashaSystem]) : null,
     () => analysis.dashas(subject, dashaSystem), 250);
-  const pverses = useLive(timing ? JSON.stringify([subject, day, astrologerView]) : null,
-    () => periodVerses.cards(subject, day, astrologerView), 250);
+  // Sookshma and Prana periods last days or hours: those depths read the ribbon's moment, not the day
+  const periodAt = periodDepth >= 4 ? toUtcIso(timeMs, birth.utc_offset_hours).slice(0, 16) : undefined;
+  const pverses = useLive(timing ? JSON.stringify([subject, day, astrologerView, periodDepth, periodAt]) : null,
+    () => periodVerses.cards(subject, day, astrologerView, periodDepth, periodAt), 250);
 
   const reading = useLive(ws === "reading" && readingKind === "rules"
     ? JSON.stringify([subject, readingTopic, readingScope === "period" ? day : null, lang]) : null,
@@ -442,7 +445,8 @@ export default function Workbench() {
                         applicable={dashas.data.applicable} birthIso={birthUtc} refIso={refUtc}
                         refLabel={t("the reading date ({date})", { date: prettyDate(refUtc) })} />
                     : <p className="muted">{t("Laying out the periods…")}</p>}
-                  <PeriodVersesView birth={subject} on={day} data={pverses.data ?? null} loading={pverses.loading} />
+                  <PeriodVersesView birth={subject} on={day} at={periodAt} data={pverses.data ?? null} loading={pverses.loading}
+                    depth={periodDepth} onDepth={setPeriodDepth} />
                 </>
               )}
               {timingTab === "transits" && (
