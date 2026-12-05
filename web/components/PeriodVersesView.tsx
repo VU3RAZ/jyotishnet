@@ -11,9 +11,8 @@ import { ClassicalCard, Written } from "./ClassicalView";
 const day = (iso: string) => prettyDate(`${iso}T12:00:00Z`);
 
 /** BPHS verses for the Vimshottari Mahadasha and Antardasha running on a date. */
-export function PeriodVersesView({ birth, on, data, loading, astrologer, onAstrologer }: {
+export function PeriodVersesView({ birth, on, data, loading }: {
   birth: Birth; on: string; data: PeriodVerses | null; loading: boolean;
-  astrologer: boolean; onAstrologer: (v: boolean) => void;
 }) {
   const [writing, setWriting] = useState<(ClassicalWriting & { empty: boolean }) | null>(null);
   const [writeFor, setWriteFor] = useState("");
@@ -52,10 +51,6 @@ export function PeriodVersesView({ birth, on, data, loading, astrologer, onAstro
             md: grahaName(p.md), a: day(p.md_from), b: day(p.md_to), ad: grahaName(p.ad), c: day(p.ad_from), d: day(p.ad_to) })}
         </p>
       )}
-      <label className="field inline check">
-        <input type="checkbox" checked={astrologer} onChange={(e) => onAstrologer(e.target.checked)} />
-        <span>{t("Astrologer's view: also results kept out of readings (sensitive, check only)")}</span>
-      </label>
 
       <div className="reading-draft">
         <div className="classical-actions">

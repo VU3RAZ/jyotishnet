@@ -39,10 +39,12 @@ type Props = {
   lanes?: ReactNode;
   /** The track's label when lanes are shown, in the same column as theirs. */
   trackLabel?: ReactNode;
+  /** The legend under the track, in place of the default one about sign changes. */
+  legend?: string;
 };
 
 export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, boundaries,
-  highlightKeys, nudges, zeroLabel, curve, lanes, trackLabel }: Props) {
+  highlightKeys, nudges, zeroLabel, curve, lanes, trackLabel, legend }: Props) {
   const span = range.seconds * 2;
   const pct = (sec: number) => ((sec + range.seconds) / span) * 100;
   const keyMap = new Map(highlightKeys.map((k) => [k.key, k]));
@@ -126,7 +128,8 @@ export function TimeRibbon({ value, onChange, range, ranges, onRange, momentMs, 
             {sig.verdict === "no signal" ? t(", so the best fit says nothing about the birth time.") : "."}
           </p>
         )}
-        {highlightKeys.length > 0 && (
+        {legend && <p className="ribbon-legend">{legend}</p>}
+        {!legend && highlightKeys.length > 0 && (
           <p className="ribbon-legend">
             {t("Marks show where {what} change sign", { what: highlightKeys.map((k) => k.label).join(t(" and ")) })}
             {pts.length > 1 ? t("; the shaded curve is the life-event fit") : ""}.

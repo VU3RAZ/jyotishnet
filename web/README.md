@@ -4,70 +4,60 @@ Next.js + React + TypeScript front end for the JyotishNet API.
 
 ## What it does
 
-- North and South Indian charts (SVG) for the Rasi and any divisional chart.
-- **Rectify birth time**: a time ribbon moves the birth time within ±30 minutes by default (±20 minutes
-  or ±2 hours on request).
-  Charts, positions and dashas recompute as you drag, and marks on the ribbon
-  show where the Lagna and the chosen varga's Lagna change sign. Planets or Lagnas that change sign
-  flash briefly. The dasha panel shows the Vimshottari periods running on an
-  event date you enter.
-- **Life events** (rectify mode): enter dated events; each is scored for the
-  birth time on the ribbon under a switchable rule set: classical (default; the
-  dasha lords that give the event by verses of BPHS and Phaladeepika, the
-  antardasha's quality with its reasons, Jupiter's transit) or modern (the R1
-  links and double transit). Each row shows the verdict and whether the event
-  helps decide. The ribbon draws the total fit across the window
-  with a "Jump to best fit" button and a line saying how often random event dates
-  fit as well (when often, the events carry no signal for the birth time, and the
-  best-fit line and button turn dashed), and a panel lists indicative periods (from age 16) for
-  marriage, children, career and relocation. Events are kept per chart in
-  this browser only.
-- **Analysis tabs**: Positions, Yogas (grouped, with the evidence for each and
-  its source text; cancelled ones listed apart; settings for the strong Lagna lord
-  and Gajakesari's conditions), Ashtakavarga (Sarvashtakavarga by house as
-  columns against the 25 and 28 marks; bindus in house order, by reduction stage, with pindas), Strengths (Shadbala components in rupas and
-  each planet's ratio to the required strength, Bhava bala, avasthas, and Vimshopaka
-  bala in four schemes with BPHS or JHora Saptavarga weights), and Dashas (a lifetime
-  timeline for Vimshottari, Ashtottari, Yogini or Chara, opening on the event
-  or transit date, with antardashas and pratyantars). In rectify mode they
-  follow the birth time on the ribbon.
-- **Transits**: the birth chart stays fixed; the ribbon moves the sky (±3 days,
-  ±1 year, ±12 years) and shows today's planets in the birth houses, with the
-  periods running on that date.
+- **Layout**: the native in a strip at the top (name, birth data, Lagna, Moon and the
+  periods running on the reading date; "Reading for" sets that date, with Today; one
+  "Astrologer's view" switch; change the birth details; saved charts and notes), and
+  four workspaces below, the last one opened kept in this browser:
+  **Chart**, **Reading**, **Timing** and **Rectify birth time**. North and South
+  Indian charts (SVG) for the Rasi and any divisional chart.
+- **Chart**: the Rasi and a chosen varga, with tabs for Positions (special lagnas,
+  upagrahas, chara karakas, arudhas, panchanga), Vargas (several divisional charts
+  side by side: Shadvarga to Shodashavarga or any choice; hover or click a planet to
+  light it up in every chart, with its sign in each varga), Yogas (grouped, with the
+  evidence and source; settings for the strong Lagna lord and Gajakesari), Ashtakavarga
+  (by reduction stage, with pindas) and Strengths (Shadbala, Bhava bala, avasthas,
+  Vimshopaka bala with BPHS or JHora weights).
+- **Reading**, classical texts by topic (default): the verse cards of BPHS and
+  Phaladeepika whose conditions hold, as topics down the side (each with its count
+  and a bar of how many results favour or go against the native) and, for the chosen
+  topic, one line per result under Favours, Against and Mixed. Results with the same
+  wording share a line with all their verses; ½ and ¼ mark a lord at reduced
+  strength (BPHS 24.145-148). A citation opens the verse cards behind the lines (the
+  evidence, the strength, and the verse itself when the private corpus is on this
+  computer: `JYOTISHNET_CORPUS`, default `~/jyotish-corpus`). The astrologer's view
+  adds the results kept out of readings (sensitive, check only); the sex of a child
+  is never shown. "Write this topic as prose" asks a local language model
+  (`JYOTISHNET_LLM_URL`, OpenAI-compatible; default `http://localhost:18889/v1`) to
+  write from those results only; the engine checks every sentence (a citation of a
+  verse that holds, its weight, no forbidden content). Takes about a minute.
+- **Reading**, ranked factors: pick one of 18 topics and see the factors the
+  classical rules weigh for it, ranked, with a short draft in which every sentence
+  cites the engine facts it rests on. Scope: the natal promise, or also the
+  Vimshottari lords running on the reading date. Accept or reject each factor; the
+  choices are kept in the local chart store as future training labels.
+- **Timing**: a night-sky slider moves the reading date (±3 days, ±1 year, ±12 years;
+  marks where a sub-period begins). Below it the Vimshottari periods running on that
+  date and the transits over the birth chart; then two tabs: Dashas (a lifetime
+  timeline for Vimshottari, Ashtottari, Yogini and the Jaimini rasi dashas, with
+  antardashas and pratyantars, and the BPHS verses for the running Mahadasha and
+  Antardasha, chapters 47 and 52-60) and Transits (Phaladeepika ch. 26 for each
+  planet's transit from the natal Moon, with vedha, aspects, dignity, combustion,
+  bindus and when in the sign it acts; and the gochara table). Each has its own
+  checked "write" button for the local model.
+- **Rectify birth time**: a time ribbon moves the birth time within ±30 minutes by
+  default (±20 minutes or ±2 hours); marks show where the Lagna and the chosen
+  varga's Lagna change sign, and planets that change sign flash. A moved time is a
+  trial birth time used by every workspace (shown in the top strip, with a way back
+  to the recorded time). **Life events**: enter dated events; each is scored for the
+  trial time under a switchable rule set: classical (default; the dasha lords that
+  give the event by verses of BPHS and Phaladeepika, the antardasha's quality,
+  Jupiter's transit) or modern (the R1 links and double transit). The ribbon draws
+  the total fit with "Jump to best fit" and how often random event dates fit as
+  well; rows under it judge each varga's Lagna against the events; a panel lists
+  indicative periods (from age 16) for marriage, children, career and relocation.
 - The eight Jagannatha Hora reference charts are available as presets.
-- **Phone width**: every tab fits a 420 px screen; wide tables scroll inside their own
-  box (the smoke test checks that no tab widens the page).
-- **Vargas tab**: several divisional charts side by side (Shadvarga, Saptavarga,
-  Dashavarga, Shodashavarga or any choice). Hover a planet to light it up in every
-  chart; click it, or its chip, to keep it lit, with its sign in each varga below.
-  The charts follow the time ribbon.
-- **Readings tab**: pick one of 18 topics (career, marriage, children for fertility
-  only, health as technical factors only, ...) and see the factors the classical
-  rules weigh for it, ranked, with whether each favours the native or goes against the native (or is mixed), plus a
-  short draft in which every sentence cites the engine facts it rests on (hover a
-  sentence to light up its factor and facts). Scope: the natal promise, or also the
-  Vimshottari lords running on the event or transit date. Factors resting on a
-  varga Lagna that changes sign within 5 minutes of the birth time are marked
-  uncertain. Accept or reject each factor; the choices are kept in the local chart
-  store as future training labels. All topics are drafts awaiting expert review.
-- **Classical verses** (Readings tab, pilot): the verses of BPHS on the effects of the
-  house lords (Santhanam ch. 24, Jha ch. 25) whose conditions hold for the chart, each
-  with the evidence, the lord's strength (full, half or a quarter, verses 145-148),
-  our short wording of its results and any result cancelled by the planet's other
-  lordship (verse 146). An astrologer's view adds the results kept out of readings
-  (sensitive, check only); the sex of a child is never shown. When the private corpus
-  is on this computer (`JYOTISHNET_CORPUS`, default `~/jyotish-corpus`), each card
-  opens the verse (Sanskrit and translation). "Write the reading" asks a local
-  language model (`JYOTISHNET_LLM_URL`, an OpenAI-compatible server; default
-  `http://localhost:18889/v1`) to write the reading from the matched results only;
-  the engine checks every sentence (a citation of a verse that holds, its weight, no
-  forbidden content) and shows the result. Takes about a minute.
-- **Transit verses** (Transits tab, pilot): for the ribbon's date, each planet's
-  transit through the houses from the natal Moon as Phaladeepika ch. 26 gives it
-  (Kapoor's translation), with the chapter's rules applied: vedha, aspects, dignity,
-  combustion, the planet's own Ashtakavarga bindus, and when in the sign it acts
-  (verse 25), shown as dates. "Write the transit reading" asks the local model as
-  above; the engine also checks that every month it names is one the engine gave it.
+- **Phone width**: every workspace and tab fits a 420 px screen; wide tables scroll
+  inside their own box (the smoke test checks each one).
 - **Saved charts and notes**: save the chart on screen, find saved charts by name,
   reopen them, keep dated notes and the life events with each one (listed in the
   panel, with a count per chart), delete them. The last saved chart opened comes

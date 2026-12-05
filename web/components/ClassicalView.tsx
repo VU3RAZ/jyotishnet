@@ -76,19 +76,64 @@ export function ClassicalCard({ m, technical, names, lit }: { m: ClassicalMatch;
   );
 }
 
-export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }: {
-  birth: Birth; data: Classical | null; loading: boolean;
-  astrologer: boolean; onAstrologer: (v: boolean) => void;
-}) {
+const BOOK: Record<string, string> = { bphs: "BPHS", pd: "PD" };
+/** "bphs.24.13" -> "BPHS 24.13" */
+export const citeLabel = (card: string) => `${BOOK[card.split(".")[0]] ?? card.split(".")[0]} ${verseNo(card)}`;
+const FRACTION: Record<string, string> = { "0.5": "½", "0.25": "¼" };
+
+type Line = { say: string; reads: ClassicalResult["reads"]; handling: ClassicalResult["handling"];
+  cites: { card: string; weight: number }[] };
+type Topic = { id: string; lines: Line[]; n: number; favours: number; against: number; cards: string[] };
+
+/** The results that hold, by topic; results with the same wording and reading share one line with all their verses. */
+export function byTopic(matches: ClassicalMatch[], technical: Set<string>): Topic[] {
+  const topics = new Map<string, Topic>();
+  for (const m of matches) {
+    for (const r of m.results) {
+      if (r.cancelled_by) continue;
+      for (const x of r.topics) {
+        if (technical.has(x)) continue;
+        const tp = topics.get(x) ?? { id: x, lines: [], n: 0, favours: 0, against: 0, cards: [] };
+        topics.set(x, tp);
+        tp.n += 1;
+        if (r.reads === "favours") tp.favours += 1;
+        if (r.reads === "against") tp.against += 1;
+        if (!tp.cards.includes(m.card)) tp.cards.push(m.card);
+        const key = `${r.reads}|${r.say.trim().toLowerCase()}`;
+        let line = tp.lines.find((l) => `${l.reads}|${l.say.trim().toLowerCase()}` === key);
+        if (!line) { line = { say: r.say, reads: r.reads, handling: r.handling, cites: [] }; tp.lines.push(line); }
+        if (r.handling !== "show") line.handling = r.handling;
+        if (!line.cites.some((c) => c.card === m.card)) line.cites.push({ card: m.card, weight: r.weight });
+      }
+    }
+  }
+  // Lines cited by more verses first, then at full strength first.
+  const score = (l: Line) => l.cites.reduce((a, c) => a + c.weight, 0);
+  for (const tp of topics.values()) tp.lines.sort((a, b) => score(b) - score(a));
+  return Array.from(topics.values()).sort((a, b) => b.n - a.n);
+}
+
+const GROUPS: { reads: ClassicalResult["reads"]; label: string }[] = [
+  { reads: "favours", label: N("Favours the native") }, { reads: "against", label: N("Against the native") },
+  { reads: "mixed", label: N("Mixed") },
+];
+
+export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Classical | null; loading: boolean }) {
   const [writing, setWriting] = useState<(ClassicalWriting & { empty: boolean }) | null>(null);
   const [writeFor, setWriteFor] = useState<string>("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lit, setLit] = useState<string | null>(null);
-  const [topic, setTopic] = useState<string>("");
+  const [pick, setPick] = useState<string>("");
+  const [showCards, setShowCards] = useState(false);
   const abort = useRef<AbortController | null>(null);
-  const birthKey = JSON.stringify([birth, topic]);
   const technical = new Set(data?.technical_topics ?? []);
+  const topics = data ? byTopic(data.matches, technical) : [];
+  const cur = topics.find((x) => x.id === pick) ?? topics[0] ?? null;
+  const topic = cur?.id ?? "";
+  const writeKey = JSON.stringify([birth, topic]);
+  const names = data?.topic_names ?? {};
+  const tname = (x: string) => topicName(x, names[x] ?? x);
 
   async function write() {
     abort.current?.abort();
@@ -97,92 +142,123 @@ export function ClassicalView({ birth, data, loading, astrologer, onAstrologer }
     setBusy(true); setError(null); setWriting(null);
     try {
       setWriting(await classical.write(birth, topic || null, ac.signal));
-      setWriteFor(birthKey);
+      setWriteFor(writeKey);
     } catch (e) {
       if (!ac.signal.aborted) setError(e instanceof Error ? e.message : String(e));
     } finally {
       if (abort.current === ac) setBusy(false);
     }
   }
-  function cancel() { abort.current?.abort(); setBusy(false); }
-
-  const cards = data?.matches ?? [];
-  const books = Array.from(new Set(cards.map((m) => m.book)));
-  const topicsUsed = Array.from(new Set((data?.used ?? []).flatMap((u) => u.topics)));
-  const stale = writing && writeFor !== birthKey;
+  function cite(card: string) {
+    setShowCards(true); setLit(card);
+    requestAnimationFrame(() => document.getElementById(anchor(card))?.scrollIntoView({ block: "center", behavior: "smooth" }));
+  }
+  const books = Array.from(new Set((data?.matches ?? []).map((m) => m.book.split(" ")[0])));
 
   return (
-    <div className="reading-view classical-view">
-      <p className="view-lead">
-        {t("Verses of BPHS (effects of the house lords) whose conditions hold for this chart. The engine checks each verse; the results are our short wording of it, weighed by the lord's strength (verses 145-148). Drafts awaiting expert review.")}
-      </p>
-      <label className="field inline check">
-        <input type="checkbox" checked={astrologer} onChange={(e) => onAstrologer(e.target.checked)} />
-        <span>{t("Astrologer's view: also results kept out of readings (sensitive, check only)")}</span>
-      </label>
-
-      <section className="reading-draft" aria-labelledby="classical-written-h">
-        <h3 id="classical-written-h">{t("Reading written by the local model")}</h3>
-        <p className="muted small">
-          {t("The model sees only the results a reading may use and must cite a verse in every sentence; the checks below are the engine's. It takes about a minute.")}
-        </p>
-        <div className="classical-actions">
-          <label className="field inline">
-            <span>{t("Topic")}</span>
-            <select value={topic} onChange={(e) => setTopic(e.target.value)}>
-              <option value="">{t("All topics")}</option>
-              {topicsUsed.map((x) => <option key={x} value={x}>{topicName(x, data?.topic_names[x] ?? x)}</option>)}
-            </select>
-          </label>
-          <button type="button" onClick={write} disabled={busy || !data}>
-            {writing ? t("Write again") : t("Write the reading")}
-          </button>
-          {busy && <><span className="muted"> {t("Writing… (about a minute)")}</span>
-            <button type="button" className="quiet" onClick={cancel}>{t("Cancel")}</button></>}
-        </div>
-        {error && <p className="disclaimer">{t("The local model could not write the reading: {why}", { why: error })}</p>}
-        {writing && (
-          <>
-            {stale && <p className="disclaimer">{t("Written for an earlier birth time; write again for this one.")}</p>}
-            {writing.empty ? <p className="muted">{t("No result for this topic.")}</p> : writing.check.problems.length === 0
-              ? <p className="checks-ok small">{t("Checks passed: {n} sentences, each citing a verse that holds for this chart.", { n: writing.check.sentences })}</p>
-              : (
-                <div className="disclaimer">
-                  <p>{t("{n} problem(s) found by the checks; read with care:", { n: writing.check.problems.length })}</p>
-                  <ul>{writing.check.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
-                </div>
-              )}
-            {!writing.empty && <Written text={writing.text} onCite={setLit} />}
-            <p className="source muted small">
-              {t("Model: {model}, {s} s", { model: (writing.meta.model ?? "").split("/").pop() ?? "", s: writing.meta.seconds })}
-            </p>
-          </>
-        )}
-      </section>
-
-      <section aria-labelledby="classical-cards-h">
-        <h3 id="classical-cards-h">{t("Verses that hold ({n})", { n: cards.length })}</h3>
-        {!data ? <p className="muted">{loading ? t("Checking the verses…") : t("No reading yet.")}</p> : (
-          <div className="classical-cards">
-            {books.map((b, i) => (
-              <details key={b} className="classical-book" open={i === 0 || books.length <= 3}>
-                <summary>{b} <span className="muted small">({cards.filter((m) => m.book === b).length})</span></summary>
-                {cards.filter((m) => m.book === b).map((m) =>
-                  <ClassicalCard key={m.card} m={m} technical={technical} names={data.topic_names} lit={lit === m.card} />)}
-              </details>
+    <div className="reading-view classical-view topic-reading">
+      {!data ? <p className="muted">{loading ? t("Checking the verses…") : t("No reading yet.")}</p> : (
+        <div className="topic-layout">
+          <nav className="topic-list" aria-label={t("Topics")}>
+            <p className="muted small">{t("{n} results from {m} verses that hold", { n: topics.reduce((a, x) => a + x.n, 0), m: data.matches.length })}</p>
+            {topics.map((x) => (
+              <button key={x.id} type="button" aria-pressed={x.id === topic} onClick={() => { setPick(x.id); setShowCards(false); }}>
+                <span className="topic-name">{tname(x.id)}</span>
+                <span className="topic-bar" aria-hidden="true">
+                  <span className="fav" style={{ width: `${(100 * x.favours) / x.n}%` }} />
+                  <span className="ag" style={{ width: `${(100 * x.against) / x.n}%` }} />
+                </span>
+                <span className="count">{x.n}</span>
+              </button>
             ))}
-          </div>
-        )}
-        {data && (
-          <>
-            {data.principles.map((p) => <p key={p.id} className="muted small">BPHS {verseNo(p.id)}: {p.say}</p>)}
-            <p className="source muted small">
-              {data.source.text}, {data.source.section} · {data.status === "draft" ? t("draft") : data.status}
-              {!data.corpus && <> · {t("The verse texts appear when the private corpus is on this computer.")}</>}
-            </p>
-          </>
-        )}
-      </section>
+          </nav>
+
+          {cur && (
+            <section className="topic-body" aria-labelledby="topic-h">
+              <header className="topic-head">
+                <h3 id="topic-h">{tname(cur.id)}</h3>
+                <span className="muted small">
+                  {t("{n} results: {f} favour, {a} against · {v} verses", { n: cur.n, f: cur.favours, a: cur.against, v: cur.cards.length })}
+                </span>
+              </header>
+              {GROUPS.map((g) => {
+                const lines = cur.lines.filter((l) => l.reads === g.reads);
+                if (!lines.length) return null;
+                return (
+                  <div key={g.reads} className={`topic-group ${READS[g.reads]}`}>
+                    <h4>{t(g.label)} <span className="count">{lines.length}</span></h4>
+                    <ul className="topic-lines">
+                      {lines.map((l, i) => (
+                        <li key={i}>
+                          <span className="say">{l.say}</span>
+                          {l.handling === "sensitive" && <span className="tag">{t("astrologer only")}</span>}
+                          {l.handling === "check_only" && <span className="tag">{t("check only, never predicted")}</span>}
+                          <span className="cites">
+                            {l.cites.map((c) => (
+                              <a key={c.card} className="cite" href={`#${anchor(c.card)}`} onClick={(e) => { e.preventDefault(); cite(c.card); }}
+                                title={c.weight < 1 ? t("at {w} strength (verses 145-148)", { w: FRACTION[String(c.weight)] ?? String(c.weight) }) : undefined}>
+                                {citeLabel(c.card)}{c.weight < 1 ? ` ${FRACTION[String(c.weight)] ?? ""}` : ""}
+                              </a>
+                            ))}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+
+              <div className="reading-draft">
+                <div className="classical-actions">
+                  <button type="button" onClick={write} disabled={busy}>
+                    {writing ? t("Write again") : t("Write this topic as prose (local model)")}
+                  </button>
+                  {busy && <><span className="muted"> {t("Writing… (about a minute)")}</span>
+                    <button type="button" className="quiet" onClick={() => { abort.current?.abort(); setBusy(false); }}>{t("Cancel")}</button></>}
+                </div>
+                {error && <p className="disclaimer">{t("The local model could not write the reading: {why}", { why: error })}</p>}
+                {writing && (
+                  <>
+                    {writeFor !== writeKey && <p className="disclaimer">{t("Written for another topic or birth time; write again for this one.")}</p>}
+                    {writing.empty ? <p className="muted">{t("No result for this topic.")}</p> : writing.check.problems.length === 0
+                      ? <p className="checks-ok small">{t("Checks passed: {n} sentences, each citing a verse that holds for this chart.", { n: writing.check.sentences })}</p>
+                      : (
+                        <div className="disclaimer">
+                          <p>{t("{n} problem(s) found by the checks; read with care:", { n: writing.check.problems.length })}</p>
+                          <ul>{writing.check.problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                        </div>
+                      )}
+                    {!writing.empty && <Written text={writing.text} onCite={cite} />}
+                    <p className="source muted small">
+                      {t("Model: {model}, {s} s", { model: (writing.meta.model ?? "").split("/").pop() ?? "", s: writing.meta.seconds })}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              <details className="topic-cards" open={showCards} onToggle={(e) => setShowCards((e.target as HTMLDetailsElement).open)}>
+                <summary>{t("The verses behind these lines ({n})", { n: cur.cards.length })}</summary>
+                <div className="classical-cards">
+                  {data.matches.filter((m) => cur.cards.includes(m.card)).map((m) =>
+                    <ClassicalCard key={m.card} m={m} technical={technical} names={names} lit={lit === m.card} />)}
+                </div>
+              </details>
+            </section>
+          )}
+          {!cur && <p className="muted">{t("No verse holds for this chart.")}</p>}
+        </div>
+      )}
+      {data && (
+        <details className="about-note">
+          <summary>{t("About these lines")}</summary>
+          <p>{t("The engine checks each verse's condition against this chart; each line is our short wording of the verses cited, weighed by the lord's strength (BPHS 24.145-148: ½ and ¼ mark reduced strength). Drafts awaiting expert review.")}</p>
+          {data.principles.map((p) => <p key={p.id} className="muted small">BPHS {verseNo(p.id)}: {p.say}</p>)}
+          <p className="source muted small">
+            {books.join(", ")} · {data.status === "draft" ? t("draft") : data.status}
+            {!data.corpus && <> · {t("The verse texts appear when the private corpus is on this computer.")}</>}
+          </p>
+        </details>
+      )}
     </div>
   );
 }

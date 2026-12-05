@@ -57,14 +57,22 @@ async def main() -> int:
                 await step(f"{style} D{v}", 600)
             await page.click(f"text={style}")
 
-        # Move the ribbon, then pick a varga while charts are refreshing.
+        # Rectify: move the birth-time ribbon, then pick a varga while charts are refreshing.
+        await page.click("[role=tab]:has-text('Rectify birth time')")
+        await page.wait_for_selector("#ribbon-input")
         await page.evaluate("""() => { const i = document.querySelector('#ribbon-input');
             const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
             for (const v of ['300', '-600', '900']) { set.call(i, v); i.dispatchEvent(new Event('input', {bubbles: true})); } }""")
         await page.select_option(".varga-pick select", "60")
         await step("slider + D60 while loading")
+        # The trial birth time shows above every workspace until it is set back.
+        await page.wait_for_selector(".trial-time")
+        await page.click(".trial-time button")
+        await page.wait_for_selector(".trial-time", state="detached")
+        await step("trial birth time and back")
 
-        # Multi-varga canvas (M3.2): linked highlighting, varga sets, the slider.
+        # Multi-varga canvas (M3.2): linked highlighting, varga sets.
+        await page.click("[role=tab]:has-text('Chart')")
         await page.click("[role=tab]:has-text('Vargas')")
         await page.wait_for_function("document.querySelectorAll('.canvas-grid .chart-svg').length === 10")
         await page.click(".follow-chips button:has-text('Ju')")
@@ -72,68 +80,23 @@ async def main() -> int:
         await page.wait_for_selector("caption:has-text('Jupiter in each varga')")
         await page.click(".canvas-controls button:has-text('Shodashavarga')")
         await page.wait_for_function("document.querySelectorAll('.canvas-grid .chart-svg').length === 16")
-        await page.evaluate("""() => { const i = document.querySelector('#ribbon-input');
-            const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
-            for (const v of ['-1200', '400']) { set.call(i, v); i.dispatchEvent(new Event('input', {bubbles: true})); } }""")
         await page.wait_for_function("document.querySelectorAll('.canvas-grid .planet.linked').length === 16")
         await page.hover(".canvas-grid .chart-card:nth-child(3) .planet >> nth=0")
         await step("varga canvas", 1200)
 
-        for tab in ["Yogas", "Readings", "Ashtakavarga", "Strengths", "Transits", "Dashas", "Positions"]:
+        for tab in ["Yogas", "Ashtakavarga", "Strengths", "Positions"]:
             await page.click(f"[role=tab]:has-text('{tab}')")
             await step(f"tab {tab}", 1500)
             if tab == "Yogas":
                 await page.select_option(".yoga-options label:has-text('Gajakesari') select", "phaladeepika")
                 await page.select_option(".yoga-options label:has-text('Strong Lagna') select", "shadbala")
                 await page.wait_for_selector(".yoga-group")
-            if tab == "Readings":
-                await page.wait_for_selector(".reading-factors tbody tr")
-                await page.wait_for_selector(".draft li .cite")
-                await page.click(".reading-factors tbody tr:first-child .verdict button:has-text('Accept')")
-                await page.wait_for_selector(".reading-factors tbody tr:first-child button[aria-pressed=true]")
-                # The default chart (1869) is past its 120-year Vimshottari cycle today: the panel says so.
-                await page.wait_for_selector(".reading-periods p:has-text('120-year cycle')")
-                await open_birth_form(page)
-                await page.select_option(".field.preset select", label="P. V. R. Narasimha Rao")
-                await page.wait_for_function("document.querySelectorAll('.reading-periods li').length === 2")
-                await page.select_option(".field.preset select", label="Mahatma Gandhi")
-                await page.wait_for_selector(".reading-periods p:has-text('120-year cycle')")
-                await page.click(".reading-options button:has-text('Natal promise')")
-                await page.wait_for_selector(".reading-periods", state="detached")
-                await page.select_option(".reading-options select", "health")
-                await page.wait_for_selector(".reading-notes .disclaimer:has-text('not medical advice')")
-                assert await page.locator(".draft li").count() == 0
-                await step("reading health (technical only)", 900)
-                await page.select_option(".reading-options select", "disputes")
-                await page.wait_for_selector(".reads-as-note:has-text('favours the native')")
-                await page.wait_for_selector(".reading-factors .dir:has-text('the native')")
-                await step("reading disputes (labels)", 900)
-                await page.select_option(".reading-options select", "marriage")
-                await page.wait_for_selector(".draft li .cite")
-                await step("reading marriage", 900)
-                # Classical verses: the cards that hold, the astrologer's view; the model is not called here.
-                await page.click(".reading-kind button:has-text('Classical verses')")
-                await page.wait_for_selector(".classical-card")
-                n_show = await page.locator(".classical-results li").count()
-                await page.check(".classical-view input[type=checkbox]")
-                await page.wait_for_function(f"document.querySelectorAll('.classical-results li').length > {n_show}")
-                await page.wait_for_selector(".classical-results .tag:has-text('astrologer only')")
-                await page.uncheck(".classical-view input[type=checkbox]")
-                await page.click(".reading-kind button:has-text('Ranked factors')")
-                await page.wait_for_selector(".reading-factors tbody tr")
-                await step("classical verses", 600)
-            if tab == "Transits":
-                # Transit verses (Phaladeepika): one card per planet; the model is not called here.
-                await page.wait_for_function("document.querySelectorAll('.transit-verses .classical-card').length === 9")
-                await page.wait_for_selector(".transit-verses .acting")
             if tab == "Strengths":
                 await page.wait_for_selector("caption:has-text('Bhava bala')", state="attached")
                 await page.wait_for_selector("caption:has-text('Vimshopaka')", state="attached")
                 await page.select_option(".vimshopaka select", "jhora")
                 await step("vimshopaka JHora weights", 900)
                 await page.wait_for_selector("caption:has-text('Avasthas')", state="attached")
-            if tab == "Transits":
-                await page.wait_for_selector("caption:has-text('Gochara')", state="attached")
             if tab == "Positions":
                 await page.click("summary:has-text('Special lagnas')")
                 await page.wait_for_selector("th:has-text('Yama Ghantaka')")
@@ -142,20 +105,71 @@ async def main() -> int:
                 await page.click("summary:has-text('Panchanga')")
                 await page.wait_for_selector("th:has-text('Rahu kala')")
                 await page.wait_for_selector("th:has-text('Janma ghatis')")
+
+        # Reading: the classical texts by topic (no model call), then the ranked factors.
+        await page.click("[role=tab]:has-text('Reading')")
+        await page.wait_for_selector(".topic-list button[aria-pressed=true]")
+        await page.wait_for_selector(".topic-lines li .cite")
+        total = "[...document.querySelectorAll('.topic-list .count')].reduce((a, e) => a + Number(e.textContent), 0)"
+        n_show = await page.evaluate(total)
+        await page.click(".topic-list button:has-text('Career')")
+        await page.wait_for_selector(".topic-head h3:has-text('Career')")
+        await page.click(".topic-lines li .cite >> nth=0")
+        await page.wait_for_selector(".topic-cards[open] .classical-card.focus")
+        await page.check(".astrologer-switch input")
+        await page.wait_for_function(f"{total} > {n_show}")
+        await page.uncheck(".astrologer-switch input")
+        await step("classical texts by topic", 600)
+        await page.click(".reading-kind button:has-text('Ranked factors')")
+        await page.wait_for_selector(".reading-factors tbody tr")
+        await page.wait_for_selector(".draft li .cite")
+        await page.click(".reading-factors tbody tr:first-child .verdict button:has-text('Accept')")
+        await page.wait_for_selector(".reading-factors tbody tr:first-child button[aria-pressed=true]")
+        # The default chart (1869) is past its 120-year Vimshottari cycle today: the panel says so.
+        await page.wait_for_selector(".reading-periods p:has-text('120-year cycle')")
+        await open_birth_form(page)
+        await page.select_option(".field.preset select", label="P. V. R. Narasimha Rao")
+        await page.wait_for_function("document.querySelectorAll('.reading-periods li').length === 2")
+        await page.select_option(".field.preset select", label="Mahatma Gandhi")
+        await page.wait_for_selector(".reading-periods p:has-text('120-year cycle')")
+        await page.click(".reading-options button:has-text('Natal promise')")
+        await page.wait_for_selector(".reading-periods", state="detached")
+        await page.select_option(".reading-options select", "health")
+        await page.wait_for_selector(".reading-notes .disclaimer:has-text('not medical advice')")
+        assert await page.locator(".draft li").count() == 0
+        await step("reading health (technical only)", 900)
+        await page.select_option(".reading-options select", "disputes")
+        await page.wait_for_selector(".reads-as-note:has-text('favours the native')")
+        await page.wait_for_selector(".reading-factors .dir:has-text('the native')")
+        await step("reading disputes (labels)", 900)
+        await page.select_option(".reading-options select", "marriage")
+        await page.wait_for_selector(".draft li .cite")
+        await step("reading marriage", 900)
+
+        # Timing: one reading date for the dashas, the period verses and the transits.
+        await page.fill(".reading-date input", "1915-01-09")
+        await page.click("[role=tab]:has-text('Timing')")
+        await page.wait_for_selector(".ribbon-moment:has-text('9 Jan 1915')")
+        await page.wait_for_selector(".key-facts dd:has-text('Antardasha')")
+        await page.wait_for_selector(".period-verses .classical-card")
+        await page.wait_for_selector(".ribbon-ticks .tick.strong")
+        await step("timing: reading date, periods and their verses", 900)
+        await page.click("[role=tab]:has-text('Transits')")
+        await page.wait_for_function("document.querySelectorAll('.transit-verses .classical-card').length === 9")
+        await page.wait_for_selector(".transit-verses .acting")
+        await page.wait_for_selector("caption:has-text('Gochara')", state="attached")
+        await page.click("text=±12 years")
+        await step("timing: transits, ±12 years", 1500)
+        await page.click(".person-controls button:has-text('Today')")
+        await page.click("[role=tab]:has-text('Dashas')")
         for system in ["Ashtottari", "Yogini", "Vimshottari"]:
-            await page.click(f"[role=tab]:has-text('Dashas')")
             await page.click(f"text={system}")
             await step(f"dasha {system}", 1200)
         for rasi in ["chara", "narayana", "sudasa", "drig", "shoola", "brahma", "padanaathamsa", "varnada"]:
             await page.select_option(".rasi-pick select", rasi)
             await page.wait_for_selector(".tl-seg")
             await step(f"rasi dasha {rasi}", 1200)
-
-        await page.click("text=Transits")
-        await step("transit mode", 1500)
-        await page.click("text=±12 years")
-        await step("transit ±12 years")
-        await page.click("text=Rectify birth time")
+        await page.click("[role=tab]:has-text('Rectify birth time')")
         await step("back to rectify", 1500)
 
         # Time-zone warning in the birth form (1943 Delhi at +5:30: war time was +6:30).
@@ -254,56 +268,71 @@ async def main() -> int:
         await page.wait_for_selector(".library-list li[aria-current=true]", state="detached")
         await step("delete saved chart")
 
-        # Phone width (M3.6): no analysis tab may widen the page; wide tables scroll in their box.
+        # Phone width (M3.6): no workspace or tab may widen the page; wide tables scroll in their box.
         await page.set_viewport_size({"width": 420, "height": 900})
-        for tab in ["Positions", "Vargas", "Yogas", "Readings", "Ashtakavarga", "Strengths", "Dashas", "Transits"]:
-            await page.click(f"[role=tab]:has-text('{tab}')")
+
+        async def narrow(label: str):
             await page.wait_for_timeout(1500)
-            if tab == "Ashtakavarga":
-                await page.wait_for_selector(".sav-chart .sav-bar")
-            if tab == "Transits":
-                await page.wait_for_selector(".cycle .phase")
             width = await page.evaluate("document.documentElement.scrollWidth")
             if width > 420:
-                print(f"FAIL: tab {tab} widens the page to {width}px at a 420px viewport")
+                print(f"FAIL: {label} widens the page to {width}px at a 420px viewport")
                 raise SystemExit(1)
-        await step("phone width, every tab")
+
+        async def every_view(ws: list[str], chart_tabs: list[str], timing_tabs: list[str], prefix: str = ""):
+            await page.click(f"[role=tab]:text-is('{ws[0]}')")
+            for tab in chart_tabs:
+                await page.click(f"[role=tab]:text-is('{tab}')")
+                if tab in ("Ashtakavarga", "अष्टकवर्ग"):
+                    await page.wait_for_selector(".sav-chart .sav-bar")
+                await narrow(f"{prefix}{ws[0]} / {tab}")
+            await page.click(f"[role=tab]:text-is('{ws[1]}')")
+            await narrow(f"{prefix}{ws[1]}")
+            await page.click(f"[role=tab]:text-is('{ws[2]}')")
+            for tab in timing_tabs:
+                await page.click(f"[role=tab]:text-is('{tab}')")
+                if tab in ("Transits", "गोचर"):
+                    await page.wait_for_selector(".cycle .phase")
+                await narrow(f"{prefix}{ws[2]} / {tab}")
+            await page.click(f"[role=tab]:text-is('{ws[3]}')")
+            await narrow(f"{prefix}{ws[3]}")
+
+        await every_view(["Chart", "Reading", "Timing", "Rectify birth time"],
+                         ["Positions", "Vargas", "Yogas", "Ashtakavarga", "Strengths"], ["Dashas", "Transits"])
+        await step("phone width, every workspace and tab")
 
         # Hindi and Marathi: interface text, vocabulary and the text the engine writes.
-        tabs_by_lang = {"हिन्दी": ["स्थिति", "वर्ग", "योग", "फलादेश", "अष्टकवर्ग", "बल", "दशाएँ", "गोचर"],
-                        "मराठी": ["स्थिती", "वर्ग", "योग", "फलादेश", "अष्टकवर्ग", "बल", "दशा", "गोचर"]}
-        for lang, tabs in tabs_by_lang.items():
+        views = {"हिन्दी": (["कुंडली", "फलादेश", "काल", "जन्म समय शोधन"], ["स्थिति", "वर्ग", "योग", "अष्टकवर्ग", "बल"], ["दशाएँ", "गोचर"]),
+                 "मराठी": (["कुंडली", "फलादेश", "काळ", "जन्मवेळ शोधन"], ["स्थिती", "वर्ग", "योग", "अष्टकवर्ग", "बल"], ["दशा", "गोचर"])}
+        for lang, (ws, chart_tabs, timing_tabs) in views.items():
             await page.click(f".lang-switch button:has-text('{lang}')")
             await page.wait_for_function("(l) => document.documentElement.lang === l",
                                          arg="hi" if lang == "हिन्दी" else "mr")
-            labels = await page.eval_on_selector_all("[role=tab]", "els => els.map(e => e.innerText.trim())")
-            assert labels == tabs, labels
+            labels = await page.eval_on_selector_all(".workspaces > [role=tablist] [role=tab]", "els => els.map(e => e.innerText.trim())")
+            assert labels == ws, labels
             planets = await page.eval_on_selector_all(".charts .planet", "els => els.map(e => e.textContent)")
             assert planets and all(any("\u0900" <= ch <= "\u097f" for ch in t) for t in planets), planets
-            for tab in tabs:
-                await page.click(f"[role=tab]:has-text('{tab}')")
-                await page.wait_for_timeout(1200)
-                width = await page.evaluate("document.documentElement.scrollWidth")
-                if width > 420:
-                    print(f"FAIL: {lang} tab {tab} widens the page to {width}px at a 420px viewport")
-                    raise SystemExit(1)
-            await step(f"{lang}: tabs, chart labels, phone width")
+            await every_view(ws, chart_tabs, timing_tabs, f"{lang}: ")
+            await step(f"{lang}: workspaces, tabs, chart labels, phone width")
             # Engine text (layer 3): readings, yoga evidence and event reasons come back in the language.
             deva = "(els) => els.length > 0 && els.every(e => /[\\u0900-\\u097F]/.test(e.innerText))"
-            await page.click(f"[role=tab]:has-text('{tabs[3]}')")
+            await page.click(f"[role=tab]:has-text('{ws[1]}')")
+            await page.click(".reading-kind button >> nth=1")
             await page.wait_for_function(f"({deva})([...document.querySelectorAll('.reading-facts li, td.why')])",
                                          timeout=15000)
             if await page.locator(".draft li").count():
                 await page.wait_for_function(f"({deva})([...document.querySelectorAll('.draft li')])")
-            await page.click(f"[role=tab]:has-text('{tabs[2]}')")
+            await page.click(".reading-kind button >> nth=0")
+            await page.click(f"[role=tab]:has-text('{ws[0]}')")
+            await page.click(f"[role=tab]:text-is('{chart_tabs[2]}')")
             await page.wait_for_function(f"({deva})([...document.querySelectorAll('.evidence li')])", timeout=15000)
+            await page.click(f"[role=tab]:has-text('{ws[3]}')")
             if await page.locator(".event-table td.links small").count():
                 await page.wait_for_function(f"({deva})([...document.querySelectorAll('.event-table td.links small')])")
             await step(f"{lang}: readings, yoga evidence and event reasons in the language")
         await page.reload()
-        await page.wait_for_selector("[role=tab]:has-text('दशा')")
+        await page.wait_for_selector("[role=tab]:has-text('काळ')")
         await page.click(".lang-switch button:has-text('English')")
-        await page.wait_for_selector("[role=tab]:has-text('Positions')")
+        await page.wait_for_selector("[role=tab]:has-text('Timing')")
         await step("language kept across a reload, back to English")
         await browser.close()
     print("smoke test passed")

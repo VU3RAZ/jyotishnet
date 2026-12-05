@@ -65,9 +65,8 @@ function Card({ m, names, technical, lit }: {
   );
 }
 
-export function TransitVersesView({ birth, transit, data, loading, astrologer, onAstrologer }: {
+export function TransitVersesView({ birth, transit, data, loading }: {
   birth: Birth; transit: Birth; data: TransitVerses | null; loading: boolean;
-  astrologer: boolean; onAstrologer: (v: boolean) => void;
 }) {
   const [writing, setWriting] = useState<(ClassicalWriting & { empty: boolean }) | null>(null);
   const [writeFor, setWriteFor] = useState("");
@@ -99,10 +98,6 @@ export function TransitVersesView({ birth, transit, data, loading, astrologer, o
       <p className="view-lead">
         {t("What Mantreswara gives for each planet's transit through the houses counted from the natal Moon, with the chapter's rules applied: vedha, aspects, dignity, combustion, the planet's own Ashtakavarga bindus, and the part of the sign in which each planet acts (verse 25). The results are our short wording of the verses. Drafts awaiting expert review.")}
       </p>
-      <label className="field inline check">
-        <input type="checkbox" checked={astrologer} onChange={(e) => onAstrologer(e.target.checked)} />
-        <span>{t("Astrologer's view: also results kept out of readings (sensitive, check only)")}</span>
-      </label>
 
       <div className="reading-draft">
         <div className="classical-actions">
