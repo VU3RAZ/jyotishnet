@@ -974,3 +974,9 @@ h1, h2, h3, .dasha-lord, .south-title, .varga-pick select, .library > summary { 
   .workspaces > .tabs { gap: 1.2rem; }
   .workspaces > .tabs [role="tab"] { font-size: 1.05rem; }
 }
+.topic-lines li.focus { background: var(--saffron-wash); }
+.topic-lines .also, .topic-lines .tension { flex-basis: 100%; font-size: var(--step--1); color: var(--muted); }
+.topic-lines .tension::before { content: "⇄ "; }
+.topic-lines .tension.obstructs::before { color: var(--sindoor); }
+.topic-lines .tension.supports::before { color: var(--leaf); }
+.topic-lines .link-button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--haldi-ink); text-decoration: underline; text-underline-offset: 2px; }

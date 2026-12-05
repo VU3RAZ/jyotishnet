@@ -114,6 +114,12 @@ async def main() -> int:
         n_show = await page.evaluate(total)
         await page.click(".topic-list button:has-text('Career')")
         await page.wait_for_selector(".topic-head h3:has-text('Career')")
+        # A line counted for other topics links to them, lit up there; verses that read both ways say so.
+        await page.click(".topic-lines .also .link-button >> nth=0")
+        await page.wait_for_selector(".topic-lines li.focus")
+        await page.click(".topic-list button:has-text('Personality')")
+        await page.wait_for_selector(".topic-lines .tension")
+        await page.click(".topic-list button:has-text('Career')")
         await page.click(".topic-lines li .cite >> nth=0")
         await page.wait_for_selector(".topic-cards[open] .classical-card.focus")
         await page.check(".astrologer-switch input")

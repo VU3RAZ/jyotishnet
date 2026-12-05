@@ -565,4 +565,7 @@ export const MR: Record<string, string> = {
   "the sub-period": "अंतर्दशा",
   "{n} results from {m} verses that hold": "लागू {m} श्लोकांतून {n} फळे",
   "{n} results: {f} favour, {a} against · {v} verses": "{n} फळे: {f} बाजूने, {a} विरोधात · {v} श्लोक",
+  "also in": "यांतही",
+  "{card} also reads against the native: {say}": "{card} हेही सांगतो, जातकाच्या विरोधात: {say}",
+  "{card} also reads in favour of the native: {say}": "{card} हेही सांगतो, जातकाच्या बाजूने: {say}",
 };

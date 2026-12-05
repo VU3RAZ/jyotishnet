@@ -22,7 +22,7 @@ Next.js + React + TypeScript front end for the JyotishNet API.
   and a bar of how many results favour or go against the native) and, for the chosen
   topic, one line per result under Favours, Against and Mixed. Results with the same
   wording share a line with all their verses; ½ and ¼ mark a lord at reduced
-  strength (BPHS 24.145-148). A citation opens the verse cards behind the lines (the
+  strength (BPHS 24.145-148). A line counted for other topics says so ("also in", each a link to that topic with the line lit up), and a verse that reads the other way elsewhere is marked ⇄ with its other result. A citation opens the verse cards behind the lines (the
   evidence, the strength, and the verse itself when the private corpus is on this
   computer: `JYOTISHNET_CORPUS`, default `~/jyotish-corpus`). The astrologer's view
   adds the results kept out of readings (sensitive, check only); the sex of a child

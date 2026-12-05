@@ -81,8 +81,14 @@ const BOOK: Record<string, string> = { bphs: "BPHS", pd: "PD" };
 export const citeLabel = (card: string) => `${BOOK[card.split(".")[0]] ?? card.split(".")[0]} ${verseNo(card)}`;
 const FRACTION: Record<string, string> = { "0.5": "½", "0.25": "¼" };
 
+/** Another result of a cited verse that reads the opposite way (favours against against). */
+type Tension = { card: string; say: string; reads: ClassicalResult["reads"]; topics: string[] };
 type Line = { say: string; reads: ClassicalResult["reads"]; handling: ClassicalResult["handling"];
-  cites: { card: string; weight: number }[] };
+  cites: { card: string; weight: number }[];
+  /** The other topics this result also counts for. */
+  also: string[]; tensions: Tension[] };
+const lineKey = (reads: string, say: string) => `${reads}|${say.trim().toLowerCase()}`;
+const OPPOSITE: Record<string, string> = { favours: "against", against: "favours" };
 type Topic = { id: string; lines: Line[]; n: number; favours: number; against: number; cards: string[] };
 
 /** The results that hold, by topic; results with the same wording and reading share one line with all their verses. */
@@ -99,11 +105,17 @@ export function byTopic(matches: ClassicalMatch[], technical: Set<string>): Topi
         if (r.reads === "favours") tp.favours += 1;
         if (r.reads === "against") tp.against += 1;
         if (!tp.cards.includes(m.card)) tp.cards.push(m.card);
-        const key = `${r.reads}|${r.say.trim().toLowerCase()}`;
-        let line = tp.lines.find((l) => `${l.reads}|${l.say.trim().toLowerCase()}` === key);
-        if (!line) { line = { say: r.say, reads: r.reads, handling: r.handling, cites: [] }; tp.lines.push(line); }
+        const key = lineKey(r.reads, r.say);
+        let line = tp.lines.find((l) => lineKey(l.reads, l.say) === key);
+        if (!line) { line = { say: r.say, reads: r.reads, handling: r.handling, cites: [], also: [], tensions: [] }; tp.lines.push(line); }
         if (r.handling !== "show") line.handling = r.handling;
         if (!line.cites.some((c) => c.card === m.card)) line.cites.push({ card: m.card, weight: r.weight });
+        for (const y of r.topics) if (y !== x && !technical.has(y) && !line.also.includes(y)) line.also.push(y);
+        for (const r2 of m.results) {
+          if (r2 === r || r2.cancelled_by || OPPOSITE[r.reads] !== r2.reads) continue;
+          if (line.tensions.some((u) => u.card === m.card && u.say === r2.say)) continue;
+          line.tensions.push({ card: m.card, say: r2.say, reads: r2.reads, topics: r2.topics.filter((y) => !technical.has(y)) });
+        }
       }
     }
   }
@@ -126,6 +138,7 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
   const [lit, setLit] = useState<string | null>(null);
   const [pick, setPick] = useState<string>("");
   const [showCards, setShowCards] = useState(false);
+  const [hl, setHl] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   const technical = new Set(data?.technical_topics ?? []);
   const topics = data ? byTopic(data.matches, technical) : [];
@@ -153,6 +166,11 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
     setShowCards(true); setLit(card);
     requestAnimationFrame(() => document.getElementById(anchor(card))?.scrollIntoView({ block: "center", behavior: "smooth" }));
   }
+  /** Open another topic with the same result lit up there. */
+  function goTo(x: string, key: string | null) {
+    setPick(x); setShowCards(false); setHl(key);
+    requestAnimationFrame(() => document.querySelector(".topic-lines li.focus, .topic-head")?.scrollIntoView({ block: "center", behavior: "smooth" }));
+  }
   const books = Array.from(new Set((data?.matches ?? []).map((m) => m.book.split(" ")[0])));
 
   return (
@@ -162,7 +180,7 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
           <nav className="topic-list" aria-label={t("Topics")}>
             <p className="muted small">{t("{n} results from {m} verses that hold", { n: topics.reduce((a, x) => a + x.n, 0), m: data.matches.length })}</p>
             {topics.map((x) => (
-              <button key={x.id} type="button" aria-pressed={x.id === topic} onClick={() => { setPick(x.id); setShowCards(false); }}>
+              <button key={x.id} type="button" aria-pressed={x.id === topic} onClick={() => { setPick(x.id); setShowCards(false); setHl(null); }}>
                 <span className="topic-name">{tname(x.id)}</span>
                 <span className="topic-bar" aria-hidden="true">
                   <span className="fav" style={{ width: `${(100 * x.favours) / x.n}%` }} />
@@ -189,7 +207,7 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
                     <h4>{t(g.label)} <span className="count">{lines.length}</span></h4>
                     <ul className="topic-lines">
                       {lines.map((l, i) => (
-                        <li key={i}>
+                        <li key={i} className={hl === lineKey(l.reads, l.say) ? "focus" : undefined}>
                           <span className="say">{l.say}</span>
                           {l.handling === "sensitive" && <span className="tag">{t("astrologer only")}</span>}
                           {l.handling === "check_only" && <span className="tag">{t("check only, never predicted")}</span>}
@@ -201,6 +219,28 @@ export function ClassicalView({ birth, data, loading }: { birth: Birth; data: Cl
                               </a>
                             ))}
                           </span>
+                          {l.also.length > 0 && (
+                            <span className="also">
+                              {t("also in")}{" "}
+                              {l.also.map((y, j) => (
+                                <Fragment key={y}>{j > 0 && ", "}
+                                  <button type="button" className="link-button" onClick={() => goTo(y, lineKey(l.reads, l.say))}>{tname(y)}</button>
+                                </Fragment>
+                              ))}
+                            </span>
+                          )}
+                          {l.tensions.map((u) => (
+                            <span key={u.card + u.say} className={`tension ${READS[u.reads]}`}>
+                              {u.reads === "against"
+                                ? t("{card} also reads against the native: {say}", { card: citeLabel(u.card), say: u.say })
+                                : t("{card} also reads in favour of the native: {say}", { card: citeLabel(u.card), say: u.say })}
+                              {u.topics.length > 0 && <> ({u.topics.map((y, j) => (
+                                <Fragment key={y}>{j > 0 && ", "}
+                                  <button type="button" className="link-button" onClick={() => goTo(y, lineKey(u.reads, u.say))}>{tname(y)}</button>
+                                </Fragment>
+                              ))})</>}
+                            </span>
+                          ))}
                         </li>
                       ))}
                     </ul>
