@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.1: model settings in the program
 
 - **Model settings in the program.** A **Model** dialog in the window bar (and "Change
   the model" under each write button) chooses the server that writes readings: address
